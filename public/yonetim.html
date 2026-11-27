@@ -416,7 +416,7 @@ function trafikCiz(r){
   const ks = r.kaynaklar, kmax = Math.max(1,...ks.map(k=>k.z));
   const sy = r.sayfalar.filter(s=>s.yol!=="/d"), smax = Math.max(1,...sy.map(s=>s.g));
   const mob = r.mobil.mobil||0, mas = r.mobil.masaustu||0;
-  const huni = [["Siteye gelen",vitrin],["İsimle denedi",r.olaylar.dene||0],["Sipariş formunu gördü",r.olaylar.olustur||0],["Sipariş verdi",sip],["Ödedi",odenen]];
+  const huni = [["Siteye gelen",vitrin],["İsimle denedi",r.olaylar.dene||0],["Sipariş formunu gördü",r.olaylar.olustur||0],["Formu doldurmaya başladı",r.olaylar.form||0],["Sipariş verdi",sip],["Ödeme sayfasına gitti",r.olaylar.odeme||0],["Ödedi",odenen]];
   const hmax = Math.max(1,...huni.map(h=>h[1]));
   const bos = !tum && !gor;
   $("trIc").innerHTML = `

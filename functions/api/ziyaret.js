@@ -3,7 +3,7 @@
 import { uc, json } from "../../lib/ortak.js";
 
 const KAYNAKLAR = ["google", "bing", "yandex", "instagram", "facebook", "tiktok", "pinterest", "whatsapp", "davetiye", "ortak", "diger", "dogrudan"];
-const OLAYLAR = ["g", "dene", "olustur"];
+const OLAYLAR = ["g", "dene", "olustur", "form", "odeme"];
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|preview|headless|lighthouse/i;
 
 export const gunAnahtari = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10); // İstanbul günü
