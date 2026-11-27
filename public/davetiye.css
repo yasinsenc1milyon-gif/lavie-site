@@ -504,11 +504,13 @@
 .t-kurdele .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#fff8f0}
 .t-kurdele footer{font-size:12cqw;color:var(--acc)}
 
-/* 27 · Kalbin Ardında — kahverengi mürekkep; davet yazısı kalbin içinde, altta çiftin bacakları */
+/* 27 · Kalp Balon — kahverengi mürekkep; davet yazısı kalp balonun içinde, ip ve fiyonk */
 .t-kalp{--bg:#f1ebe3;--bg2:#e9e1d6;--fg:#6b3d1c;--soft:#8a6447;--acc:#6b3d1c;--line2:rgba(107,61,28,.2);--fn:"Allura",cursive;--fd:"Caveat",cursive;--ft:"Caveat",cursive;--fn2:"Caveat",cursive}
-.t-kalp .hero{justify-content:flex-start;padding:28cqw 18cqw 60cqw;gap:1.4cqw;min-height:138cqw}
-.t-kalp .kalpu{left:-4cqw;right:-4cqw;top:4cqw}
-.t-kalp .kalpa{left:-2cqw;right:-2cqw;top:58cqw}
+.t-kalp .hero{justify-content:flex-start;padding:30cqw 20cqw 60cqw;gap:1.4cqw;min-height:158cqw}
+.t-kalp .kalpu{left:2cqw;right:2cqw;top:6cqw}
+@media (prefers-reduced-motion:no-preference){.t-kalp .kalpu{animation:balonSal 6s ease-in-out infinite;transform-origin:50% 100%}}
+@keyframes balonSal{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-1.2cqw)}}
+.t-kalp .kalpa{left:0;right:0;top:88cqw}
 .t-kalp .eyebrow{font-family:"Caveat",cursive;font-size:4.6cqw;letter-spacing:.08em;color:var(--fg);font-weight:500}
 .t-kalp .names{font-size:14.5cqw;line-height:1.05;color:var(--fg);margin:1cqw 0}
 .t-kalp .names .amp{display:inline;font-size:.8em;margin:0 1.6cqw;color:var(--fg)}

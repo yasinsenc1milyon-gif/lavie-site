@@ -150,20 +150,17 @@
   const akisIkon = metin => { const t = String(metin).toLocaleLowerCase("tr");
     return /karşıla|kokteyl|içki|ikram/.test(t) ? "kadeh" : /nik[aâ]h|tören|imza|söz|yüzük/.test(t) ? "yuzuk" : /yemek|menü|akşam/.test(t) ? "tabak" : /pasta|kesim/.test(t) ? "pasta" : /dans|eğlence|müzik|parti|dj/.test(t) ? "nota" : /fotoğraf|foto|çekim/.test(t) ? "kamera" : "kalp"; };
   // Kalbin arkasındaki çift (kalp, eller, bacaklar)
+  // Kalp balon: davet yazısı kalbin içinde, kıvrılan ip ve fiyonk
   const KALP_UST = (k, m) => elle(k, `<g stroke="${m}" stroke-width="2.6" fill="none">
       <path d="M100 178 C78 160 30 128 18 92 C8 62 22 26 56 22 C78 20 94 34 100 52 C106 34 122 20 144 22 C178 26 192 62 182 92 C170 128 122 160 100 178 Z" fill="#f6f0e8"/>
-      <path d="M17 70 C9 70 5 77 8 83 C5 87 7 93 12 94 C11 99 16 102 21 99" fill="#f6f0e8" stroke-width="2.2"/>
-      <path d="M12 76 C16 75 21 76 24 78 M11 84 C16 83 21 84 25 86 M13 91 C17 90 21 91 23 93" stroke-width="1.8"/>
-      <path d="M183 70 C191 70 195 77 192 83 C195 87 193 93 188 94 C189 99 184 102 179 99" fill="#f6f0e8" stroke-width="2.2"/>
-      <path d="M188 76 C184 75 179 76 176 78 M189 84 C184 83 179 84 175 86 M187 91 C183 90 179 91 177 93" stroke-width="1.8"/></g>`, "0 14 200 172");
-  const KALP_ALT = (k, m) => elle(k, `<g stroke="${m}" stroke-width="2" fill="none">
-      <path d="M58 0 C58 24 56 44 54 62 L70 62 C72 44 74 22 76 0 Z M80 0 C82 22 84 44 86 62 L100 62 C100 42 100 20 98 0 Z" fill="${m}"/>
-      ${[[60, 8], [62, 22], [58, 36], [84, 12], [86, 28], [88, 44], [66, 48]].map(([x, y]) => `<path d="M${x} ${y} l3 6" stroke="#f6f0e8" stroke-width=".8"/>`).join("")}
-      <path d="M54 60 C44 60 36 64 38 70 L72 70 L71 60 Z M86 60 C80 60 76 64 78 70 L104 70 L101 60 Z" fill="${m}"/><path d="M54 62 h17 M86 62 h15" stroke="#f6f0e8" stroke-width="1"/>
-      <path d="M114 0 C110 18 106 34 102 50 C108 54 114 49 120 54 C126 49 132 55 138 51 C144 55 150 50 156 54 C162 49 170 54 180 50 C172 32 162 14 152 0 Z" fill="#f6f0e8"/>
-      <path d="M120 10 C118 24 116 36 114 48 M132 8 C134 22 136 36 138 50 M146 8 C150 22 156 36 162 50" stroke-width="1.4"/>
-      <path d="M134 54 L133 68 M150 54 L152 68" stroke-width="1.8"/>
-      <path d="M126 72 C126 66 133 65 136 68 L137 72 Z M149 72 C149 66 156 65 159 68 L160 72 Z" fill="${m}"/><path d="M127 72 l-1 5 M150 72 l-1 5" stroke-width="1.6"/></g>`, "30 -4 160 82");
+      <path d="M38 40 C46 33 56 31 64 33" stroke-width="2" opacity=".55"/><path d="M28 56 C29 52 31 48 33 46" stroke-width="2" opacity=".55"/>
+      <path d="M96 178 L104 178 L100 186 Z" fill="${m}" stroke-width="1.4"/></g>`, "0 14 200 176");
+  const KALP_ALT = (k, m) => elle(k, `<g stroke="${m}" stroke-width="1.8" fill="none">
+      <path d="M100 0 C92 14 110 24 100 38 C90 52 110 62 100 76 C92 88 104 96 100 108"/>
+      <path d="M100 40 C88 30 72 32 76 42 C80 50 94 46 100 40Z M100 40 C112 30 128 32 124 42 C120 50 106 46 100 40Z" fill="#f6f0e8"/><circle cx="100" cy="40" r="3" fill="${m}"/>
+      <path d="M98 43 C94 52 88 58 82 62 M102 43 C106 52 112 58 118 62" stroke-width="1.6"/>
+      ${[[40, 20, 9], [160, 34, 7], [52, 84, 6], [150, 92, 8]].map(([x, y, r]) => `<path d="M${x} ${y + r} C${x - r * 1.2} ${y + r * .2} ${x - r} ${y - r * .8} ${x} ${y - r * .2} C${x + r} ${y - r * .8} ${x + r * 1.2} ${y + r * .2} ${x} ${y + r}Z" fill="#f6f0e8" stroke-width="1.4"/>`).join("")}
+      ${[[22, 60, 4], [178, 66, 4.5], [126, 108, 3.5], [70, 110, 3]].map(([x, y, r]) => `<path d="M${x} ${y - r} C${x + .4} ${y - .4} ${x + .4} ${y - .4} ${x + r} ${y} C${x + .4} ${y + .4} ${x + .4} ${y + .4} ${x} ${y + r} C${x - .4} ${y + .4} ${x - .4} ${y + .4} ${x - r} ${y} C${x - .4} ${y - .4} ${x - .4} ${y - .4} ${x} ${y - r}Z" fill="${m}" stroke="none"/>`).join("")}</g>`, "10 -4 180 120");
   // İnce çizgili dans eden çift (nişan)
   const DANSINCE = (k, m, sac) => elle(k, `<g stroke="${m}" stroke-width="1.25" fill="none">
       <path d="M64 70 C62 90 64 110 66 130 C66 160 62 200 56 236 C60 244 70 246 78 244 C88 246 98 244 102 238 C96 200 90 160 88 130 C90 110 92 90 90 70" fill="#fffdf8"/>
@@ -228,7 +225,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
-    { id: "kalp", eski: true, ad: "Kalbin Ardında", yeni: true, cizim: true, mini: ["#f1ebe3", "#6b3d1c", "Allura"], hero: () => `<div class="deco kalpa">${KALP_ALT("ka", "#6b3d1c")}</div><div class="deco kalpu">${KALP_UST("ku", "#6b3d1c")}</div>` },
+    { id: "kalp", eski: true, ad: "Kalp Balon", yeni: true, cizim: true, mini: ["#f1ebe3", "#6b3d1c", "Allura"], hero: () => `<div class="deco kalpa">${KALP_ALT("ka", "#6b3d1c")}</div><div class="deco kalpu">${KALP_UST("ku", "#6b3d1c")}</div>` },
     { id: "nisan", eski: true, ad: "Mavi Pırlanta", yeni: true, cizim: true, mini: ["#fbf8ee", "#2a2a2a", "Sacramento"], hero: d => `<div class="deco ncer">${elle("nc", `<path d="M10 8 C60 4 140 10 190 6 C194 120 188 230 192 344 C130 348 70 342 8 346 C4 230 12 120 10 8Z" fill="none" stroke="#a9c4e4" stroke-width="7" stroke-opacity=".75"/><path d="M18 18 C70 15 130 20 182 16 C185 120 179 230 183 334 C130 337 70 332 17 336 C14 230 21 120 18 18Z" fill="none" stroke="#a9c4e4" stroke-width="3" stroke-opacity=".6"/>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>
         <svg class="deco nyay" viewBox="0 0 300 120"><path id="ny-${esc((d && d.slug) || "o")}" d="M20 100 Q150 0 280 100" fill="none"/><text text-anchor="middle"><textPath href="#ny-${esc((d && d.slug) || "o")}" startOffset="50%">${esc((d && d.gelin) || "Gelin")} &amp; ${esc((d && d.damat) || "Damat")} ${d && d.tur === "Nişan" ? "nişanlanıyor" : d && d.tur === "Söz" ? "söz kesiyor" : d && d.tur === "Kına" ? "kına gecesinde" : "evleniyor"}</textPath></text></svg>
         <div class="deco nyuzuk">${YUZUK("ny", "#2a2a2a", "#cfe0f3")}</div><div class="deco ntarih">${esc(kisaTarih(d))}</div>` },
