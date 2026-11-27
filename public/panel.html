@@ -7,7 +7,7 @@
 <title>Çift Paneli · Lavie</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 /* Tek sütun: başlık, özet, sekmeli bölümler (misafirler, fotoğraflar, hatıra defteri, yorum) */
@@ -51,6 +51,9 @@ tr:last-child td{border-bottom:0}
 .mk p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.1rem;line-height:1.45}
 .mk div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
 .mk button{font:inherit;font-size:.8rem;border:0;background:none;color:var(--bad);cursor:pointer}
+.mk div{flex-wrap:wrap}
+.mk button[data-monay]{color:var(--accent,#5b4a6b);font-weight:500}
+.defter-ayar{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
 .stars{display:flex;gap:4px}
 .stars button{font-size:1.8rem;line-height:1;border:0;background:none;cursor:pointer;color:#d8cfc6;padding:2px}
 .stars button.on{color:var(--gold)}
@@ -155,7 +158,7 @@ function ciz(){
   $("sYes").textContent = gel.reduce((a,x) => a + x.kisi, 0);
   $("sNo").textContent = V.yanitlar.length - gel.length;
   $("sAll").textContent = V.yanitlar.length;
-  $("tabs").innerHTML = [["misafir","Misafirler",V.yanitlar.length],["bilgi","Davetiye bilgileri",""],["defter","Hatıra defteri",V.mesajlar.length],["yorum","Bizi değerlendirin",""]]
+  $("tabs").innerHTML = [["misafir","Misafirler",V.yanitlar.length],["bilgi","Davetiye bilgileri",""],["defter","Hatıra defteri",V.mesajlar.filter(m => !m.onay).length ? V.mesajlar.filter(m => !m.onay).length + " yeni" : V.mesajlar.length],["yorum","Bizi değerlendirin",""]]
     .map(([k,l,n]) => `<button class="tab" role="tab" type="button" data-s="${k}" aria-selected="${SEKME===k}">${l}${n!==""?`<b>${n}</b>`:""}</button>`).join("");
   const p = $("pane");
   if (SEKME === "misafir") {
@@ -174,12 +177,30 @@ function ciz(){
   }
   if (SEKME === "bilgi") bilgiCiz(p);
   if (SEKME === "defter") {
-    p.innerHTML = V.mesajlar.length ? V.mesajlar.map(m => `<div class="mk"><p>${esc(m.mesaj)}</p><div><span>${esc(m.isim)} · ${new Date(m.zaman).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})}</span>${V.ornek?"":`<button type="button" data-msil="${esc(m.id)}">Kaldır</button>`}</div></div>`).join("")
-      : `<p class="muted">Henüz mesaj yok. Misafirleriniz davetiyedeki Hatıra Defteri'ne yazdıkça burada görünecek.</p>`;
+    const mod = V.cift.defter || "onayli";
+    const bekleyen = V.mesajlar.filter(m => !m.onay).length;
+    p.innerHTML = `<div class="defter-ayar">
+        <span class="muted" style="font-size:.85rem">Misafirlerin yazdığı mesajlar davetiyede nasıl görünsün?</span>
+        <div class="seg" id="dMod">${[["onayli","Ben onaylayınca"],["acik","Hemen görünsün"],["kapali","Defteri kapat"]].map(([k,l]) => `<button type="button" data-v="${k}" aria-pressed="${mod===k}" ${V.ornek?"disabled":""}>${l}</button>`).join("")}</div>
+        <span class="muted" style="font-size:.8rem">${mod==="onayli" ? "Yeni mesajlar siz onaylayana kadar davetiyede görünmez." : mod==="acik" ? "Yazılan her mesaj davetiyede hemen görünür." : "Hatıra defteri davetiyede gösterilmez."}</span>
+      </div>
+      ${bekleyen ? `<p style="margin:4px 0 0"><span class="pill wait">${bekleyen} mesaj onay bekliyor</span></p>` : ""}
+      ${V.mesajlar.length ? V.mesajlar.map(m => `<div class="mk"><p>${esc(m.mesaj)}</p><div><span>${esc(m.isim)} · ${new Date(m.zaman).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} · <span class="pill ${m.onay?"yes":"wait"}">${m.onay?"Davetiyede":"Gizli"}</span></span>${V.ornek?"":`<span style="display:flex;gap:6px"><button type="button" data-monay="${esc(m.id)}" data-v="${m.onay?0:1}">${m.onay?"Gizle":"Davetiyede göster"}</button><button type="button" data-msil="${esc(m.id)}">Sil</button></span>`}</div></div>`).join("")
+      : `<p class="muted">Henüz mesaj yok. Misafirleriniz davetiyedeki Hatıra Defteri'ne yazdıkça burada görünecek.</p>`}`;
+    $("dMod").addEventListener("click", async e => {
+      const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === mod) return;
+      try { const j = await islem({ islem: "guncelle", alanlar: { ...V.cift, defter: b.dataset.v } }); V.cift = j.cift; TASLAK = null; ciz(); toast("Kaydedildi"); }
+      catch { toast("Kaydedilemedi, tekrar deneyin."); }
+    });
+    p.querySelectorAll("[data-monay]").forEach(b => b.onclick = async () => {
+      const m = V.mesajlar.find(x => x.id === b.dataset.monay), on = b.dataset.v === "1";
+      try { await islem({ islem: "mesaj-onay", id: m.id, onay: on }); m.onay = on; ciz(); toast(on ? "Mesaj davetiyede görünüyor" : "Mesaj gizlendi"); }
+      catch { toast("Kaydedilemedi, tekrar deneyin."); }
+    });
     p.querySelectorAll("[data-msil]").forEach(b => b.onclick = async () => {
-      if (!confirm("Bu mesaj davetiyeden kaldırılsın mı?")) return;
-      try { await islem({ islem: "mesaj-sil", id: b.dataset.msil }); V.mesajlar = V.mesajlar.filter(m => m.id !== b.dataset.msil); ciz(); toast("Mesaj kaldırıldı"); }
-      catch { toast("Kaldırılamadı, tekrar deneyin."); }
+      if (!confirm("Bu mesaj tamamen silinsin mi?")) return;
+      try { await islem({ islem: "mesaj-sil", id: b.dataset.msil }); V.mesajlar = V.mesajlar.filter(m => m.id !== b.dataset.msil); ciz(); toast("Mesaj silindi"); }
+      catch { toast("Silinemedi, tekrar deneyin."); }
     });
   }
   if (SEKME === "yorum") {

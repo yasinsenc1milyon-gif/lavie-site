@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <!--og--><meta property="og:title" content="Davetiyemiz · Lavie"><meta property="og:description" content="Davetiyemizi açmak için dokunun."><meta property="og:image" content="https://laviedavetiye.com/og/lavie.jpg"><meta name="twitter:card" content="summary_large_image"><!--/og-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 [hidden]{display:none!important}
@@ -42,6 +42,9 @@ html,body{margin:0;background:#e9e6e3}
 .t-fiyonk.zarf{--zp:#f2d4d3;--zp2:#e9c3c3;--zl:#b55f6d;--zs:#d995a1;--zk:#fffaf9;--zki:#7d3a46}
 .t-limon.zarf{--zp:#dfe6f2;--zp2:#d0d9ea;--zl:#2d4f8f;--zs:#e1b52a;--zk:#fffdf6;--zki:#2d4f8f}
 .t-sade.zarf{--zp:#dcdad3;--zp2:#d0cec6;--zl:#86837b;--zs:#8a877f;--zk:#f6f5f1;--zki:#2b2a27}
+.t-kadeh.zarf{--zp:#ece5d8;--zp2:#e0d7c6;--zl:#1d1b1a;--zs:#1d1b1a;--zk:#fbf8f1;--zki:#1d1b1a}
+.t-dans.zarf{--zp:#efe8dc;--zp2:#e3dacb;--zl:#1d1b1a;--zs:#a8323a;--zk:#fbf8f1;--zki:#1d1b1a}
+.t-mavi.zarf{--zp:#e3eaf5;--zp2:#d4def0;--zl:#2f5fa8;--zs:#2f5fa8;--zk:#fdfcf8;--zki:#1f3e75}
 .t-ege.zarf{--zp:#f7f5ef;--zp2:#ebe7dc;--zl:#2a4c9a;--zs:#2a4c9a;--zk:#fffefa;--zki:#2a4c9a}
 .zarf .ic{position:relative;z-index:1;width:min(86vw,380px);display:grid;justify-items:center;gap:30px;text-align:center}
 .zarf .ust{font-family:var(--fd);letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--soft);transition:opacity .4s}
@@ -70,8 +73,16 @@ html,body{margin:0;background:#e9e6e3}
 .zarf .kapak .ici{transform:rotateX(180deg)}
 .zarf .muhur{position:absolute;left:50%;top:84%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%) translateZ(1px);backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .25s}
 .zarf .muhur svg{width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
-.zarf .muhur b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fn);font-weight:400;font-size:clamp(1rem,5.2vw,1.45rem);color:color-mix(in srgb,var(--zs) 55%,#000);
-  text-shadow:0 1px 0 color-mix(in srgb,var(--zs) 60%,#fff),0 -1px 0 rgba(0,0,0,.35)}
+/* Mühür iki yarıdan oluşur; açılırken çatlayıp ayrılır */
+.zarf .muhur .yarim{position:absolute;inset:0;transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .4s}
+.zarf .muhur .yarim svg{display:block}
+.zarf .muhur .sol{clip-path:polygon(0 0,53% 0,47% 21%,55% 39%,46% 58%,54% 77%,48% 100%,0 100%)}
+.zarf .muhur .sag{clip-path:polygon(53% 0,100% 0,100% 100%,48% 100%,54% 77%,46% 58%,55% 39%,47% 21%)}
+.zarf .muhur .catlak{position:absolute;inset:0;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M53 4 L47 21 L55 39 L46 58 L54 77 L48 96' fill='none' stroke='rgba(0,0,0,.55)' stroke-width='1.6'/%3E%3Cpath d='M55 39 L66 44 M46 58 L35 62' fill='none' stroke='rgba(0,0,0,.4)' stroke-width='1'/%3E%3C/svg%3E") center/100% no-repeat;transition:opacity .12s}
+.zarf.kirik .muhur .catlak{opacity:1}
+.zarf.ayril .muhur .catlak{opacity:0}
+.zarf.ayril .muhur .sol{transform:translate(-9%,4%) rotate(-12deg)}
+.zarf.ayril .muhur .sag{transform:translate(9%,6%) rotate(11deg)}
 .zarf .ipucu{font-family:var(--ft);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px;transition:opacity .4s}
 .zarf .ipucu::before,.zarf .ipucu::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
 .zarf .ac{position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer}
@@ -192,15 +203,17 @@ html,body{margin:0;background:#e9e6e3}
               <path d="M0,124 L290,124 L160,20 Q145,8 130,20 Z" fill="var(--zp2)"/>
               <path d="M10,124 L280,124 L157,28 Q145,18 133,28 Z" fill="url(#zDes)"/>
             </svg>
-            <div class="muhur">
+            <div class="muhur">${[0, 1].map(i => `<div class="yarim ${i ? "sag" : "sol"}">
               <svg viewBox="0 0 100 100" aria-hidden="true"><defs>
                 <radialGradient id="zMum" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>
                 <path d="${blob}" fill="var(--zs)"/><path d="${blob}" fill="url(#zMum)"/>
                 <circle cx="50" cy="50" r="31" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2.4"/>
                 <circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" transform="translate(-.8 -.8)"/>
-              </svg>
-              <b>${esc(bas(d.gelin))}${esc(bas(d.damat))}</b>
-            </div>
+                <g font-family="Cinzel, serif" font-size="21" text-anchor="middle" letter-spacing="1">
+                  <text x="50" y="58.2" fill="#fff" fill-opacity=".28">${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan></text>
+                  <text x="50" y="57" fill="#000" fill-opacity=".42">${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan></text>
+                </g>
+              </svg></div>`).join("")}<i class="catlak"></i></div>
           </div>
         </div>
       </div>
@@ -234,11 +247,12 @@ html,body{margin:0;background:#e9e6e3}
     if (acildi) return; acildi = true;
     if (muzikVar) { M.baslat(d.muzik); mz.hidden = false; guncelle(); }
     const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    zarf.classList.add("basti");
-    setTimeout(() => zarf.classList.add("acik"), az ? 0 : 160);
-    setTimeout(() => zarf.classList.add("cik"), az ? 0 : 1750);
-    setTimeout(() => zarf.classList.add("bitti"), az ? 50 : 2250);
-    setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 400 : 3200);
+    zarf.classList.add("basti", "kirik");
+    setTimeout(() => zarf.classList.add("ayril"), az ? 0 : 260);
+    setTimeout(() => zarf.classList.add("acik"), az ? 0 : 720);
+    setTimeout(() => zarf.classList.add("cik"), az ? 0 : 2300);
+    setTimeout(() => zarf.classList.add("bitti"), az ? 50 : 2800);
+    setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 400 : 3750);
   };
   zarf.querySelector(".ac").addEventListener("click", ac);
   zarf.querySelector(".sahne").addEventListener("click", ac);

@@ -83,12 +83,40 @@
   const ayEvreleri = () => `<div class="deco evre">${[0, 1, 2, 3, 4].map(i => `<i class="e${i}"></i>`).join("")}</div>`;
   const takimyildiz = () => { const n = [[14, 30], [24, 22], [34, 28], [30, 40], [80, 120], [88, 132], [76, 140], [86, 150]];
     return `<svg class="deco yildizlar" viewBox="0 0 100 180" preserveAspectRatio="none"><g stroke="currentColor" stroke-width=".25" opacity=".5" fill="none"><path d="M14 30 L24 22 L34 28 L30 40 L14 30 M80 120 L88 132 L76 140 L86 150"/></g>${n.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".7" fill="currentColor"/>`).join("")}${Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 37) % 97 + 1.5}" cy="${(i * 53) % 176 + 2}" r="${(i % 3) * .18 + .2}" fill="currentColor" opacity="${.3 + (i % 4) * .15}"/>`).join("")}</svg>`; };
+  // ===== Elle çizim (mürekkep) koleksiyonu =====
+  const elle = (k, ic, vb) => `<svg viewBox="${vb}" class="elle-svg"><defs><filter id="el-${k}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${k.length * 7}"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g filter="url(#el-${k})" stroke-linecap="round" stroke-linejoin="round">${ic}</g></svg>`;
+  // Kadeh tutan el
+  const KADEH = (k, m) => elle(k, `<g fill="none" stroke="${m}" stroke-width="2">
+      <path d="M-14 0 C-14 18 -8 26 0 26 C8 26 14 18 14 0 Z" fill="#fffdf8"/><path d="M-12.6 9 C-11.5 19 -7 24.6 0 24.6 C7 24.6 11.5 19 12.6 9 Z" fill="${m}" stroke="none"/>
+      <path d="M0 26 V56"/><path d="M-11 58 Q0 54 11 58"/>
+      <path d="M-3 36 C-11 35 -12 41 -6 41.5 L5 41.5 C12 41.5 12 47 5 47 L-5 47 C-11 47 -11 52.5 -5 52.5 L4 52.5 C9.5 52.5 9.5 57.5 4 57.5" fill="#fffdf8"/>
+      <path d="M5 41.5 C15 41 22 44 30 52 L52 76"/><path d="M4 57.5 C10 62 16 70 30 92"/><path d="M-3 36 C4 34 10 36 13 39"/></g>`, "-24 -6 84 104");
+  // Dans eden çift
+  const DANS = (k, m) => elle(k, `<g stroke="${m}" stroke-width="2.2" fill="none">
+      <path d="M134 40 C160 46 178 74 184 112 C172 98 158 84 141 58" stroke-width="1.4"/>
+      <path d="M120 84 C104 110 92 150 84 178 C110 186 152 188 178 174 C164 140 150 110 136 84 Z" fill="#fffdf8"/>
+      <path d="M126 92 C120 120 114 150 110 182 M132 92 C138 120 146 146 156 180" stroke-width="1.2"/>
+      <path d="M121 58 L135 58 L137 85 L119 85 Z" fill="#fffdf8"/>
+      <circle cx="128" cy="45" r="10" fill="#fffdf8"/><path d="M118 43 C118 33 132 30 138 38 C132 37 124 38 118 43Z" fill="${m}"/><circle cx="138" cy="37" r="4.6" fill="${m}"/>
+      <path d="M123 61 C120 47 118 36 114 26" stroke-width="2"/><path d="M134 62 C144 66 150 72 154 77" stroke-width="2"/>
+      <g fill="${m}" stroke="none"><circle cx="157" cy="80" r="3.4"/><circle cx="162" cy="77" r="3"/><circle cx="160" cy="84" r="2.8"/><circle cx="165" cy="82" r="2.4"/></g>
+      <path d="M62 54 C70 50 82 50 86 56 L88 106 L60 106 Z" fill="${m}"/><path d="M74 54 L74 70" stroke="#fffdf8" stroke-width="1.4"/>
+      <circle cx="72" cy="40" r="11" fill="#fffdf8"/><path d="M61 39 C61 27 79 24 84 35 C77 31 68 32 61 39Z" fill="${m}"/>
+      <path d="M84 60 C96 52 106 40 114 26" stroke-width="4"/><path d="M63 62 C56 78 66 90 84 92" stroke-width="4"/>
+      <path d="M66 106 L58 148 L48 176" stroke-width="7"/><path d="M82 106 L94 144 L108 166" stroke-width="7"/>
+      <path d="M42 178 L54 178 M104 170 L116 164" stroke-width="5"/>
+      <path d="M100 12 C104 8 110 10 108 16 C106 20 100 22 100 22 C100 22 94 20 92 16 C90 10 96 8 100 12Z" fill="${m}" stroke="none"/></g>`, "30 0 160 192");
+  // Mavi el çizimi çerçeve ve küçük süsler
+  const KALPCIZ = (k, m) => elle(k, `<path d="M20 34 C8 26 2 18 4 11 C6 4 15 3 20 10 C25 3 34 4 36 11 C38 18 32 26 20 34Z" fill="none" stroke="${m}" stroke-width="1.8"/>`, "0 0 40 38");
+  const SAMPANYA = (k, m) => elle(k, `<g fill="none" stroke="${m}" stroke-width="1.8"><path d="M14 10 L24 10 L22 34 C21 40 17 40 16 34 Z" transform="rotate(-16 19 30)"/><path d="M19 40 V60 M12 62 H26" transform="rotate(-16 19 30)"/>
+      <path d="M40 10 L50 10 L48 34 C47 40 43 40 42 34 Z" transform="rotate(16 45 30)"/><path d="M45 40 V60 M38 62 H52" transform="rotate(16 45 30)"/>
+      <path d="M32 2 L32 -6 M24 4 L20 -2 M40 4 L44 -2" /></g>`, "4 -10 56 76");
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
   const TASARIMLAR = [
     // ---- 2027 koleksiyonu ----
-    { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco muhur">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
-    { id: "kemer", ad: "Bahar Kemeri", yeni: true, mini: ["#dfe4d4", "#4b5a3f", "Instrument Serif"], hero: () => `<div class="deco kart"></div><div class="deco okl sol">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco okl sag">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco kir">${KIRCICEK("#b9946a")}</div>` },
+    { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco mumh">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
+    { id: "kemer", ad: "Bahar Kemeri", yeni: true, mini: ["#dfe4d4", "#4b5a3f", "Instrument Serif"], hero: () => `<div class="deco kemerkart"></div><div class="deco okl sol">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco okl sag">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco kir">${KIRCICEK("#b9946a")}</div>` },
     { id: "mocha", ad: "Mocha Editoryal", yeni: true, mini: ["#efe6dc", "#3b2a22", "Gloock"], hero: d => { const t = hedef(d); const p = t ? [String(t.getDate()).padStart(2, "0"), String(t.getMonth() + 1).padStart(2, "0"), String(t.getFullYear()).slice(2)] : ["12", "06", "27"];
         return `<div class="deco no">N° 01 — ${esc(UST[d.tur] || "Evleniyoruz")}</div><div class="deco rakam">${p.map(x => `<span>${x}</span>`).join("")}</div><div class="deco cizgi"></div>`; } },
     { id: "ay", ad: "Ay Işığı", yeni: true, mini: ["#0e1530", "#e6cf98", "Pinyon Script"], hero: () => `${takimyildiz()}${ayEvreleri()}<div class="deco hilal">${HILAL}</div><div class="deco pr a">${PARILTI}</div><div class="deco pr b">${PARILTI}</div><div class="deco pr c">${PARILTI}</div><div class="deco cerceve"></div>` },
@@ -96,6 +124,9 @@
     { id: "limon", eski: true, ad: "Limon Bahçesi", yeni: true, mini: ["#fbf8f0", "#2d4f8f", "Playfair Display"], hero: () => `<div class="deco seramik"></div><div class="deco lmn ust">${LIMON("a")}</div><div class="deco lmn alt">${LIMON("b")}</div>` },
     { id: "sade", ad: "Sessiz Lüks", yeni: true, mini: ["#ecebe6", "#2b2a27", "Cormorant Garamond"], hero: d => `<div class="deco kabartma">${esc(ilk(d && d.gelin) || "E")}<i>&amp;</i>${esc(ilk(d && d.damat) || "B")}</div><div class="deco ince ust"></div><div class="deco ince alt"></div>` },
     { id: "zeytin", eski: true, ad: "Zeytin Gölgesi", mini: ["#f1f1e8", "#34402a", "Pinyon Script"], hero: () => `<div class="deco leaf a">${LEAF}</div><div class="deco leaf b">${LEAF}</div>` },
+    { id: "kadeh", ad: "Kadeh Kadehe", yeni: true, cizim: true, mini: ["#f4efe6", "#1d1b1a", "Anton"], hero: () => `<div class="deco kd1">${SAMPANYA("kd1", "#1d1b1a")}</div><div class="deco kd2">${KALPCIZ("kd2", "#1d1b1a")}</div><div class="deco kd3">${KALPCIZ("kd3", "#1d1b1a")}</div><div class="deco el alt1">${KADEH("ka", "#1d1b1a")}</div><div class="deco el alt2">${KADEH("kb", "#1d1b1a")}</div>` },
+    { id: "dans", ad: "İlk Dans", yeni: true, cizim: true, mini: ["#f6f1e9", "#1d1b1a", "Anton"], hero: () => `<div class="deco cift">${DANS("dc", "#1d1b1a")}</div>` },
+    { id: "mavi", ad: "Mavi Mürekkep", yeni: true, cizim: true, mini: ["#fbfaf6", "#2f5fa8", "Caveat"], hero: () => `<div class="deco mcerceve">${elle("mc", `<rect x="6" y="6" width="188" height="338" rx="10" fill="none" stroke="#2f5fa8" stroke-width="1.6"/><rect x="12" y="12" width="176" height="326" rx="8" fill="none" stroke="#2f5fa8" stroke-width="1"/>`, "0 0 200 350")}</div><div class="deco mk1">${KALPCIZ("mk1", "#2f5fa8")}</div><div class="deco mk2">${SAMPANYA("mk2", "#2f5fa8")}</div><div class="deco mk3">${KALPCIZ("mk3", "#2f5fa8")}</div>` },
     { id: "altin", ad: "Altın Varak", premium: true, mini: ["#101814", "#d9b56a", "Pinyon Script"], hero: d => `${koseler()}<div class="deco arma">${ARMA(d, "#d9b56a")}</div>` },
     { id: "kina", eski: true, ad: "Lale Kına", premium: true, mini: ["#7a1222", "#e8c983", "Great Vibes"], hero: () => `<div class="deco desen" style="background-image:${DESEN}"></div><div class="deco kemer">${KEMER}</div><div class="deco lale ust">${LALE("#e8c983")}</div><div class="deco lale sol">${LALE("#e8c983")}</div><div class="deco lale sag">${LALE("#e8c983")}</div>` },
     { id: "foto", eski: true, ad: "Anı Karesi", premium: true, mini: ["#1c1b1a", "#ffffff", "Italiana"], hero: d => {
@@ -167,7 +198,7 @@
           <button class="ibtn solid" type="submit">Yanıtımı gönder</button>
           <div class="rsvp-ok" hidden></div>
         </form></section>
-      <section class="defter"><h3>Hatıra Defteri</h3>
+      ${d.defter === "kapali" ? "" : `<section class="defter"><h3>Hatıra Defteri</h3>
         <p style="color:var(--soft);margin-bottom:5cqw">Bize güzel bir not bırakın, ömür boyu saklayalım.</p>
         <form class="mesaj-f">
           <input name="isim" placeholder="Adınız" aria-label="Adınız" maxlength="60" required>
@@ -176,7 +207,7 @@
           <div class="rsvp-ok" hidden></div>
         </form>
         <div class="mesajlar">${(ek.mesajlar || []).map(mesajKart).join("")}</div>
-      </section>
+      </section>`}
       <footer>${gelin} &amp; ${damat}<small><a href="/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener" style="text-decoration:none">LaVie Davetiye</a></small></footer>
     </div>`;
   }
@@ -200,6 +231,7 @@
     ek = ek || {};
     kok.innerHTML = html(d, ek);
     const mf = kok.querySelector("form.mesaj-f");
+    if (mf) {
     const mok = mf.querySelector(".rsvp-ok"), mbtn = mf.querySelector("button");
     mf.addEventListener("submit", async e => {
       e.preventDefault();
@@ -208,11 +240,12 @@
       mbtn.disabled = true; mok.hidden = false; mok.textContent = "Gönderiliyor...";
       try {
         const k = ek.mesajGonder ? await ek.mesajGonder({ isim, mesaj }) : { isim, mesaj, zaman: new Date().toISOString() };
-        kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", mesajKart(k || { isim, mesaj }));
-        mf.reset(); mok.textContent = "Teşekkürler, mesajınız deftere eklendi.";
+        if (k && k.beklemede) { mf.reset(); mok.textContent = "Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek."; }
+        else { kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", mesajKart(k || { isim, mesaj })); mf.reset(); mok.textContent = "Teşekkürler, mesajınız deftere eklendi."; }
       } catch { mok.textContent = "Mesaj gönderilemedi, tekrar deneyin."; }
       finally { mbtn.disabled = false; }
     });
+    }
     sayac();
     const f = kok.querySelector("form.rsvp");
     const ok = f.querySelector(".rsvp-ok");

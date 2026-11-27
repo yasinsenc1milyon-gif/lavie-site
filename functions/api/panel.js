@@ -37,6 +37,10 @@ export const onRequest = uc(async ({ request, db }) => {
     const { anahtar, telefon, olusturma, durum, ...acik } = c;
     return json({ ok: true, cift: acik });
   }
+  if (d.islem === "mesaj-onay" && gecerliId(d.id)) {
+    await db.prepare("UPDATE mesajlar SET onay = ? WHERE slug = ? AND id = ?").bind(d.onay ? 1 : 0, c.slug, Number(d.id)).run();
+    return json({ ok: true });
+  }
   if (d.islem === "mesaj-sil" && gecerliId(d.id)) {
     await db.prepare("DELETE FROM mesajlar WHERE slug = ? AND id = ?").bind(c.slug, Number(d.id)).run();
     return json({ ok: true });
