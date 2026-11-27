@@ -42,6 +42,8 @@ window.LAVIE_AYAR = {
     if (navigator.webdriver || window.top !== window || !navigator.sendBeacon) return;
     let yol = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
     if (/^\/(yonetim|panel)/.test(yol)) return;
+    // Site sahibinin cihazı (yönetime giriş yapılmış) sayılmaz; ?sayma=1 ile başka tarayıcıda da kapatılabilir
+    try { if (new URLSearchParams(location.search).get("sayma") === "1") localStorage.setItem("lavie_sayma", "1"); if (localStorage.getItem("lavie_sayma") === "1") return; } catch (_) {}
     const q = new URLSearchParams(location.search);
     if (yol === "/d") yol = q.get("c") === "ornek" ? "/ornek" : "/d";
     let k = sessionStorage.getItem("lavie_k");

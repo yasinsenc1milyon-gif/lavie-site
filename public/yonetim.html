@@ -326,6 +326,12 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
           </div>
         </div>
         <div class="kart">
+          <div class="bas"><h2><svg class="i"><use href="#i-goz"/></svg>Kendi ziyaretlerim</h2><button class="b" id="saymaBtn" type="button">Değiştir</button></div>
+          <div class="gov">
+            <p class="msg" style="margin:0" id="saymaMetin"></p>
+          </div>
+        </div>
+        <div class="kart">
           <div class="bas"><h2><svg class="i"><use href="#i-ara"/></svg>Arama motorları</h2><button class="b" id="ixGonder" type="button">Sayfaları bildir</button></div>
           <div class="gov">
             <p class="msg" style="margin:0">Sitedeki tüm sayfaları Bing, Yandex ve diğer arama motorlarına bildirir. Her pazartesi kendiliğinden tekrarlanır.</p>
@@ -455,12 +461,17 @@ function trafikCiz(r){
     </div>
     <div><p class="baslik">Müşteriye dönüşme</p><div class="huni">${huni.map(([a,n])=>`<div><span>${a}</span><em style="width:${n/hmax*100}%"></em><b>${sayi(n)}</b></div>`).join("")}</div></div>`;
 }
+// Bu cihazdan yapılan site ziyaretleri istatistiğe sayılmasın (yönetime girilen her cihazda kendiliğinden açılır)
+function saymaCiz(){ let v=null; try{ v=localStorage.getItem("lavie_sayma"); }catch{}
+  $("saymaMetin").innerHTML = v==="1" ? "<b>Bu cihaz sayılmıyor.</b> Bu telefondan/bilgisayardan siteye girişleriniz ziyaretçi istatistiklerine eklenmez." : "<b>Bu cihaz sayılıyor.</b> Bu cihazdan siteye girişleriniz de ziyaretçi olarak sayılır.";
+  $("saymaBtn").textContent = v==="1" ? "Bu cihazı say" : "Bu cihazı sayma"; }
+$("saymaBtn").onclick = () => { try{ localStorage.setItem("lavie_sayma", localStorage.getItem("lavie_sayma")==="1" ? "0" : "1"); }catch{} saymaCiz(); };
 $("siteKopya").onclick = () => kopyala("https://laviedavetiye.com");
 $("trSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; TR_GUN=+b.dataset.g; trafikYukle(); });
 
 async function giris(){
   $("lmsg").className="msg"; $("lmsg").textContent="Kontrol ediliyor...";
-  try { await yukle(); try{localStorage.setItem("lavie_sifre",SIFRE);}catch{}
+  try { await yukle(); try{localStorage.setItem("lavie_sifre",SIFRE); if(localStorage.getItem("lavie_sayma")===null) localStorage.setItem("lavie_sayma","1");}catch{} saymaCiz();
     $("girisEkran").hidden=true; $("app").hidden=false; goster((location.hash||"").slice(1)||"genel");
   } catch(e){ $("lmsg").className="msg err"; $("lmsg").textContent=hataMetni(e.message); }
 }
