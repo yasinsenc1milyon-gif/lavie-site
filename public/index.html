@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 /* Akış: menü → açılış (metin | canlı telefon) → davet türleri bandı → tasarım galerisi → 4 adım → özellikler → panel vitrini → kâğıt/dijital karşılaştırma → paketler → oluşturucu → yorumlar → SSS → kapanış çağrısı → alt bilgi */
@@ -272,6 +272,13 @@ footer.site .logo.img img{height:56px}
 .guven{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:.86rem;color:var(--muted)}
 .guven li{display:flex;gap:9px;align-items:flex-start}.guven li::before{content:"✓";color:var(--accent);font-weight:600}
 .sonraki{margin:10px 0 0;font-size:.84rem;color:var(--muted)}
+.foto-sec{display:flex;gap:12px;align-items:center;padding:10px;border:1px dashed var(--line);border-radius:12px;cursor:pointer}
+.foto-sec input{position:absolute;opacity:0;width:1px;height:1px}
+.foto-sec small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.foto-kare{flex:none;width:58px;height:78px;border-radius:8px;background:#efe9e4 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:1.4rem}
+.foto-kare:empty::before{content:"+"}
+.tpl .yeni{position:absolute;top:6px;right:6px;background:#b08a4f;color:#fff;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
+.tpl{position:relative}
 .stage-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:360px}
 .label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .mini-btn{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);cursor:pointer}
@@ -632,6 +639,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
             <div class="f"><label class="label" for="telefon">Telefonunuz</label><input id="telefon" type="tel" inputmode="tel" placeholder="05XX XXX XX XX" autocomplete="tel"></div>
           </div>
           <span class="hint">Tarih kesin değilse tahmini seçin, sonra panelinizden değiştirebilirsiniz. Telefonunuzla ödemenizi eşleştiririz.</span>
+          <div class="f foto-f" id="fotoAlan" hidden><span class="label">Fotoğrafınız</span>
+            <label class="foto-sec"><input type="file" id="fotoDosya" accept="image/*"><span class="foto-kare" id="fotoKare"></span><span><b id="fotoYazi">Fotoğraf seçin</b><small>Anı Karesi tasarımında davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur; sonra panelinizden değiştirebilirsiniz.</small></span></label></div>
           <button type="button" class="onz" id="onzBtn">Davetiyemi önizle</button>
 
           <details class="detay" id="detay">
@@ -756,7 +765,7 @@ const S = { tasarim: "zeytin", tur: "Düğün", paket: A.PAKETLER[0].id, muzik: 
 const $ = id => document.getElementById(id);
 const ALANLAR = ["gelin","damat","tarih","saat","mekan","adres","konum","aile","not","program","katilimNotu","telefon"];
 const TIK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>`;
-const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Yazı stili ve katılım notu seçimi","Hatıra defteri","10 özel tasarım, size özel link"];
+const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Yazı stili ve katılım notu seçimi","Hatıra defteri","13 özel tasarım, size özel link"];
 
 // Sabit metinler ve bağlantılar
 const DESTEK = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, dijital davetiye hakkında bilgi almak istiyorum.");
@@ -801,7 +810,8 @@ function galeriCiz(){
   $("galeri").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; ciz(true); $("olustur").scrollIntoView(); });
 }
 
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+let FOTO = "";
+function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
@@ -810,7 +820,7 @@ function seritCiz(){
     const [bg, fg, font] = t.mini;
     const b = document.createElement("button"); b.className = "tpl"; b.type = "button";
     b.setAttribute("aria-pressed", String(S.tasarim === t.id));
-    b.innerHTML = `<div class="mini" style="background:${bg};color:${fg}"><em>${L.esc(L.UST[S.tur].split(" ")[0])}</em><i style="font-family:'${font}',serif">${L.esc((d.gelin||"E")[0])} &amp; ${L.esc((d.damat||"B")[0])}</i></div><span class="n">${t.ad}</span>`;
+    b.innerHTML = `<div class="mini" style="background:${bg};color:${fg}"><em>${L.esc(L.UST[S.tur].split(" ")[0])}</em><i style="font-family:'${font}',serif">${L.esc((d.gelin||"E")[0])} &amp; ${L.esc((d.damat||"B")[0])}</i></div><span class="n">${t.ad}</span>${t.premium ? '<span class="yeni">Yeni</span>' : ""}`;
     b.onclick = () => { S.tasarim = t.id; ciz(true); };
     st.appendChild(b);
   });
@@ -863,6 +873,7 @@ function mesaj(kod){
 }
 function ciz(basa){
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); yaziCiz(); muzikCiz(); paketCiz();
+  $("fotoAlan").hidden = S.tasarim !== "foto";
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
     mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }]
@@ -980,6 +991,12 @@ try { const k = JSON.parse(localStorage.getItem("lavie_odeme") || "null");
 ALANLAR.forEach(k => $(k).addEventListener("input", () => ciz()));
 ["tarih","saat"].forEach(k => { const e = $(k), f = () => e.classList.toggle("bos", !e.value); ["input","change","blur"].forEach(ev => e.addEventListener(ev, f)); f(); });
 $("f").addEventListener("submit", e => e.preventDefault());
+$("fotoDosya").addEventListener("change", async e => {
+  const dosya = e.target.files && e.target.files[0]; if (!dosya) return;
+  $("fotoYazi").textContent = "Hazırlanıyor...";
+  try { FOTO = await L.fotoHazirla(dosya); $("fotoKare").style.backgroundImage = `url('${FOTO}')`; $("fotoKare").textContent = " "; $("fotoYazi").textContent = "Fotoğrafı değiştir"; ciz(); }
+  catch (_) { $("fotoYazi").textContent = "Bu dosya açılamadı, başka bir fotoğraf deneyin"; }
+});
 $("onzBtn").addEventListener("click", () => { $("stage").classList.add("full"); $("fullBtn").textContent = "Kapat"; });
 $("fullBtn").addEventListener("click", () => { const f = $("stage").classList.toggle("full"); $("fullBtn").textContent = f ? "Kapat" : "Tam ekran"; });
 

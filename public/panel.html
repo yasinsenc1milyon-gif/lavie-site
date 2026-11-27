@@ -7,7 +7,7 @@
 <title>Çift Paneli · Lavie</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 /* Tek sütun: başlık, özet, sekmeli bölümler (misafirler, fotoğraflar, hatıra defteri, yorum) */
@@ -210,6 +210,9 @@ function bilgiCiz(p){
     <form id="bf">
       <div class="f"><span>Davet türü</span><div class="seg" data-alan="tur">${L.TURLER.map(t => `<button type="button" data-v="${t}" aria-pressed="${TASLAK.tur===t}">${t}</button>`).join("")}</div></div>
       <div class="f"><span>Tasarım</span><div class="seg" data-alan="tasarim">${L.TASARIMLAR.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.ad}</button>`).join("")}</div></div>
+      <div class="f" id="fotoF" ${TASLAK.tasarim==="foto"?"":"hidden"}><span>Fotoğrafınız (Anı Karesi)</span>
+        <label class="b" style="justify-self:start;cursor:pointer"><input type="file" id="fotoDosya" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><span id="fotoYazi">${TASLAK.foto ? "Fotoğrafı değiştir" : "Fotoğraf yükle"}</span></label>
+        <span class="muted" style="font-size:.8rem">Davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur.</span></div>
       <div class="f"><span>İsimlerin yazı stili</span><div class="seg yz" data-alan="yazi">${L.YAZILAR.map(([k, ad, font]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.yazi||"")===k}" ${font?`style="font-family:'${font}',serif"`:""}>${ad}</button>`).join("")}</div></div>
       <div class="row">${inp("gelin","Gelin","text",'maxlength="60"')}${inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
@@ -233,8 +236,15 @@ function bilgiCiz(p){
     TASLAK[sg.dataset.alan] = b.dataset.v;
     if (sg.dataset.alan === "muzik") { const M = window.LavieMuzik; (b.dataset.v === "yok" || M.calan() === b.dataset.v) ? M.durdur() : M.baslat(b.dataset.v); }
     sg.querySelectorAll("[data-v]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if (sg.dataset.alan === "tasarim") $("fotoF").hidden = b.dataset.v !== "foto";
     onizle();
   }));
+  $("fotoDosya").addEventListener("change", async e => {
+    const dosya = e.target.files && e.target.files[0]; if (!dosya) return;
+    $("fotoYazi").textContent = "Hazırlanıyor...";
+    try { TASLAK.foto = await L.fotoHazirla(dosya); $("fotoYazi").textContent = "Fotoğrafı değiştir"; onizle(); toast("Fotoğraf eklendi; kaydetmeyi unutmayın"); }
+    catch { $("fotoYazi").textContent = "Fotoğraf yükle"; toast("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
+  });
   $("knHazir").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; TASLAK.katilimNotu = b.textContent; f.katilimNotu.value = b.textContent; onizle(); });
   $("geri").onclick = () => { TASLAK = { ...V.cift }; bilgiCiz(p); toast("Değişiklikler geri alındı"); };
   f.addEventListener("submit", async e => {

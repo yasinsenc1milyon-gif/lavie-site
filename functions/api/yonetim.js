@@ -19,7 +19,7 @@ export const onRequest = uc(async ({ request, env, db }) => {
     const sayac = Object.fromEntries((sr.results || []).map(r => [r.slug, r.n]));
     const ciftler = (cr.results || []).map(r => {
       const c = { ...JSON.parse(r.veri), durum: r.durum };
-      return { ...c, linkler: linkler(request, c), yanitSayisi: sayac[c.slug] || 0 };
+      return { ...c, foto: c.foto ? "var" : "", linkler: linkler(request, c), yanitSayisi: sayac[c.slug] || 0 };
     });
     return json({ ok: true, ciftler, yorumlar: (yr.results || []).map(yorumSatiri) });
   }

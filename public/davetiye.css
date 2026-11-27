@@ -108,6 +108,66 @@
 .t-nane .fiyonk{left:50%;top:15cqw;width:9cqw;margin-left:-4.5cqw;filter:drop-shadow(0 .6cqw 1cqw rgba(47,102,86,.25))}
 .t-nane .fiyonk path{fill:#7cc4a8}
 
+/* ===== Premium koleksiyon ===== */
+.inv .foil,.t-altin .names,.t-kina .hero .names{background:linear-gradient(100deg,#9c7330 0%,#e9cf8b 22%,#b98d3f 40%,#fbe9b7 55%,#c39a4d 72%,#8a6327 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.t-altin .names .amp,.t-kina .hero .names .amp{color:transparent!important}
+@media (prefers-reduced-motion:no-preference){.t-altin .names,.t-kina .hero .names{animation:varak 7s ease-in-out infinite alternate}}
+@keyframes varak{from{background-position:0 0}to{background-position:100% 0}}
+/* 11 · Altın Varak */
+.t-altin{--bg:#101814;--bg2:#16211c;--fg:#efe6d2;--soft:#a99e86;--acc:#d9b56a;--line2:rgba(217,181,106,.22);--fn:"Pinyon Script",cursive;--fd:"Cinzel",serif;--ft:"Cormorant Garamond",serif}
+.t-altin .hero{background:radial-gradient(110% 70% at 50% 40%,#1c2a23,#101814 70%),#101814;gap:2.4cqw}
+.t-altin .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .8 0 0 0 0 .6 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.t-altin .names{font-size:16cqw;line-height:1.1;padding:0 2cqw}
+.t-altin .eyebrow{color:var(--acc);font-size:3cqw;letter-spacing:.42em}
+.t-altin .hdate{font-family:"Cinzel",serif;font-size:4cqw;letter-spacing:.3em;color:var(--fg)}
+.t-altin .hdate::before,.t-altin .hdate::after{content:"";display:inline-block;width:7cqw;height:1px;background:var(--acc);vertical-align:middle;margin:0 3cqw;opacity:.7}
+.t-altin .kose{width:22cqw;color:var(--acc);opacity:.9}
+.t-altin .kose.sol-ust{left:4cqw;top:4cqw}.t-altin .kose.sag-ust{right:4cqw;top:4cqw;transform:scaleX(-1)}
+.t-altin .kose.sol-alt{left:4cqw;bottom:4cqw;transform:scaleY(-1)}.t-altin .kose.sag-alt{right:4cqw;bottom:4cqw;transform:scale(-1)}
+.t-altin .arma{position:relative;width:30cqw;margin-bottom:2cqw}
+.t-altin .arma svg{display:block;width:100%}
+.t-altin h3{font-size:4.6cqw;letter-spacing:.3em;text-transform:uppercase;color:var(--acc)}
+.t-altin h3::after{content:"";display:block;width:4cqw;height:4cqw;margin:3cqw auto 0;border:1px solid var(--acc);transform:rotate(45deg) scale(.5)}
+.t-altin .cd div{border-color:rgba(217,181,106,.35);background:transparent}
+.t-altin .ibtn.solid{background:linear-gradient(100deg,#b8893b,#ecd08e 50%,#b8893b);color:#101814;border:0}
+.t-altin footer{font-size:10cqw}
+/* 12 · Lale Kına */
+.t-kina{--bg:#fbf4ea;--bg2:#f4e7d6;--fg:#5a0d18;--soft:#8d5a52;--acc:#a3192e;--line2:rgba(163,25,46,.18);--fn:"Great Vibes",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif}
+.t-kina .hero{background:radial-gradient(120% 80% at 50% 35%,#9a1a2c,#6a0d1a 62%,#4e0912);gap:2.4cqw;padding-top:64cqw;justify-content:flex-start}
+.t-kina .desen{inset:0;opacity:.13;background-size:11cqw 11cqw}
+.t-kina .kemer{inset:9cqw 9cqw 7cqw}
+.t-kina .kemer svg{width:100%;height:100%;display:block}
+.t-kina .lale{width:9cqw}
+.t-kina .lale.ust{left:50%;top:15cqw;margin-left:-4.5cqw;width:10cqw;margin-left:-5cqw}
+.t-kina .lale.sol{left:12cqw;bottom:10cqw;transform:rotate(-12deg)}
+.t-kina .lale.sag{right:12cqw;bottom:10cqw;transform:rotate(12deg) scaleX(-1)}
+.t-kina .hero .eyebrow{color:#e8c983;font-size:2.8cqw;letter-spacing:.28em}
+.t-kina .hero .names{font-size:16cqw;line-height:1.15;padding:0 4cqw}
+.t-kina .hero .hdate{color:#fbeedd;letter-spacing:.24em;font-size:4.2cqw}
+.t-kina .hero .fam{color:#f0d9bf}
+.t-kina .hero .scroll{color:#e8c983;opacity:.8}
+.t-kina h3{color:var(--acc);font-size:7cqw;font-style:italic}
+.t-kina h3::before{content:"";display:block;width:6cqw;height:9cqw;margin:0 auto 2cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cg fill='none' stroke='%23b8893b' stroke-width='1.6'%3E%3Cpath d='M20 30 C10 28 8 14 12 6 C15 12 17 14 20 16 C23 14 25 12 28 6 C32 14 30 28 20 30 Z'/%3E%3Cpath d='M20 30 V56'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.t-kina .cd div{background:#fff;border-color:rgba(184,137,59,.4)}
+.t-kina .ibtn.solid{background:var(--acc);color:#fff7ec;border-color:var(--acc)}
+.t-kina footer{color:var(--acc)}
+/* 13 · Anı Karesi (fotoğraflı) */
+.t-foto{--bg:#faf8f5;--bg2:#f1ede7;--fg:#1c1b1a;--soft:#6e6a64;--acc:#1c1b1a;--line2:rgba(28,27,26,.12);--fn:"Italiana",serif;--fd:"Italiana",serif;--ft:"Jost",sans-serif}
+.t-foto .hero{justify-content:flex-end;padding-bottom:20cqw;background:#1c1b1a;gap:2.6cqw}
+.t-foto .foto{inset:0;background:#1c1b1a center/cover no-repeat}
+.t-foto .foto svg{width:100%;height:100%;display:block}
+.t-foto .perde{inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.05) 50%,rgba(10,8,8,.78))}
+.t-foto .cizgi{left:9cqw;right:9cqw;top:9cqw;bottom:9cqw;border:1px solid rgba(255,255,255,.55)}
+.t-foto .hero>*:not(.deco){position:relative;z-index:1}
+.t-foto .hero .eyebrow{color:rgba(255,255,255,.85);font-family:"Jost",sans-serif;font-size:2.8cqw;letter-spacing:.5em}
+.t-foto .hero .names{color:#fff;font-size:12.5cqw;letter-spacing:.06em;text-transform:uppercase;line-height:1.05}
+.t-foto .hero .names .amp{color:#fff;font-family:"Pinyon Script",cursive;text-transform:none;font-size:.62em;letter-spacing:0}
+.t-foto .hero .hdate{color:#fff;font-family:"Jost",sans-serif;font-size:3.4cqw;letter-spacing:.42em}
+.t-foto .hero .fam,.t-foto .hero .scroll{color:rgba(255,255,255,.78)}
+.t-foto h3{text-transform:uppercase;letter-spacing:.3em;font-size:5cqw}
+.t-foto .ibtn{border-radius:99px}
+.t-foto .cd div{background:transparent;border:0;border-top:1px solid var(--line2)}
+
 /* Hatıra defteri */
 .inv textarea{font:inherit;font-size:4cqw;padding:3cqw;border:1px solid var(--line2);background:var(--bg2);color:var(--fg);width:100%;border-radius:0;resize:vertical}
 .inv .mesajlar{display:grid;gap:3cqw;margin-top:6cqw;text-align:left}
