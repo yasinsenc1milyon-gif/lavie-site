@@ -1,6 +1,6 @@
 # Davet türü sayfalarını üretir: python3 araclar/tur_sayfalari.py  (public/ içine yazar)
 import json, html, os
-U = "https://www.laviedavetiye.workers.dev"
+U = "https://laviedavetiye.com"
 KOK = os.path.join(os.path.dirname(__file__), "..", "public")
 def og_gorsel(slug):
     """Sayfaya özel paylaşım görseli varsa onu, yoksa genel LaVie görselini döndürür."""

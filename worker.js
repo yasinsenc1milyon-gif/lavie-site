@@ -1,5 +1,5 @@
-// Lavie · Cloudflare Worker girişi (workers.dev)
-// Statik dosyalar (public/) doğrudan Cloudflare tarafından sunulur; yalnızca /api/*, /d ve /d.html bu koda gelir.
+// Lavie · Cloudflare Worker girişi (laviedavetiye.com)
+// Her istek önce buraya gelir (adres yönlendirmesi için); statik dosyalar ASSETS üzerinden sunulur.
 import * as cift from "./functions/api/cift.js";
 import * as yanit from "./functions/api/yanit.js";
 import * as mesaj from "./functions/api/mesaj.js";
@@ -23,12 +23,21 @@ const ROTALAR = {
   "/d": { onRequestGet: davetiyeSayfasi }, "/d.html": { onRequestGet: davetiyeSayfasi }
 };
 
+// Asıl adres: eski workers.dev ve www. adresleri buraya kalıcı (301) yönlenir. /api/ hariç (ödeme bildirimi vb. bozulmasın).
+const ASIL_ALAN = "laviedavetiye.com";
+const ESKI_ALANLAR = new Set(["www.laviedavetiye.workers.dev", "laviedavetiye.workers.dev", "www.laviedavetiye.com"]);
+
 // Google Search Console doğrulama dosyası (yönlendirmesiz, birebir içerik)
 const GOOGLE_DOGRULAMA = "google26fc845d62d4047b.html";
 
 export default {
   async fetch(request, env, ctx) {
-    const yol = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+    const adres = new URL(request.url);
+    if (ESKI_ALANLAR.has(adres.hostname) && !adres.pathname.startsWith("/api/") && (request.method === "GET" || request.method === "HEAD")) {
+      adres.hostname = ASIL_ALAN; adres.protocol = "https:"; adres.port = "";
+      return Response.redirect(adres.toString(), 301);
+    }
+    const yol = adres.pathname.replace(/\/+$/, "") || "/";
     if (yol === "/" + GOOGLE_DOGRULAMA) return new Response("google-site-verification: " + GOOGLE_DOGRULAMA, { headers: { "content-type": "text/html; charset=utf-8" } });
     // Kısa örnek linki: /o/Ferhat-ve-Yasin → isimlerle örnek davetiye
     if (yol.startsWith("/o/")) {
@@ -51,6 +60,6 @@ export default {
   async scheduled(event, env, ctx) {
     // 400 günden eski ziyaret sayılarını temizle
     ctx.waitUntil(veritabani(env).then(db => db.prepare("DELETE FROM ziyaretler WHERE gun < ?").bind(gunAnahtari(Date.now() - 400 * 864e5)).run()).catch(e => console.error("temizlik", e && e.message)));
-    ctx.waitUntil(indexNowGonder(env, env.SITE_ADRESI || "https://www.laviedavetiye.workers.dev").then(r => console.log("indexnow", JSON.stringify(r))));
+    ctx.waitUntil(indexNowGonder(env, env.SITE_ADRESI || "https://laviedavetiye.com").then(r => console.log("indexnow", JSON.stringify(r))));
   }
 };

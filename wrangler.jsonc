@@ -1,4 +1,4 @@
-// Lavie · Cloudflare Worker ayarları (workers.dev üzerinden yayın)
+// Lavie · Cloudflare Worker ayarları (laviedavetiye.com; workers.dev buraya yönlenir)
 {
   "name": "www",
   "main": "worker.js",
@@ -12,8 +12,8 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "none",
-    // Bu adresler önce koda gelir; geri kalan her şey doğrudan statik dosya olarak sunulur (ücretsiz, sınırsız)
-    "run_worker_first": ["/api/*", "/o/*", "/d", "/d.html", "/google26fc845d62d4047b.html"]
+    // Her istek önce koda gelir: eski adreslerden laviedavetiye.com'a 301 yönlendirme için
+    "run_worker_first": true
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "lavie", "database_id": "acf23174-0488-4cda-86fa-ba5a77231265" }
