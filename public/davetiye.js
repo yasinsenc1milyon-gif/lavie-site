@@ -149,6 +149,32 @@
   };
   const akisIkon = metin => { const t = String(metin).toLocaleLowerCase("tr");
     return /karşıla|kokteyl|içki|ikram/.test(t) ? "kadeh" : /nik[aâ]h|tören|imza|söz|yüzük/.test(t) ? "yuzuk" : /yemek|menü|akşam/.test(t) ? "tabak" : /pasta|kesim/.test(t) ? "pasta" : /dans|eğlence|müzik|parti|dj/.test(t) ? "nota" : /fotoğraf|foto|çekim/.test(t) ? "kamera" : "kalp"; };
+  // Kalbin arkasındaki çift (kalp, eller, bacaklar)
+  const KALPARKASI = (k, m, tarih) => `<div class="kalp-sahne">${elle(k, `<g stroke="${m}" stroke-width="2.2" fill="none">
+      <path d="M78 148 L74 212 M92 150 L94 212" stroke-width="2"/><path d="M70 150 L96 150 L98 212 L90 212 L86 170 L82 212 L72 212 Z" fill="${m}"/>
+      <path d="M66 212 C60 212 56 216 58 219 L82 219 C84 216 80 212 76 212 M86 212 C84 216 88 219 92 219 L108 219 C110 215 104 212 98 212" fill="${m}"/>
+      <path d="M112 140 C108 170 104 196 100 206 C108 210 112 206 118 210 C124 206 128 211 134 208 C140 211 146 206 152 208 C158 206 162 210 170 205 C162 184 154 160 146 138 Z" fill="#fffdf8"/>
+      <path d="M124 160 L122 176 M134 156 L134 172 M146 160 L148 174" stroke-width="1.4"/>
+      <path d="M124 208 L122 218 M140 208 L142 218" stroke-width="1.8"/><path d="M116 222 C118 216 124 216 124 220 L124 223 Z M136 222 C138 216 144 216 144 220 L145 223 Z" fill="${m}"/>
+      <path d="M100 160 C60 130 24 106 22 74 C20 46 42 30 64 34 C80 37 94 48 100 60 C106 48 120 37 136 34 C158 30 180 46 178 74 C176 106 140 130 100 160 Z" fill="#fffdf8" stroke-width="2.6"/>
+      <path d="M26 80 C18 78 14 84 18 88 C14 90 16 96 22 95 C20 100 26 102 30 98" fill="#fffdf8"/><path d="M174 80 C182 78 186 84 182 88 C186 90 184 96 178 95 C180 100 174 102 170 98" fill="#fffdf8"/></g>`, "10 24 182 204")}
+    <div class="kalp-yazi">${tarih}</div></div>`;
+  // İnce çizgili dans eden çift (nişan)
+  const DANSINCE = (k, m, sac) => elle(k, `<g stroke="${m}" stroke-width="1.3" fill="none">
+      <path d="M62 30 C56 48 56 70 60 84 L80 84 C84 70 84 48 78 30 C74 22 66 22 62 30Z" fill="${sac}" stroke="none"/>
+      <circle cx="70" cy="34" r="8.5" fill="${sac}" stroke="none"/>
+      <path d="M62 64 C58 50 54 30 50 12 M48 10 l2 -5 M50 12 l-4 -3 M78 64 C84 50 88 30 90 10 M90 8 l1 -5 M90 10 l4 -3"/>
+      <path d="M61 64 C58 104 56 154 50 204 C62 208 80 208 94 204 C90 154 86 104 80 64 Z" fill="#fffdf8"/>
+      <path d="M66 120 C66 150 64 180 62 204 M74 130 C76 160 78 186 80 204" stroke-width=".8"/>
+      <path d="M58 206 l-4 6 h8 M86 206 l2 6 h8" stroke-width="1.6"/>
+      <circle cx="132" cy="42" r="8.5" fill="#fffdf8"/><path d="M124 40 C123 30 140 29 141 39 C136 35 129 35 124 40Z" fill="${m}"/><path d="M129 50 L130 56 M135 50 L134 56"/>
+      <path d="M117 58 C124 54 140 54 147 58 L151 120 L137 122 L132 96 L127 122 L113 120 Z" fill="#fffdf8"/>
+      <path d="M125 57 L132 78 L139 57" /><path d="M131 60 L132 80 L133 60 Z" fill="${m}"/><path d="M118 98 h8 M139 98 h8" stroke-width=".8"/>
+      <path d="M145 60 C153 52 159 44 163 32 M149 66 C157 58 163 48 167 36"/><path d="M163 32 C164 27 166 24 167 20 M165 34 C168 31 169 30 170 28"/>
+      <path d="M118 62 C110 72 102 80 94 86 M121 70 C112 80 104 88 96 92"/><path d="M94 86 C91 88 90 90 95 92"/>
+      <path d="M121 121 L119 202 M131 121 L130 202" fill="#fffdf8"/><path d="M114 202 C114 207 128 208 131 204 L130 200 Z" fill="${m}"/>
+      <path d="M137 121 C146 138 156 148 170 146 M146 121 C152 132 160 137 172 137"/><path d="M170 146 C176 147 182 144 180 138 L172 137 Z" fill="${m}"/></g>`, "36 2 156 216");
+  const kisaTarih = d => { const t = hedef(d); return t ? `${String(t.getDate()).padStart(2, "0")}.${String(t.getMonth() + 1).padStart(2, "0")}.${t.getFullYear()}` : ""; };
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
   const TASARIMLAR = [
@@ -158,6 +184,11 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
+    { id: "kalp", ad: "Kalbin Ardında", yeni: true, cizim: true, mini: ["#f3f1ec", "#1d1b1a", "Imperial Script"], hero: d => { const t = hedef(d);
+        return `<div class="deco kalpk">${KALPARKASI("kp", "#1d1b1a", t ? `<b>${t.getDate()} ${esc(t.toLocaleDateString("tr-TR", { month: "long" }))}</b><b>${t.getFullYear()}</b>` : "")}</div>`; } },
+    { id: "nisan", ad: "Mavi Dans", yeni: true, cizim: true, mini: ["#fbf8ee", "#2a2a2a", "Sacramento"], hero: d => `<div class="deco ncer">${elle("nc", `<path d="M10 8 C60 4 140 10 190 6 C194 120 188 230 192 344 C130 348 70 342 8 346 C4 230 12 120 10 8Z" fill="none" stroke="#a9c4e4" stroke-width="7" stroke-opacity=".75"/><path d="M18 18 C70 15 130 20 182 16 C185 120 179 230 183 334 C130 337 70 332 17 336 C14 230 21 120 18 18Z" fill="none" stroke="#a9c4e4" stroke-width="3" stroke-opacity=".6"/>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>
+        <svg class="deco nyay" viewBox="0 0 300 120"><path id="ny-${esc((d && d.slug) || "o")}" d="M20 100 Q150 0 280 100" fill="none"/><text text-anchor="middle"><textPath href="#ny-${esc((d && d.slug) || "o")}" startOffset="50%">${esc((d && d.gelin) || "Gelin")} &amp; ${esc((d && d.damat) || "Damat")} ${d && d.tur === "Nişan" ? "nişanlanıyor" : d && d.tur === "Söz" ? "söz kesiyor" : d && d.tur === "Kına" ? "kına gecesinde" : "evleniyor"}</textPath></text></svg>
+        <div class="deco nciftt">${DANSINCE("nd", "#2a2a2a", "#b5793f")}</div><div class="deco ntarih">${esc(kisaTarih(d))}</div>` },
     // ---- 2027 koleksiyonu ----
     { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco mumh">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
     { id: "kemer", ad: "Bahar Kemeri", yeni: true, mini: ["#dfe4d4", "#4b5a3f", "Instrument Serif"], hero: () => `<div class="deco kemerkart"></div><div class="deco okl sol">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco okl sag">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco kir">${KIRCICEK("#b9946a")}</div>` },

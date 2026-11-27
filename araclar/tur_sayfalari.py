@@ -6,7 +6,7 @@ def og_gorsel(slug):
     """Sayfaya özel paylaşım görseli varsa onu, yoksa genel LaVie görselini döndürür."""
     return f"{U}/og/{slug}.jpg" if os.path.exists(os.path.join(KOK, "og", slug + ".jpg")) else f"{U}/og/lavie.jpg"
 
-TASARIM_AD = {"sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
+TASARIM_AD = {"kalp": "Kalbin Ardında", "nisan": "Mavi Dans", "sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
 
 SAYFALAR = [
  dict(slug="dijital-dugun-davetiyesi", tur="Düğün", kisa="düğün", baslik="Dijital Düğün Davetiyesi",
@@ -63,7 +63,7 @@ SAYFALAR = [
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve nişana kimlerin geleceğini önceden öğrenmenin yolu."),
              ("davetli-listesi","Davetli listesi aracı","Nişan misafirlerinizi aile ve arkadaş gruplarına ayırın, kişi sayısını hesaplayın."),
              ("dugun-hashtag-olusturucu","Hashtag oluşturucu","Nişan fotoğraflarınız için isimlerinize özel Instagram etiketi önerileri.")],
-  tasarim="fiyonk", oneri=["fiyonk","sade","mocha","altin"],
+  tasarim="nisan", oneri=["nisan","kalp","fiyonk","sade"],
   lead="Nişanınızı sevdiklerinize zarif bir dijital davetiyeyle duyurun. Zarfı açılan, müzikli davetiyeniz WhatsApp'tan tek mesajla herkese ulaşır; kimlerin geleceğini panelinizden takip edersiniz.",
   neden=[("Kısa sürede hazırlanır","Nişan çoğu zaman düğünden daha kısa sürede planlanır. Dijital davetiyeniz siparişle aynı gün hazır olur, baskı beklemezsiniz."),
          ("Aile davetine yakışan şıklık","Aile isimleri, davet notu ve size uygun yazı stiliyle resmi ama sıcak bir davetiye."),

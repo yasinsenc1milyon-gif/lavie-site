@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <!--og--><meta property="og:title" content="Davetiyemiz · Lavie"><meta property="og:description" content="Davetiyemizi açmak için dokunun."><meta property="og:image" content="https://laviedavetiye.com/og/lavie.jpg"><meta name="twitter:card" content="summary_large_image"><!--/og-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Sacramento&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 [hidden]{display:none!important}
@@ -48,6 +48,8 @@ html,body{margin:0;background:#e9e6e3}
 .t-sofra.zarf{--zp:#e9e1d4;--zp2:#ddd3c3;--zl:#1d1b1a;--zs:#1d1b1a;--zk:#fbf8f1;--zki:#1d1b1a}
 .t-araba.zarf{--zp:#e6e3de;--zp2:#d9d5cf;--zl:#1d1b1a;--zs:#9a2b33;--zk:#fbfaf7;--zki:#1d1b1a}
 .t-kurdele.zarf{--zp:#efe5d8;--zp2:#e4d8c8;--zl:#b3262d;--zs:#b3262d;--zk:#fffaf3;--zki:#8f1d24}
+.t-kalp.zarf{--zp:#e8e5de;--zp2:#dcd8d0;--zl:#1d1b1a;--zs:#9a2b33;--zk:#fbfaf7;--zki:#1d1b1a}
+.t-nisan.zarf{--zp:#dce7f3;--zp2:#cddcee;--zl:#6f97c9;--zs:#6f97c9;--zk:#fdfbf4;--zki:#2a2a2a}
 .t-ege.zarf{--zp:#f7f5ef;--zp2:#ebe7dc;--zl:#2a4c9a;--zs:#2a4c9a;--zk:#fffefa;--zki:#2a4c9a}
 .zarf .ic{position:relative;z-index:1;width:min(86vw,380px);display:grid;justify-items:center;gap:30px;text-align:center}
 .zarf .ust{font-family:var(--fd);letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--soft);transition:opacity .4s}
@@ -91,6 +93,7 @@ html,body{margin:0;background:#e9e6e3}
 .zarf .ac{position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.zarf .ipucu{animation:zNabiz 2.4s ease-in-out infinite}}
 @keyframes zNabiz{50%{opacity:.45}}
+.zarf.t-nisan .ust,.zarf.t-kalp .ust,.zarf.t-mavi .ust,.zarf.t-kadeh .ust,.zarf.t-dans .ust,.zarf.t-sofra .ust{font-family:"Jost",sans-serif}
 #kok section.bel{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 #kok section.bel.gor{opacity:1;transform:none}
 /* Premium: altın mühürde ışık süzülür */
