@@ -52,7 +52,7 @@ html,body{margin:0;background:#e9e6e3}
 .t-nisan.zarf{--zp:#dce7f3;--zp2:#cddcee;--zl:#6f97c9;--zs:#6f97c9;--zk:#fdfbf4;--zki:#2a2a2a}
 .t-ege.zarf{--zp:#f7f5ef;--zp2:#ebe7dc;--zl:#2a4c9a;--zs:#2a4c9a;--zk:#fffefa;--zki:#2a4c9a}
 .zarf .ic{position:relative;z-index:1;width:min(86vw,380px);display:grid;justify-items:center;gap:30px;text-align:center}
-.zarf .ust{font-family:var(--fd);letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--soft);transition:opacity .4s}
+.zarf .ust{font-family:"Jost",sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--soft);transition:opacity .4s}
 .zarf .sahne{width:100%;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zarf .govde{position:relative;width:100%;aspect-ratio:1.45;transform-style:preserve-3d;transform:rotateX(8deg);
   filter:drop-shadow(0 26px 26px rgba(0,0,0,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.12));
@@ -68,8 +68,8 @@ html,body{margin:0;background:#e9e6e3}
   box-shadow:0 1px 2px rgba(0,0,0,.15),0 -6px 16px -8px rgba(0,0,0,.25);display:grid;place-items:center;align-content:center;gap:6px;padding:8% 6%;
   transition:transform 1.05s cubic-bezier(.3,.7,.15,1)}
 .zarf .kart::before{content:"";position:absolute;inset:5%;border:1px solid color-mix(in srgb,var(--zki) 22%,transparent)}
-.zarf .kart small{font-family:var(--fd);font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:color-mix(in srgb,var(--zki) 70%,transparent)}
-.zarf .kart span{font-family:var(--fn);font-size:clamp(1.6rem,8.4vw,2.3rem);line-height:1.05;color:var(--zki)}
+.zarf .kart small{font-family:"Jost",sans-serif;font-size:.56rem;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--zki) 70%,transparent);max-width:100%;text-align:center;line-height:1.5;text-wrap:balance}
+.zarf .kart span{font-family:var(--fn);font-size:clamp(1.4rem,7.4vw,2.1rem);line-height:1.1;color:var(--zki);max-width:100%;text-align:center;overflow-wrap:anywhere}
 /* ön cepler (svg) */
 .zarf .cep{inset:0;z-index:3;width:100%;height:100%;overflow:visible}
 /* kapak: iki yüzlü, üstten açılır */
@@ -88,7 +88,7 @@ html,body{margin:0;background:#e9e6e3}
 .zarf.ayril .muhur .catlak{opacity:0}
 .zarf.ayril .muhur .sol{transform:translate(-9%,4%) rotate(-12deg)}
 .zarf.ayril .muhur .sag{transform:translate(9%,6%) rotate(11deg)}
-.zarf .ipucu{font-family:var(--ft);font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px;transition:opacity .4s}
+.zarf .ipucu{font-family:"Jost",sans-serif;font-size:.72rem;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px;transition:opacity .4s}
 .zarf .ipucu::before,.zarf .ipucu::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
 .zarf .ac{position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.zarf .ipucu{animation:zNabiz 2.4s ease-in-out infinite}}
@@ -143,6 +143,7 @@ html,body{margin:0;background:#e9e6e3}
   if (slug === "ornek" && tSec && window.Lavie.TASARIMLAR.some(t => t.id === tSec)) d.tasarim = tSec;
   const turSec = new URLSearchParams(location.search).get("tur");
   if (slug === "ornek" && turSec && window.Lavie.TURLER.includes(turSec)) d.tur = turSec;
+  if (slug === "ornek") d.program = window.Lavie.ORNEK_PROGRAM[d.tur] || d.program;
   // Vitrinde "kendi isimlerinizle deneyin" için (?gelin=Elif&damat=Burak)
   if (slug === "ornek") {
     const q = new URLSearchParams(location.search), temiz = v => (v || "").replace(/\s+/g, " ").trim().slice(0, 20);

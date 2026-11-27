@@ -258,6 +258,13 @@
   const TURLER = ["Düğün", "Nişan", "Kına", "Söz"];
   const YAZILAR = [["", "Tasarımın yazısı", null], ["el", "El yazısı", "Great Vibes"], ["zarif", "Zarif", "Pinyon Script"], ["klasik", "Klasik", "Cormorant Garamond"], ["modern", "Modern", "Italiana"], ["bodoni", "Moda", "Bodoni Moda"], ["sade", "Sade", "Marcellus"]];
   const KATILIM_NOTLARI = ["Çocuklarımıza iyi uykular dileriz.", "Lütfen katılım durumunuzu düğünden bir hafta önce bildiriniz.", "Davetiyemiz kişiye özeldir.", "Kıyafet önerisi: şık ve açık renkler."];
+  // Türe göre örnek program akışı (örnek davetiyelerde ve önizlemede)
+  const ORNEK_PROGRAM = {
+    "Düğün": "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği\n22:00 Eğlence",
+    "Nişan": "19:30 Karşılama\n20:00 Nişan töreni\n20:30 Akşam yemeği\n22:00 Eğlence",
+    "Kına": "19:30 Karşılama\n20:30 Kına töreni\n21:00 İkramlar\n22:00 Eğlence",
+    "Söz": "18:30 Karşılama\n19:00 Söz töreni\n19:30 İkramlar\n20:30 Sohbet"
+  };
   const UST = { "Düğün": "Evleniyoruz", "Nişan": "Nişanlanıyoruz", "Kına": "Kına gecemize davetlisiniz", "Söz": "Söz törenimize davetlisiniz" };
 
   function hedef(d) {
@@ -405,5 +412,5 @@
     });
   }
   const SECILEBILIR = TASARIMLAR.filter(t => !t.eski);
-  window.Lavie = { TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
+  window.Lavie = { ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
 })();

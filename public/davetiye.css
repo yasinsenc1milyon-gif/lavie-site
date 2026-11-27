@@ -480,7 +480,7 @@
 .t-araba{--bg:#f1efec;--bg2:#e8e5e0;--fg:#1d1b1a;--soft:#6d6a66;--acc:#1d1b1a;--line2:rgba(29,27,26,.16);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
 .t-araba .hero{justify-content:flex-start;padding:84cqw 8cqw 20cqw;gap:3cqw;min-height:190cqw}
 .t-araba .araba{left:50%;top:10cqw;width:76cqw;margin-left:-38cqw}
-.t-araba .eyebrow{font-family:"Cormorant Garamond",serif;font-size:7cqw;letter-spacing:.32em;color:var(--fg);font-weight:400}
+.t-araba .eyebrow{font-family:"Cormorant Garamond",serif;font-size:5.6cqw;letter-spacing:.24em;color:var(--fg);font-weight:400}
 .t-araba .names{font-size:13cqw;line-height:1.1}
 .t-araba .names .amp{display:inline;font-size:.7em;margin:0 2cqw;color:var(--fg)}
 .t-araba .hdate{font-family:"Cormorant Garamond",serif;font-size:4.2cqw;letter-spacing:.3em}
@@ -506,16 +506,16 @@
 
 /* 27 · Kalp Balon — kahverengi mürekkep; davet yazısı kalp balonun içinde, ip ve fiyonk */
 .t-kalp{--bg:#f1ebe3;--bg2:#e9e1d6;--fg:#6b3d1c;--soft:#8a6447;--acc:#6b3d1c;--line2:rgba(107,61,28,.2);--fn:"Allura",cursive;--fd:"Caveat",cursive;--ft:"Caveat",cursive;--fn2:"Caveat",cursive}
-.t-kalp .hero{justify-content:flex-start;padding:30cqw 20cqw 60cqw;gap:1.4cqw;min-height:158cqw}
-.t-kalp .kalpu{left:2cqw;right:2cqw;top:6cqw}
-@media (prefers-reduced-motion:no-preference){.t-kalp .kalpu{animation:balonSal 6s ease-in-out infinite;transform-origin:50% 100%}}
-@keyframes balonSal{0%,100%{transform:rotate(-1.6deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-1.2cqw)}}
-.t-kalp .kalpa{left:0;right:0;top:88cqw}
-.t-kalp .eyebrow{font-family:"Caveat",cursive;font-size:4.6cqw;letter-spacing:.08em;color:var(--fg);font-weight:500}
-.t-kalp .names{font-size:14.5cqw;line-height:1.05;color:var(--fg);margin:1cqw 0}
+.t-kalp .hero{justify-content:flex-start;padding:27cqw 17cqw 60cqw;gap:1.6cqw;min-height:162cqw}
+.t-kalp .kalpu{left:-5cqw;right:-5cqw;top:3cqw}
+@media (prefers-reduced-motion:no-preference){.t-kalp .kalpu,.t-kalp .hero>:not(.deco){animation:balonSuz 5s ease-in-out infinite}}
+@keyframes balonSuz{0%,100%{translate:0 0}50%{translate:0 -1.6cqw}}
+.t-kalp .kalpa{left:0;right:0;top:96cqw}
+.t-kalp .eyebrow{font-family:"Caveat",cursive;font-size:5.2cqw;letter-spacing:.08em;color:var(--fg);font-weight:600}
+.t-kalp .names{font-size:13.5cqw;font-weight:400;line-height:1.05;color:var(--fg);margin:1cqw 0}
 .t-kalp .names .amp{display:inline;font-size:.8em;margin:0 1.6cqw;color:var(--fg)}
-.t-kalp .hdate{font-family:"Caveat",cursive;font-size:5cqw;letter-spacing:.1em;font-weight:500;color:var(--fg)}
-.t-kalp .fam{font-family:"Caveat",cursive;font-style:normal;font-size:4.6cqw;color:var(--fg)}
+.t-kalp .hdate{font-family:"Caveat",cursive;font-size:5.6cqw;letter-spacing:.1em;font-weight:600;color:var(--fg)}
+.t-kalp .fam{font-family:"Caveat",cursive;font-style:normal;font-size:4.6cqw;color:var(--fg);max-width:46cqw;line-height:1.2}
 .t-kalp .scroll{display:none}
 .t-kalp h3{font-family:"Allura",cursive;text-transform:none;letter-spacing:0;font-size:12cqw;color:var(--fg)}
 .t-kalp .note p,.t-kalp .knot{font-family:"Caveat",cursive;font-style:normal;font-size:6cqw;line-height:1.3;color:var(--fg)}

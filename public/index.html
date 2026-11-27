@@ -821,10 +821,10 @@ function galeriCiz(){
   $("galeri").innerHTML = L.SECILEBILIR.map(t => `<div class="tk">
     <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
     <div class="ad"><b>${L.esc(t.ad)}</b></div>
-    <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
+    <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(S.tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
   </div>`).join("");
   $("galeri").querySelectorAll(".ekran").forEach(el => {
-    try { L.ciz(el, { ...ORNEK, tasarim: el.dataset.t }, async () => {}, { mesajlar: [] }); } catch (_) {}
+    try { L.ciz(el, { ...ORNEK, tasarim: el.dataset.t, tur: S.tur, program: L.ORNEK_PROGRAM[S.tur] || ORNEK.program }, async () => {}, { mesajlar: [] }); } catch (_) {}
   });
   $("galeri").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; ciz(true); $("olustur").scrollIntoView(); });
 }
@@ -894,6 +894,8 @@ function mesaj(kod, k){
 }
 function ciz(basa){
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); yaziCiz(); muzikCiz(); paketCiz();
+  { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
+  if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
