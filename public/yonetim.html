@@ -353,7 +353,11 @@ try { SIFRE = localStorage.getItem("lavie_sifre") || ""; } catch {}
 
 function toast(m){ const t=$("toast"); t.textContent=m; t.hidden=false; clearTimeout(t._z); t._z=setTimeout(()=>t.hidden=true,2400); }
 async function api(method, body){
-  const r = await fetch(API, { method, headers: { "x-sifre": SIFRE, ...(body?{"content-type":"application/json"}:{}) }, body: body?JSON.stringify(body):undefined });
+  const istek = () => fetch(API, { method, headers: { "x-sifre": SIFRE, ...(body?{"content-type":"application/json"}:{}) }, body: body?JSON.stringify(body):undefined, cache: "no-store" });
+  // Telefon arka plandan dönünce ilk istek "Load failed" verebilir: bir kez daha dene
+  let r;
+  try { r = await istek(); }
+  catch { await new Promise(s => setTimeout(s, 900)); try { r = await istek(); } catch { throw new Error("İnternet bağlantısı koptu. Sayfayı yenileyip tekrar deneyin."); } }
   const j = await r.json().catch(()=>({ok:false,hata:"baglanti"}));
   if (!j.ok) throw new Error(j.hata || "hata");
   return j;
