@@ -392,13 +392,14 @@ function ozetCiz(){
   const say = {bekliyor:0,aktif:0,kapali:0}; LISTE.forEach(c=>say[c.durum]=(say[c.durum]||0)+1);
   const ay = new Date(); ay.setDate(1); ay.setHours(0,0,0,0);
   const buAy = LISTE.filter(c=>c.olusturma && new Date(c.olusturma)>=ay).length;
-  const yanit = LISTE.reduce((a,c)=>a+(c.yanitSayisi||0),0);
-  const yBek = YORUMLAR.filter(y=>!y.onay).length;
+  // Ödenmiş sayılanlar: yayındaki ve süresi dolup kapanan davetiyeler (paket fiyatı 500 TL)
+  const FIYAT = 500, odendi = c => c.durum==="aktif" || c.durum==="kapali";
+  const odenen = LISTE.filter(odendi).length, odenenAy = LISTE.filter(c=>odendi(c) && c.olusturma && new Date(c.olusturma)>=ay).length;
   $("kpi").innerHTML = `
     <button class="kart" type="button" data-git="siparis" data-f="bekliyor"><div class="ust2">Ödeme bekleyen<span class="ik b">${ik("saat")}</span></div><b>${sayi(say.bekliyor)}</b><div class="alt">${say.bekliyor?"Ödemeyi kontrol edin":"Bekleyen yok"}</div></button>
     <button class="kart" type="button" data-git="siparis" data-f="aktif"><div class="ust2">Yayındaki davetiye<span class="ik y">${ik("tik")}</span></div><b>${sayi(say.aktif)}</b><div class="alt">Toplam ${sayi(LISTE.length)} sipariş</div></button>
     <div class="kart"><div class="ust2">Bu ay gelen sipariş<span class="ik">${ik("zarf")}</span></div><b>${sayi(buAy)}</b><div class="alt">${new Date().toLocaleDateString("tr-TR",{month:"long"})} ayı</div></div>
-    <div class="kart"><div class="ust2">Misafir yanıtı<span class="ik g">${ik("kisi")}</span></div><b>${sayi(yanit)}</b><div class="alt">Tüm davetiyelerde${yBek?` · ${yBek} yorum onay bekliyor`:""}</div></div>`;
+    <button class="kart" type="button" data-git="siparis" data-f="aktif"><div class="ust2">Toplam kazanç<span class="ik g">${ik("kart")}</span></div><b>₺${sayi(odenen*FIYAT)}</b><div class="alt">${sayi(odenen)} ödenmiş sipariş · bu ay ₺${sayi(odenenAy*FIYAT)}</div></button>`;
   const gonderilmedi = LISTE.filter(c=>c.durum==="aktif"&&!c.linkGonderildi);
   $("gonderKart").hidden=!gonderilmedi.length;
   $("gonderList").innerHTML = gonderilmedi.map(c=>`<div class="satir"><span class="mono">${esc(basHarf(c))}</span><div class="ad"><b>${esc(c.gelin)} &amp; ${esc(c.damat)}</b><span>${esc(c.tur)} · yayında, link gönderilmedi</span></div><button class="b" type="button" data-git="siparis" data-f="aktif">Gönder</button></div>`).join("");
