@@ -50,6 +50,8 @@ export const onRequest = uc(async ({ request, env, db }) => {
   if (d.islem === "durum") {
     if (!DURUMLAR.includes(d.durum)) return json({ ok: false, hata: "durum" }, 400);
     c.durum = d.durum;
+    // Süresi geçmiş davetiyeyi elle yeniden açarsanız otomatik kapanmaz
+    if (d.durum === "aktif") c.elleAcik = true;
   } else if (d.islem === "guncelle") {
     const yeni = temizle({ ...c, ...d.alanlar });
     for (const k of ALANLAR) c[k] = yeni[k];

@@ -136,7 +136,7 @@ html,body{margin:0;background:#e9e6e3}
     const r = await fetch(API + "/cift?c=" + encodeURIComponent(slug));
     j = await r.json();
   } catch (e) { return hata("Davetiye yüklenemedi. Lütfen sayfayı yenileyin."); }
-  if (!j.ok) return hata("Bu davetiye bulunamadı.");
+  if (!j.ok) return hata("Bu davetiye artık yayında değil.<br><small>Link hatalı olabilir ya da etkinlik tamamlandığı için davetiye kapatılmış olabilir.</small>");
   const d = j.cift;
   // Örnek davetiyede vitrinden gelen tasarım seçimi (?t=gece gibi)
   const tSec = new URLSearchParams(location.search).get("t");

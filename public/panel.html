@@ -54,6 +54,7 @@ tr:last-child td{border-bottom:0}
 .mk button{font:inherit;font-size:.8rem;border:0;background:none;color:var(--bad);cursor:pointer}
 .mk div{flex-wrap:wrap}
 .mk button[data-monay]{color:var(--accent,#5b4a6b);font-weight:500}
+.sure{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:#f3eef6;border:1px solid #e2d8ea;font-size:.88rem;line-height:1.45}.sure.acil{background:#fbf0dc;border-color:#efd9ae;color:#6b4a12}.sure .b{justify-self:start;margin-top:4px}
 .defter-ayar{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
 .stars{display:flex;gap:4px}
 .stars button{font-size:1.8rem;line-height:1;border:0;background:none;cursor:pointer;color:#d8cfc6;padding:2px}
@@ -119,11 +120,21 @@ async function islem(body){
 const davetLink = () => location.origin + "/d?c=" + encodeURIComponent(slug);
 async function kopyala(t){ try{ await navigator.clipboard.writeText(t); toast("Link kopyalandı"); } catch { window.prompt("Linki kopyalayın:", t); } }
 
+// Etkinlikten 30 gün sonra davetiye kapanır, 45 gün sonra veriler silinir
+function sureUyari(c){
+  const t = Date.parse(String(c.tarih || "") + "T23:59:00+03:00"); if (isNaN(t)) return "";
+  const gun = 864e5, simdi = Date.now(), kapanis = new Date(t + 30 * gun), silme = new Date(t + 45 * gun);
+  const yaz = d => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+  const gecti = simdi > t, kapandi = simdi > kapanis.getTime();
+  return `<div class="sure ${gecti ? "acil" : ""}"><b>${kapandi ? "Davetiyeniz misafirlere kapatıldı" : gecti ? "Etkinliğiniz tamamlandı" : "Davetiyenizin süresi"}</b>
+    <span>${kapandi ? "" : `Davetiyeniz <b>${yaz(kapanis)}</b> tarihinde misafirlere kapanacak. `}Gizliliğiniz için misafir listeniz, hatıra defteri ve tüm davetiye bilgileriniz <b>${yaz(silme)}</b> tarihinde kalıcı olarak silinecek.${gecti ? " Misafir listenizi şimdiden Excel'e indirin, hatıra defteri notlarınızı kaydedin." : ""}</span>
+    ${gecti ? `<button class="b" type="button" onclick="csv()">Misafir listesini indir</button>` : ""}</div>`;
+}
 function iskelet(){
   const c = V.cift;
   app.innerHTML = `<div class="brand"><img src="/logo.svg" alt="LaVie Davetiye" style="height:38px;width:auto;display:block"></div>
     <h1>${esc(c.gelin)} &amp; ${esc(c.damat)}</h1>
-    ${V.ornek ? `<div class="note">Bu örnek bir paneldir; burada değişiklik yapılamaz.</div>` : ""}
+    ${V.ornek ? `<div class="note">Bu örnek bir paneldir; burada değişiklik yapılamaz.</div>` : sureUyari(c)}
     <div class="linkbox">
       <span class="muted">Misafirlerinizle paylaşacağınız davetiye linki</span>
       <code>${esc(davetLink())}</code>

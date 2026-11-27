@@ -334,6 +334,7 @@
   function sayac() {
     document.querySelectorAll(".inv .cd[data-t]").forEach(el => {
       const ms = Math.max(0, Number(el.dataset.t) - Date.now());
+      if (ms === 0) { if (!el.dataset.bitti) { el.dataset.bitti = "1"; const h = el.previousElementSibling; if (h) h.textContent = "Ve o gün geldi"; el.outerHTML = `<p class="gecti">Bu mutlu güne ortak olan herkese teşekkür ederiz.</p>`; } return; }
       const g = Math.floor(ms / 864e5), s = Math.floor(ms / 36e5) % 24, dk = Math.floor(ms / 6e4) % 60, sn = Math.floor(ms / 1e3) % 60;
       el.innerHTML = [[g, "Gün"], [s, "Saat"], [dk, "Dakika"], [sn, "Saniye"]].map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><small>${l}</small></div>`).join("");
     });

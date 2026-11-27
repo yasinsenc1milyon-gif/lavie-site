@@ -16,6 +16,7 @@ import { gunAnahtari } from "./functions/api/ziyaret.js";
 import { veritabani } from "./lib/ortak.js";
 import { davetiyeSayfasi } from "./lib/onizleme.js";
 import { indexNowGonder } from "./lib/indexnow.js";
+import { sureTemizligi } from "./lib/temizlik.js";
 
 const ROTALAR = {
   "/api/cift": cift, "/api/yanit": yanit, "/api/mesaj": mesaj, "/api/panel": panel,
@@ -60,6 +61,10 @@ export default {
   async scheduled(event, env, ctx) {
     // 400 günden eski ziyaret sayılarını temizle
     ctx.waitUntil(veritabani(env).then(db => db.prepare("DELETE FROM ziyaretler WHERE gun < ?").bind(gunAnahtari(Date.now() - 400 * 864e5)).run()).catch(e => console.error("temizlik", e && e.message)));
-    ctx.waitUntil(indexNowGonder(env, env.SITE_ADRESI || "https://laviedavetiye.com").then(r => console.log("indexnow", JSON.stringify(r))));
+    // Her gün: süresi dolan davetiyeleri kapat, verileri sil
+    ctx.waitUntil(veritabani(env).then(db => sureTemizligi(db)).then(r => console.log("sure", JSON.stringify(r))).catch(e => console.error("sure", e && e.message)));
+    // Pazartesi: arama motorlarına güncel sayfaları bildir
+    if (new Date(event.scheduledTime || Date.now()).getUTCDay() === 1)
+      ctx.waitUntil(indexNowGonder(env, env.SITE_ADRESI || "https://laviedavetiye.com").then(r => console.log("indexnow", JSON.stringify(r))));
   }
 };
