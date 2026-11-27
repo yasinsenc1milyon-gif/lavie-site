@@ -330,7 +330,7 @@
         </form>
         <div class="mesajlar">${(ek.mesajlar || []).map(mesajKart).join("")}</div>
       </section>`}
-      <footer>${gelin} &amp; ${damat}<small><a href="/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener" style="text-decoration:none">LaVie Davetiye</a></small></footer>
+      <footer>${gelin} &amp; ${damat}<a class="lv-imza" href="https://laviedavetiye.com/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener"><span>LaVie Davetiye ile hazırlandı</span><b>Siz de kendi davetiyenizi oluşturun →</b></a></footer>
     </div>`;
   }
 

@@ -38,6 +38,9 @@
 .inv footer{padding:10cqw 9cqw 14cqw;font-family:var(--fn);font-size:9cqw;color:var(--acc)}
 .inv footer small{display:block;font-family:var(--ft);font-size:2.8cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin-top:3cqw}
 .inv footer a{color:inherit}
+.inv footer .lv-imza{display:inline-grid;gap:1.4cqw;margin-top:7cqw;padding:3.4cqw 6cqw;border:1px solid var(--line2,rgba(0,0,0,.15));border-radius:99px;text-decoration:none;font-family:"Jost",sans-serif;line-height:1.3;-webkit-text-fill-color:currentColor;background:none}
+.inv footer .lv-imza span{font-size:2.6cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--soft,#888);-webkit-text-fill-color:var(--soft,#888)}
+.inv footer .lv-imza b{font-weight:500;font-size:3.3cqw;letter-spacing:.02em;color:var(--fg,#333);-webkit-text-fill-color:var(--fg,#333)}
 .inv .deco{position:absolute;pointer-events:none;color:var(--acc)}
 
 /* 1 · Zeytin Dalı */
