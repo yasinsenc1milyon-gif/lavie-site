@@ -48,25 +48,69 @@
     <g fill="#1a1217"><circle cx="183" cy="448" r="9"/><path d="M175 458 C170 480 168 500 160 545 C158 560 150 590 140 600 H214 C206 580 200 545 194 505 C192 485 190 468 188 458 Z"/>
       <path d="M183 452 C176 470 166 500 150 600 L140 600 C158 540 168 488 179 455Z" opacity=".55"/>
       <circle cx="216" cy="442" r="9.5"/><path d="M206 455 H226 L230 520 L226 600 H218 L216 535 L213 600 H205 L203 520 Z"/><path d="M206 462 L192 492 L196 494 L208 472Z"/></g></g><rect y="520" width="400" height="240" fill="#1f161c"/></svg>`;
+  // ===== 2027 koleksiyonu süsleri =====
+  // Mum mühür: düzensiz kenarlı, iç halkalı, baş harfli
+  const MUHUR = (d, k, c1, c2, yazi) => {
+    const n = 28, p = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, r = 44 + Math.sin(i * 2.7) * 2.6 + Math.cos(i * 1.3) * 1.8; return `${(50 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+    return `<svg viewBox="0 0 100 100" class="muhur-svg"><defs><radialGradient id="mh-${k}" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="${c2}"/><stop offset=".55" stop-color="${c1}"/><stop offset="1" stop-color="${c1}"/></radialGradient></defs>
+      <polygon points="${p}" fill="url(#mh-${k})"/><circle cx="50" cy="50" r="31" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2"/><circle cx="49.2" cy="49.2" r="31" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1"/>
+      <text x="50" y="57.5" text-anchor="middle" font-family="Cinzel, serif" font-size="20" fill="${yazi}" opacity=".9">${esc(ilk(d && d.gelin) || "E")}<tspan font-size="12" dy="-3"> &amp; </tspan><tspan dy="3">${esc(ilk(d && d.damat) || "B")}</tspan></text></svg>`;
+  };
+  // Okaliptüs dalı (ince çizgi botanik)
+  const OKALIPTUS = (renk, dolgu) => `<svg viewBox="0 0 80 220"><path d="M40 218 C38 170 44 120 36 70 C32 44 38 20 46 4" fill="none" stroke="${renk}" stroke-width="1.2"/>${Array.from({ length: 11 }, (_, i) => {
+      const t = i / 10, y = 210 - t * 196, x = 40 + Math.sin(t * 5) * 4 - (t > .7 ? (t - .7) * 20 : 0), s = i % 2 ? 1 : -1, r = 13 - t * 6, cx = x + s * (r + 1.5);
+      return `<ellipse cx="${cx.toFixed(1)}" cy="${y.toFixed(1)}" rx="${r.toFixed(1)}" ry="${(r * .82).toFixed(1)}" fill="${dolgu}" stroke="${renk}" stroke-width=".9" transform="rotate(${s * 18} ${cx.toFixed(1)} ${y.toFixed(1)})"/><path d="M${x.toFixed(1)} ${y.toFixed(1)} L${(cx + s * r * .6).toFixed(1)} ${(y - 1).toFixed(1)}" stroke="${renk}" stroke-width=".5" opacity=".7"/>`; }).join("")}</svg>`;
+  // Kır çiçeği (ince çizgi)
+  const KIRCICEK = renk => `<svg viewBox="0 0 60 200"><path d="M30 198 C28 150 34 100 30 40" stroke="${renk}" stroke-width="1" fill="none"/><path d="M30 120 C20 110 14 96 16 86 M30 150 C42 140 46 126 44 116" stroke="${renk}" stroke-width=".8" fill="none"/>
+    <g fill="none" stroke="${renk}" stroke-width=".9">${Array.from({ length: 6 }, (_, i) => `<ellipse cx="30" cy="27" rx="4.2" ry="9" transform="rotate(${i * 60} 30 36)"/>`).join("")}<circle cx="30" cy="36" r="2.6" fill="${renk}"/>
+    ${Array.from({ length: 5 }, (_, i) => `<ellipse cx="16" cy="80" rx="2.6" ry="5.4" transform="rotate(${i * 72} 16 86)"/>`).join("")}${Array.from({ length: 5 }, (_, i) => `<ellipse cx="44" cy="110" rx="2.4" ry="5" transform="rotate(${i * 72} 44 116)"/>`).join("")}</g></svg>`;
+  // Saten fiyonk
+  const FIYONK = k => `<svg viewBox="0 0 200 170" class="fiyonk-svg"><defs><linearGradient id="fy-${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d7dc"/><stop offset=".45" stop-color="#e9b0b9"/><stop offset=".75" stop-color="#f3cbd1"/><stop offset="1" stop-color="#d995a1"/></linearGradient></defs>
+    <g fill="url(#fy-${k})" stroke="#c98490" stroke-width=".8">
+      <path d="M96 70 C88 108 72 138 54 166 L72 158 L82 170 C96 140 104 108 104 74Z"/><path d="M104 70 C112 108 128 138 146 166 L128 158 L118 170 C104 140 96 108 96 74Z"/>
+      <path d="M100 64 C74 22 20 14 18 50 C16 86 70 86 100 70Z"/><path d="M100 64 C126 22 180 14 182 50 C184 86 130 86 100 70Z"/></g>
+    <g fill="none" stroke="#c98490" stroke-width=".7" opacity=".7"><path d="M96 66 C72 40 40 36 34 52"/><path d="M104 66 C128 40 160 36 166 52"/><path d="M92 70 C66 72 40 70 30 60"/><path d="M108 70 C134 72 160 70 170 60"/></g>
+    <rect x="88" y="56" width="24" height="24" rx="9" fill="#e4a5af" stroke="#c98490" stroke-width=".8"/><path d="M92 62 C98 66 102 66 108 62" stroke="#fff" stroke-width=".8" fill="none" opacity=".6"/></svg>`;
+  // Limon dalı
+  const LIMON = k => `<svg viewBox="0 0 160 140" class="limon-svg"><defs><radialGradient id="lm-${k}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff3a6"/><stop offset=".5" stop-color="#f6d548"/><stop offset="1" stop-color="#e1b52a"/></radialGradient></defs>
+    <path d="M6 20 C40 28 70 40 96 62 C112 76 124 96 130 118" stroke="#5b6e3a" stroke-width="2" fill="none"/>
+    ${[[30, 26, -30], [58, 38, 20], [84, 54, -40], [110, 84, 10], [122, 104, -20]].map(([x, y, r]) => `<path d="M${x} ${y} c8 -14 26 -16 34 -12 c-6 12 -22 18 -34 12z" fill="#6f8a45" transform="rotate(${r} ${x} ${y})"/><path d="M${x} ${y} l30 -11" stroke="#506630" stroke-width=".6" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+    <g transform="rotate(18 70 80)"><path d="M36 80 C40 74 44 64 56 60 C66 57 78 57 88 60 C100 64 104 74 108 80 C104 86 100 96 88 100 C78 103 66 103 56 100 C44 96 40 86 36 80Z" fill="url(#lm-${k})"/><path d="M36 80 l-4 -1.6 l4 -1.4z M108 80 l4 -1.6 l-4 -1.4z" fill="#d6a822"/><ellipse cx="62" cy="68" rx="8" ry="3.4" fill="#fffbd9" opacity=".6" transform="rotate(-20 62 68)"/></g>
+    <g transform="rotate(-8 112 112)"><path d="M86 112 C89 107 92 100 100 97 C107 95 117 95 124 97 C132 100 135 107 138 112 C135 117 132 124 124 127 C117 129 107 129 100 127 C92 124 89 117 86 112Z" fill="url(#lm-${k})"/><ellipse cx="105" cy="102" rx="6" ry="2.6" fill="#fffbd9" opacity=".6" transform="rotate(-20 105 102)"/></g></svg>`;
+  // Hilal ve takımyıldız
+  const HILAL = `<svg viewBox="0 0 100 100"><path d="M62 10 A40 40 0 1 0 62 90 A32 32 0 1 1 62 10Z" fill="none" stroke="currentColor" stroke-width=".9"/></svg>`;
+  const PARILTI = `<svg viewBox="0 0 20 20"><path d="M10 0 C10.8 7 13 9.2 20 10 C13 10.8 10.8 13 10 20 C9.2 13 7 10.8 0 10 C7 9.2 9.2 7 10 0Z" fill="currentColor"/></svg>`;
+  const ayEvreleri = () => `<div class="deco evre">${[0, 1, 2, 3, 4].map(i => `<i class="e${i}"></i>`).join("")}</div>`;
+  const takimyildiz = () => { const n = [[14, 30], [24, 22], [34, 28], [30, 40], [80, 120], [88, 132], [76, 140], [86, 150]];
+    return `<svg class="deco yildizlar" viewBox="0 0 100 180" preserveAspectRatio="none"><g stroke="currentColor" stroke-width=".25" opacity=".5" fill="none"><path d="M14 30 L24 22 L34 28 L30 40 L14 30 M80 120 L88 132 L76 140 L86 150"/></g>${n.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".7" fill="currentColor"/>`).join("")}${Array.from({ length: 30 }, (_, i) => `<circle cx="${(i * 37) % 97 + 1.5}" cy="${(i * 53) % 176 + 2}" r="${(i % 3) * .18 + .2}" fill="currentColor" opacity="${.3 + (i % 4) * .15}"/>`).join("")}</svg>`; };
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
   const TASARIMLAR = [
-    { id: "zeytin", ad: "Zeytin Gölgesi", mini: ["#f1f1e8", "#34402a", "Pinyon Script"], hero: () => `<div class="deco leaf a">${LEAF}</div><div class="deco leaf b">${LEAF}</div>` },
+    // ---- 2027 koleksiyonu ----
+    { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco muhur">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
+    { id: "kemer", ad: "Bahar Kemeri", yeni: true, mini: ["#dfe4d4", "#4b5a3f", "Instrument Serif"], hero: () => `<div class="deco kart"></div><div class="deco okl sol">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco okl sag">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco kir">${KIRCICEK("#b9946a")}</div>` },
+    { id: "mocha", ad: "Mocha Editoryal", yeni: true, mini: ["#efe6dc", "#3b2a22", "Gloock"], hero: d => { const t = hedef(d); const p = t ? [String(t.getDate()).padStart(2, "0"), String(t.getMonth() + 1).padStart(2, "0"), String(t.getFullYear()).slice(2)] : ["12", "06", "27"];
+        return `<div class="deco no">N° 01 — ${esc(UST[d.tur] || "Evleniyoruz")}</div><div class="deco rakam">${p.map(x => `<span>${x}</span>`).join("")}</div><div class="deco cizgi"></div>`; } },
+    { id: "ay", ad: "Ay Işığı", yeni: true, mini: ["#0e1530", "#e6cf98", "Pinyon Script"], hero: () => `${takimyildiz()}${ayEvreleri()}<div class="deco hilal">${HILAL}</div><div class="deco pr a">${PARILTI}</div><div class="deco pr b">${PARILTI}</div><div class="deco pr c">${PARILTI}</div><div class="deco cerceve"></div>` },
+    { id: "fiyonk", ad: "Saten Fiyonk", yeni: true, mini: ["#f8e9e7", "#9a4a57", "Allura"], hero: () => `<div class="deco skalop"></div><div class="deco fiyonk">${FIYONK("h")}</div>` },
+    { id: "limon", ad: "Limon Bahçesi", yeni: true, mini: ["#fbf8f0", "#2d4f8f", "Playfair Display"], hero: () => `<div class="deco seramik"></div><div class="deco lmn ust">${LIMON("a")}</div><div class="deco lmn alt">${LIMON("b")}</div>` },
+    { id: "sade", ad: "Sessiz Lüks", yeni: true, mini: ["#ecebe6", "#2b2a27", "Cormorant Garamond"], hero: d => `<div class="deco kabartma">${esc(ilk(d && d.gelin) || "E")}<i>&amp;</i>${esc(ilk(d && d.damat) || "B")}</div><div class="deco ince ust"></div><div class="deco ince alt"></div>` },
+    { id: "zeytin", eski: true, ad: "Zeytin Gölgesi", mini: ["#f1f1e8", "#34402a", "Pinyon Script"], hero: () => `<div class="deco leaf a">${LEAF}</div><div class="deco leaf b">${LEAF}</div>` },
     { id: "altin", ad: "Altın Varak", premium: true, mini: ["#101814", "#d9b56a", "Pinyon Script"], hero: d => `${koseler()}<div class="deco arma">${ARMA(d, "#d9b56a")}</div>` },
     { id: "kina", ad: "Lale Kına", premium: true, mini: ["#7a1222", "#e8c983", "Great Vibes"], hero: () => `<div class="deco desen" style="background-image:${DESEN}"></div><div class="deco kemer">${KEMER}</div><div class="deco lale ust">${LALE("#e8c983")}</div><div class="deco lale sol">${LALE("#e8c983")}</div><div class="deco lale sag">${LALE("#e8c983")}</div>` },
     { id: "foto", ad: "Anı Karesi", premium: true, mini: ["#1c1b1a", "#ffffff", "Italiana"], hero: d => {
         const f = String((d && d.foto) || "");
         const gorsel = /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(f) ? `<div class="deco foto" style="background-image:url('${esc(f).replace(/'/g, "%27")}')"></div>` : `<div class="deco foto">${ORNEK_SAHNE}</div>`;
         return `${gorsel}<div class="deco perde"></div><div class="deco cizgi"></div>`; } },
-    { id: "pamuk", ad: "Pamuk Şeker", mini: ["#fde9ee", "#b04a6c", "Parisienne"], hero: kalpler },
-    { id: "papatya", ad: "Papatya Sabahı", mini: ["#fbf7e9", "#5d6b3a", "Great Vibes"], hero: papatyalar },
-    { id: "gece", ad: "Yıldızlı Gece", mini: ["#141a2e", "#d1ad6b", "Italiana"], hero: () => `<div class="deco frame"></div>${stars()}` },
-    { id: "seftali", ad: "Şeftali Çiçeği", mini: ["#fdf1ea", "#b0573f", "Great Vibes"], hero: () => `<div class="deco lek a"></div><div class="deco lek b"></div>${dal(40, 4, 0, 1)}${dal(-12, 150, 180, .9)}` },
-    { id: "lavanta", ad: "Lavanta Rüzgârı", mini: ["#f3effa", "#5b4a86", "Pinyon Script"], hero: () => `${buket(-6, 122, 24, .95)}${buket(88, -30, 204, .6)}` },
-    { id: "gul", ad: "Pudra Gülü", mini: ["#f3e6e3", "#a8676b", "Great Vibes"], hero: () => `<div class="deco arch"></div>` },
-    { id: "nane", ad: "Nane Şekeri", mini: ["#e6f4ee", "#2f6656", "Parisienne"], hero: () => `<div class="deco serit ust"></div><div class="deco serit alt"></div><div class="deco fiyonk">${HEART("#fff")}</div>` },
-    { id: "ege", ad: "Ege Çinisi", mini: ["#fbfaf6", "#2a4c9a", "Marcellus"], hero: () => `<div class="deco tile top" style="background-image:${TILE}"></div><div class="deco tile bot" style="background-image:${TILE}"></div>` },
-    { id: "mono", ad: "Siyah İnci", mini: ["#141414", "#fbfbfa", "Bodoni Moda"], hero: () => `<div class="deco hbar" style="top:12cqw"></div><div class="deco hbar" style="bottom:12cqw"></div>` }
+    { id: "pamuk", eski: true, ad: "Pamuk Şeker", mini: ["#fde9ee", "#b04a6c", "Parisienne"], hero: kalpler },
+    { id: "papatya", eski: true, ad: "Papatya Sabahı", mini: ["#fbf7e9", "#5d6b3a", "Great Vibes"], hero: papatyalar },
+    { id: "gece", eski: true, ad: "Yıldızlı Gece", mini: ["#141a2e", "#d1ad6b", "Italiana"], hero: () => `<div class="deco frame"></div>${stars()}` },
+    { id: "seftali", eski: true, ad: "Şeftali Çiçeği", mini: ["#fdf1ea", "#b0573f", "Great Vibes"], hero: () => `<div class="deco lek a"></div><div class="deco lek b"></div>${dal(40, 4, 0, 1)}${dal(-12, 150, 180, .9)}` },
+    { id: "lavanta", eski: true, ad: "Lavanta Rüzgârı", mini: ["#f3effa", "#5b4a86", "Pinyon Script"], hero: () => `${buket(-6, 122, 24, .95)}${buket(88, -30, 204, .6)}` },
+    { id: "gul", eski: true, ad: "Pudra Gülü", mini: ["#f3e6e3", "#a8676b", "Great Vibes"], hero: () => `<div class="deco arch"></div>` },
+    { id: "nane", eski: true, ad: "Nane Şekeri", mini: ["#e6f4ee", "#2f6656", "Parisienne"], hero: () => `<div class="deco serit ust"></div><div class="deco serit alt"></div><div class="deco fiyonk">${HEART("#fff")}</div>` },
+    { id: "ege", eski: true, ad: "Ege Çinisi", mini: ["#fbfaf6", "#2a4c9a", "Marcellus"], hero: () => `<div class="deco tile top" style="background-image:${TILE}"></div><div class="deco tile bot" style="background-image:${TILE}"></div>` },
+    { id: "mono", eski: true, ad: "Siyah İnci", mini: ["#141414", "#fbfbfa", "Bodoni Moda"], hero: () => `<div class="deco hbar" style="top:12cqw"></div><div class="deco hbar" style="bottom:12cqw"></div>` }
   ];
   const TURLER = ["Düğün", "Nişan", "Kına", "Söz"];
   const YAZILAR = [["", "Tasarımın yazısı", null], ["el", "El yazısı", "Great Vibes"], ["zarif", "Zarif", "Pinyon Script"], ["klasik", "Klasik", "Cormorant Garamond"], ["modern", "Modern", "Italiana"], ["bodoni", "Moda", "Bodoni Moda"], ["sade", "Sade", "Marcellus"]];
@@ -101,7 +145,7 @@
     }).join("");
     const t0 = hedef(d);
     const yazi = YAZILAR.some(y => y[0] && y[0] === d.yazi) ? ` y-${d.yazi}` : "";
-    return `<div class="inv t-${t.id}${yazi}">
+    return `<div class="inv t-${t.id}${t.yeni || t.premium ? " koleksiyon" : ""}${yazi}">
       <section class="hero">${t.hero(d)}
         <div class="eyebrow">${esc(UST[tur])}</div>
         <h1 class="names">${gelin}<span class="amp">&amp;</span>${damat}</h1>
@@ -211,5 +255,6 @@
       img.src = url;
     });
   }
-  window.Lavie = { TASARIMLAR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
+  const SECILEBILIR = TASARIMLAR.filter(t => !t.eski);
+  window.Lavie = { TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
 })();

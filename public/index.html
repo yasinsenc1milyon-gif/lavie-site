@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="davetiye.css">
 <style>
 /* Akış: menü → açılış (metin | canlı telefon) → davet türleri bandı → tasarım galerisi → 4 adım → özellikler → panel vitrini → kâğıt/dijital karşılaştırma → paketler → oluşturucu → yorumlar → SSS → kapanış çağrısı → alt bilgi */
@@ -757,7 +757,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <script src="muzik.js"></script>
 <script>
 const A = window.LAVIE_AYAR, L = window.Lavie;
-const S = { tasarim: "zeytin", tur: "Düğün", paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
+const S = { tasarim: "mektup", tur: "Düğün", paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
 // Tür sayfalarından gelen ön seçimler (?tur=Kına&t=gul)
 { const q = new URLSearchParams(location.search), tr = q.get("tur"), ts = q.get("t");
   if (tr && L.TURLER.includes(tr)) S.tur = tr;
@@ -765,7 +765,7 @@ const S = { tasarim: "zeytin", tur: "Düğün", paket: A.PAKETLER[0].id, muzik: 
 const $ = id => document.getElementById(id);
 const ALANLAR = ["gelin","damat","tarih","saat","mekan","adres","konum","aile","not","program","katilimNotu","telefon"];
 const TIK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>`;
-const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Yazı stili ve katılım notu seçimi","Hatıra defteri","13 özel tasarım, size özel link"];
+const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Yazı stili ve katılım notu seçimi","Hatıra defteri","10 özel tasarım, size özel link"];
 
 // Sabit metinler ve bağlantılar
 const DESTEK = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, dijital davetiye hakkında bilgi almak istiyorum.");
@@ -799,7 +799,7 @@ function planCiz(){
 // Tasarım galerisi: her kart gerçek davetiyenin açılış ekranını gösterir
 const ORNEK = { gelin: "Elif", damat: "Burak", tarih: "2027-06-12", saat: "19:30", mekan: "Dragos Kır Bahçesi", adres: "Kartal / İstanbul", aile: "Yılmaz ve Demir aileleri", not: "Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.", program: "", tur: "Düğün", muzik: "yok", yazi: "" };
 function galeriCiz(){
-  $("galeri").innerHTML = L.TASARIMLAR.map(t => `<div class="tk">
+  $("galeri").innerHTML = L.SECILEBILIR.map(t => `<div class="tk">
     <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
     <div class="ad"><b>${L.esc(t.ad)}</b></div>
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
@@ -816,7 +816,7 @@ function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
   const d = veri(true);
-  L.TASARIMLAR.forEach(t => {
+  L.SECILEBILIR.forEach(t => {
     const [bg, fg, font] = t.mini;
     const b = document.createElement("button"); b.className = "tpl"; b.type = "button";
     b.setAttribute("aria-pressed", String(S.tasarim === t.id));

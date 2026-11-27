@@ -6,7 +6,7 @@ def og_gorsel(slug):
     """Sayfaya özel paylaşım görseli varsa onu, yoksa genel LaVie görselini döndürür."""
     return f"{U}/og/{slug}.jpg" if os.path.exists(os.path.join(KOK, "og", slug + ".jpg")) else f"{U}/og/lavie.jpg"
 
-TASARIM_AD = {"zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
+TASARIM_AD = {"mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
 
 SAYFALAR = [
  dict(slug="dijital-dugun-davetiyesi", tur="Düğün", kisa="düğün", baslik="Dijital Düğün Davetiyesi",
@@ -31,7 +31,7 @@ SAYFALAR = [
              ("dugun-geri-sayim","Düğün geri sayım","Düğününüze kaç gün kaldığını canlı görün, paylaşılabilir geri sayım linkinizi oluşturun."),
              ("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı","Tarihiniz belli olunca misafirlerinize WhatsApp'tan gönderebileceğiniz hazır 'tarihi kaydedin' mesajları."),
              ("nikah-sekeri-notu-olusturucu","Nikah şekeri notu oluşturucu","İsim ve tarihli kısa teşekkür notlarını yuvarlak ya da dikdörtgen etiket olarak A4'e dizip evde yazdırın.")],
-  tasarim="zeytin", oneri=["zeytin","papatya","gece","mono"],
+  tasarim="mektup", oneri=["mektup","kemer","mocha","ay"],
   lead="Düğününüz için size özel bir davetiye sitesi: misafirleriniz zarfı açar, müziğinizi dinler, nikâh saatini ve yol tarifini tek dokunuşla bulur. Kimin geleceğini de siz panelinizden canlı takip edersiniz.",
   neden=[("Masa düzenini kolaylaştırır","Kaç kişinin geleceği panelinizde anlık görünür; salona ve catering firmasına net sayı verirsiniz."),
          ("Baskı ve dağıtım derdi yok","Yüzlerce kişiye adres adres davetiye götürmek yerine tek bir linki WhatsApp'tan gönderirsiniz."),
@@ -63,7 +63,7 @@ SAYFALAR = [
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve nişana kimlerin geleceğini önceden öğrenmenin yolu."),
              ("davetli-listesi","Davetli listesi aracı","Nişan misafirlerinizi aile ve arkadaş gruplarına ayırın, kişi sayısını hesaplayın."),
              ("dugun-hashtag-olusturucu","Hashtag oluşturucu","Nişan fotoğraflarınız için isimlerinize özel Instagram etiketi önerileri.")],
-  tasarim="gul", oneri=["gul","seftali","pamuk","zeytin"],
+  tasarim="fiyonk", oneri=["fiyonk","sade","limon","altin"],
   lead="Nişanınızı sevdiklerinize zarif bir dijital davetiyeyle duyurun. Zarfı açılan, müzikli davetiyeniz WhatsApp'tan tek mesajla herkese ulaşır; kimlerin geleceğini panelinizden takip edersiniz.",
   neden=[("Kısa sürede hazırlanır","Nişan çoğu zaman düğünden daha kısa sürede planlanır. Dijital davetiyeniz siparişle aynı gün hazır olur, baskı beklemezsiniz."),
          ("Aile davetine yakışan şıklık","Aile isimleri, davet notu ve size uygun yazı stiliyle resmi ama sıcak bir davetiye."),
@@ -95,7 +95,7 @@ SAYFALAR = [
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve kına gecesine kimlerin geleceğini önceden öğrenmenin yolu."),
              ("dugun-hashtag-olusturucu","Hashtag oluşturucu","Kına gecesi fotoğraflarınız için gelin ve damadın adına özel Instagram etiketi önerileri."),
              ("dugun-geri-sayim","Düğün geri sayım","Kına gecenize ve düğününüze kaç gün kaldığını görün, hazırlık takviminizi planlayın.")],
-  tasarim="gul", oneri=["gul","lavanta","gece","seftali"],
+  tasarim="kina", oneri=["kina","fiyonk","ay","mektup"],
   lead="Kına geceniz için zarfı açılan, müzikli bir davetiye. Misafirleriniz programı, adresi ve yol tarifini tek linkte bulur; siz de kimlerin geleceğini panelinizden anında görürsünüz.",
   neden=[("Kalabalık aileye tek linkle ulaşın","Kına gecesi davetlileri genellikle geniş aile ve komşulardan oluşur. Tek bir linki aile gruplarına göndermeniz yeterli."),
          ("Program akışı hazır","Karşılama, kına yakılması, eğlence saatleri; misafirleriniz akşamın planını önceden bilir."),
@@ -131,7 +131,7 @@ SAYFALAR = [
              ("davetli-listesi","Davetli listesi aracı","Söz törenine çağıracağınız aile büyüklerini ve yakınlarınızı listeleyin, kişi sayısını hesaplayın."),
              ("dijital-davetiye-fiyatlari","Dijital davetiye fiyatları","Dijital davetiyenin fiyatını neyin belirlediği ve tek seferlik ödemede nelerin dahil olduğu."),
              ("dugun-hashtag-olusturucu","Hashtag oluşturucu","Söz töreni fotoğraflarınız için isimlerinize özel Instagram etiketi önerileri.")],
-  tasarim="ege", oneri=["ege","nane","papatya","pamuk"],
+  tasarim="limon", oneri=["limon","kemer","sade","fiyonk"],
   lead="Söz töreniniz için sade ve zarif bir dijital davetiye. Aile büyüklerinize ve yakınlarınıza tek linkle ulaşır, kimlerin geleceğini panelinizden takip edersiniz.",
   neden=[("Samimi davetlere uygun","Söz genellikle yakın aile arasında yapılır. Kısa bir davet notu ve sade bir tasarımla içten bir davetiye hazırlarsınız."),
          ("Hızlı ve zahmetsiz","Söz kısa sürede planlanabilir; davetiyeniz aynı gün hazır olur, baskı beklemezsiniz."),

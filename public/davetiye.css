@@ -190,3 +190,190 @@
 
 /* Katılım notu */
 .inv .knot{font-style:italic;font-size:4.4cqw;color:var(--acc);margin:-1cqw 0 5cqw;line-height:1.5}
+
+/* ===================== 2027 KOLEKSİYONU ===================== */
+/* Ortak: pamuklu kağıt dokusu, ince başlıklar, kutusuz geri sayım, zarif formlar */
+.inv.koleksiyon{--doku:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-image:var(--doku)}
+.koleksiyon section:not(.hero){padding:15cqw 10cqw}
+.koleksiyon section+section{border-top:0}
+.koleksiyon section:not(.hero)+section::before{content:"";position:absolute;top:0;left:50%;width:22cqw;margin-left:-11cqw;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.45}
+.koleksiyon h3{font-size:3.4cqw;letter-spacing:.42em;text-transform:uppercase;color:var(--acc);margin-bottom:7cqw}
+.koleksiyon .note p{font-size:5.2cqw;line-height:1.7;max-width:68cqw;margin:0 auto}
+.koleksiyon .cd{gap:0}
+.koleksiyon .cd div{border:0;background:transparent;padding:1cqw 0;position:relative}
+.koleksiyon .cd div+div::before{content:"";position:absolute;left:0;top:18%;bottom:18%;width:1px;background:var(--line2)}
+.koleksiyon .cd b{font-family:var(--fn2,var(--fd));font-size:11cqw;color:var(--fg);line-height:1}
+.koleksiyon .cd small{display:block;margin-top:2cqw;font-size:2.5cqw;letter-spacing:.3em}
+.koleksiyon .venue{font-size:6.4cqw}
+.koleksiyon input,.koleksiyon select,.koleksiyon textarea{background:transparent;border:0;border-bottom:1px solid color-mix(in srgb,var(--fg) 30%,transparent);padding:3cqw 1cqw;font-size:4.2cqw}
+.koleksiyon input:focus,.koleksiyon select:focus,.koleksiyon textarea:focus{outline:none;border-bottom-color:var(--acc)}
+.koleksiyon .ibtn{letter-spacing:.3em;font-size:3.2cqw;padding:4cqw 7cqw}
+.koleksiyon .ibtn.solid{margin-top:3cqw}
+.koleksiyon .mk{background:transparent;border-left:0;border-top:1px solid var(--line2);padding:5cqw 1cqw 1cqw}
+.koleksiyon footer{padding:14cqw 9cqw 18cqw}
+.koleksiyon .hero>*:not(.deco){position:relative;z-index:2}
+.koleksiyon .hero .deco{z-index:0}
+
+/* 14 · Mühürlü Mektup — pamuklu kağıt, velin katman, bordo mum mühür */
+.t-mektup{--bg:#f3ece0;--bg2:#ece3d3;--fg:#3f2a26;--soft:#866d63;--acc:#6e1f2a;--line2:rgba(110,31,42,.16);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif}
+.t-mektup .hero{min-height:186cqw;gap:2.6cqw;padding-bottom:40cqw}
+.t-mektup .velin{inset:8cqw 7cqw 9cqw;z-index:1!important;background:linear-gradient(180deg,rgba(255,253,248,.62),rgba(255,252,245,.5));border:1px solid rgba(110,31,42,.12);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 2cqw 6cqw -3cqw rgba(80,40,30,.25);-webkit-backdrop-filter:blur(1.6px);backdrop-filter:blur(1.6px)}
+.t-mektup .velin::after{content:"";position:absolute;inset:3cqw;border:1px solid rgba(110,31,42,.18)}
+.t-mektup .dal{opacity:.9}
+.t-mektup .dal.sol{width:34cqw;left:-4cqw;top:10cqw;transform:rotate(-14deg)}
+.t-mektup .dal.sag{width:22cqw;right:2cqw;bottom:24cqw;transform:rotate(16deg)}
+.t-mektup .muhur{left:50%;bottom:16cqw;width:24cqw;margin-left:-12cqw;z-index:3!important;filter:drop-shadow(0 1.4cqw 1.6cqw rgba(60,10,15,.35))}
+.t-mektup .muhur svg{display:block;width:100%}
+.t-mektup .eyebrow{font-size:2.9cqw;letter-spacing:.5em;color:var(--acc)}
+.t-mektup .names{font-size:17cqw;line-height:1;color:var(--acc)}
+.t-mektup .names .amp{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:.34em;color:var(--soft);margin:2cqw 0}
+.t-mektup .hdate{font-family:"Cormorant Garamond",serif;font-size:4.2cqw;letter-spacing:.32em}
+.t-mektup .fam{font-size:4cqw}
+.t-mektup .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#f8efe4}
+.t-mektup footer{font-size:12cqw}
+
+/* 15 · Bahar Kemeri — adaçayı keten zemin, kemerli fildişi kart, ince botanik */
+.t-kemer{--bg:#f7f4ec;--bg2:#efebdf;--fg:#34402c;--soft:#7a836d;--acc:#6f8463;--line2:rgba(75,90,63,.16);--fn:"Instrument Serif",serif;--fd:"Instrument Serif",serif;--ft:"Cormorant Garamond",serif;--fn2:"Instrument Serif",serif}
+.t-kemer .hero{background:#dfe4d4 var(--doku);min-height:186cqw;gap:2.4cqw;padding:30cqw 14cqw 26cqw}
+.t-kemer .kart{left:10cqw;right:10cqw;top:12cqw;bottom:12cqw;background:#fbf9f2 var(--doku);border-radius:40cqw 40cqw 1.5cqw 1.5cqw;box-shadow:0 3cqw 8cqw -4cqw rgba(52,64,44,.35)}
+.t-kemer .kart::after{content:"";position:absolute;inset:2.6cqw;border:1px solid rgba(185,148,106,.55);border-radius:37cqw 37cqw 1cqw 1cqw}
+.t-kemer .okl{width:30cqw}
+.t-kemer .okl.sol{left:-1cqw;bottom:2cqw;transform:rotate(-8deg)}
+.t-kemer .okl.sag{right:-1cqw;bottom:2cqw;transform:rotate(8deg) scaleX(-1)}
+.t-kemer .kir{width:13cqw;right:13cqw;bottom:10cqw;transform:rotate(10deg);opacity:.9}
+.t-kemer .eyebrow{font-family:"Jost",sans-serif;font-size:2.5cqw;letter-spacing:.5em;color:var(--soft)}
+.t-kemer .names{font-size:16cqw;line-height:.95;letter-spacing:-.01em}
+.t-kemer .names .amp{font-style:italic;color:#b9946a;font-size:.5em;margin:1.4cqw 0}
+.t-kemer .hdate{font-family:"Jost",sans-serif;font-size:3cqw;letter-spacing:.42em;margin-top:2cqw}
+.t-kemer .fam{font-family:"Instrument Serif",serif;font-size:4.2cqw}
+.t-kemer .scroll{font-family:"Jost",sans-serif;font-size:2.3cqw;letter-spacing:.4em}
+.t-kemer h3{font-family:"Jost",sans-serif;font-size:2.8cqw}
+.t-kemer h3::after{content:"";display:block;width:7cqw;height:7cqw;margin:3cqw auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%236f8463' stroke-width='1'%3E%3Cpath d='M20 36 V8'/%3E%3Cellipse cx='14' cy='26' rx='5' ry='4'/%3E%3Cellipse cx='26' cy='20' rx='5' ry='4'/%3E%3Cellipse cx='14' cy='14' rx='4' ry='3.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.t-kemer .note p,.t-kemer ol li span,.t-kemer .venue{font-family:"Instrument Serif",serif}
+.t-kemer .ibtn.solid{background:#4b5a3f;border-color:#4b5a3f;color:#f7f4ec}
+.t-kemer footer{font-size:11cqw;color:var(--fg)}
+
+/* 16 · Mocha Editoryal — dergi düzeni, iri serif, asimetrik */
+.t-mocha{--bg:#efe6dc;--bg2:#e6dacd;--fg:#3b2a22;--soft:#8a7365;--acc:#a47864;--line2:rgba(59,42,34,.16);--fn:"Gloock",serif;--fd:"Instrument Serif",serif;--ft:"Jost",sans-serif;--fn2:"Gloock",serif;text-align:left;counter-reset:blm}
+.t-mocha .hero{align-items:flex-start;text-align:left;padding:34cqw 10cqw 22cqw;gap:3cqw;background:linear-gradient(180deg,#efe6dc 0,#efe6dc 62%,#e2d3c4 100%);min-height:186cqw}
+.t-mocha .no{left:10cqw;top:12cqw;font-family:"Jost",sans-serif;font-size:2.6cqw;letter-spacing:.36em;text-transform:uppercase;color:var(--soft)}
+.t-mocha .cizgi{left:10cqw;right:10cqw;top:19cqw;height:1px;background:var(--fg);opacity:.5}
+.t-mocha .rakam{right:9cqw;bottom:22cqw;display:grid;gap:1cqw;text-align:right;font-family:"Instrument Serif",serif;font-style:italic;color:var(--acc);font-size:10cqw;line-height:.95}
+.t-mocha .eyebrow{display:none}
+.t-mocha .names{font-size:22cqw;line-height:.9;letter-spacing:-.02em;margin:0;text-align:left}
+.t-mocha .names .amp{font-family:"Instrument Serif",serif;font-style:italic;color:var(--acc);font-size:.55em;margin:1cqw 0 1cqw 1cqw}
+.t-mocha .hdate{font-size:2.9cqw;letter-spacing:.42em;margin-top:6cqw;font-family:"Jost",sans-serif}
+.t-mocha .fam{font-family:"Instrument Serif",serif;font-size:4.4cqw}
+.t-mocha .scroll{font-size:2.4cqw;letter-spacing:.4em;margin-top:4cqw}
+.t-mocha section:not(.hero){padding:14cqw 10cqw}
+.t-mocha section:not(.hero)+section::before{left:10cqw;margin:0;width:auto;right:10cqw;background:var(--line2);opacity:1}
+.t-mocha h3{counter-increment:blm;font-family:"Instrument Serif",serif;text-transform:none;letter-spacing:0;font-size:9cqw;color:var(--fg);margin-bottom:6cqw}
+.t-mocha h3::before{content:"0" counter(blm) " — ";display:block;font-family:"Jost",sans-serif;font-size:2.5cqw;letter-spacing:.36em;color:var(--acc);margin-bottom:2cqw}
+.t-mocha .note p{font-family:"Instrument Serif",serif;font-size:6.4cqw;line-height:1.35;margin:0;max-width:none}
+.t-mocha .cd b{font-family:"Gloock",serif}
+.t-mocha .cd div{text-align:left;padding-left:3cqw}
+.t-mocha ol{margin:0;max-width:none}
+.t-mocha ol li span{font-family:"Instrument Serif",serif;font-size:6.4cqw}
+.t-mocha .venue{font-family:"Gloock",serif;font-size:7cqw}
+.t-mocha .ibtn{border-radius:99px;color:var(--fg);border-color:var(--fg)}
+.t-mocha .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-mocha .rsvp-ok{text-align:left}
+.t-mocha footer{text-align:left;font-size:12cqw;color:var(--fg);font-family:"Gloock",serif}
+
+/* 17 · Ay Işığı — gece mavisi, altın varak, hilal ve takımyıldız */
+.t-ay{--bg:#0e1530;--bg2:#141d3d;--fg:#ece3cc;--soft:#a7a28f;--acc:#d9bd7e;--line2:rgba(217,189,126,.22);--fn:"Pinyon Script",cursive;--fd:"Cinzel",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif;--doku:none}
+.t-ay .hero{background:radial-gradient(90% 60% at 50% 30%,#1c2752,#0e1530 70%);gap:2.4cqw;padding-top:46cqw;justify-content:flex-start;min-height:186cqw}
+.t-ay .yildizlar{inset:0;width:100%;height:100%;color:#e8d6a4}
+.t-ay .cerceve{inset:5cqw;border:1px solid rgba(217,189,126,.4);border-radius:46cqw 46cqw 0 0}
+.t-ay .hilal{left:50%;top:15cqw;width:16cqw;margin-left:-8cqw;color:var(--acc)}
+.t-ay .evre{left:0;right:0;bottom:12cqw;display:flex;justify-content:center;gap:4cqw}
+.t-ay .evre i{width:4cqw;height:4cqw;border-radius:50%;border:1px solid rgba(217,189,126,.7)}
+.t-ay .evre .e0{background:linear-gradient(90deg,transparent 50%,rgba(217,189,126,.8) 50%)}
+.t-ay .evre .e1{box-shadow:inset -1.4cqw 0 0 rgba(217,189,126,.8)}
+.t-ay .evre .e2{background:rgba(217,189,126,.85)}
+.t-ay .evre .e3{box-shadow:inset 1.4cqw 0 0 rgba(217,189,126,.8)}
+.t-ay .evre .e4{background:linear-gradient(90deg,rgba(217,189,126,.8) 50%,transparent 50%)}
+.t-ay .pr{color:#f3e2b3;width:4cqw}
+.t-ay .pr.a{left:20cqw;top:36cqw}.t-ay .pr.b{right:18cqw;top:30cqw;width:3cqw}.t-ay .pr.c{right:26cqw;bottom:34cqw;width:2.6cqw}
+@media (prefers-reduced-motion:no-preference){.t-ay .pr{animation:parilti 3.6s ease-in-out infinite}.t-ay .pr.b{animation-delay:-1.2s}.t-ay .pr.c{animation-delay:-2.4s}}
+@keyframes parilti{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+.t-ay .names,.t-ay footer{background:linear-gradient(100deg,#a98544 0%,#efd79b 25%,#c49b52 45%,#fff0c4 58%,#c9a258 75%,#97743a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important}
+@media (prefers-reduced-motion:no-preference){.t-ay .names{animation:varak 7s ease-in-out infinite alternate}}
+.t-ay .names{font-size:17cqw;line-height:1.08;padding:0 3cqw}
+.t-ay .names .amp{color:transparent}
+.t-ay .eyebrow{color:var(--acc);font-size:2.7cqw;letter-spacing:.5em}
+.t-ay .hdate{font-family:"Cinzel",serif;font-size:3.6cqw;letter-spacing:.36em}
+.t-ay .cd b{color:var(--fg)}
+.t-ay h3{font-family:"Cinzel",serif}
+.t-ay .ibtn.solid{background:linear-gradient(100deg,#b38a45,#efd497 50%,#b38a45);color:#0e1530;border:0}
+.t-ay input,.t-ay select,.t-ay textarea{color:var(--fg)}
+.t-ay select option{color:#0e1530}
+.t-ay footer{font-size:12cqw}
+
+/* 18 · Saten Fiyonk — pudra, fistolu çerçeve, saten kurdele */
+.t-fiyonk{--bg:#fbf3f1;--bg2:#f6e6e3;--fg:#5e2f37;--soft:#9b6f74;--acc:#b55f6d;--line2:rgba(181,95,109,.18);--fn:"Allura",cursive;--fd:"Playfair Display",serif;--ft:"Cormorant Garamond",serif;--fn2:"Playfair Display",serif}
+.t-fiyonk .hero{background:radial-gradient(90% 60% at 50% 50%,#fffaf9,#f6e1df 85%);padding-top:52cqw;justify-content:flex-start;gap:2.4cqw;min-height:186cqw}
+.t-fiyonk .skalop{inset:6cqw;--s:3.2cqw;--c:rgba(181,95,109,.55);
+  background:radial-gradient(circle at 50% 0,transparent calc(var(--s) * .62),var(--c) calc(var(--s) * .62 + .2px),var(--c) calc(var(--s) * .62 + 1px),transparent calc(var(--s) * .62 + 1.4px)) top/var(--s) var(--s) repeat-x,
+             radial-gradient(circle at 50% 100%,transparent calc(var(--s) * .62),var(--c) calc(var(--s) * .62 + .2px),var(--c) calc(var(--s) * .62 + 1px),transparent calc(var(--s) * .62 + 1.4px)) bottom/var(--s) var(--s) repeat-x,
+             radial-gradient(circle at 0 50%,transparent calc(var(--s) * .62),var(--c) calc(var(--s) * .62 + .2px),var(--c) calc(var(--s) * .62 + 1px),transparent calc(var(--s) * .62 + 1.4px)) left/var(--s) var(--s) repeat-y,
+             radial-gradient(circle at 100% 50%,transparent calc(var(--s) * .62),var(--c) calc(var(--s) * .62 + .2px),var(--c) calc(var(--s) * .62 + 1px),transparent calc(var(--s) * .62 + 1.4px)) right/var(--s) var(--s) repeat-y}
+.t-fiyonk .skalop::after{content:"";position:absolute;inset:3.4cqw;border:1px solid rgba(181,95,109,.3)}
+.t-fiyonk .fiyonk{left:50%;top:13cqw;width:40cqw;margin-left:-20cqw;filter:drop-shadow(0 1.6cqw 1.6cqw rgba(150,70,85,.22))}
+@media (prefers-reduced-motion:no-preference){.t-fiyonk .fiyonk{animation:fiyonkSal 6s ease-in-out infinite;transform-origin:50% 30%}}
+@keyframes fiyonkSal{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.t-fiyonk .fiyonk svg{display:block;width:100%}
+.t-fiyonk .eyebrow{font-family:"Playfair Display",serif;font-style:italic;text-transform:none;letter-spacing:.04em;font-size:4.6cqw;color:var(--acc)}
+.t-fiyonk .names{font-size:19cqw;line-height:1.02;color:#7d3a46}
+.t-fiyonk .names .amp{font-family:"Playfair Display",serif;font-style:italic;font-size:.32em;color:var(--acc)}
+.t-fiyonk .hdate{font-family:"Playfair Display",serif;font-size:3.6cqw;letter-spacing:.34em}
+.t-fiyonk h3{font-family:"Playfair Display",serif;font-style:italic;text-transform:none;letter-spacing:.02em;font-size:7.4cqw}
+.t-fiyonk h3::before{content:"";display:block;width:12cqw;height:10cqw;margin:0 auto 2cqw;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='%23b55f6d' stroke-width='1.3'%3E%3Cpath d='M30 18 C22 4 6 4 6 14 C6 24 22 24 30 20Z M30 18 C38 4 54 4 54 14 C54 24 38 24 30 20Z M28 21 L20 38 M32 21 L40 38'/%3E%3Ccircle cx='30' cy='19' r='3'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.t-fiyonk .ibtn{border-radius:99px}
+.t-fiyonk .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#fff}
+.t-fiyonk footer{font-size:13cqw}
+
+/* 19 · Limon Bahçesi — Akdeniz, elle boyanmış limonlar, mavi seramik çizgi */
+.t-limon{--bg:#fbf8f0;--bg2:#f3eee2;--fg:#1f355f;--soft:#5a6d8f;--acc:#2d4f8f;--line2:rgba(45,79,143,.16);--fn:"Playfair Display",serif;--fd:"Playfair Display",serif;--ft:"Cormorant Garamond",serif;--fn2:"Playfair Display",serif}
+.t-limon .hero{gap:2.6cqw;min-height:186cqw}
+.t-limon .seramik{inset:5cqw;border:1.4cqw solid transparent;border-image:repeating-linear-gradient(45deg,#2d4f8f 0 1.2cqw,#fbf8f0 1.2cqw 2.4cqw) 14}
+.t-limon .seramik::after{content:"";position:absolute;inset:2.4cqw;border:1px solid rgba(45,79,143,.45)}
+.t-limon .lmn{width:46cqw;filter:drop-shadow(0 1.2cqw 1.2cqw rgba(120,100,30,.2))}
+.t-limon .lmn svg{display:block;width:100%}
+.t-limon .lmn.ust{right:-4cqw;top:3cqw;transform:rotate(168deg) scaleX(-1)}
+.t-limon .lmn.alt{left:-5cqw;bottom:3cqw}
+.t-limon .eyebrow{font-family:"Jost",sans-serif;font-size:2.6cqw;letter-spacing:.5em;color:var(--acc)}
+.t-limon .names{font-style:italic;font-size:15cqw;line-height:1.05;color:var(--acc)}
+.t-limon .names .amp{font-style:normal;font-size:.4em;color:#d5a72a}
+.t-limon .hdate{font-family:"Jost",sans-serif;font-size:3cqw;letter-spacing:.42em}
+.t-limon .fam{font-size:4.2cqw}
+.t-limon h3{font-family:"Playfair Display",serif;font-style:italic;text-transform:none;letter-spacing:0;font-size:7.6cqw}
+.t-limon h3::after{content:"";display:block;width:16cqw;height:1.2cqw;margin:3cqw auto 0;background:repeating-linear-gradient(90deg,#2d4f8f 0 1.2cqw,transparent 1.2cqw 2.4cqw)}
+.t-limon .cd b{color:var(--acc)}
+.t-limon .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#fbf8f0}
+.t-limon footer{font-style:italic;font-size:11cqw}
+
+/* 20 · Sessiz Lüks — taş rengi, kabartma monogram, bol boşluk */
+.t-sade{--bg:#ecebe6;--bg2:#e4e2dc;--fg:#2b2a27;--soft:#86837b;--acc:#2b2a27;--line2:rgba(43,42,39,.14);--fn:"Cormorant Garamond",serif;--fd:"Cormorant Garamond",serif;--ft:"Jost",sans-serif;--fn2:"Cormorant Garamond",serif}
+.t-sade .hero{gap:2.2cqw;padding-top:62cqw;justify-content:flex-start;min-height:186cqw}
+.t-sade .kabartma{left:0;right:0;top:16cqw;text-align:center;font-family:"Cormorant Garamond",serif;font-size:30cqw;line-height:1;letter-spacing:.06em;color:#ecebe6;text-shadow:-.3cqw -.3cqw .4cqw rgba(255,255,255,.9),.35cqw .35cqw .5cqw rgba(0,0,0,.16)}
+.t-sade .kabartma i{font-style:italic;font-size:.45em;margin:0 1cqw;vertical-align:.4em}
+.t-sade .ince{left:30cqw;right:30cqw;height:1px;background:var(--fg);opacity:.35}
+.t-sade .ince.ust{top:56cqw}.t-sade .ince.alt{bottom:18cqw}
+.t-sade .eyebrow{font-family:"Jost",sans-serif;font-size:2.4cqw;letter-spacing:.6em;color:var(--soft)}
+.t-sade .names{font-weight:300;font-style:italic;font-size:15cqw;line-height:1.02}
+.t-sade .names .amp{font-size:.36em;font-style:normal;letter-spacing:.3em;color:var(--soft)}
+.t-sade .hdate{font-family:"Jost",sans-serif;font-size:2.7cqw;letter-spacing:.55em;margin-top:3cqw}
+.t-sade .fam{font-family:"Cormorant Garamond",serif;font-size:4cqw}
+.t-sade .scroll{font-family:"Jost",sans-serif;font-size:2.2cqw;letter-spacing:.5em}
+.t-sade h3{font-family:"Jost",sans-serif;font-size:2.4cqw;letter-spacing:.6em;color:var(--soft)}
+.t-sade .note p{font-style:italic;font-size:5.4cqw}
+.t-sade .ibtn{border-color:var(--fg);color:var(--fg)}
+.t-sade .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-sade footer{font-style:italic;font-size:10cqw;color:var(--fg)}
+
+/* Premium koleksiyonun bölüm başlıkları kendi stillerini korusun */
+.t-kina.koleksiyon h3{letter-spacing:.02em;text-transform:none;font-size:7cqw;font-family:"Cormorant Garamond",serif;font-style:italic}
+.t-altin.koleksiyon h3{font-family:"Cinzel",serif;font-size:4cqw;letter-spacing:.34em}
+.t-foto.koleksiyon h3{color:var(--fg)}
+.t-altin.koleksiyon,.t-foto.koleksiyon{--doku:none}
