@@ -150,31 +150,66 @@
   const akisIkon = metin => { const t = String(metin).toLocaleLowerCase("tr");
     return /karşıla|kokteyl|içki|ikram/.test(t) ? "kadeh" : /nik[aâ]h|tören|imza|söz|yüzük/.test(t) ? "yuzuk" : /yemek|menü|akşam/.test(t) ? "tabak" : /pasta|kesim/.test(t) ? "pasta" : /dans|eğlence|müzik|parti|dj/.test(t) ? "nota" : /fotoğraf|foto|çekim/.test(t) ? "kamera" : "kalp"; };
   // Kalbin arkasındaki çift (kalp, eller, bacaklar)
-  const KALPARKASI = (k, m, tarih) => `<div class="kalp-sahne">${elle(k, `<g stroke="${m}" stroke-width="2.2" fill="none">
-      <path d="M78 148 L74 212 M92 150 L94 212" stroke-width="2"/><path d="M70 150 L96 150 L98 212 L90 212 L86 170 L82 212 L72 212 Z" fill="${m}"/>
-      <path d="M66 212 C60 212 56 216 58 219 L82 219 C84 216 80 212 76 212 M86 212 C84 216 88 219 92 219 L108 219 C110 215 104 212 98 212" fill="${m}"/>
-      <path d="M112 140 C108 170 104 196 100 206 C108 210 112 206 118 210 C124 206 128 211 134 208 C140 211 146 206 152 208 C158 206 162 210 170 205 C162 184 154 160 146 138 Z" fill="#fffdf8"/>
-      <path d="M124 160 L122 176 M134 156 L134 172 M146 160 L148 174" stroke-width="1.4"/>
-      <path d="M124 208 L122 218 M140 208 L142 218" stroke-width="1.8"/><path d="M116 222 C118 216 124 216 124 220 L124 223 Z M136 222 C138 216 144 216 144 220 L145 223 Z" fill="${m}"/>
-      <path d="M100 160 C60 130 24 106 22 74 C20 46 42 30 64 34 C80 37 94 48 100 60 C106 48 120 37 136 34 C158 30 180 46 178 74 C176 106 140 130 100 160 Z" fill="#fffdf8" stroke-width="2.6"/>
-      <path d="M26 80 C18 78 14 84 18 88 C14 90 16 96 22 95 C20 100 26 102 30 98" fill="#fffdf8"/><path d="M174 80 C182 78 186 84 182 88 C186 90 184 96 178 95 C180 100 174 102 170 98" fill="#fffdf8"/></g>`, "10 24 182 204")}
-    <div class="kalp-yazi">${tarih}</div></div>`;
+  const KALP_UST = (k, m) => elle(k, `<g stroke="${m}" stroke-width="2.6" fill="none">
+      <path d="M100 178 C78 160 30 128 18 92 C8 62 22 26 56 22 C78 20 94 34 100 52 C106 34 122 20 144 22 C178 26 192 62 182 92 C170 128 122 160 100 178 Z" fill="#f6f0e8"/>
+      <path d="M17 70 C9 70 5 77 8 83 C5 87 7 93 12 94 C11 99 16 102 21 99" fill="#f6f0e8" stroke-width="2.2"/>
+      <path d="M12 76 C16 75 21 76 24 78 M11 84 C16 83 21 84 25 86 M13 91 C17 90 21 91 23 93" stroke-width="1.8"/>
+      <path d="M183 70 C191 70 195 77 192 83 C195 87 193 93 188 94 C189 99 184 102 179 99" fill="#f6f0e8" stroke-width="2.2"/>
+      <path d="M188 76 C184 75 179 76 176 78 M189 84 C184 83 179 84 175 86 M187 91 C183 90 179 91 177 93" stroke-width="1.8"/></g>`, "0 14 200 172");
+  const KALP_ALT = (k, m) => elle(k, `<g stroke="${m}" stroke-width="2" fill="none">
+      <path d="M58 0 C58 24 56 44 54 62 L70 62 C72 44 74 22 76 0 Z M80 0 C82 22 84 44 86 62 L100 62 C100 42 100 20 98 0 Z" fill="${m}"/>
+      ${[[60, 8], [62, 22], [58, 36], [84, 12], [86, 28], [88, 44], [66, 48]].map(([x, y]) => `<path d="M${x} ${y} l3 6" stroke="#f6f0e8" stroke-width=".8"/>`).join("")}
+      <path d="M54 60 C44 60 36 64 38 70 L72 70 L71 60 Z M86 60 C80 60 76 64 78 70 L104 70 L101 60 Z" fill="${m}"/><path d="M54 62 h17 M86 62 h15" stroke="#f6f0e8" stroke-width="1"/>
+      <path d="M114 0 C110 18 106 34 102 50 C108 54 114 49 120 54 C126 49 132 55 138 51 C144 55 150 50 156 54 C162 49 170 54 180 50 C172 32 162 14 152 0 Z" fill="#f6f0e8"/>
+      <path d="M120 10 C118 24 116 36 114 48 M132 8 C134 22 136 36 138 50 M146 8 C150 22 156 36 162 50" stroke-width="1.4"/>
+      <path d="M134 54 L133 68 M150 54 L152 68" stroke-width="1.8"/>
+      <path d="M126 72 C126 66 133 65 136 68 L137 72 Z M149 72 C149 66 156 65 159 68 L160 72 Z" fill="${m}"/><path d="M127 72 l-1 5 M150 72 l-1 5" stroke-width="1.6"/></g>`, "30 -4 160 82");
   // İnce çizgili dans eden çift (nişan)
-  const DANSINCE = (k, m, sac) => elle(k, `<g stroke="${m}" stroke-width="1.3" fill="none">
-      <path d="M62 30 C56 48 56 70 60 84 L80 84 C84 70 84 48 78 30 C74 22 66 22 62 30Z" fill="${sac}" stroke="none"/>
-      <circle cx="70" cy="34" r="8.5" fill="${sac}" stroke="none"/>
-      <path d="M62 64 C58 50 54 30 50 12 M48 10 l2 -5 M50 12 l-4 -3 M78 64 C84 50 88 30 90 10 M90 8 l1 -5 M90 10 l4 -3"/>
-      <path d="M61 64 C58 104 56 154 50 204 C62 208 80 208 94 204 C90 154 86 104 80 64 Z" fill="#fffdf8"/>
-      <path d="M66 120 C66 150 64 180 62 204 M74 130 C76 160 78 186 80 204" stroke-width=".8"/>
-      <path d="M58 206 l-4 6 h8 M86 206 l2 6 h8" stroke-width="1.6"/>
-      <circle cx="132" cy="42" r="8.5" fill="#fffdf8"/><path d="M124 40 C123 30 140 29 141 39 C136 35 129 35 124 40Z" fill="${m}"/><path d="M129 50 L130 56 M135 50 L134 56"/>
-      <path d="M117 58 C124 54 140 54 147 58 L151 120 L137 122 L132 96 L127 122 L113 120 Z" fill="#fffdf8"/>
-      <path d="M125 57 L132 78 L139 57" /><path d="M131 60 L132 80 L133 60 Z" fill="${m}"/><path d="M118 98 h8 M139 98 h8" stroke-width=".8"/>
-      <path d="M145 60 C153 52 159 44 163 32 M149 66 C157 58 163 48 167 36"/><path d="M163 32 C164 27 166 24 167 20 M165 34 C168 31 169 30 170 28"/>
-      <path d="M118 62 C110 72 102 80 94 86 M121 70 C112 80 104 88 96 92"/><path d="M94 86 C91 88 90 90 95 92"/>
-      <path d="M121 121 L119 202 M131 121 L130 202" fill="#fffdf8"/><path d="M114 202 C114 207 128 208 131 204 L130 200 Z" fill="${m}"/>
-      <path d="M137 121 C146 138 156 148 170 146 M146 121 C152 132 160 137 172 137"/><path d="M170 146 C176 147 182 144 180 138 L172 137 Z" fill="${m}"/></g>`, "36 2 156 216");
+  const DANSINCE = (k, m, sac) => elle(k, `<g stroke="${m}" stroke-width="1.25" fill="none">
+      <path d="M64 70 C62 90 64 110 66 130 C66 160 62 200 56 236 C60 244 70 246 78 244 C88 246 98 244 102 238 C96 200 90 160 88 130 C90 110 92 90 90 70" fill="#fffdf8"/>
+      <path d="M72 140 C72 180 70 210 68 240 M82 150 C84 190 86 216 90 240" stroke-width=".7"/>
+      <path d="M66 246 l-4 5 h8 M86 246 l2 5 h7" stroke-width="1.4"/>
+      <path d="M64 64 C58 56 52 48 52 40 C52 30 56 20 60 12 C62 10 64 11 63 14 C60 22 57 32 58 40 C59 48 64 54 68 60" fill="#fffdf8"/><path d="M60 12 C59 8 60 5 62 4 C64 6 64 10 63 14"/>
+      <path d="M88 64 C94 56 100 48 100 40 C100 30 96 20 92 12 C90 10 88 11 89 14 C92 22 95 32 94 40 C93 48 88 54 84 60" fill="#fffdf8"/><path d="M92 12 C93 8 92 5 90 4 C88 6 88 10 89 14"/>
+      <path d="M66 34 C64 22 70 16 76 16 C84 16 88 24 87 34 C88 52 90 70 92 88 L60 88 C62 70 64 52 66 34Z" fill="${sac}" stroke="#8a5a2b" stroke-width=".8"/>
+      <path d="M70 30 C69 50 68 70 66 86 M76 20 C76 44 76 66 76 86 M82 30 C84 50 86 70 87 86" stroke="#8a5a2b" stroke-width=".6"/>
+      <path d="M124 128 C120 150 116 164 112 176 C106 184 102 190 98 196 L104 202 C110 196 118 188 124 182 C130 170 134 152 138 130" fill="#fffdf8"/>
+      <path d="M146 130 C148 166 150 200 150 236 L162 236 C160 200 158 166 158 128" fill="#fffdf8"/>
+      <path d="M104 202 C98 207 88 207 85 201 C89 196 96 195 100 196Z M150 236 C149 243 166 245 171 240 L162 233Z" fill="${m}"/>
+      <path d="M126 60 C134 56 146 56 152 60 C158 80 162 104 164 128 L146 131 L141 100 L136 131 L118 128 C118 104 120 80 126 60Z" fill="#fffdf8"/>
+      <path d="M134 60 L140 84 L146 60" /><path d="M139 62 L141 62 L141.5 100 L140 105 L138.5 100 Z" fill="${m}"/><path d="M128 110 h8 M146 110 h8" stroke-width=".7"/>
+      <path d="M126 62 C118 58 112 50 112 42 C112 36 116 30 120 26 L124 28 C120 34 118 40 120 44 C122 50 128 54 132 58" fill="#fffdf8"/><path d="M121 26 C121 20 122 16 123 11 M124 28 C126 26 127 25 126 23"/>
+      <path d="M152 62 C160 70 170 82 182 92 L178 98 C168 90 158 80 150 72" fill="#fffdf8"/><path d="M182 92 C186 94 190 95 195 95 M180 97 C183 99 186 99 188 98"/>
+      <ellipse cx="138" cy="40" rx="8" ry="10" transform="rotate(-28 138 40)" fill="#fffdf8"/>
+      <path d="M131 38 C129 28 138 22 145 29 C147 32 147 35 145 38" fill="#fffdf8"/><path d="M134 30 l3 3 M137 27 l3 4 M140 26 l3 4 M143 28 l2 3" stroke-width=".7"/>
+      <path d="M139 50 L141 58 M145 47 L147 56"/></g>`, "40 0 160 256");
   const kisaTarih = d => { const t = hedef(d); return t ? `${String(t.getDate()).padStart(2, "0")}.${String(t.getMonth() + 1).padStart(2, "0")}.${t.getFullYear()}` : ""; };
+  // ===== Akış (program) çizimleri: şampanya şişesi, avize, kokteyl elleri, pasta, tepside kadeh =====
+  const AK_SISE = k => elle(k, `<g stroke="currentColor" stroke-width="1.5" fill="none" transform="rotate(148 40 44)">
+      <path d="M33 36 C33 30 36 26 37 18 L37 8 L43 8 L43 18 C44 26 47 30 47 36 L47 78 C47 82 33 82 33 78 Z" fill="#fffdf8"/>
+      <path d="M36 8 h8 v11 C42 22 38 22 36 19 Z" fill="currentColor"/><path d="M33 52 h14 M33 66 h14"/><path d="M36 56 h8 M36 60 h6" stroke-width=".8"/>
+      <path d="M38 6 C37 2 43 2 42 6" /></g>`, "0 0 80 84");
+  const AK_AVIZE = k => elle(k, `<g stroke="currentColor" stroke-width="1.2" fill="none">
+      <path d="M60 0 V18"/><path d="M54 18 C52 26 56 32 60 32 C64 32 68 26 66 18 Z" fill="#fffdf8"/><path d="M60 32 V40"/>
+      ${[-44, -22, 0, 22, 44].map(x => `<path d="M60 40 C${60 + x * .3} 54 ${60 + x * .8} 56 ${60 + x} 50" /><path d="M${57 + x} 50 h6 v-3 h-6 Z" fill="#fffdf8"/><path d="M${58.5 + x} 47 V33 h3 V47" fill="#fffdf8"/><path d="M${60 + x} 33 C${58.5 + x} 30 ${59 + x} 28 ${60 + x} 26 C${61 + x} 28 ${61.5 + x} 30 ${60 + x} 33Z" fill="currentColor"/><path d="M${60 + x} 51 V56"/><path d="M${60 + x} 56 C${58 + x} 59 ${58 + x} 61 ${60 + x} 63 C${62 + x} 61 ${62 + x} 59 ${60 + x} 56Z" fill="#fffdf8"/>`).join("")}
+      ${[[-44, -22], [-22, 0], [0, 22], [22, 44]].map(([a, b]) => Array.from({ length: 7 }, (_, i) => { const t = (i + 1) / 8, x = 60 + a + (b - a) * t, y = 52 + Math.sin(t * Math.PI) * 9; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.1" fill="currentColor"/>`; }).join("")).join("")}
+      <path d="M60 40 C56 60 58 70 60 76 C62 70 64 60 60 40" /><path d="M60 76 C58 80 58 83 60 86 C62 83 62 80 60 76Z" fill="#fffdf8"/></g>`, "8 0 104 90");
+  const AK_ELKADEH = (k, tur) => elle(k, `<g stroke="currentColor" stroke-width="1.4" fill="none">
+      ${tur === "martini" ? `<path d="M-16 0 L16 0 L0 18 Z" fill="#fffdf8"/><path d="M-12 3 L12 3" stroke-width=".8"/><path d="M0 18 V40 M-9 41 Q0 38 9 41"/><path d="M4 -6 L-6 8"/><circle cx="-4" cy="6" r="2.6" fill="#fffdf8"/>`
+        : `<path d="M-16 0 C-14 10 -8 14 0 14 C8 14 14 10 16 0 Z" fill="#fffdf8"/><path d="M-16 0 C-6 -3 6 -3 16 0" /><path d="M-13 4 C-6 6 6 6 13 4" stroke-width=".7"/><path d="M0 14 V38 M-9 40 Q0 37 9 40"/>`}
+      <path d="M-4 26 C-12 25 -13 31 -7 31.5 L5 31.5 C12 31.5 12 37 5 37 L-6 37 C-12 37 -12 42 -6 42 L4 42 C9 42 9 46 4 46" fill="#fffdf8"/>
+      <path d="M5 31.5 C16 31 24 34 32 42 L58 70"/><path d="M4 46 C12 52 20 60 34 84"/><path d="M-4 26 C3 24 9 26 12 29"/>
+      <path d="M40 60 c4 -2 8 0 9 3 M44 66 c4 -2 8 0 9 3" stroke-width=".9"/></g>`, "-26 -10 92 100");
+  const AK_PASTA = k => elle(k, `<g stroke="currentColor" stroke-width="1.3" fill="#fffdf8">
+      <path d="M8 84 H92 V116 H8 Z"/><path d="M20 56 H80 V84 H20 Z"/><path d="M32 30 H68 V56 H32 Z"/>
+      ${[[8, 92, 84], [20, 80, 56], [32, 68, 30]].map(([a, b, y]) => { const n = Math.round((b - a) / 6); return `<path d="M${a} ${y + 1} ${Array.from({ length: n }, (_, i) => `q${(b - a) / n / 2} 6 ${(b - a) / n} 0`).join(" ")}" fill="none"/>` + Array.from({ length: n }, (_, i) => `<circle cx="${(a + (b - a) / n * (i + .5)).toFixed(1)}" cy="${y + 9}" r=".9" fill="currentColor" stroke="none"/>`).join(""); }).join("")}
+      <path d="M8 112 ${Array.from({ length: 14 }, () => "q3 -4 6 0").join(" ")}" fill="none"/>
+      <path d="M2 118 H98" fill="none"/><path d="M50 30 V20" fill="none"/>${[[44, 18], [50, 14], [56, 18]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="1.4" fill="currentColor"/>`).join("")}</g>`, "0 8 100 114");
+  const AK_TEPSI = k => elle(k, `<g stroke="currentColor" stroke-width="1.4" fill="none">
+      <path d="M18 10 C20 22 30 26 40 26 C50 26 60 22 62 10 Z" fill="#fffdf8"/><path d="M18 10 C30 6 50 6 62 10"/><path d="M21 14 C30 16 50 16 59 14" stroke-width=".7"/>
+      <path d="M40 26 V44 M30 46 Q40 43 50 46"/><path d="M4 50 H76" stroke-width="2"/><path d="M6 52 C20 56 60 56 74 52"/>
+      <path d="M58 48 C58 42 66 40 70 44 Z" fill="#fffdf8"/><path d="M64 44 L66 47 M61 45 l1 3" stroke-width=".7"/><path d="M10 48 C14 44 20 44 24 48" stroke-width=".9"/>
+</g>`, "0 2 80 58");
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
   const TASARIMLAR = [
@@ -184,8 +219,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
-    { id: "kalp", eski: true, ad: "Kalbin Ardında", yeni: true, cizim: true, mini: ["#f3f1ec", "#1d1b1a", "Imperial Script"], hero: d => { const t = hedef(d);
-        return `<div class="deco kalpk">${KALPARKASI("kp", "#1d1b1a", t ? `<b>${t.getDate()} ${esc(t.toLocaleDateString("tr-TR", { month: "long" }))}</b><b>${t.getFullYear()}</b>` : "")}</div>`; } },
+    { id: "kalp", eski: true, ad: "Kalbin Ardında", yeni: true, cizim: true, mini: ["#f1ebe3", "#6b3d1c", "Allura"], hero: () => `<div class="deco kalpa">${KALP_ALT("ka", "#6b3d1c")}</div><div class="deco kalpu">${KALP_UST("ku", "#6b3d1c")}</div>` },
     { id: "nisan", eski: true, ad: "Mavi Dans", yeni: true, cizim: true, mini: ["#fbf8ee", "#2a2a2a", "Sacramento"], hero: d => `<div class="deco ncer">${elle("nc", `<path d="M10 8 C60 4 140 10 190 6 C194 120 188 230 192 344 C130 348 70 342 8 346 C4 230 12 120 10 8Z" fill="none" stroke="#a9c4e4" stroke-width="7" stroke-opacity=".75"/><path d="M18 18 C70 15 130 20 182 16 C185 120 179 230 183 334 C130 337 70 332 17 336 C14 230 21 120 18 18Z" fill="none" stroke="#a9c4e4" stroke-width="3" stroke-opacity=".6"/>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>
         <svg class="deco nyay" viewBox="0 0 300 120"><path id="ny-${esc((d && d.slug) || "o")}" d="M20 100 Q150 0 280 100" fill="none"/><text text-anchor="middle"><textPath href="#ny-${esc((d && d.slug) || "o")}" startOffset="50%">${esc((d && d.gelin) || "Gelin")} &amp; ${esc((d && d.damat) || "Damat")} ${d && d.tur === "Nişan" ? "nişanlanıyor" : d && d.tur === "Söz" ? "söz kesiyor" : d && d.tur === "Kına" ? "kına gecesinde" : "evleniyor"}</textPath></text></svg>
         <div class="deco nciftt">${DANSINCE("nd", "#2a2a2a", "#b5793f")}</div><div class="deco ntarih">${esc(kisaTarih(d))}</div>` },
@@ -249,7 +283,7 @@
     const t0 = hedef(d);
     const akis = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean).map((l, i) => {
       const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l;
-      return `<div class="ak ${i % 2 ? "sag" : "sol"}"><div class="ak-m"><b>${esc(saat)}</b><span>${esc(ad)}</span></div><i class="ak-n"></i><svg class="ak-i" viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${AKIS_IKON[akisIkon(ad)]}</svg></div>`; }).join("");
+      return `<div class="ak ${i % 2 ? "sag" : "sol"}"><div class="ak-m"><b>${esc(saat)}</b><span>${esc(ad)}</span></div></div>`; }).join("");
     const yazi = YAZILAR.some(y => y[0] && y[0] === d.yazi) ? ` y-${d.yazi}` : "";
     return `<div class="inv t-${t.id}${t.yeni || t.premium ? " koleksiyon" : ""}${yazi}">
       <section class="hero">${t.hero(d)}
@@ -261,7 +295,7 @@
       </section>
       ${d.not ? `<section class="note"><p>${esc(d.not)}</p></section>` : ""}
       ${t0 ? `<section><h3>Büyük güne kalan</h3><div class="cd" data-t="${t0.getTime()}"></div></section>` : ""}
-      ${prog && t.cizim ? `<section class="akis-b"><h3>Program</h3><p style="margin-bottom:6cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><div class="akis">${akis}</div></section>` : prog ? `<section><h3>Program</h3><p style="margin-bottom:5cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><ol>${prog}</ol></section>` : ""}
+      ${prog && t.cizim ? `<section class="akis-b"><h3>Program</h3><p style="margin-bottom:6cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><div class="akis-sahne"><div class="aks avize">${AK_AVIZE("av")}</div><div class="aks sise">${AK_SISE("ss")}</div><div class="akis">${akis}</div><div class="aks el1">${AK_ELKADEH("e1", "coupe")}</div><div class="aks el2">${AK_ELKADEH("e2", "martini")}</div><div class="aks tepsi">${AK_TEPSI("tp")}</div><div class="aks pasta">${AK_PASTA("ps")}</div></div></section>` : prog ? `<section><h3>Program</h3><p style="margin-bottom:5cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><ol>${prog}</ol></section>` : ""}
       ${d.mekan || d.adres ? `<section><h3>Konum</h3><div class="venue">${esc(d.mekan)}</div><div class="addr">${esc(d.adres)}</div>
         <a class="ibtn" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Yol tarifi al</a></section>` : ""}
       <section><h3>Katılım</h3>

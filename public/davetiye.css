@@ -440,20 +440,28 @@
 .t-mavi .ibtn.solid{background:var(--acc);color:#fff}
 .t-mavi footer{font-size:12cqw;color:var(--acc)}
 
-/* Görsel akış (program): kıvrımlı çizgi, iki yana dağılan adımlar, el çizimi ikonlar */
-.inv .akis{position:relative;display:grid;gap:7cqw;padding:2cqw 0 4cqw}
-.inv .akis::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10cqw;margin-left:-5cqw;opacity:.8;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C2 12 18 25 10 37 C2 50 18 62 10 75 C2 87 18 95 10 100' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C2 12 18 25 10 37 C2 50 18 62 10 75 C2 87 18 95 10 100' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.inv .ak{display:grid;grid-template-columns:1fr 8cqw 1fr;align-items:center;position:relative}
-.inv .ak-n{grid-column:2;justify-self:center;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--fg)}
-.inv .ak-m{display:grid;gap:.6cqw}
-.inv .ak-m b{font-family:"Jost",sans-serif;font-weight:500;font-size:3.2cqw;letter-spacing:.24em;color:var(--fg)}
-.inv .ak-m span{font-family:var(--fn2,var(--fd));font-size:5.2cqw;line-height:1.2;color:var(--fg);text-transform:uppercase;letter-spacing:.12em;font-size:3.4cqw}
-.inv .ak-i{width:14cqw;height:auto;color:var(--fg)}
-.inv .ak.sol .ak-m{grid-column:1;grid-row:1;text-align:right;padding-right:2cqw}
-.inv .ak.sol .ak-i{grid-column:3;grid-row:1;justify-self:start;margin-left:3cqw}
-.inv .ak.sag .ak-m{grid-column:3;grid-row:1;text-align:left;padding-left:2cqw}
-.inv .ak.sag .ak-i{grid-column:1;grid-row:1;justify-self:end;margin-right:3cqw}
-.t-kurdele .ak-n{background:var(--acc)}.t-kurdele .ak-i,.t-mavi .ak-i{color:var(--acc)}
+/* Görsel akış (program): şişeden akan çizgi, iki yanda saatler, kenarlarda el çizimleri */
+.inv .akis-b{padding-left:0!important;padding-right:0!important}
+.inv .akis-sahne{position:relative;padding:30cqw 0 46cqw;color:var(--fg)}
+.inv .aks{position:absolute;pointer-events:none}
+.inv .aks svg{display:block;width:100%;height:auto}
+.inv .aks.sise{left:50%;top:0;width:20cqw;margin-left:-14.5cqw}
+.inv .aks.avize{left:2cqw;top:2cqw;width:30cqw}
+.inv .aks.el1{right:-3cqw;top:30%;width:24cqw;transform:rotate(-16deg)}
+.inv .aks.el2{left:-3cqw;top:58%;width:22cqw;transform:scaleX(-1) rotate(-14deg)}
+.inv .aks.tepsi{left:50%;bottom:10cqw;width:34cqw;margin-left:-17cqw}
+.inv .aks.pasta{right:3cqw;bottom:6cqw;width:24cqw}
+.inv .akis{position:relative;display:grid;gap:6.5cqw;padding:2cqw 0;margin:0 auto;width:72cqw}
+.inv .akis::before{content:"";position:absolute;left:50%;top:-10cqw;bottom:-12cqw;width:6cqw;margin-left:-3cqw;background:currentColor;opacity:.85;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60'%3E%3Cpath d='M6 0 C2 8 10 14 6 22 C3 28 9 34 6 40 C3 47 9 53 6 60' fill='none' stroke='black' stroke-width='1.1'/%3E%3Ccircle cx='2.4' cy='16' r='.9'/%3E%3Ccircle cx='9.6' cy='44' r='.8'/%3E%3C/svg%3E") center top/6cqw 30cqw repeat-y;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 60'%3E%3Cpath d='M6 0 C2 8 10 14 6 22 C3 28 9 34 6 40 C3 47 9 53 6 60' fill='none' stroke='black' stroke-width='1.1'/%3E%3Ccircle cx='2.4' cy='16' r='.9'/%3E%3Ccircle cx='9.6' cy='44' r='.8'/%3E%3C/svg%3E") center top/6cqw 30cqw repeat-y}
+.inv .ak{display:grid;grid-template-columns:1fr 6cqw 1fr;align-items:center}
+.inv .ak-m{display:grid;gap:.4cqw;font-family:"Jost",sans-serif;text-transform:uppercase;color:var(--fg)}
+.inv .ak-m b{font-weight:400;font-size:3cqw;letter-spacing:.22em}
+.inv .ak-m span{font-size:2.8cqw;letter-spacing:.24em;line-height:1.3}
+.inv .ak.sol .ak-m{grid-column:1;text-align:right}
+.inv .ak.sag .ak-m{grid-column:3;text-align:left}
+.t-kurdele .akis-sahne,.t-mavi .akis-sahne{color:var(--acc)}
 
 /* 24 · Akşam Sofrası — ışık zinciri, kurdeleli masa çizimi, zarif el yazısı */
 .t-sofra{--bg:#f2ece2;--bg2:#e9e1d4;--fg:#1d1b1a;--soft:#6d655c;--acc:#1d1b1a;--line2:rgba(29,27,26,.16);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
@@ -496,31 +504,33 @@
 .t-kurdele .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#fff8f0}
 .t-kurdele footer{font-size:12cqw;color:var(--acc)}
 
-/* 27 · Kalbin Ardında — kalbin arkasına saklanan çift, tarih kalbin içinde */
-.t-kalp{--bg:#f3f1ec;--bg2:#ebe8e1;--fg:#1d1b1a;--soft:#6d6a66;--acc:#1d1b1a;--line2:rgba(29,27,26,.16);--fn:"Imperial Script",cursive;--fd:"Imperial Script",cursive;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
-.t-kalp .hero{justify-content:flex-start;padding:20cqw 8cqw 16cqw;gap:2cqw;min-height:190cqw}
-.t-kalp .kalpk{left:50%;top:36cqw;width:84cqw;margin-left:-42cqw}
-.t-kalp .kalp-sahne{position:relative}
-.t-kalp .kalp-yazi{position:absolute;left:12%;right:12%;top:13%;height:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;font-family:"Imperial Script",cursive;color:var(--fg);transform:rotate(-4deg)}
-.t-kalp .kalp-yazi b{font-weight:400;font-size:9.5cqw;line-height:1.1}
-.t-kalp .eyebrow{font-family:"Imperial Script",cursive;font-size:12cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:96cqw;line-height:1.1}
-.t-kalp .names{font-size:11cqw;line-height:1.1}
-.t-kalp .names .amp{display:inline;font-size:.8em;margin:0 1.4cqw;color:var(--fg)}
-.t-kalp .hdate{display:none}
-.t-kalp .fam{font-size:4cqw}.t-kalp .scroll{font-family:"Cormorant Garamond",serif}
-.t-kalp h3{font-family:"Imperial Script",cursive;text-transform:none;letter-spacing:0;font-size:11cqw;color:var(--fg)}
-.t-kalp .ibtn{border-color:var(--fg);color:var(--fg)}.t-kalp .ibtn.solid{background:var(--fg);color:var(--bg)}
-.t-kalp footer{font-size:12cqw}
+/* 27 · Kalbin Ardında — kahverengi mürekkep; davet yazısı kalbin içinde, altta çiftin bacakları */
+.t-kalp{--bg:#f1ebe3;--bg2:#e9e1d6;--fg:#6b3d1c;--soft:#8a6447;--acc:#6b3d1c;--line2:rgba(107,61,28,.2);--fn:"Allura",cursive;--fd:"Caveat",cursive;--ft:"Caveat",cursive;--fn2:"Caveat",cursive}
+.t-kalp .hero{justify-content:flex-start;padding:28cqw 18cqw 60cqw;gap:1.4cqw;min-height:138cqw}
+.t-kalp .kalpu{left:-4cqw;right:-4cqw;top:4cqw}
+.t-kalp .kalpa{left:-2cqw;right:-2cqw;top:58cqw}
+.t-kalp .eyebrow{font-family:"Caveat",cursive;font-size:4.6cqw;letter-spacing:.08em;color:var(--fg);font-weight:500}
+.t-kalp .names{font-size:14.5cqw;line-height:1.05;color:var(--fg);margin:1cqw 0}
+.t-kalp .names .amp{display:inline;font-size:.8em;margin:0 1.6cqw;color:var(--fg)}
+.t-kalp .hdate{font-family:"Caveat",cursive;font-size:5cqw;letter-spacing:.1em;font-weight:500;color:var(--fg)}
+.t-kalp .fam{font-family:"Caveat",cursive;font-style:normal;font-size:4.6cqw;color:var(--fg)}
+.t-kalp .scroll{display:none}
+.t-kalp h3{font-family:"Allura",cursive;text-transform:none;letter-spacing:0;font-size:12cqw;color:var(--fg)}
+.t-kalp .note p,.t-kalp .knot{font-family:"Caveat",cursive;font-style:normal;font-size:6cqw;line-height:1.3;color:var(--fg)}
+.t-kalp .venue{font-family:"Caveat",cursive;font-size:7cqw}
+.t-kalp .ibtn{border:2px solid var(--fg);color:var(--fg);border-radius:99px;font-family:"Caveat",cursive;font-size:5cqw;letter-spacing:.06em}
+.t-kalp .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-kalp footer{font-size:13cqw}
 /* 28 · Mavi Dans — fırça darbeli açık mavi çerçeve, ince çizgili dans eden çift */
 .t-nisan{--bg:#fbf8ee;--bg2:#f2efe4;--fg:#2a2a2a;--soft:#6f6c66;--acc:#6f97c9;--line2:rgba(111,151,201,.3);--fn:"Sacramento",cursive;--fd:"Sacramento",cursive;--ft:"Cormorant Garamond",serif;--fn2:"Jost",sans-serif}
-.t-nisan .hero{justify-content:flex-start;padding:16cqw 10cqw 18cqw;gap:2cqw;min-height:200cqw}
+.t-nisan .hero{justify-content:flex-start;padding:16cqw 10cqw 18cqw;gap:2cqw;min-height:212cqw}
 .t-nisan .ncer{inset:3cqw}
 .t-nisan .ncer svg{width:100%;height:100%}
 .t-nisan .nyay{left:8cqw;top:30cqw;width:84cqw;overflow:visible;font-family:"Sacramento",cursive;font-size:24px;fill:var(--fg)}
 .t-nisan .nciftt{left:50%;top:54cqw;width:62cqw;margin-left:-31cqw}
-.t-nisan .ntarih{left:0;right:0;top:144cqw;font-family:"Jost",sans-serif;font-weight:300;font-size:9cqw;letter-spacing:.06em;color:var(--fg)}
+.t-nisan .ntarih{left:0;right:0;top:156cqw;font-family:"Jost",sans-serif;font-weight:300;font-size:9cqw;letter-spacing:.06em;color:var(--fg)}
 .t-nisan .ntarih::after{content:"";display:block;width:40cqw;height:2.4cqw;margin:1cqw auto 0;border-radius:50%;background:#a9c4e4;opacity:.7;transform:rotate(-1.5deg)}
-.t-nisan .eyebrow{font-family:"Sacramento",cursive;font-size:10cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:142cqw}
+.t-nisan .eyebrow{font-family:"Sacramento",cursive;font-size:10cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:154cqw}
 .t-nisan .names,.t-nisan .hdate{display:none}
 .t-nisan .fam{font-family:"Sacramento",cursive;font-style:normal;font-size:7cqw}
 .t-nisan .scroll{font-family:"Jost",sans-serif}
