@@ -389,7 +389,7 @@
 .t-kadeh .kd1{width:22cqw;left:50%;margin-left:-11cqw;top:12cqw}
 .t-kadeh .kd2{width:8cqw;left:16cqw;top:18cqw;transform:rotate(-14deg)}
 .t-kadeh .kd3{width:6cqw;right:17cqw;top:24cqw;transform:rotate(12deg)}
-.t-kadeh .eyebrow{font-family:"Anton",sans-serif;font-size:15cqw;line-height:.98;letter-spacing:.02em;color:var(--fg);transform:rotate(-2.5deg);text-wrap:balance}
+.t-kadeh .eyebrow{font-family:"Anton",sans-serif;font-size:12.6cqw;line-height:.98;letter-spacing:.02em;color:var(--fg);transform:rotate(-2.5deg);text-wrap:balance}
 .t-kadeh .names{font-family:"Caveat",cursive;font-size:11cqw;line-height:1;font-weight:500}
 .t-kadeh .names .amp{display:inline;font-size:.7em;margin:0 2cqw;color:var(--fg)}
 .t-kadeh .hdate{font-family:"Jost",sans-serif;font-size:3.2cqw;letter-spacing:.3em}

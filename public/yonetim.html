@@ -144,6 +144,7 @@ button.kart:hover{border-color:#d9d0e2}
 .meta dd{margin:2px 0 0;font-size:.88rem;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;align-items:center}
 .acts .bos{flex:1}
+.uyari-serit{margin:0 18px 12px;padding:10px 12px;border-radius:10px;background:var(--waitbg);color:var(--wait);font-size:.86rem}
 .edit{display:grid;gap:12px;border-top:1px solid var(--line2);padding:16px 18px;background:#fcfbfa}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .row.uc{grid-template-columns:1fr 1fr 1fr}
@@ -284,6 +285,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
           <button class="b" type="button" id="siteKopya"><svg class="i"><use href="#i-kopya"/></svg>Linki kopyala</button>
         </div></div>
         <div class="kpi" id="kpi"></div>
+        <div class="kart" id="gonderKart" hidden style="border-color:#e4b25e">
+          <div class="bas"><h2>Linki gönderilmemiş davetiyeler</h2></div>
+          <div id="gonderList"></div>
+        </div>
         <div class="kart" id="bekleyenKart">
           <div class="bas"><h2>Ödeme bekleyen siparişler</h2><button class="b ghost" type="button" data-git="siparis">Tümünü gör</button></div>
           <div id="bekleyenList"></div>
@@ -390,6 +395,9 @@ function ozetCiz(){
     <button class="kart" type="button" data-git="siparis" data-f="aktif"><div class="ust2">Yayındaki davetiye<span class="ik y">${ik("tik")}</span></div><b>${sayi(say.aktif)}</b><div class="alt">Toplam ${sayi(LISTE.length)} sipariş</div></button>
     <div class="kart"><div class="ust2">Bu ay gelen sipariş<span class="ik">${ik("zarf")}</span></div><b>${sayi(buAy)}</b><div class="alt">${new Date().toLocaleDateString("tr-TR",{month:"long"})} ayı</div></div>
     <div class="kart"><div class="ust2">Misafir yanıtı<span class="ik g">${ik("kisi")}</span></div><b>${sayi(yanit)}</b><div class="alt">Tüm davetiyelerde${yBek?` · ${yBek} yorum onay bekliyor`:""}</div></div>`;
+  const gonderilmedi = LISTE.filter(c=>c.durum==="aktif"&&!c.linkGonderildi);
+  $("gonderKart").hidden=!gonderilmedi.length;
+  $("gonderList").innerHTML = gonderilmedi.map(c=>`<div class="satir"><span class="mono">${esc(basHarf(c))}</span><div class="ad"><b>${esc(c.gelin)} &amp; ${esc(c.damat)}</b><span>${esc(c.tur)} · yayında, link gönderilmedi</span></div><button class="b" type="button" data-git="siparis" data-f="aktif">Gönder</button></div>`).join("");
   const bek = LISTE.filter(c=>c.durum==="bekliyor").slice(0,5);
   $("bekleyenList").innerHTML = bek.length ? bek.map(c=>`<div class="satir"><span class="mono">${esc(basHarf(c))}</span><div class="ad"><b>${esc(c.gelin)} &amp; ${esc(c.damat)}</b><span>${esc(c.tur)} · ${esc(tarihYaz(c)||"Tarih yok")}${c.olusturma?" · "+esc(gecen(c.olusturma)):""}</span></div><button class="b" type="button" data-git="siparis" data-f="bekliyor">İncele</button></div>`).join("")
     : `<div class="satir"><span class="msg">Şu an ödeme bekleyen sipariş yok. Yeni sipariş gelince burada görünür.</span></div>`;
@@ -495,6 +503,7 @@ function kart(c){
     <div class="ust3"><span class="mono">${esc(basHarf(c))}</span>
       <div class="ad"><h2 class="names">${esc(c.gelin)} &amp; ${esc(c.damat)}</h2><div class="alt1">${esc(c.tur)} · ${esc(TASARIM[c.tasarim]||c.tasarim)}${c.olusturma?" · "+esc(gecen(c.olusturma)):""}</div></div>
       <span class="pill ${esc(c.durum)}">${DURUM[c.durum]||esc(c.durum)}</span></div>
+    ${c.durum==="aktif"&&!c.linkGonderildi?`<div class="uyari-serit">Davetiye yayında ama linkler çifte henüz gönderilmedi. Aşağıdaki yeşil düğmeyle WhatsApp'tan gönderin.</div>`:""}
     <dl class="meta">
       ${m("Tarih", esc(tarihYaz(c))||"–")}
       ${m("Mekân", esc(c.mekan)||"–")}
@@ -507,7 +516,7 @@ function kart(c){
     </dl>
     <div class="acts">
       ${c.durum==="bekliyor"?`<button class="b main" data-a="aktif">${ik("tik")}Ödeme alındı, yayınla</button><button class="b" data-a="odemeAra">${ik("kart")}Shopier'de ödeme ara</button>`:""}
-      ${c.durum==="aktif"&&wa?`<a class="b green" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(mesaj(c))}">${ik("wa")}Linkleri çifte gönder</a>`:""}
+      ${c.durum==="aktif"&&wa?`<a class="b green" data-gonder="${esc(c.slug)}" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(mesaj(c))}">${ik("wa")}${c.linkGonderildi?"Linkleri tekrar gönder":"Linkleri çifte gönder"}</a>`:""}
       ${c.durum==="aktif"?`<a class="b" target="_blank" rel="noopener" href="${esc(c.linkler.davetiye)}">${ik("goz")}Davetiyeyi aç</a>`:""}
       <button class="b" data-a="kopyaD">${ik("kopya")}Davetiye linki</button>
       <button class="b" data-a="kopyaP">${ik("kopya")}Panel linki</button>
@@ -570,6 +579,8 @@ $("yorumList").addEventListener("click", async e=>{
   }catch(err){ yb.disabled=false; toast(hataMetni(err.message)); }
 });
 $("list").addEventListener("click", async e=>{
+  const g=e.target.closest("a[data-gonder]");
+  if(g){ const c=LISTE.find(x=>x.slug===g.dataset.gonder); api("POST",{islem:"gonderildi",slug:c.slug}).then(j=>{ Object.assign(c,j.cift); ciz(); }).catch(()=>{}); return; }
   const b=e.target.closest("button[data-a]"); if(!b) return;
   const slug=b.closest("[data-s]").dataset.s, c=LISTE.find(x=>x.slug===slug), a=b.dataset.a;
   if(a==="kopyaD") return kopyala(c.linkler.davetiye);

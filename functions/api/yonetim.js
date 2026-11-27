@@ -53,6 +53,8 @@ export const onRequest = uc(async ({ request, env, db }) => {
   } else if (d.islem === "guncelle") {
     const yeni = temizle({ ...c, ...d.alanlar });
     for (const k of ALANLAR) c[k] = yeni[k];
+  } else if (d.islem === "gonderildi") {
+    c.linkGonderildi = new Date().toISOString();
   } else if (d.islem === "odeme-ara") {
     const bulundu = await odemeAra(env, db, c);
     return json({ ok: true, bulundu, cift: { ...c, linkler: linkler(request, c) } });
