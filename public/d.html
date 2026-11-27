@@ -51,8 +51,8 @@ html,body{margin:0;background:#e9e6e3}
 .t-kalp.zarf{--zp:#e6dccf;--zp2:#d9cdbd;--zl:#6b3d1c;--zs:#6b3d1c;--zk:#f8f3ec;--zki:#6b3d1c}
 .t-nisan.zarf{--zp:#dce7f3;--zp2:#cddcee;--zl:#6f97c9;--zs:#6f97c9;--zk:#fdfbf4;--zki:#2a2a2a}
 .t-ege.zarf{--zp:#f7f5ef;--zp2:#ebe7dc;--zl:#2a4c9a;--zs:#2a4c9a;--zk:#fffefa;--zki:#2a4c9a}
-.zarf .ic{position:relative;z-index:1;width:min(86vw,380px);display:grid;justify-items:center;gap:30px;text-align:center}
-.zarf .ust{font-family:"Jost",sans-serif;letter-spacing:.32em;text-transform:uppercase;font-size:.78rem;color:var(--soft);transition:opacity .4s}
+.zarf .ic{position:relative;z-index:1;width:min(86vw,380px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:30px;text-align:center}
+.zarf .ust{font-family:"Jost",sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:clamp(.56rem,3.3vw,.78rem);max-width:100%;text-wrap:balance;color:var(--soft);transition:opacity .4s}
 .zarf .sahne{width:100%;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .zarf .govde{position:relative;width:100%;aspect-ratio:1.45;transform-style:preserve-3d;transform:rotateX(8deg);
   filter:drop-shadow(0 26px 26px rgba(0,0,0,.28)) drop-shadow(0 4px 6px rgba(0,0,0,.12));
@@ -83,12 +83,15 @@ html,body{margin:0;background:#e9e6e3}
 .zarf .muhur .yarim svg{display:block}
 .zarf .muhur .sol{clip-path:polygon(0 0,53% 0,47% 21%,55% 39%,46% 58%,54% 77%,48% 100%,0 100%)}
 .zarf .muhur .sag{clip-path:polygon(53% 0,100% 0,100% 100%,48% 100%,54% 77%,46% 58%,55% 39%,47% 21%)}
+/* Dokunulmadan önce mühür tek parça görünsün (yarıların arasındaki ince çizgi görünmesin) */
+.zarf:not(.kirik) .muhur .sol{clip-path:none}
+.zarf:not(.kirik) .muhur .sag{visibility:hidden}
 .zarf .muhur .catlak{position:absolute;inset:0;opacity:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M53 4 L47 21 L55 39 L46 58 L54 77 L48 96' fill='none' stroke='rgba(0,0,0,.55)' stroke-width='1.6'/%3E%3Cpath d='M55 39 L66 44 M46 58 L35 62' fill='none' stroke='rgba(0,0,0,.4)' stroke-width='1'/%3E%3C/svg%3E") center/100% no-repeat;transition:opacity .12s}
 .zarf.kirik .muhur .catlak{opacity:1}
 .zarf.ayril .muhur .catlak{opacity:0}
 .zarf.ayril .muhur .sol{transform:translate(-9%,4%) rotate(-12deg)}
 .zarf.ayril .muhur .sag{transform:translate(9%,6%) rotate(11deg)}
-.zarf .ipucu{font-family:"Jost",sans-serif;font-size:.72rem;letter-spacing:.24em;white-space:nowrap;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px;transition:opacity .4s}
+.zarf .ipucu{font-family:"Jost",sans-serif;font-size:clamp(.52rem,3vw,.72rem);letter-spacing:.2em;white-space:nowrap;max-width:100%;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:10px;transition:opacity .4s}
 .zarf .ipucu::before,.zarf .ipucu::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
 .zarf .ac{position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.zarf .ipucu{animation:zNabiz 2.4s ease-in-out infinite}}

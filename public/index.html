@@ -451,6 +451,8 @@ body.bar-acik .destek{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 /*, boşken ipucu görünsün */
 input.bos[type=date]::before,input.bos[type=time]::before{content:attr(placeholder);color:var(--muted)}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;text-align:left}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
+.eyebrow.turler a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.eyebrow.turler a:hover,.eyebrow.turler a:focus-visible{border-bottom-color:currentColor}
 /* Telefonda daha kısa ve derli toplu ana sayfa */
 @media (max-width:640px){
   .hero .guven,.showcase .chip{display:none}
@@ -489,7 +491,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <section class="hero">
   <div class="in">
     <div>
-      <div class="eyebrow">Nişan · Söz · Düğün · Kına</div>
+      <div class="eyebrow turler"><a href="/dijital-nisan-davetiyesi">Nişan</a> · <a href="/dijital-soz-davetiyesi">Söz</a> · <a href="/dijital-dugun-davetiyesi">Düğün</a> · <a href="/dijital-kina-davetiyesi">Kına</a></div>
       <h1>Nişan davetiyeniz, sevdiklerinizin <em>cebinde</em></h1>
       <p class="lead">Zarfı açılan, müzikli ve geri sayımlı şık bir nişan davetiyesi. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. Düğün, kına ve söz için de aynı kolaylık.</p>
       <form class="dene ust-dene" id="deneForm" autocomplete="off">
