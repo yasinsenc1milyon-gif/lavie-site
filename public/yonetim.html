@@ -197,6 +197,7 @@ button.kart:hover{border-color:#d9d0e2}
   .mustu .logo b{color:#fff;font-size:1.6rem}
   .mustu .logo{display:flex;align-items:baseline;gap:8px}
   .mustu button,.mustu a{border:0;background:rgba(255,255,255,.08);color:#fff;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;cursor:pointer}
+  .mustu a.sitebtn{width:auto;display:flex;gap:6px;padding:0 12px;font-size:.84rem;text-decoration:none;background:var(--gold);color:#231d2b;font-weight:500}
   .ana{padding:18px 16px 100px}
   .ust h1{font-size:1.7rem}
   .ust .sag{display:none}
@@ -266,7 +267,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   <div style="min-width:0">
     <div class="mustu">
       <div class="logo"><b>LaVie</b><span>Yönetim</span></div>
-      <div style="display:flex;gap:8px"><a href="https://laviedavetiye.com" target="_blank" rel="noopener" aria-label="Siteyi aç"><svg class="i"><use href="#i-site"/></svg></a><button type="button" id="yenileM" aria-label="Yenile"><svg class="i"><use href="#i-yenile"/></svg></button><button type="button" id="cikisM" aria-label="Çıkış"><svg class="i"><use href="#i-cikis"/></svg></button></div>
+      <div style="display:flex;gap:8px"><a href="https://laviedavetiye.com" target="_blank" rel="noopener" class="sitebtn"><svg class="i"><use href="#i-site"/></svg>Siteye git</a><button type="button" id="yenileM" aria-label="Yenile"><svg class="i"><use href="#i-yenile"/></svg></button><button type="button" id="cikisM" aria-label="Çıkış"><svg class="i"><use href="#i-cikis"/></svg></button></div>
     </div>
     <main class="ana">
       <div class="ust">
@@ -276,6 +277,12 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 
       <!-- Genel bakış -->
       <section class="icerik" data-g="genel">
+        <div class="kart sitekart"><div class="gov" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span class="ik" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accentbg);color:var(--accent)"><svg class="i"><use href="#i-site"/></svg></span>
+          <div style="flex:1;min-width:160px"><div style="font-size:.8rem;color:var(--muted)">Siteniz</div><b style="font-weight:500;font-size:1.05rem">laviedavetiye.com</b></div>
+          <a class="b main" href="https://laviedavetiye.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-site"/></svg>Siteyi aç</a>
+          <button class="b" type="button" id="siteKopya"><svg class="i"><use href="#i-kopya"/></svg>Linki kopyala</button>
+        </div></div>
         <div class="kpi" id="kpi"></div>
         <div class="kart" id="bekleyenKart">
           <div class="bas"><h2>Ödeme bekleyen siparişler</h2><button class="b ghost" type="button" data-git="siparis">Tümünü gör</button></div>
@@ -328,7 +335,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 
 <script>
 const API = "/api/yonetim";
-const TASARIM = {kadeh:"Kadeh Kadehe",dans:"İlk Dans",mavi:"Mavi Mürekkep",mektup:"Mühürlü Mektup",kemer:"Bahar Kemeri",mocha:"Mocha Editoryal",ay:"Ay Işığı",fiyonk:"Saten Fiyonk",limon:"Limon Bahçesi",sade:"Sessiz Lüks",zeytin:"Zeytin Gölgesi",pamuk:"Pamuk Şeker",papatya:"Papatya Sabahı",gece:"Yıldızlı Gece",seftali:"Şeftali Çiçeği",lavanta:"Lavanta Rüzgârı",gul:"Pudra Gülü",nane:"Nane Şekeri",ege:"Ege Çinisi",mono:"Siyah İnci",altin:"Altın Varak",kina:"Lale Kına",foto:"Anı Karesi"};
+const TASARIM = {sofra:"Akşam Sofrası",araba:"Gelin Arabası",kurdele:"Kırmızı Kurdele",kadeh:"Kadeh Kadehe",dans:"İlk Dans",mavi:"Mavi Mürekkep",mektup:"Mühürlü Mektup",kemer:"Bahar Kemeri",mocha:"Mocha Editoryal",ay:"Ay Işığı",fiyonk:"Saten Fiyonk",limon:"Limon Bahçesi",sade:"Sessiz Lüks",zeytin:"Zeytin Gölgesi",pamuk:"Pamuk Şeker",papatya:"Papatya Sabahı",gece:"Yıldızlı Gece",seftali:"Şeftali Çiçeği",lavanta:"Lavanta Rüzgârı",gul:"Pudra Gülü",nane:"Nane Şekeri",ege:"Ege Çinisi",mono:"Siyah İnci",altin:"Altın Varak",kina:"Lale Kına",foto:"Anı Karesi"};
 const TUR = ["Düğün","Nişan","Kına","Söz"];
 const DURUM = {bekliyor:"Ödeme bekliyor",aktif:"Yayında",kapali:"Kapalı"};
 const GORUNUM = {genel:["Genel bakış",""],siparis:["Siparişler","Davetiyeleri yayınlayın, düzenleyin ve çiftlere gönderin."],yorum:["Yorumlar","Çiftlerin bıraktığı yorumları onaylayın; onaylananlar sitede görünür."],ayar:["Ayarlar","Ödeme ve arama motoru bağlantıları."]};
@@ -435,6 +442,7 @@ function trafikCiz(r){
     </div>
     <div><p class="baslik">Müşteriye dönüşme</p><div class="huni">${huni.map(([a,n])=>`<div><span>${a}</span><em style="width:${n/hmax*100}%"></em><b>${sayi(n)}</b></div>`).join("")}</div></div>`;
 }
+$("siteKopya").onclick = () => kopyala("https://laviedavetiye.com");
 $("trSeg").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; TR_GUN=+b.dataset.g; trafikYukle(); });
 
 async function giris(){

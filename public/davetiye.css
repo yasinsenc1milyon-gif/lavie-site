@@ -439,3 +439,59 @@
 .t-mavi .ibtn{border-radius:99px;border-width:1.5px}
 .t-mavi .ibtn.solid{background:var(--acc);color:#fff}
 .t-mavi footer{font-size:12cqw;color:var(--acc)}
+
+/* Görsel akış (program): kıvrımlı çizgi, iki yana dağılan adımlar, el çizimi ikonlar */
+.inv .akis{position:relative;display:grid;gap:7cqw;padding:2cqw 0 4cqw}
+.inv .akis::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:10cqw;margin-left:-5cqw;opacity:.8;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C2 12 18 25 10 37 C2 50 18 62 10 75 C2 87 18 95 10 100' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 100' preserveAspectRatio='none'%3E%3Cpath d='M10 0 C2 12 18 25 10 37 C2 50 18 62 10 75 C2 87 18 95 10 100' fill='none' stroke='black' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.inv .ak{display:grid;grid-template-columns:1fr 8cqw 1fr;align-items:center;position:relative}
+.inv .ak-n{grid-column:2;justify-self:center;width:2.4cqw;height:2.4cqw;border-radius:50%;background:var(--fg)}
+.inv .ak-m{display:grid;gap:.6cqw}
+.inv .ak-m b{font-family:"Jost",sans-serif;font-weight:500;font-size:3.2cqw;letter-spacing:.24em;color:var(--fg)}
+.inv .ak-m span{font-family:var(--fn2,var(--fd));font-size:5.2cqw;line-height:1.2;color:var(--fg);text-transform:uppercase;letter-spacing:.12em;font-size:3.4cqw}
+.inv .ak-i{width:14cqw;height:auto;color:var(--fg)}
+.inv .ak.sol .ak-m{grid-column:1;grid-row:1;text-align:right;padding-right:2cqw}
+.inv .ak.sol .ak-i{grid-column:3;grid-row:1;justify-self:start;margin-left:3cqw}
+.inv .ak.sag .ak-m{grid-column:3;grid-row:1;text-align:left;padding-left:2cqw}
+.inv .ak.sag .ak-i{grid-column:1;grid-row:1;justify-self:end;margin-right:3cqw}
+.t-kurdele .ak-n{background:var(--acc)}.t-kurdele .ak-i,.t-mavi .ak-i{color:var(--acc)}
+
+/* 24 · Akşam Sofrası — ışık zinciri, kurdeleli masa çizimi, zarif el yazısı */
+.t-sofra{--bg:#f2ece2;--bg2:#e9e1d4;--fg:#1d1b1a;--soft:#6d655c;--acc:#1d1b1a;--line2:rgba(29,27,26,.16);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
+.t-sofra .hero{justify-content:flex-start;padding:30cqw 10cqw 92cqw;gap:2.4cqw;min-height:190cqw}
+.t-sofra .isik{left:-2cqw;right:-2cqw;top:2cqw}
+.t-sofra .masa{left:50%;bottom:4cqw;width:86cqw;margin-left:-43cqw}
+.t-sofra .eyebrow{font-family:"Imperial Script",cursive;font-size:17cqw;letter-spacing:0;text-transform:none;color:var(--fg);line-height:1.1}
+.t-sofra .names{font-family:"Cormorant Garamond",serif;font-size:4.4cqw;letter-spacing:.3em;text-transform:uppercase;font-weight:600}
+.t-sofra .names .amp{display:inline;font-size:1em;margin:0 1.4cqw;color:var(--fg)}
+.t-sofra .hdate{font-family:"Cormorant Garamond",serif;font-size:4cqw;letter-spacing:.24em;font-weight:600}
+.t-sofra .fam{font-size:4cqw}.t-sofra .scroll{display:none}
+.t-sofra h3{font-family:"Imperial Script",cursive;text-transform:none;letter-spacing:0;font-size:11cqw;color:var(--fg)}
+.t-sofra .ibtn{border-color:var(--fg);color:var(--fg)}.t-sofra .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-sofra footer{font-size:12cqw}
+/* 25 · Gelin Arabası — çizim araba ve uçuşan duvak, geniş harfli başlık */
+.t-araba{--bg:#f1efec;--bg2:#e8e5e0;--fg:#1d1b1a;--soft:#6d6a66;--acc:#1d1b1a;--line2:rgba(29,27,26,.16);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
+.t-araba .hero{justify-content:flex-start;padding:84cqw 8cqw 20cqw;gap:3cqw;min-height:190cqw}
+.t-araba .araba{left:50%;top:10cqw;width:76cqw;margin-left:-38cqw}
+.t-araba .eyebrow{font-family:"Cormorant Garamond",serif;font-size:7cqw;letter-spacing:.32em;color:var(--fg);font-weight:400}
+.t-araba .names{font-size:13cqw;line-height:1.1}
+.t-araba .names .amp{display:inline;font-size:.7em;margin:0 2cqw;color:var(--fg)}
+.t-araba .hdate{font-family:"Cormorant Garamond",serif;font-size:4.2cqw;letter-spacing:.3em}
+.t-araba .scroll{font-family:"Cormorant Garamond",serif;letter-spacing:.3em}
+.t-araba h3{font-family:"Cormorant Garamond",serif;font-size:4.6cqw;letter-spacing:.4em;color:var(--fg)}
+.t-araba .ibtn{border-color:var(--fg);color:var(--fg)}.t-araba .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-araba footer{font-size:12cqw}
+/* 26 · Kırmızı Kurdele — elle çizilmiş kırmızı kurdele çerçeve */
+.t-kurdele{--bg:#f6efe6;--bg2:#efe5d8;--fg:#8f1d24;--soft:#b0525a;--acc:#b3262d;--line2:rgba(179,38,45,.2);--fn:"Imperial Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--fn2:"Cormorant Garamond",serif}
+.t-kurdele .hero{gap:2.6cqw;min-height:186cqw}
+.t-kurdele .kcerceve{inset:5cqw}
+.t-kurdele .kcerceve svg{width:100%;height:100%}
+.t-kurdele .kf{width:18cqw}
+.t-kurdele .kf.su{left:1cqw;top:0;transform:rotate(-20deg)}.t-kurdele .kf.sgu{right:1cqw;top:0;transform:rotate(20deg)}
+.t-kurdele .kf.sa{left:1cqw;bottom:2cqw;transform:rotate(200deg) scaleX(-1)}.t-kurdele .kf.sga{right:1cqw;bottom:2cqw;transform:rotate(160deg) scaleX(-1)}
+.t-kurdele .eyebrow{font-family:"Cormorant Garamond",serif;font-size:3.2cqw;letter-spacing:.3em;color:var(--acc);font-weight:600}
+.t-kurdele .names{font-size:19cqw;line-height:1;color:var(--acc)}
+.t-kurdele .names .amp{color:var(--acc)}
+.t-kurdele .hdate{font-family:"Cormorant Garamond",serif;font-size:4cqw;letter-spacing:.26em;color:var(--fg);font-weight:600}
+.t-kurdele h3{font-family:"Imperial Script",cursive;text-transform:none;letter-spacing:0;font-size:12cqw;color:var(--acc)}
+.t-kurdele .ibtn.solid{background:var(--acc);border-color:var(--acc);color:#fff8f0}
+.t-kurdele footer{font-size:12cqw;color:var(--acc)}

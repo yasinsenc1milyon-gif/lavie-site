@@ -35,7 +35,8 @@ textarea{resize:vertical;min-height:90px}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .linkbox{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px}
 .linkbox code{font-family:inherit;font-size:.88rem;overflow-wrap:anywhere;color:var(--accent)}
-.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);padding-bottom:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:0}
+@media (max-width:520px){.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:0;gap:6px}.tabs .tab{border:1px solid var(--line);border-radius:10px;background:var(--field);text-align:center}.tabs .tab[aria-selected="true"]{border-color:var(--accent);color:var(--accent)}}
 .tab{font:inherit;font-size:.92rem;padding:10px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tab b{font-weight:500;font-variant-numeric:tabular-nums;margin-left:4px}
