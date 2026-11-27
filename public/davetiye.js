@@ -350,9 +350,24 @@
 
   // kok: kapsayıcı eleman, d: çift bilgileri, yanitGonder: async ({isim,kisi,durum}) => void
   // ek: { mesajlar, mesajGonder: async ({isim,mesaj}) => kayıt }
+  // Tek kelimelik uzun başlıklar (NİŞANLANIYORUZ gibi) dar ekranda taşmasın: sığana kadar küçült
+  function sigdir(kok) {
+    kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names, .zarf .kart small").forEach(el => {
+      el.style.fontSize = "";
+      const ust = el.parentElement, cs = getComputedStyle(ust);
+      const sinir = Math.min(el.clientWidth, ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+      const genis = () => Math.max(el.scrollWidth, el.getBoundingClientRect().width);
+      let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
+      if (!(sinir > 0)) return;
+      while (genis() > Math.max(sinir, ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 1 && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }
+    });
+  }
   function ciz(kok, d, yanitGonder, ek) {
     ek = ek || {};
     kok.innerHTML = html(d, ek);
+    requestAnimationFrame(() => sigdir(kok));
+    if (!kok._sigdir) { kok._sigdir = 1; let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
     const mf = kok.querySelector("form.mesaj-f");
     if (mf) {
     const mok = mf.querySelector(".rsvp-ok"), mbtn = mf.querySelector("button");
@@ -412,5 +427,5 @@
     });
   }
   const SECILEBILIR = TASARIMLAR.filter(t => !t.eski);
-  window.Lavie = { ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
+  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
 })();

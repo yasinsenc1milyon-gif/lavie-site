@@ -128,7 +128,7 @@ function sureUyari(c){
   const gecti = simdi > t, kapandi = simdi > kapanis.getTime();
   return `<div class="sure ${gecti ? "acil" : ""}"><b>${kapandi ? "Davetiyeniz misafirlere kapatıldı" : gecti ? "Etkinliğiniz tamamlandı" : "Davetiyenizin süresi"}</b>
     <span>${kapandi ? "" : `Davetiyeniz <b>${yaz(kapanis)}</b> tarihinde misafirlere kapanacak. `}Gizliliğiniz için misafir listeniz, hatıra defteri ve tüm davetiye bilgileriniz <b>${yaz(silme)}</b> tarihinde kalıcı olarak silinecek.${gecti ? " Misafir listenizi şimdiden Excel'e indirin, hatıra defteri notlarınızı kaydedin." : ""}</span>
-    ${gecti ? `<button class="b" type="button" onclick="csv()">Misafir listesini indir</button>` : ""}</div>`;
+    ${gecti ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" type="button" onclick="csv()">Misafir listesini indir</button><button class="b" type="button" onclick="defterIndir()">Hatıra defterini indir</button></div>` : ""}</div>`;
 }
 function iskelet(){
   const c = V.cift;
@@ -197,8 +197,10 @@ function ciz(){
         <span class="muted" style="font-size:.8rem">${mod==="onayli" ? "Yeni mesajlar siz onaylayana kadar davetiyede görünmez." : mod==="acik" ? "Yazılan her mesaj davetiyede hemen görünür." : "Hatıra defteri davetiyede gösterilmez."}</span>
       </div>
       ${bekleyen ? `<p style="margin:4px 0 0"><span class="pill wait">${bekleyen} mesaj onay bekliyor</span></p>` : ""}
+      ${V.mesajlar.length && !V.ornek ? `<div><button class="b" type="button" id="defterIndir">Hatıra defterini indir</button></div>` : ""}
       ${V.mesajlar.length ? V.mesajlar.map(m => `<div class="mk"><p>${esc(m.mesaj)}</p><div><span>${esc(m.isim)} · ${new Date(m.zaman).toLocaleDateString("tr-TR",{day:"numeric",month:"long"})} · <span class="pill ${m.onay?"yes":"wait"}">${m.onay?"Davetiyede":"Gizli"}</span></span>${V.ornek?"":`<span style="display:flex;gap:6px"><button type="button" data-monay="${esc(m.id)}" data-v="${m.onay?0:1}">${m.onay?"Gizle":"Davetiyede göster"}</button><button type="button" data-msil="${esc(m.id)}">Sil</button></span>`}</div></div>`).join("")
       : `<p class="muted">Henüz mesaj yok. Misafirleriniz davetiyedeki Hatıra Defteri'ne yazdıkça burada görünecek.</p>`}`;
+    if ($("defterIndir")) $("defterIndir").onclick = defterIndir;
     $("dMod").addEventListener("click", async e => {
       const b = e.target.closest("[data-v]"); if (!b || b.dataset.v === mod) return;
       try { const j = await islem({ islem: "guncelle", alanlar: { ...V.cift, defter: b.dataset.v } }); V.cift = j.cift; TASLAK = null; ciz(); toast("Kaydedildi"); }
@@ -289,6 +291,14 @@ function bilgiCiz(p){
   });
 }
 
+// Hatıra defteri: Excel'de açılan liste (isim, mesaj, tarih, davetiyede görünüyor mu)
+function defterIndir(){
+  const lines = [["İsim","Mesaj","Tarih","Davetiyede"], ...V.mesajlar.map(m => [m.isim, m.mesaj, new Date(m.zaman).toLocaleString("tr-TR"), m.onay ? "Evet" : "Hayır"])]
+    .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines], {type:"text/csv;charset=utf-8"}));
+  a.download = `${slug}-hatira-defteri.csv`; a.click();
+}
 function csv(){
   const lines = [["İsim","Kişi","Durum","Tarih"], ...V.yanitlar.map(x => [x.isim, x.kisi, x.durum, new Date(x.zaman).toLocaleString("tr-TR")])]
     .map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(";")).join("\r\n");
