@@ -63,7 +63,7 @@ SAYFALAR = [
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve nişana kimlerin geleceğini önceden öğrenmenin yolu."),
              ("davetli-listesi","Davetli listesi aracı","Nişan misafirlerinizi aile ve arkadaş gruplarına ayırın, kişi sayısını hesaplayın."),
              ("dugun-hashtag-olusturucu","Hashtag oluşturucu","Nişan fotoğraflarınız için isimlerinize özel Instagram etiketi önerileri.")],
-  tasarim="kadeh", oneri=["nisan","kalp","fiyonk","sade"],
+  tasarim="kadeh", oneri=["mavi","kalp","fiyonk","sade"],
   lead="Nişanınızı sevdiklerinize zarif bir dijital davetiyeyle duyurun. Zarfı açılan, müzikli davetiyeniz WhatsApp'tan tek mesajla herkese ulaşır; kimlerin geleceğini panelinizden takip edersiniz.",
   neden=[("Kısa sürede hazırlanır","Nişan çoğu zaman düğünden daha kısa sürede planlanır. Dijital davetiyeniz siparişle aynı gün hazır olur, baskı beklemezsiniz."),
          ("Aile davetine yakışan şıklık","Aile isimleri, davet notu ve size uygun yazı stiliyle resmi ama sıcak bir davetiye."),
