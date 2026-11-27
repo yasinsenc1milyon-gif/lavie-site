@@ -451,8 +451,10 @@ body.bar-acik .destek{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 /*, boşken ipucu görünsün */
 input.bos[type=date]::before,input.bos[type=time]::before{content:attr(placeholder);color:var(--muted)}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;min-height:46px;text-align:left}input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;margin:0}
-.eyebrow.turler a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
-.eyebrow.turler a:hover,.eyebrow.turler a:focus-visible{border-bottom-color:currentColor}
+.tur-sec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tur-sec a{display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-decoration:none;font-size:.86rem;letter-spacing:.04em;transition:background .2s,border-color .2s,color .2s;cursor:pointer}
+.tur-sec a:hover{border-color:var(--accent);color:var(--accent)}
+.tur-sec a[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 /* Telefonda daha kısa ve derli toplu ana sayfa */
 @media (max-width:640px){
   .hero .guven,.showcase .chip{display:none}
@@ -491,9 +493,9 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 <section class="hero">
   <div class="in">
     <div>
-      <div class="eyebrow turler"><a href="/dijital-nisan-davetiyesi">Nişan</a> · <a href="/dijital-soz-davetiyesi">Söz</a> · <a href="/dijital-dugun-davetiyesi">Düğün</a> · <a href="/dijital-kina-davetiyesi">Kına</a></div>
-      <h1>Nişan davetiyeniz, sevdiklerinizin <em>cebinde</em></h1>
-      <p class="lead">Zarfı açılan, müzikli ve geri sayımlı şık bir nişan davetiyesi. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. Düğün, kına ve söz için de aynı kolaylık.</p>
+      <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
+      <h1 id="heroBaslik">Nişan davetiyeniz, sevdiklerinizin <em>cebinde</em></h1>
+      <p class="lead" id="heroLead">Zarfı açılan, müzikli ve geri sayımlı şık bir nişan davetiyesi. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. Düğün, kına ve söz için de aynı kolaylık.</p>
       <form class="dene ust-dene" id="deneForm" autocomplete="off">
         <div class="dene-b">Kendi isimlerinizle deneyin</div>
         <div class="dene-s">
@@ -781,7 +783,7 @@ const A = window.LAVIE_AYAR, L = window.Lavie;
 const S = { tasarim: "nisan", tur: "Nişan", paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
 // Tür sayfalarından gelen ön seçimler (?tur=Kına&t=gul)
 { const q = new URLSearchParams(location.search), tr = q.get("tur"), ts = q.get("t");
-  if (tr && L.TURLER.includes(tr)) S.tur = tr;
+  if (tr && L.TURLER.includes(tr)) S.tur = tr; window._ilkTur = S.tur;
   if (ts && L.TASARIMLAR.some(t => t.id === ts)) S.tasarim = ts; }
 const $ = id => document.getElementById(id);
 const ALANLAR = ["gelin","damat","tarih","saat","mekan","adres","konum","aile","not","program","katilimNotu","telefon"];
@@ -1012,6 +1014,27 @@ function odemeTamam(l){
     ${takipKutu()}`);
   $("okutu").querySelectorAll("[data-kop]").forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.kop); b.textContent = "Kopyalandı"; } catch { b.textContent = "Kopyalanamadı"; } setTimeout(() => b.textContent = "Kopyala", 1800); });
 }
+// Davet türü seçimi: ana sayfa seçilen türe göre değişir (başlık, örnek davetiye, galeri, form)
+const TUR_METIN = {
+  "Nişan": ["Nişan davetiyeniz", "nişan davetiyesi", "Düğün, kına ve söz için de aynı kolaylık."],
+  "Düğün": ["Düğün davetiyeniz", "düğün davetiyesi", "Nişan, kına ve söz için de aynı kolaylık."],
+  "Kına": ["Kına davetiyeniz", "kına gecesi davetiyesi", "Nişan, düğün ve söz için de aynı kolaylık."],
+  "Söz": ["Söz davetiyeniz", "söz töreni davetiyesi", "Nişan, düğün ve kına için de aynı kolaylık."]
+};
+function turUygula(tur, gecmis){
+  if (!L.TURLER.includes(tur)) return;
+  S.tur = tur; const m = TUR_METIN[tur];
+  $("heroBaslik").innerHTML = `${m[0]}, sevdiklerinizin <em>cebinde</em>`;
+  $("heroLead").textContent = `Zarfı açılan, müzikli ve geri sayımlı şık bir ${m[1]}. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. ${m[2]}`;
+  document.querySelectorAll("#turSec a").forEach(a => a.setAttribute("aria-current", String(a.dataset.tur === tur)));
+  const fr = $("demoIframe"), q = new URLSearchParams(fr.getAttribute("src").split("?")[1] || "c=ornek"); q.set("tur", tur); fr.src = "/d?" + q.toString();
+  document.querySelectorAll('a[href^="/d?c=ornek"]').forEach(a => { const u = new URLSearchParams(a.getAttribute("href").split("?")[1]); u.set("tur", tur); a.href = "/d?" + u.toString(); });
+  ciz(true);
+  if (gecmis) try { history.replaceState(null, "", tur === "Nişan" ? "/" : "/?tur=" + encodeURIComponent(tur)); } catch {}
+}
+$("turSec").addEventListener("click", e => { const a = e.target.closest("a[data-tur]"); if (!a) return; e.preventDefault(); turUygula(a.dataset.tur, true); });
+turUygula(window._ilkTur || S.tur, false);
+
 // Sipariş takip linki: sayfa kapansa bile müşteri bu linkle davetiyesine ulaşır
 function takipKutu(){
   if (!O || !O.c || !O.k) return "";
@@ -1117,9 +1140,9 @@ ciz(true);
     e.preventDefault();
     const G=bas(g.value.replace(/\s+/g," ").trim()), D=bas(d.value.replace(/\s+/g," ").trim());
     if(!G||!D){ (G?d:g).focus(); return; }
-    const q=new URLSearchParams({c:"ornek",gelin:G,damat:D}).toString();
+    const q=new URLSearchParams({c:"ornek",gelin:G,damat:D,tur:(typeof S!=="undefined"?S.tur:"Nişan")}).toString();
     fr.src="/d?"+q;
-    document.querySelectorAll('a[href="/d?c=ornek"]').forEach(a=>a.href="/d?"+q);
+    document.querySelectorAll('a[href^="/d?c=ornek"]:not(.eylem a)').forEach(a=>a.href="/d?"+q);
     document.getElementById("deneOlustur").href="/?"+new URLSearchParams({gelin:G,damat:D}).toString()+"#olustur";
     const kisa=`${location.origin}/o/${G.replace(/ /g,"_")}-ve-${D.replace(/ /g,"_")}`;
     document.getElementById("deneWa").href="https://wa.me/?text="+encodeURIComponent(`Bak bizim davetiyemiz böyle olabilir 💌 ${kisa}`);
