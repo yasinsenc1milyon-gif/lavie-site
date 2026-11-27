@@ -17,10 +17,47 @@
   const HEART = c => `<svg viewBox="0 0 32 30"><path d="M16 29 C6 21 0 15 0 8.5 A7.6 7.6 0 0 1 16 5 A7.6 7.6 0 0 1 32 8.5 C32 15 26 21 16 29Z" fill="${c}"/></svg>`;
   const kalpler = () => [[6,8,9,"#f4a7bd",-12],[80,12,7,"#f9c5d3",10],[14,44,5,"#f7b8ca",8],[86,46,10,"#ee93ad",14],[70,26,4,"#f4a7bd",-6],[4,140,8,"#f9c5d3",-10],[82,150,7,"#f4a7bd",12],[30,160,4,"#ee93ad",0],[60,166,6,"#f7b8ca",-14],[46,10,4,"#f9c5d3",6],[90,100,5,"#f7b8ca",-8],[6,96,6,"#f4a7bd",10]]
     .map(([x,y,w,c,r],i)=>`<div class="deco kalp" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;--r:${r}deg;animation-delay:${-i*.7}s">${HEART(c)}</div>`).join("");
+  // ---- Premium tasarımların süsleri ----
+  const ilk = s => (String(s || "").trim()[0] || "").toLocaleUpperCase("tr-TR");
+  // Defne çelengi içinde baş harfler (monogram arması)
+  const ARMA = (d, renk) => {
+    const yap = (bas, son, yon) => Array.from({ length: 11 }, (_, i) => {
+      const a = (bas + (son - bas) * i / 10) * Math.PI / 180, x = 50 + 40 * Math.cos(a), y = 52 + 40 * Math.sin(a);
+      const dis = i % 2 ? 4.2 : -4.2, rot = (bas + (son - bas) * i / 10) + 90 * yon;
+      return `<ellipse cx="${(x + Math.cos(a) * dis * .5).toFixed(1)}" cy="${(y + Math.sin(a) * dis * .5).toFixed(1)}" rx="2.3" ry="5.6" transform="rotate(${(rot + (i % 2 ? 35 : -35)).toFixed(0)} ${(x + Math.cos(a) * dis * .5).toFixed(1)} ${(y + Math.sin(a) * dis * .5).toFixed(1)})"/>`;
+    }).join("");
+    return `<svg viewBox="0 0 100 104" class="arma-svg"><g fill="${renk}" opacity=".95">${yap(100, 235, 1)}${yap(80, -55, 1)}</g>
+      <path d="M50 93 v8" stroke="${renk}" stroke-width=".8"/><circle cx="50" cy="52" r="27" fill="none" stroke="${renk}" stroke-width=".5" opacity=".7"/>
+      <text x="50" y="59" text-anchor="middle" font-family="Cinzel, serif" font-size="19" letter-spacing="1" fill="${renk}">${esc(ilk(d && d.gelin) || "E")}<tspan font-size="11" dy="-3" dx="1"> &amp; </tspan><tspan dy="3">${esc(ilk(d && d.damat) || "B")}</tspan></text></svg>`;
+  };
+  // Art deco köşe süsü
+  const KOSE = `<svg viewBox="0 0 60 60"><g fill="none" stroke="currentColor" stroke-width=".8"><path d="M2 58 V2 H58"/><path d="M7 58 V7 H58" opacity=".6"/><path d="M12 30 A18 18 0 0 1 30 12"/><path d="M12 22 A10 10 0 0 1 22 12"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M2 40 h8 M40 2 v8"/></g></svg>`;
+  const koseler = () => ["sol-ust", "sag-ust", "sol-alt", "sag-alt"].map(k => `<div class="deco kose ${k}">${KOSE}</div>`).join("");
+  // Lale motifi
+  const LALE = r => `<svg viewBox="0 0 40 70"><g fill="none" stroke="${r}" stroke-width="1.1" stroke-linecap="round"><path d="M20 30 C10 28 8 14 12 6 C15 12 17 14 20 16 C23 14 25 12 28 6 C32 14 30 28 20 30 Z" fill="${r}" fill-opacity=".18"/><path d="M20 30 C17 22 17 12 20 4 C23 12 23 22 20 30"/><path d="M20 30 V66"/><path d="M20 52 C12 50 7 42 6 34 C13 37 18 43 20 50"/><path d="M20 58 C28 56 33 48 34 40 C27 43 22 49 20 56"/></g></svg>`;
+  const DESEN = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><g fill="none" stroke="#e8c983" stroke-width=".7"><path d="M22 14 C17 13 16 7 18 3 C19.5 6 20.5 7 22 8 C23.5 7 24.5 6 26 3 C28 7 27 13 22 14Z"/><path d="M22 14 V24"/><path d="M0 44 L22 30 L44 44 M0 0 L22 14" opacity=".5"/></g></svg>')}")`;
+  const KEMER = `<svg viewBox="0 0 100 170" preserveAspectRatio="none"><g fill="none" stroke="#d9b56a"><path vector-effect="non-scaling-stroke" stroke-width="1.2" d="M8 168 V72 C8 48 26 36 38 26 C44 21 48 14 50 4 C52 14 56 21 62 26 C74 36 92 48 92 72 V168 Z"/><path vector-effect="non-scaling-stroke" stroke-width=".7" opacity=".7" d="M13 168 V74 C13 53 30 42 41 32 C46 28 49 22 50 14 C51 22 54 28 59 32 C70 42 87 53 87 74 V168"/></g></svg>`;
+  // Fotoğraf yoksa gösterilen örnek sahne (gün batımında çift silueti)
+  const ORNEK_SAHNE = `<svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMid slice" class="sahne-svg"><defs>
+      <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3550"/><stop offset=".45" stop-color="#b9707a"/><stop offset=".7" stop-color="#f0b67f"/><stop offset="1" stop-color="#f7d8a8"/></linearGradient>
+      <radialGradient id="gg" cx=".5" cy=".31" r=".35"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>
+    <rect width="400" height="760" fill="url(#gk)"/><g transform="translate(0 -235)"><circle cx="200" cy="470" r="150" fill="url(#gg)"/><circle cx="200" cy="470" r="34" fill="#fff4dc" opacity=".9"/>
+    <path d="M0 520 C80 490 140 505 210 492 C290 478 340 500 400 488 V760 H0Z" fill="#6b4a4f" opacity=".55"/>
+    <path d="M0 560 C70 540 160 552 230 540 C300 528 360 546 400 538 V760 H0Z" fill="#3e2b33" opacity=".8"/>
+    <path d="M0 600 C120 586 260 598 400 584 V760 H0Z" fill="#1f161c"/>
+    <g fill="#1a1217"><circle cx="183" cy="448" r="9"/><path d="M175 458 C170 480 168 500 160 545 C158 560 150 590 140 600 H214 C206 580 200 545 194 505 C192 485 190 468 188 458 Z"/>
+      <path d="M183 452 C176 470 166 500 150 600 L140 600 C158 540 168 488 179 455Z" opacity=".55"/>
+      <circle cx="216" cy="442" r="9.5"/><path d="M206 455 H226 L230 520 L226 600 H218 L216 535 L213 600 H205 L203 520 Z"/><path d="M206 462 L192 492 L196 494 L208 472Z"/></g></g><rect y="520" width="400" height="240" fill="#1f161c"/></svg>`;
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
   const TASARIMLAR = [
     { id: "zeytin", ad: "Zeytin Gölgesi", mini: ["#f1f1e8", "#34402a", "Pinyon Script"], hero: () => `<div class="deco leaf a">${LEAF}</div><div class="deco leaf b">${LEAF}</div>` },
+    { id: "altin", ad: "Altın Varak", premium: true, mini: ["#101814", "#d9b56a", "Pinyon Script"], hero: d => `${koseler()}<div class="deco arma">${ARMA(d, "#d9b56a")}</div>` },
+    { id: "kina", ad: "Lale Kına", premium: true, mini: ["#7a1222", "#e8c983", "Great Vibes"], hero: () => `<div class="deco desen" style="background-image:${DESEN}"></div><div class="deco kemer">${KEMER}</div><div class="deco lale ust">${LALE("#e8c983")}</div><div class="deco lale sol">${LALE("#e8c983")}</div><div class="deco lale sag">${LALE("#e8c983")}</div>` },
+    { id: "foto", ad: "Anı Karesi", premium: true, mini: ["#1c1b1a", "#ffffff", "Italiana"], hero: d => {
+        const f = String((d && d.foto) || "");
+        const gorsel = /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(f) ? `<div class="deco foto" style="background-image:url('${esc(f).replace(/'/g, "%27")}')"></div>` : `<div class="deco foto">${ORNEK_SAHNE}</div>`;
+        return `${gorsel}<div class="deco perde"></div><div class="deco cizgi"></div>`; } },
     { id: "pamuk", ad: "Pamuk Şeker", mini: ["#fde9ee", "#b04a6c", "Parisienne"], hero: kalpler },
     { id: "papatya", ad: "Papatya Sabahı", mini: ["#fbf7e9", "#5d6b3a", "Great Vibes"], hero: papatyalar },
     { id: "gece", ad: "Yıldızlı Gece", mini: ["#141a2e", "#d1ad6b", "Italiana"], hero: () => `<div class="deco frame"></div>${stars()}` },
@@ -65,7 +102,7 @@
     const t0 = hedef(d);
     const yazi = YAZILAR.some(y => y[0] && y[0] === d.yazi) ? ` y-${d.yazi}` : "";
     return `<div class="inv t-${t.id}${yazi}">
-      <section class="hero">${t.hero()}
+      <section class="hero">${t.hero(d)}
         <div class="eyebrow">${esc(UST[tur])}</div>
         <h1 class="names">${gelin}<span class="amp">&amp;</span>${damat}</h1>
         <div class="hdate">${esc(uzunTarih(d))}</div>
