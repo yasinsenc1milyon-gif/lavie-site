@@ -517,7 +517,7 @@
 .t-nisan .ncer{inset:3cqw}
 .t-nisan .ncer svg{width:100%;height:100%}
 .t-nisan .nyay{left:8cqw;top:30cqw;width:84cqw;overflow:visible;font-family:"Sacramento",cursive;font-size:24px;fill:var(--fg)}
-.t-nisan .nciftt{left:50%;top:54cqw;width:62cqw;margin-left:-31cqw}
+.t-nisan .nciftt{left:50%;top:52cqw;width:60cqw;margin-left:-30cqw}
 .t-nisan .ntarih{left:0;right:0;top:144cqw;font-family:"Jost",sans-serif;font-weight:300;font-size:9cqw;letter-spacing:.06em;color:var(--fg)}
 .t-nisan .ntarih::after{content:"";display:block;width:40cqw;height:2.4cqw;margin:1cqw auto 0;border-radius:50%;background:#a9c4e4;opacity:.7;transform:rotate(-1.5deg)}
 .t-nisan .eyebrow{font-family:"Sacramento",cursive;font-size:10cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:142cqw}

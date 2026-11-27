@@ -150,30 +150,34 @@
   const akisIkon = metin => { const t = String(metin).toLocaleLowerCase("tr");
     return /karşıla|kokteyl|içki|ikram/.test(t) ? "kadeh" : /nik[aâ]h|tören|imza|söz|yüzük/.test(t) ? "yuzuk" : /yemek|menü|akşam/.test(t) ? "tabak" : /pasta|kesim/.test(t) ? "pasta" : /dans|eğlence|müzik|parti|dj/.test(t) ? "nota" : /fotoğraf|foto|çekim/.test(t) ? "kamera" : "kalp"; };
   // Kalbin arkasındaki çift (kalp, eller, bacaklar)
-  const KALPARKASI = (k, m, tarih) => `<div class="kalp-sahne">${elle(k, `<g stroke="${m}" stroke-width="2.2" fill="none">
-      <path d="M78 148 L74 212 M92 150 L94 212" stroke-width="2"/><path d="M70 150 L96 150 L98 212 L90 212 L86 170 L82 212 L72 212 Z" fill="${m}"/>
-      <path d="M66 212 C60 212 56 216 58 219 L82 219 C84 216 80 212 76 212 M86 212 C84 216 88 219 92 219 L108 219 C110 215 104 212 98 212" fill="${m}"/>
-      <path d="M112 140 C108 170 104 196 100 206 C108 210 112 206 118 210 C124 206 128 211 134 208 C140 211 146 206 152 208 C158 206 162 210 170 205 C162 184 154 160 146 138 Z" fill="#fffdf8"/>
-      <path d="M124 160 L122 176 M134 156 L134 172 M146 160 L148 174" stroke-width="1.4"/>
-      <path d="M124 208 L122 218 M140 208 L142 218" stroke-width="1.8"/><path d="M116 222 C118 216 124 216 124 220 L124 223 Z M136 222 C138 216 144 216 144 220 L145 223 Z" fill="${m}"/>
-      <path d="M100 160 C60 130 24 106 22 74 C20 46 42 30 64 34 C80 37 94 48 100 60 C106 48 120 37 136 34 C158 30 180 46 178 74 C176 106 140 130 100 160 Z" fill="#fffdf8" stroke-width="2.6"/>
-      <path d="M26 80 C18 78 14 84 18 88 C14 90 16 96 22 95 C20 100 26 102 30 98" fill="#fffdf8"/><path d="M174 80 C182 78 186 84 182 88 C186 90 184 96 178 95 C180 100 174 102 170 98" fill="#fffdf8"/></g>`, "10 24 182 204")}
+  const KALPARKASI = (k, m, tarih) => `<div class="kalp-sahne">${elle(k, `<g stroke="${m}" stroke-width="1.8" fill="none">
+      <path d="M68 150 C68 178 66 198 64 213 L78 213 C79 196 80 176 82 150Z M84 150 C86 176 88 196 90 213 L102 213 C100 194 98 172 98 150Z" fill="${m}"/>
+      <path d="M73 168 C72 184 71 198 70 210 M92 168 C93 184 94 198 95 210" stroke="#fffdf8" stroke-width=".7"/>
+      <path d="M64 211 C55 211 48 215 50 220 L79 220 L79 211Z M89 211 C82 211 78 215 80 220 L104 220 L103 211Z" fill="${m}"/>
+      <path d="M108 138 C112 162 118 186 126 205 C132 209 137 205 143 209 C149 205 155 210 161 206 C167 209 173 205 179 203 C171 181 160 158 150 134Z" fill="#fffdf8"/>
+      <path d="M120 160 C123 176 127 191 133 205 M133 152 C138 170 144 188 152 205 M144 146 C150 164 158 184 167 204" stroke-width=".9"/>
+      <path d="M137 207 L136 219 M151 207 L152 219" stroke-width="1.6"/>
+      <path d="M130 222 C130 217 136 216 138 219 L139 222 Z M150 222 C150 217 156 216 158 219 L159 222 Z" fill="${m}"/><path d="M131 222 L130 227 M151 222 L150 227" stroke-width="1.4"/>
+      <g transform="rotate(-4 100 100)"><path d="M100 170 C64 142 25 117 21 83 C18 54 40 36 62 40 C78 43 92 54 100 68 C108 54 122 43 138 40 C160 36 182 54 179 83 C175 117 136 142 100 170Z" fill="#fffdf8" stroke-width="3"/>
+      ${[0, 1, 2, 3].map(i => { const y = 82 + i * 6.4; return `<path d="M16 ${y} C11 ${y} 11 ${y + 5.6} 16 ${y + 5.6} L30 ${y + 5.6} C34 ${y + 5.6} 34 ${y} 30 ${y} Z" fill="#fffdf8"/><path d="M184 ${y} C189 ${y} 189 ${y + 5.6} 184 ${y + 5.6} L170 ${y + 5.6} C166 ${y + 5.6} 166 ${y} 170 ${y} Z" fill="#fffdf8"/>`; }).join("")}
+      <path d="M16 82 C10 78 8 70 12 66 C16 64 20 70 22 76 M184 82 C190 78 192 70 188 66 C184 64 180 70 178 76" fill="#fffdf8"/></g></g>`, "6 30 190 200")}
     <div class="kalp-yazi">${tarih}</div></div>`;
   // İnce çizgili dans eden çift (nişan)
   const DANSINCE = (k, m, sac) => elle(k, `<g stroke="${m}" stroke-width="1.3" fill="none">
-      <path d="M62 30 C56 48 56 70 60 84 L80 84 C84 70 84 48 78 30 C74 22 66 22 62 30Z" fill="${sac}" stroke="none"/>
-      <circle cx="70" cy="34" r="8.5" fill="${sac}" stroke="none"/>
-      <path d="M62 64 C58 50 54 30 50 12 M48 10 l2 -5 M50 12 l-4 -3 M78 64 C84 50 88 30 90 10 M90 8 l1 -5 M90 10 l4 -3"/>
-      <path d="M61 64 C58 104 56 154 50 204 C62 208 80 208 94 204 C90 154 86 104 80 64 Z" fill="#fffdf8"/>
-      <path d="M66 120 C66 150 64 180 62 204 M74 130 C76 160 78 186 80 204" stroke-width=".8"/>
-      <path d="M58 206 l-4 6 h8 M86 206 l2 6 h8" stroke-width="1.6"/>
-      <circle cx="132" cy="42" r="8.5" fill="#fffdf8"/><path d="M124 40 C123 30 140 29 141 39 C136 35 129 35 124 40Z" fill="${m}"/><path d="M129 50 L130 56 M135 50 L134 56"/>
-      <path d="M117 58 C124 54 140 54 147 58 L151 120 L137 122 L132 96 L127 122 L113 120 Z" fill="#fffdf8"/>
-      <path d="M125 57 L132 78 L139 57" /><path d="M131 60 L132 80 L133 60 Z" fill="${m}"/><path d="M118 98 h8 M139 98 h8" stroke-width=".8"/>
-      <path d="M145 60 C153 52 159 44 163 32 M149 66 C157 58 163 48 167 36"/><path d="M163 32 C164 27 166 24 167 20 M165 34 C168 31 169 30 170 28"/>
-      <path d="M118 62 C110 72 102 80 94 86 M121 70 C112 80 104 88 96 92"/><path d="M94 86 C91 88 90 90 95 92"/>
-      <path d="M121 121 L119 202 M131 121 L130 202" fill="#fffdf8"/><path d="M114 202 C114 207 128 208 131 204 L130 200 Z" fill="${m}"/>
-      <path d="M137 121 C146 138 156 148 170 146 M146 121 C152 132 160 137 172 137"/><path d="M170 146 C176 147 182 144 180 138 L172 137 Z" fill="${m}"/></g>`, "36 2 156 216");
+      <path d="M58 54 C54 40 50 24 47 8 C48 3 53 3 54 8 C56 24 60 40 64 54Z" fill="#fffdf8"/>
+      <path d="M80 54 C84 40 88 24 92 7 C94 2 99 3 97 9 C94 25 90 41 86 56Z" fill="#fffdf8"/>
+      <path d="M60 58 C62 74 63 88 62 100 C58 140 54 190 47 236 C62 243 84 243 101 236 C92 190 86 140 82 100 C81 88 82 74 84 58 C76 62 68 62 60 58Z" fill="#fffdf8"/>
+      <path d="M70 108 C68 150 66 192 63 238 M77 116 C81 158 85 198 89 238" stroke-width=".8"/>
+      <path d="M62 22 C56 27 54 40 55 56 C56 72 54 86 58 97 C65 101 76 101 82 97 C86 85 84 70 85 56 C86 40 84 27 78 22 C73 17 67 17 62 22Z" fill="${sac}" stroke="#7d4f25" stroke-width=".8"/>
+      <path d="M66 30 C64 50 66 72 64 92 M74 28 C76 50 74 74 77 94" stroke="#7d4f25" stroke-width=".7"/>
+      <path d="M126 122 C126 160 124 200 121 236 L134 236 C135 200 137 160 139 124Z" fill="#fffdf8"/>
+      <path d="M136 122 L151 122 C156 138 162 148 170 152 C176 150 181 146 185 142 L192 150 C184 160 174 166 164 166 C152 158 143 144 136 122Z" fill="#fffdf8"/>
+      <path d="M117 236 C116 242 134 243 137 238 L135 233 Z M185 140 C193 133 200 138 198 146 L191 152 Z" fill="${m}"/>
+      <path d="M124 58 C132 54 146 54 154 60 L158 124 C150 128 137 128 127 126 L121 124 Z" fill="#fffdf8"/>
+      <path d="M132 58 L139 84 L147 58" /><path d="M137 60 L139 86 L141 60Z" fill="${m}"/><circle cx="141" cy="98" r=".9" fill="${m}"/><circle cx="141" cy="108" r=".9" fill="${m}"/>
+      <path d="M150 62 C158 52 164 40 168 26 C171 24 175 27 174 31 C170 46 164 60 157 72Z" fill="#fffdf8"/><path d="M169 25 C170 18 171 12 173 6 M172 26 C175 23 177 23 177 26" />
+      <path d="M126 64 C116 74 106 82 98 87 C95 91 98 95 102 93 C110 88 120 80 130 73Z" fill="#fffdf8"/><path d="M98 88 L91 90" />
+      <circle cx="139" cy="40" r="10" fill="#fffdf8"/><path d="M129 38 C129 26 147 24 150 36 C145 32 137 32 129 38Z" fill="${m}"/><path d="M136 50 L136 56 M142 50 L142 56"/></g>`, "40 0 164 246");
   const kisaTarih = d => { const t = hedef(d); return t ? `${String(t.getDate()).padStart(2, "0")}.${String(t.getMonth() + 1).padStart(2, "0")}.${t.getFullYear()}` : ""; };
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
