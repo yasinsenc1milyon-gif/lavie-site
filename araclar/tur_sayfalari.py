@@ -6,7 +6,7 @@ def og_gorsel(slug):
     """Sayfaya özel paylaşım görseli varsa onu, yoksa genel LaVie görselini döndürür."""
     return f"{U}/og/{slug}.jpg" if os.path.exists(os.path.join(KOK, "og", slug + ".jpg")) else f"{U}/og/lavie.jpg"
 
-TASARIM_AD = {"kalp": "Kalbin Ardında", "nisan": "Mavi Dans", "sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
+TASARIM_AD = {"kalp": "Kalbin Ardında", "nisan": "Mavi Pırlanta", "sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
 
 SAYFALAR = [
  dict(slug="dijital-dugun-davetiyesi", tur="Düğün", kisa="düğün", baslik="Dijital Düğün Davetiyesi",

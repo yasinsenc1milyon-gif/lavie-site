@@ -521,16 +521,16 @@
 .t-kalp .ibtn{border:2px solid var(--fg);color:var(--fg);border-radius:99px;font-family:"Caveat",cursive;font-size:5cqw;letter-spacing:.06em}
 .t-kalp .ibtn.solid{background:var(--fg);color:var(--bg)}
 .t-kalp footer{font-size:13cqw}
-/* 28 · Mavi Dans — fırça darbeli açık mavi çerçeve, ince çizgili dans eden çift */
+/* 28 · Mavi Pırlanta — fırça darbeli açık mavi çerçeve, el çizimi pırlanta yüzük */
 .t-nisan{--bg:#fbf8ee;--bg2:#f2efe4;--fg:#2a2a2a;--soft:#6f6c66;--acc:#6f97c9;--line2:rgba(111,151,201,.3);--fn:"Sacramento",cursive;--fd:"Sacramento",cursive;--ft:"Cormorant Garamond",serif;--fn2:"Jost",sans-serif}
-.t-nisan .hero{justify-content:flex-start;padding:16cqw 10cqw 18cqw;gap:2cqw;min-height:212cqw}
+.t-nisan .hero{justify-content:flex-start;padding:16cqw 10cqw 18cqw;gap:2cqw;min-height:184cqw}
 .t-nisan .ncer{inset:3cqw}
 .t-nisan .ncer svg{width:100%;height:100%}
 .t-nisan .nyay{left:8cqw;top:30cqw;width:84cqw;overflow:visible;font-family:"Sacramento",cursive;font-size:24px;fill:var(--fg)}
-.t-nisan .nciftt{left:50%;top:54cqw;width:62cqw;margin-left:-31cqw}
-.t-nisan .ntarih{left:0;right:0;top:156cqw;font-family:"Jost",sans-serif;font-weight:300;font-size:9cqw;letter-spacing:.06em;color:var(--fg)}
+.t-nisan .nyuzuk{left:50%;top:50cqw;width:48cqw;margin-left:-24cqw}
+.t-nisan .ntarih{left:0;right:0;top:118cqw;font-family:"Jost",sans-serif;font-weight:300;font-size:9cqw;letter-spacing:.06em;color:var(--fg)}
 .t-nisan .ntarih::after{content:"";display:block;width:40cqw;height:2.4cqw;margin:1cqw auto 0;border-radius:50%;background:#a9c4e4;opacity:.7;transform:rotate(-1.5deg)}
-.t-nisan .eyebrow{font-family:"Sacramento",cursive;font-size:10cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:154cqw}
+.t-nisan .eyebrow{font-family:"Sacramento",cursive;font-size:10cqw;letter-spacing:0;text-transform:none;color:var(--fg);margin-bottom:118cqw}
 .t-nisan .names,.t-nisan .hdate{display:none}
 .t-nisan .fam{font-family:"Sacramento",cursive;font-style:normal;font-size:7cqw}
 .t-nisan .scroll{font-family:"Jost",sans-serif}
