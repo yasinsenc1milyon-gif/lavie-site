@@ -595,8 +595,7 @@ $("spTest").onclick=async()=>{
     const st=x=>x.durum===200?["ok","Çalışıyor"]:(x.durum===0?["no","Anahtar yok"]:["no","Hata "+x.durum+(x.hata?" · "+x.hata:"")]);
     const satir=(ad,[c,t])=>`<div class="dsat"><span>${ad}</span><em class="${c}">${esc(t)}</em></div>`;
     d.innerHTML = satir("API anahtarı", r.anahtar?["ok","Tanımlı"]:["no","Yok (SHOPIER_PAT)"])
-      + satir("Mağaza"+(r.magaza.ad?" · "+esc(r.magaza.ad):""), st(r.magaza))
-      + satir("Ürünler", st(r.urunler)) + satir("Siparişler", st(r.siparisler)) + satir("Webhook erişimi", st(r.webhooklar))
+      + satir("Siparişler (ödeme kontrolü)", st(r.siparisler)) + satir("Webhook erişimi", st(r.webhooklar))
       + satir("Kartla ödeme"+(r.urunId?" · ürün "+esc(r.urunId):""), r.kartAcik?["ok","Açık"]:["no","Kapalı"])
       + satir("Otomatik bildirim", r.bildirimBagli?["ok","Bağlı"]:["no","Bağlı değil"]);
   } catch(e){ d.innerHTML=`<div class="dsat"><span class="msg err">Test yapılamadı: ${esc(e.message)}</span></div>`; }
@@ -608,7 +607,7 @@ $("spBagla").onclick=async()=>{ const b=$("spBagla"); b.disabled=true; sonucYaz(
   } catch(e){ sonucYaz("spSonuc","Bağlanamadı: "+e.message,"no"); }
   b.disabled=false; };
 $("ixGonder").onclick=async()=>{ sonucYaz("ixSonuc","Bildiriliyor...");
-  try{ const r=(await api("POST",{islem:"indexnow"})).sonuc; r.ok?sonucYaz("ixSonuc",`✓ ${r.adet} sayfa Bing, Yandex ve diğer arama motorlarına bildirildi.`,"ok"):sonucYaz("ixSonuc",`✗ Bildirilemedi: ${r.durum||""} ${r.hata||""}`,"no"); }
+  try{ const r=(await api("POST",{islem:"indexnow"})).sonuc; r.ok?sonucYaz("ixSonuc",`✓ ${r.adet} sayfa Bing, Yandex ve diğer arama motorlarına bildirildi.`,"ok"):sonucYaz("ixSonuc",r.durum===429?"Arama motorları kısa süre önce bildirim aldı; birkaç saat sonra tekrar deneyin. (Pazartesi kendiliğinden yapılır.)":`✗ Bildirilemedi: ${r.durum||""} ${r.hata||""}`,r.durum===429?"":"no"); }
   catch(e){ sonucYaz("ixSonuc","Bildirilemedi: "+e.message,"no"); } };
 
 if (SIFRE) { $("sifre").value=SIFRE; giris(); }
