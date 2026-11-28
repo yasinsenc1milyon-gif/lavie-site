@@ -149,6 +149,7 @@ function iskelet(){
       <div class="bar">
         <a class="b" href="https://wa.me/?text=${encodeURIComponent("Biz dijital davetiyemizi LaVie'de hazırladık, çok beğenildi! Sen de bak: " + location.origin + "/?ref=" + slug)}" target="_blank" rel="noopener">WhatsApp'ta öner</a>
         <button class="b" type="button" id="onerKopya">Öneri linkini kopyala</button>
+        <a class="b" href="${window.LAVIE_AYAR.GOOGLE_YORUM}" target="_blank" rel="noopener">★ Google'da değerlendirin</a>
       </div>
     </div>`}
     <div class="bar"><a class="b" href="https://wa.me/${window.LAVIE_AYAR.WHATSAPP}?text=${encodeURIComponent(`Merhaba Lavie, panelim hakkında yardım istiyorum. Davetiye kodum: ${slug}`)}" target="_blank" rel="noopener" style="background:#25d366;border-color:#25d366;color:#0b2b17">WhatsApp destek hattı</a><span class="muted">Sorunuz olursa yazın, yardımcı olalım.</span></div>
@@ -223,7 +224,16 @@ function ciz(){
       ${y ? `<div><span class="pill ${y.onay?"yes":"wait"}">${y.onay?"Sitede yayında":"Onay bekliyor"}</span></div>` : ""}
       <div class="stars" id="stars" role="radiogroup" aria-label="Puan">${[1,2,3,4,5].map(i => `<button type="button" role="radio" aria-checked="${i===PUAN}" aria-label="${i} yıldız" data-p="${i}" class="${i<=PUAN?"on":""}">★</button>`).join("")}</div>
       <textarea id="ytext" maxlength="500" placeholder="Deneyiminizi yazın">${esc(y?.yorum || "")}</textarea>
-      <div><button class="b main" id="ygonder" type="button" ${V.ornek?"disabled":""}>${y?"Yorumu güncelle":"Gönder"}</button></div>`;
+      <div><button class="b main" id="ygonder" type="button" ${V.ornek?"disabled":""}>${y?"Yorumu güncelle":"Gönder"}</button></div>
+      <div class="linkbox" style="background:#fbf6ea;border-color:#ead9b0">
+        <b style="font-weight:500">${y ? "Çok teşekkürler! Aynı yorumu Google'da da paylaşır mısınız?" : "Google'da da değerlendirebilirsiniz"}</b>
+        <span class="muted">Google yorumunuz, davetiye arayan diğer çiftlerin bizi bulmasına çok yardımcı oluyor. 1 dakika sürer.</span>
+        <div class="bar">
+          <a class="b ${y ? "main" : ""}" href="${window.LAVIE_AYAR.GOOGLE_YORUM}" target="_blank" rel="noopener">★ Google'da yorum yap</a>
+          ${y ? `<button class="b" type="button" id="yKopya">Yorumumu kopyala</button>` : ""}
+        </div>
+      </div>`;
+    if ($("yKopya")) $("yKopya").onclick = async () => { try { await navigator.clipboard.writeText(y.yorum); toast("Kopyalandı, Google'da yapıştırabilirsiniz."); } catch { toast("Kopyalanamadı."); } };
     $("stars").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; PUAN = Number(b.dataset.p); p.querySelectorAll("[data-p]").forEach(x => { x.classList.toggle("on", Number(x.dataset.p) <= PUAN); x.setAttribute("aria-checked", Number(x.dataset.p) === PUAN); }); };
     $("ygonder").onclick = async e => {
       const t = $("ytext").value.trim();

@@ -7,6 +7,8 @@ window.LAVIE_AYAR = {
 
   // Siparişlerin geleceği WhatsApp numarası: başında 90, boşluksuz
   WHATSAPP: "905051782155",
+  // Google İşletme Profili yorum bağlantısı
+  GOOGLE_YORUM: "https://g.page/r/CUJTQlHCrw0UECE/review",
 
   // Paketler ve fiyatlar
   PAKETLER: [
