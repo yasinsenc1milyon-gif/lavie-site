@@ -135,13 +135,13 @@ def kabuk(slug, title, desc, h1, giris, govde, script, ld_ekstra=(), cta_tur="D�
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/?tur={cta_tur}#olustur">Davetiyemi oluştur</a></div></header>
 <main class="in" style="padding-bottom:60px;max-width:860px">
-<div class="yol"><a href="/">Ana sayfa</a> › <a href="/araclar">Ücretsiz araçlar</a> › {e(h1[0]+' '+h1[1])}</div>
+<div class="yol"><a href="/">Ana sayfa</a> › <a href="/rehber#araclar">Blog</a> › {e(h1[0]+' '+h1[1])}</div>
 <div class="eyebrow" style="margin-top:26px">Ücretsiz araç</div>
 <h1>{e(h1[0])} <em>{e(h1[1])}</em></h1>
 <p class="lead">{e(giris)}</p>
 {govde}
 <h2 style="font-size:1.5rem;margin-top:48px">Diğer ücretsiz araçlar</h2>
-<div class="diger">{digerleri}<a href="/rehber">Davetiye rehberi</a></div>
+<div class="diger">{digerleri}<a href="/rehber">Blog</a></div>
 </main>
 <footer><div class="in"><a href="/" aria-label="LaVie Davetiye"><img src="/logo-acik.svg" alt="La Vie Creative Studio" width="630" height="165"></a><span>© <span id="yil">2026</span> LaVie Davetiye · <a href="https://instagram.com/la.viecreative" target="_blank" rel="noopener">@la.viecreative</a></span></div></footer>
 <a class="destek" id="destek" target="_blank" rel="noopener" aria-label="WhatsApp destek hattı">{WA}</a>

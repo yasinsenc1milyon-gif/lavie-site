@@ -557,7 +557,7 @@ def yazi(y):
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="{olustur}">Davetiyemi oluştur</a></div></header>
 <main class="in makale" style="padding-bottom:60px">
-<div class="yol"><a href="/">Ana sayfa</a> › <a href="/rehber">Rehber</a> › {e(y['kisa'])}</div>
+<div class="yol"><a href="/">Ana sayfa</a> › <a href="/rehber">Blog</a> › {e(y['kisa'])}</div>
 <div class="eyebrow" style="margin-top:26px">LaVie Rehber</div>
 <h1>{e(ilk)} <em>{e(son)}</em></h1>
 <p class="meta">Güncelleme: {y.get("guncel",(TARIH,"12 Ekim 2026"))[1]} · LaVie Davetiye</p>
