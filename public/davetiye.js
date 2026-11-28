@@ -355,11 +355,11 @@
     kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names, .zarf .kart small").forEach(el => {
       el.style.fontSize = "";
       const ust = el.parentElement, cs = getComputedStyle(ust);
-      const sinir = Math.min(el.clientWidth, ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
-      const genis = () => Math.max(el.scrollWidth, el.getBoundingClientRect().width);
+      // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
+      const sinir = ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (!(sinir > 0) || el.scrollWidth <= sinir + 1) return;
       let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
-      if (!(sinir > 0)) return;
-      while (genis() > Math.max(sinir, ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) + 1 && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }
+      while (el.scrollWidth > sinir + 1 && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }
     });
   }
   function ciz(kok, d, yanitGonder, ek) {
