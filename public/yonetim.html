@@ -180,6 +180,10 @@ button.kart:hover{border-color:#d9d0e2}
 .sonuc.ok{background:var(--okbg);border-color:#cfe5d6;color:var(--ok)}
 .sonuc.no{background:var(--badbg);border-color:#efcfd1;color:var(--bad)}
 .ayar-ac{display:flex;gap:8px;flex-wrap:wrap}
+.gyanit summary{cursor:pointer;font-size:.9rem;color:var(--muted)}
+.gy-liste{display:grid;gap:10px;margin-top:10px}
+.gy{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg,transparent)}
+.gy p{margin:0;flex:1;min-width:0;font-size:.88rem;line-height:1.5}
 
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:.88rem;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 @media (min-width:861px){.toast{bottom:28px}}
@@ -312,6 +316,28 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 
       <!-- Yorumlar -->
       <section class="icerik" data-g="yorum" hidden>
+        <div class="kart" id="gKart">
+          <div class="bas"><h2><svg class="i"><use href="#i-yildiz"/></svg>Google yorumları</h2></div>
+          <div class="gov">
+            <p class="msg" style="margin:0">Google yorumlarını okumak ve yanıtlamak için <b>Google'da yönet</b>'e dokunun. Google hesabınızla açık olduğu sürece işletme paneliniz açılır; oradan <b>Yorumları oku</b> ile her yoruma yanıt yazabilirsiniz.</p>
+            <div class="ayar-ac">
+              <a class="b main" href="https://www.google.com/search?q=LaVie+Davetiye" target="_blank" rel="noopener"><svg class="i"><use href="#i-yildiz"/></svg>Google'da yönet ve yanıtla</a>
+              <a class="b" href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener"><svg class="i"><use href="#i-site"/></svg>Müşterinin gördüğü sayfa</a>
+            </div>
+            <div class="ayar-ac">
+              <button class="b" type="button" data-gk="https://g.page/r/CUJTQlHCrw0UECE/review"><svg class="i"><use href="#i-kopya"/></svg>Yorum linkini kopyala</button>
+              <button class="b" type="button" data-gk="Merhaba 😊 Davetiyenizi beğendiyseniz Google'da kısa bir yorum bırakır mısınız? Bizim için çok değerli, 1 dakika sürüyor 🙏&#10;https://g.page/r/CUJTQlHCrw0UECE/review"><svg class="i"><use href="#i-wa"/></svg>Yorum isteme mesajını kopyala</button>
+            </div>
+            <details class="gyanit"><summary>Hazır yanıtlar (kopyalayıp Google'da yapıştırın)</summary>
+              <div class="gy-liste">
+                <div class="gy"><p>Güzel yorumunuz için çok teşekkür ederiz! Davetiyenizi hazırlamak bizim için de çok keyifliydi. Ömür boyu mutluluklar dileriz 🤍 LaVie</p><button class="b" type="button" data-gyk>Kopyala</button></div>
+                <div class="gy"><p>Bizi tercih ettiğiniz ve deneyiminizi paylaştığınız için teşekkür ederiz. Nişanınız ve tüm yeni başlangıçlarınız hayırlı olsun 💍 LaVie</p><button class="b" type="button" data-gyk>Kopyala</button></div>
+                <div class="gy"><p>Geri bildiriminiz için teşekkür ederiz. Yaşadığınız sorunu çözmek isteriz; lütfen WhatsApp destek hattımızdan bize yazın, hemen ilgilenelim. LaVie</p><button class="b" type="button" data-gyk>Kopyala</button></div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <h3 class="alt-bas" style="margin:22px 0 10px;font-weight:500;font-size:1rem">Sitedeki müşteri yorumları</h3>
         <div class="yorumlar" id="yorumList"></div>
       </section>
 
@@ -575,6 +601,7 @@ async function kopyala(t){
   catch{ window.prompt("Linki kopyalayın:", t); }
 }
 
+$("gKart").addEventListener("click", e => { const b = e.target.closest("[data-gk],[data-gyk]"); if (!b) return; kopyala(b.dataset.gk !== undefined ? b.dataset.gk : b.previousElementSibling.textContent); });
 $("login").addEventListener("submit", e=>{ e.preventDefault(); SIFRE=$("sifre").value; giris(); });
 const cikis=()=>{ try{localStorage.removeItem("lavie_sifre");}catch{} location.hash=""; location.reload(); };
 $("cikis").onclick=cikis; $("cikisM").onclick=cikis;
