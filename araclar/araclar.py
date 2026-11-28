@@ -1052,6 +1052,135 @@ $("kopyalaB").onclick = () => kopyala(tamMetin(S.metin.trim() || notlar()[0][1])
 ciz();
 """
 
+# ---------------- Teşekkür mesajı ----------------
+TS_SSS = [("Düğün sonrası teşekkür mesajı ne zaman gönderilir?", "En güzeli, düğünden sonraki ilk bir iki hafta içinde göndermektir; o günün heyecanı henüz taze olur. Balayına çıkıyorsanız döndüğünüzde göndermeniz de gayet doğaldır. Önemli olan, emeği geçenleri ve gelen misafirleri unutmamaktır."),
+          ("Teşekkür mesajını herkese aynı mı göndermeliyim?", "Genel bir teşekkür mesajını gruplara gönderebilirsiniz, ama aile büyüklerine, hazırlıkta yardım eden arkadaşlarınıza ve hediye gönderenlere kişiye özel bir mesaj çok daha içten durur. Araçta 'Kime' seçeneğini değiştirip kişinin adını yazarak her biri için ayrı mesaj hazırlayabilirsiniz."),
+          ("Takı takan ya da hediye gönderen misafire nasıl teşekkür edilir?", "Kısa ve içten bir mesaj yeterlidir: hediyesi ve dilekleri için teşekkür edip onu düşünmesinin sizin için değerli olduğunu söyleyin. Araçta 'Hediye / takı için' seçeneği bu durum için hazır metinler sunar; kişinin adını eklerseniz mesaj ona hitap ederek başlar."),
+          ("Düğüne gelemeyenlere teşekkür mesajı atılır mı?", "Evet. Gelemeyip arayan, mesaj atan ya da hediye gönderen yakınlarınıza kısa bir teşekkür, ilgilerini fark ettiğinizi gösterir. 'Gelemeyenler' seçeneğinde bu durum için kibar metinler bulunur."),
+          ("Mesaja düğün fotoğraflarının linkini ekleyebilir miyim?", "Evet. 'Fotoğraf albümü linki' alanına Google Fotoğraflar, Drive ya da başka bir paylaşım linkini yapıştırın; link tüm mesajların sonuna eklenir. Albümün paylaşım ayarının linke sahip olanların görebileceği şekilde açık olduğundan emin olun."),
+          ("Girdiğim isimler bir yere gönderiliyor mu?", "Hayır, araç tamamen tarayıcınızda çalışır; isimler ve linkler bize gönderilmez. Son girdiğiniz bilgiler yalnızca bu cihazda hatırlanır.")]
+TS_GOVDE = """
+<div class="arac">
+  <div class="izgara">
+    <div class="alan"><span>Davet türü</span><div class="seg" id="turSec"></div></div>
+    <div class="alan"><span>Kime</span><div class="seg" id="kimeSec"></div></div>
+    <div class="iki">
+      <label class="alan"><span>Gelin</span><input id="gelin" placeholder="Elif" maxlength="30" autocomplete="off"></label>
+      <label class="alan"><span>Damat</span><input id="damat" placeholder="Burak" maxlength="30" autocomplete="off"></label>
+    </div>
+    <div class="iki tek">
+      <label class="alan"><span>Kişi adı (isteğe bağlı)</span><input id="kisi" placeholder="Ayşe Teyze" maxlength="40" autocomplete="off"></label>
+      <label class="alan"><span>Fotoğraf albümü linki (isteğe bağlı)</span><input id="album" type="url" inputmode="url" placeholder="https://..." maxlength="300" autocomplete="off"></label>
+    </div>
+  </div>
+  <div class="mesajlar" id="mesajlar" aria-live="polite"></div>
+  <p class="not" id="albumNot">Kişi adını yazarsanız mesaj ona hitap ederek başlar. Göndermeden önce mesajı dilediğiniz gibi düzenleyebilirsiniz.</p>
+</div>
+<div class="cta-kutu"><b>Sırada düğün mü var?</b><p>Nişanınız ya da söz töreniniz geride kaldıysa, düğün davetiyesi için de hazırsınız demektir. Dijital davetiyenizde misafirleriniz zarfı açar, programı, konumu ve geri sayımı görür, katılımını tek dokunuşla bildirir; kimin geleceğini panelinizden takip edersiniz. İsimleriniz hazır olarak aktarılır.</p><a class="btn pri" id="ctaLink" href="/?tur=Düğün#olustur">Bu bilgilerle davetiye oluştur</a></div>
+<section class="makale">
+<h2>Düğün sonrası teşekkür mesajı nasıl yazılır?</h2>
+<ol>
+<li><b>Çok bekletmeyin.</b> İlk bir iki hafta içinde göndermek en güzelidir; balayı dönüşü göndermek de doğaldır.</li>
+<li><b>Kişiye göre yazın.</b> Aile büyüklerine dualarını ve emeklerini, arkadaşlarınıza o günü renklendirdiklerini, hediye gönderenlere düşünceliliklerini anın.</li>
+<li><b>Adıyla hitap edin.</b> "Sevgili Ayşe Teyze" diye başlayan bir mesaj, toplu bir mesajdan çok daha samimi durur.</li>
+<li><b>Gelemeyenleri unutmayın.</b> Arayıp tebrik eden ya da hediye gönderen yakınlarınıza da kısa bir teşekkür gönderin.</li>
+<li><b>Fotoğrafları paylaşın.</b> Misafirleriniz o günün karelerini görmeyi sever; albüm linkini mesaja ekleyebilirsiniz.</li>
+</ol>
+<p>Kime mesaj göndereceğinizi <a href="/davetli-listesi">davetli listesi</a> aracınızdan takip edebilirsiniz; dijital davetiye kullandıysanız katılım bildiren misafirlerin listesi panelinizde zaten hazırdır. Sırada başka bir davet varsa <a href="/tarihi-kaydet-mesaji">tarihi kaydedin mesajı</a>, <a href="/davetiye-sozu-olusturucu">davetiye sözü oluşturucu</a> ve <a href="/whatsapp-davetiye-gonderme">WhatsApp'tan davetiye gönderme</a> sayfalarımız işinize yarar.</p>
+<h2>Sıkça sorulanlar</h2>
+""" + sss_html(TS_SSS) + "</section>"
+TS_JS = r"""
+const TURLER = {
+  "Düğün": { biz: "düğünümüz", de: "düğünümüzde", e: "düğünümüze", onlar: "düğününe", dugun: 1 },
+  "Nikah": { biz: "nikahımız", de: "nikahımızda", e: "nikahımıza", onlar: "nikahına", dugun: 1 },
+  "Nişan": { biz: "nişanımız", de: "nişanımızda", e: "nişanımıza", onlar: "nişanına", dugun: 0 },
+  "Kına": { biz: "kına gecemiz", de: "kına gecemizde", e: "kına gecemize", onlar: "kına gecesine", dugun: 0 },
+  "Söz": { biz: "söz törenimiz", de: "söz törenimizde", e: "söz törenimize", onlar: "söz törenine", dugun: 0 } };
+const KIME = { genel: "Tüm misafirler", aile: "Aile büyükleri", arkadas: "Arkadaşlar", is: "İş arkadaşları", hediye: "Hediye / takı için", gelemeyen: "Gelemeyenler" };
+let S = Object.assign({ tur: "Düğün", kime: "genel", gelin: "", damat: "", kisi: "", album: "" }, oku("lavie_tesekkur", {}));
+if (!TURLER[S.tur]) S.tur = "Düğün";
+if (!KIME[S.kime]) S.kime = "genel";
+{ const q = new URLSearchParams(location.search);
+  if (TURLER[q.get("tur")]) S.tur = q.get("tur");
+  if (KIME[q.get("kime")]) S.kime = q.get("kime");
+  ["gelin","damat"].forEach(k => { if (q.has(k)) S[k] = q.get(k).slice(0, 30); }); }
+["gelin","damat","kisi","album"].forEach(k => $(k).value = S[k] || "");
+const buyuk = s => s ? s.charAt(0).toLocaleUpperCase("tr") + s.slice(1) : s;
+function sonUnlu(ad){ const u = ad.toLocaleLowerCase("tr").match(/[aeıioöuü]/g); return u ? u[u.length - 1] : "e"; }
+function iyelik(ad){
+  const k = ad.toLocaleLowerCase("tr"), e = { a:"ın", ı:"ın", e:"in", i:"in", o:"un", u:"un", ö:"ün", ü:"ün" }[sonUnlu(ad)];
+  return ad + "'" + (/[aeıioöuü]$/.test(k) ? "n" : "") + e;
+}
+function albumLink(){ const a = S.album.trim(); return /^https?:\/\/\S+\.\S+/i.test(a) ? a : ""; }
+function mesajlar(){
+  const g = S.gelin.trim() || "Elif", d = S.damat.trim() || "Burak", T = TURLER[S.tur], cift = `${g} & ${d}`;
+  const kisi = S.kisi.trim();
+  const h = (v, resmi) => (kisi ? (resmi ? "Değerli " : "Sevgili ") + kisi : v) + ",\n\n";
+  const hk = () => kisi ? "Sevgili " + kisi + ", " : "";
+  const L = {
+    genel: [
+      ["Samimi", `${h("Sevgili dostlarımız")}${buyuk(T.de)} yanımızda olduğunuz için çok teşekkür ederiz. 🤍 O günü bizim için unutulmaz kılan sizlerdiniz.\n\nSevgiyle, ${cift}`],
+      ["Resmî", `${h("Değerli misafirlerimiz", 1)}${buyuk(T.biz)} için ayırdığınız zaman, gösterdiğiniz ilgi ve güzel dilekleriniz için içtenlikle teşekkür ederiz. Bu mutlu günümüzü sizlerle paylaşmak bizim için büyük bir onurdu.\n\nSaygılarımızla,\n${cift}`],
+      ["Aile adına", `${h("Kıymetli dostlarımız", 1)}${S.tur === "Kına" ? `Kızımız ${iyelik(g)} kına gecesine` : `Çocuklarımız ${g} ile ${iyelik(d)} ${T.onlar}`} katılarak sevincimizi paylaştığınız, dualarınız ve güzel dilekleriniz için teşekkür ederiz.\n\nSevgi ve saygılarımızla`],
+      ["Eğlenceli", `${h("Sevgili dostlarımız")}Pistte, sofrada, fotoğraf karelerinde… her yerde siz vardınız! 💃🕺 ${buyuk(T.biz)} sizinle çok güzeldi, iyi ki geldiniz.\n\n${cift}`],
+      ["Kısa", `${hk()}${hk() ? T.de : buyuk(T.de)} bizimle olduğunuz için teşekkürler! 🤍 ${cift}`],
+      ["Instagram paylaşımı", `${buyuk(T.biz)} geride kaldı ama mutluluğu sürüyor. 🤍 Bu güzel günde yanımızda olan, emeği geçen ve dualarını bizden esirgemeyen herkese sonsuz teşekkürler.`]
+    ],
+    aile: [
+      ["Saygılı", `${h("Sevgili büyüklerimiz")}${buyuk(T.biz)} öncesinde ve o gün gösterdiğiniz emek, dualarınız ve sevginiz için ne kadar teşekkür etsek az. İyi ki varsınız.\n\nEllerinizden öperiz.\n${cift}`],
+      ["Samimi", `${h("Canım ailemiz")}Bu güzel günü sizin desteğiniz olmadan yaşayamazdık. Her hazırlıkta yanımızda olduğunuz için sonsuz teşekkürler. 🤍\n\n${cift}`],
+      ["Duygusal", `${h("Sevgili büyüklerimiz")}Bugüne kadar bize verdiğiniz sevgi ve emek, ${T.de} bir kez daha kalbimize dokundu. ${T.dugun ? "Yeni yuvamızda" : "Bundan sonra da"} dualarınızı hep yanımızda hissetmek istiyoruz.\n\nEllerinizden öperiz.\n${cift}`],
+      ["Kısa", `${hk()}${hk() ? "d" : "D"}ualarınız ve emeğiniz için çok teşekkür ederiz, iyi ki varsınız. Ellerinizden öperiz. ${cift}`]
+    ],
+    arkadas: [
+      ["Samimi", `${h("Canım arkadaşlarımız")}${buyuk(T.de)} bizimle birlikte coştuğunuz, dans ettiğiniz ve o günü renklendirdiğiniz için çok teşekkürler! 🥂 İyi ki varsınız.\n\n${cift}`],
+      ["Emeği geçenlere", `${h("Canım arkadaşlarımız")}Hazırlıklarda koşturan, o gün yanımızdan ayrılmayan, fotoğraflarımızı çeken herkese kocaman teşekkürler. Sizin sayenizde her şey çok güzeldi! 💛\n\n${cift}`],
+      ["Eğlenceli", `${h("Sevgili ekibimiz")}Ayaklarınız hâlâ ağrıyorsa sebebi biziz, özür dilemiyoruz! 😄 ${buyuk(T.biz)} sizinle bambaşkaydı, iyi ki geldiniz.\n\n${cift}`],
+      ["Kısa", `${hk()}İyi ki geldiniz, iyi ki varsınız! 🥂 ${cift}`]
+    ],
+    is: [
+      ["Resmî", `${h("Değerli çalışma arkadaşlarımız", 1)}${buyuk(T.e)} katılarak mutluluğumuzu paylaştığınız ve güzel dilekleriniz için çok teşekkür ederiz.\n\nSevgiler, ${cift}`],
+      ["Samimi", `${h("Merhaba")}${buyuk(T.e)} gelip bizi yalnız bırakmadığınız için teşekkür ederiz. Güzel dilekleriniz için ayrıca teşekkürler, sizinle çalışmak bir şans.\n\n${cift}`],
+      ["Kısa", `${hk()}${hk() ? T.de : buyuk(T.de)} bizimle olduğunuz için teşekkür ederiz. ${cift}`]
+    ],
+    hediye: [
+      ["Hediye için", `${h("Sevgili dostlarımız")}Bizi düşünerek gönderdiğiniz hediye ve güzel dilekleriniz için çok teşekkür ederiz. ${T.dugun ? "Yeni yuvamızda bize hep sizi hatırlatacak." : "Bizi çok mutlu etti."} 🤍\n\n${cift}`],
+      ["Takı için", `${h("Sevgili dostlarımız")}${buyuk(T.de)} taktığınız takı ve ettiğiniz dualar için çok teşekkür ederiz. Bizi düşünmeniz bizim için çok değerli.\n\n${cift}`],
+      ["Resmî", `${h("Değerli dostlarımız", 1)}Nazik hediyeniz ve iyi dilekleriniz için içtenlikle teşekkür ederiz. Gösterdiğiniz incelik bizi çok mutlu etti.\n\nSaygılarımızla,\n${cift}`],
+      ["Kısa", `${hk()}${hk() ? "g" : "G"}üzel hediyeniz ve dilekleriniz için çok teşekkürler! 🎁 ${cift}`]
+    ],
+    gelemeyen: [
+      ["Samimi", `${h("Sevgili dostlarımız")}${buyuk(T.de)} aramızda olamasanız da güzel dilekleriniz ve ilginiz için çok teşekkür ederiz. Kalbiniz bizimleydi, bunu hissettik. 🤍\n\n${cift}`],
+      ["İçten", `${h("Sevgili dostlarımız")}Gelemediğiniz için üzülmeyin; dualarınız ve mesajınız bize ulaştı. İlk fırsatta görüşmek dileğiyle, çok teşekkürler!\n\n${cift}`],
+      ["Resmî", `${h("Değerli dostlarımız", 1)}${buyuk(T.e)} katılamasanız da bizi düşünüp tebriklerinizi ilettiğiniz için içtenlikle teşekkür ederiz.\n\nSaygılarımızla,\n${cift}`],
+      ["Kısa", `${hk()}${hk() ? "a" : "A"}ramızda olamasanız da iyi dilekleriniz için teşekkürler! 🤍 ${cift}`]
+    ] }[S.kime];
+  const a = albumLink(), ek = a ? "\n\nO günün fotoğrafları: " + a : "";
+  return L.map(([etk, m]) => [etk, m + ek]);
+}
+function seg(el, ogeler, secili, fn){ el.innerHTML = ogeler.map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===secili}">${v}</button>`).join(""); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.k)); }
+async function kopyala(metin, b, eski){
+  try { await navigator.clipboard.writeText(metin); b.textContent = "Kopyalandı"; }
+  catch { const t = document.createElement("textarea"); t.value = metin; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); b.textContent = ok ? "Kopyalandı" : "Kopyalanamadı"; }
+  setTimeout(() => b.textContent = eski, 1600);
+}
+function ciz(){
+  yaz("lavie_tesekkur", S);
+  seg($("turSec"), Object.keys(TURLER).map(k => [k, k]), S.tur, k => { S.tur = k; ciz(); });
+  seg($("kimeSec"), Object.entries(KIME), S.kime, k => { S.kime = k; ciz(); });
+  const L = mesajlar();
+  $("mesajlar").innerHTML = L.map(([etk, m], i) => `<div class="mesaj"><small>${esc(etk)}</small><p>${esc(m)}</p><div class="etiket-d"><button type="button" data-i="${i}">Kopyala</button><a href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">WhatsApp'ta gönder</a></div></div>`).join("");
+  $("mesajlar").querySelectorAll("button[data-i]").forEach(b => b.onclick = () => kopyala(L[+b.dataset.i][1], b, "Kopyala"));
+  $("albumNot").textContent = S.album.trim() && !albumLink() ? "Albüm linki https:// ile başlamalı; geçerli bir link yazınca mesajların sonuna eklenir." : "Kişi adını yazarsanız mesaj ona hitap ederek başlar. Göndermeden önce mesajı dilediğiniz gibi düzenleyebilirsiniz.";
+  const p = new URLSearchParams({ tur: "Düğün" });
+  if (S.gelin.trim()) p.set("gelin", S.gelin.trim());
+  if (S.damat.trim()) p.set("damat", S.damat.trim());
+  $("ctaLink").href = "/?" + p.toString() + "#olustur";
+}
+["gelin","damat","kisi","album"].forEach(k => $(k).addEventListener("input", () => { S[k] = $(k).value; ciz(); }));
+ciz();
+"""
+
 ARACLAR = [
  dict(slug="davetli-listesi", ad="Davetli listesi", title="Ücretsiz Düğün Davetli Listesi Hazırlama Aracı (Excel'e Aktar) | LaVie",
       desc="Düğün, nişan ve kına davetli listenizi ücretsiz hazırlayın: gelin ve damat tarafı, gruplar, kişi sayısı, toplamlar ve Excel'e aktarma. Üyelik gerekmez.",
@@ -1085,6 +1214,10 @@ ARACLAR = [
       desc="Ücretsiz nikah şekeri notu oluşturucu: isim ve tarihi yazın, düğün, nişan, kına ve söz şekeri için kısa notlar seçin; yuvarlak ya da dikdörtgen etiketleri A4'e yazdırın.",
       h1=("Nikah şekeri notu", "oluşturucu"), giris="İsimleri ve tarihi yazın; nikah şekeri, nişan ya da kına hediyeliği için kısa notlardan birini seçin ya da kendiniz yazın. Etiketi gerçek boyutunda görün, A4 sayfaya dizip evde yazdırın.",
       govde=NS_GOVDE, js=NS_JS, sss=NS_SSS),
+ dict(slug="tesekkur-mesaji-olusturucu", ad="Teşekkür mesajı oluşturucu", title="Düğün Teşekkür Mesajı Oluşturucu: Misafirlere WhatsApp İçin Hazır Metinler | LaVie",
+      desc="Ücretsiz düğün sonrası teşekkür mesajı oluşturucu: düğün, nişan, kına ve söz için misafirlere, aile büyüklerine, hediye gönderenlere ve gelemeyenlere WhatsApp'a hazır teşekkür mesajları.",
+      h1=("Teşekkür mesajı", "oluşturucu"), giris="Davet türünü ve mesajı kime göndereceğinizi seçin, isimleri yazın; misafirlerinize, aile büyüklerinize, hediye gönderenlere ve gelemeyenlere özel teşekkür mesajları anında hazırlansın. Kopyalayın ya da tek dokunuşla WhatsApp'ta gönderin.",
+      govde=TS_GOVDE, js=TS_JS, sss=TS_SSS),
 ]
 
 def araclar_ana():
@@ -1093,11 +1226,11 @@ def araclar_ana():
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ücretsiz Düğün Araçları: Davetli Listesi, Bütçe Hesaplama | LaVie</title>
-<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
+<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
 <meta property="og:type" content="website"><meta property="og:title" content="Ücretsiz düğün araçları · LaVie"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('araclar')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap">
-{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
+{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
