@@ -9,6 +9,8 @@ window.LAVIE_AYAR = {
   WHATSAPP: "905051782155",
   // Google İşletme Profili yorum bağlantısı
   GOOGLE_YORUM: "https://g.page/r/CUJTQlHCrw0UECE/review",
+  // Google İşletme Profili (yorumları okuma)
+  GOOGLE_PROFIL: "https://g.page/r/CUJTQlHCrw0UEBM",
 
   // Paketler ve fiyatlar
   PAKETLER: [
