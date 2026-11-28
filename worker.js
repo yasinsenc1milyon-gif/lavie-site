@@ -74,6 +74,7 @@ export default {
       for (const k of ["t", "tur", "ref"]) if (gelen.get(k)) q.set(k, gelen.get(k));
       return Response.redirect(new URL("/d?" + q.toString(), request.url).toString(), 302);
     }
+    if (yol === "/blog") return Response.redirect(new URL("/rehber", request.url).toString(), 301);
     if ((yol === "/" || yol === "/index.html") && request.method === "GET") return anaSayfa(request, env);
     const mod = ROTALAR[yol];
     if (!mod) return env.ASSETS.fetch(request);

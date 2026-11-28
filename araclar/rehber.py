@@ -588,24 +588,30 @@ document.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {{
 def rehber_ana():
     kartlar = "".join(f'<a class="kart" href="/{y["slug"]}" style="text-decoration:none;display:block"><h3>{e(y["kisa"])}</h3><p>{e(y["desc"])}</p></a>' for y in YAZILAR)
     turler = "".join(f'<a href="/{s["slug"]}">{e(s["baslik"])}</a>' for s in SAYFALAR)
+    from araclar import ARACLAR  # döngüsel içe aktarmayı önlemek için burada
+    arac_kart = "".join(f'<a class="kart" href="/{a["slug"]}" style="text-decoration:none;display:block"><h3>{e(a["ad"])}</h3><p>{e(a["desc"])}</p></a>' for a in ARACLAR)
     url = U + "/rehber"
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Davetiye Rehberi: Sözler, LCV ve Gönderim Zamanı | LaVie</title>
+<title>Blog: Davetiye Rehberi ve Ücretsiz Düğün Araçları | LaVie</title>
 <meta name="description" content="Düğün, nişan ve kına davetiyesi sözleri, LCV'nin anlamı ve davetiyenin ne zaman gönderileceği üzerine pratik rehber yazıları.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
-<meta property="og:type" content="website"><meta property="og:title" content="LaVie Davetiye Rehberi"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('rehber')}">
+<meta property="og:type" content="website"><meta property="og:title" content="LaVie Blog"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('rehber')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap">
 {hub_ld("rehber", "Davetiye rehberi", "Düğün, nişan ve kına davetiyesi sözleri, LCV'nin anlamı ve davetiyenin ne zaman gönderileceği üzerine pratik rehber yazıları.", [(y["slug"], y["kisa"]) for y in YAZILAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
-<main class="in" style="padding-bottom:60px"><div class="yol"><a href="/">Ana sayfa</a> › Rehber</div>
-<div class="eyebrow" style="margin-top:26px">LaVie Rehber</div><h1>Davetiye <em>rehberi</em></h1>
-<p class="lead">Davetiye sözlerinden LCV'ye, gönderim zamanından dijital davetiyenin inceliklerine kadar ihtiyacınız olan her şey.</p>
+<main class="in" style="padding-bottom:60px"><div class="yol"><a href="/">Ana sayfa</a> › Blog</div>
+<div class="eyebrow" style="margin-top:26px">LaVie Blog</div><h1>Blog ve <em>araçlar</em></h1>
+<p class="lead">Davetiye sözlerinden LCV'ye, gönderim zamanından düğün bütçesine kadar rehber yazılar ve ücretsiz planlama araçları.</p>
+<nav class="diger" style="margin:18px 0 6px"><a href="#yazilar">Yazılar</a><a href="#araclar">Ücretsiz araçlar</a><a href="#turler">Davetiye türleri</a></nav>
 {yeni_eklenenler()}
+<h2 id="yazilar" style="font-size:1.6rem;margin-top:36px">Yazılar</h2>
 <div class="kartlar">{kartlar}</div>
-<h2 style="font-size:1.6rem;margin-top:48px">Davetiye türleri</h2><div class="diger">{turler}</div></main>
+<h2 id="araclar" style="font-size:1.6rem;margin-top:48px">Ücretsiz düğün araçları</h2>
+<div class="kartlar">{arac_kart}</div>
+<h2 id="turler" style="font-size:1.6rem;margin-top:48px">Davetiye türleri</h2><div class="diger">{turler}</div></main>
 <footer><div class="in"><a href="/" aria-label="LaVie Davetiye"><img src="/logo-acik.svg" alt="La Vie Creative Studio" width="630" height="165"></a><span>© 2026 LaVie Davetiye</span></div></footer>
 <script src="/ayarlar.js"></script></body></html>
 """
