@@ -73,6 +73,7 @@ def sayfa(s):
         govde += """<div class="kanallar">
 <a class="kanal" id="kWa" target="_blank" rel="noopener"><b>WhatsApp destek hattı</b><span id="kWaNo">Mesaj gönderin</span></a>
 <a class="kanal" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><b>Instagram</b><span>@la.viecreative</span></a>
+<a class="kanal" href="https://x.com/laviedavetiye" target="_blank" rel="noopener"><b>X (Twitter)</b><span>@laviedavetiye</span></a>
 <a class="kanal" href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener"><b>Google İşletme Profili</b><span>Yorumlarımızı okuyun</span></a>
 </div>"""
     for baslik, paragraflar, liste in s["bolumler"]:
