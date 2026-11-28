@@ -169,7 +169,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 a{color:inherit}img,svg{display:block}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .in{max-width:1080px;margin:0 auto;padding-inline:20px}
 section.blk{padding-block:72px}@media(max-width:640px){section.blk{padding-block:52px}}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.eyebrow:not(.inv .eyebrow){display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}.eyebrow:not(.inv .eyebrow)::before{content:"";width:22px;height:1px;background:currentColor}
 h1,h2{font-family:var(--display);font-weight:400;line-height:1.06;text-wrap:balance}
 h1{font-size:clamp(2.6rem,7vw,4.4rem);margin:14px 0 18px}h1 em,h2 em{font-family:"Pinyon Script",cursive;font-style:normal;color:var(--accent);font-size:1.08em;line-height:.8}
 h2{font-size:clamp(2rem,4.6vw,2.8rem);margin:10px 0 14px}

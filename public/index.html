@@ -50,8 +50,8 @@ img,svg{display:block}
 .in{max-width:1120px;margin:0 auto;padding-inline:20px}
 section.blk{padding-block:88px}
 @media (max-width:640px){section.blk{padding-block:60px}}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}
-.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.eyebrow:not(.inv .eyebrow){display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.eyebrow:not(.inv .eyebrow)::before{content:"";width:22px;height:1px;background:currentColor}
 .head{max-width:640px}
 .head.c{margin-inline:auto;text-align:center}
 .head.c .eyebrow::after{content:"";width:22px;height:1px;background:currentColor}
