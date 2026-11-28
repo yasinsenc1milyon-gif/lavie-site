@@ -1,5 +1,5 @@
 # Kurumsal sayfalar (Hakkımızda, İletişim, Satış ve İade Koşulları, Gizlilik): python3 araclar/kurumsal.py
-import html, os, sys
+import html, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from tur_sayfalari import U, KOK, CSS, IG, WA
 from rehber import YAZI_CSS
@@ -80,6 +80,11 @@ def sayfa(s):
         if liste: govde += '<ul class="liste">' + "".join(f"<li>{e(x)}</li>" for x in liste) + "</ul>"
     diger = "".join(f'<a href="/{x["slug"]}">{e(x["kisa"])}</a>' for x in SAYFALAR_K if x is not s)
     ilk, son = s["h1"]
+    tip = {"hakkimizda": "AboutPage", "iletisim": "ContactPage"}.get(s["slug"], "WebPage")
+    sayfa_ld = {"@context":"https://schema.org","@type":tip,"name":s["title"].split(" | ")[0],"description":s["desc"],"url":url,"inLanguage":"tr-TR",
+                "publisher":{"@type":"Organization","name":"LaVie Davetiye","url":U+"/"}}
+    bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":U+"/"},{"@type":"ListItem","position":2,"name":s["kisa"],"item":url}]}
+    ld = "\n".join(f'<script type="application/ld+json">{json.dumps(x,ensure_ascii=False)}</script>' for x in (sayfa_ld, bc))
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -89,6 +94,7 @@ def sayfa(s):
 <meta name="description" content="{e(s['desc'])}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#f6f3f1">
+{ld}
 <meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="LaVie Davetiye">
 <meta property="og:title" content="{e(s['title'].split(' | ')[0])}"><meta property="og:description" content="{e(s['desc'])}"><meta property="og:url" content="{url}"><meta property="og:image" content="{U}/og/lavie.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
