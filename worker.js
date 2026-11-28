@@ -31,6 +31,30 @@ const ESKI_ALANLAR = new Set(["www.laviedavetiye.workers.dev", "laviedavetiye.wo
 // Google Search Console doğrulama dosyası (yönlendirmesiz, birebir içerik)
 const GOOGLE_DOGRULAMA = "google26fc845d62d4047b.html";
 
+// Ana sayfa: onaylı gerçek müşteri yorumu varsa Google ürün bilgisine puan ve yorumları ekler
+// (yorumlar sayfada da görünür; yorum yoksa hiçbir şey eklenmez, uydurma puan gösterilmez)
+async function anaSayfa(request, env) {
+  const r = await env.ASSETS.fetch(request);
+  if (!r.ok || !(r.headers.get("content-type") || "").includes("text/html")) return r;
+  let yorumlar = [];
+  try {
+    const db = await veritabani(env);
+    yorumlar = (await db.prepare("SELECT ad, puan, yorum, zaman FROM yorumlar WHERE onay = 1 ORDER BY zaman DESC LIMIT 20").all()).results || [];
+  } catch { return r; }
+  if (!yorumlar.length) return r;
+  const ort = yorumlar.reduce((a, y) => a + Number(y.puan || 0), 0) / yorumlar.length;
+  const ek = {
+    aggregateRating: { "@type": "AggregateRating", ratingValue: ort.toFixed(1), reviewCount: yorumlar.length, bestRating: "5", worstRating: "1" },
+    review: yorumlar.slice(0, 5).map(y => ({ "@type": "Review", author: { "@type": "Person", name: String(y.ad || "Müşteri") },
+      datePublished: String(y.zaman || "").slice(0, 10), reviewBody: String(y.yorum || ""),
+      reviewRating: { "@type": "Rating", ratingValue: String(y.puan), bestRating: "5", worstRating: "1" } }))
+  };
+  const ekStr = JSON.stringify(ek).slice(1, -1).replace(/</g, "\\u003c");
+  const html = (await r.text()).replace('"@type": "Product",', '"@type": "Product", ' + ekStr + ',');
+  const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "public, max-age=300");
+  return new Response(html, { status: r.status, headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const adres = new URL(request.url);
@@ -50,6 +74,7 @@ export default {
       for (const k of ["t", "tur", "ref"]) if (gelen.get(k)) q.set(k, gelen.get(k));
       return Response.redirect(new URL("/d?" + q.toString(), request.url).toString(), 302);
     }
+    if ((yol === "/" || yol === "/index.html") && request.method === "GET") return anaSayfa(request, env);
     const mod = ROTALAR[yol];
     if (!mod) return env.ASSETS.fetch(request);
     const yontem = request.method.charAt(0) + request.method.slice(1).toLowerCase();
