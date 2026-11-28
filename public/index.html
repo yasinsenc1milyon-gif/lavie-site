@@ -760,6 +760,15 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
         <li><a id="ftWa" target="_blank" rel="noopener">WhatsApp destek hattı</a></li>
         <li><a id="ftIg" target="_blank" rel="noopener">Instagram · @la.viecreative</a></li>
         <li><a href="#sss">Sıkça sorulanlar</a></li>
+        <li><a href="/iletisim">İletişim</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kurumsal</h4>
+      <ul>
+        <li><a href="/hakkimizda">Hakkımızda</a></li>
+        <li><a href="/satis-ve-iade-kosullari">Satış ve iade koşulları</a></li>
+        <li><a href="/gizlilik">Gizlilik ve KVKK</a></li>
       </ul>
     </div>
     <small>© <span id="yil"></span> LaVie Davetiye · Müzikler: Leberch, Pixabay</small>
@@ -964,6 +973,7 @@ function odemeSec(){
     <button type="button" class="sec" data-y="kart" aria-pressed="${O.yontem === "kart"}"><span class="rd"></span><span><b>Kart ile öde <span class="hiz">Anında yayında</span></b><small>Ödeme onaylanınca davetiyeniz kendiliğinden yayına girer, linkleriniz burada belirir.</small><span class="etk"><i>VISA</i><i>Mastercard</i><i>TROY</i><i>3D Secure</i></span></span></button>
     <button type="button" class="sec" data-y="havale" aria-pressed="${O.yontem === "havale"}"><span class="rd"></span><span><b>Havale / EFT</b><small>IBAN bilgisini WhatsApp'tan iletiriz; ödemeniz görülünce davetiyeniz aynı gün yayına alınır.</small></span></button>
     <button type="button" class="btn pri" id="oDevam">${O.yontem === "kart" ? KILIT + " " + fiyat() + " TL Öde" : "WhatsApp'tan devam et"}</button>
+    <p style="margin:2px 0 0;font-size:.78rem;color:var(--muted);text-align:center">Devam ederek <a href="/satis-ve-iade-kosullari" target="_blank" rel="noopener">Satış ve İade Koşulları</a>'nı ve <a href="/gizlilik" target="_blank" rel="noopener">Gizlilik Politikası</a>'nı kabul etmiş olursunuz.</p>
     <div class="not">${KILIT}<span>Kart bilgileriniz Shopier'in güvenli ödeme sayfasında, 3D Secure ile alınır. LaVie kart bilgilerinizi görmez ve saklamaz.</span></div>`);
   $("okutu").querySelectorAll("[data-y]").forEach(b => b.onclick = () => { O.yontem = b.dataset.y; odemeSec(); });
   $("oDevam").onclick = () => {

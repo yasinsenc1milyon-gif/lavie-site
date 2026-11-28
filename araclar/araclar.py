@@ -1115,7 +1115,8 @@ def yaz_hepsi():
     for a in ARACLAR:
         open(os.path.join(KOK, a["slug"] + ".html"), "w", encoding="utf8").write(kabuk(a["slug"], a["title"], a["desc"], a["h1"], a["giris"], a["govde"], a["js"], (sss_ld(a["sss"]),)))
     open(os.path.join(KOK, "araclar.html"), "w", encoding="utf8").write(araclar_ana())
-    site_haritasi(["rehber"] + [y["slug"] for y in YAZILAR] + ["araclar"] + [a["slug"] for a in ARACLAR])
+    from kurumsal import SLUGLAR as KURUMSAL
+    site_haritasi(["rehber"] + [y["slug"] for y in YAZILAR] + ["araclar"] + [a["slug"] for a in ARACLAR] + KURUMSAL)
 
 if __name__ == "__main__":
     yaz_hepsi()
