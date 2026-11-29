@@ -456,6 +456,7 @@ TK_GOVDE = """
 <p><b>Uzun hafta sonları:</b> Şehir dışından gelecek misafirleriniz çoksa resmî tatille birleşen hafta sonları katılımı artırır.</p>
 <p><b>Yaz cumartesileri (Haziran-Eylül):</b> En yoğun ve en pahalı dönemdir. Salon ve fotoğrafçıyı erken ayırtın, davetiyeyi düğünden 4-6 hafta önce gönderin.</p>
 <p><b>Özel tarih:</b> 07.07.2027 Çarşamba gününe denk gelir; akılda kalan tarih isteyen çiftler için hafta içi bir seçenek.</p>
+<p>Tarihi seçtikten sonra mekândan davetiyeye kadar yapılacakları aylara yaymak için <a href="/dugun-hazirlik-listesi">düğün hazırlık listesi</a> rehberimizi kullanabilirsiniz.</p>
 </div>
 <div class="cta-kutu"><b>Tarihiniz belli mi?</b><p>Dijital davetiyenizi hemen hazırlayın: geri sayım, konum ve katılım formu tek linkte. Misafirleriniz WhatsApp'tan tek dokunuşla açar.</p><a class="btn pri" href="/?tur=Düğün#olustur">Davetiyemi oluştur</a></div>
 """ + sss_html(TK_SSS)

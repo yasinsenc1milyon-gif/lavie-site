@@ -24,6 +24,7 @@ SAYFALAR = [
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve katılım yanıtlarını toplamanın kolay yolu."),
              ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın, listeyi Excel'e aktarın."),
              ("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama","Salon, yemek, kıyafet ve diğer kalemleri tek ekranda planlayın."),
+             ("dugun-hazirlik-listesi","Düğün hazırlık listesi","12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, davetiye, LCV ve son hafta."),
              ("dijital-davetiye-fiyatlari","Dijital davetiye fiyatları","Dijital davetiyenin fiyatını neyin belirlediği, görsel davetiye ile davetiye sitesi farkı ve gizli maliyetler."),
              ("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Aile büyüklerine, arkadaşlara ve iş arkadaşlarına örnek davet mesajları; grup mu bire bir mi, hatırlatma mesajları."),
              ("2027-dugun-takvimi","2027 düğün takvimi","Bayramlar, Ramazan ve uzun hafta sonlarıyla düğün tarihi seçerken nelere dikkat etmeli."),
@@ -217,12 +218,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
       ozet="Gelecek yılın düğün tarihini seçme zamanı: bayramlar, Ramazan, iki bayram arası ve uzun hafta sonları tek takvimde."),
+ dict(slug="dugun-hazirlik-listesi", ad="Düğün hazırlık listesi", tip="Rehber", tarih="29 Kasım 2026",
+      ozet="12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, gelinlik, davetiye, LCV ve son hafta."),
  dict(slug="tesekkur-mesaji-olusturucu", ad="Teşekkür mesajı oluşturucu", tip="Araç", tarih="28 Kasım 2026",
       ozet="Düğün, nişan ve kına sonrası misafirlere, aile büyüklerine, hediye gönderenlere ve gelemeyenlere WhatsApp'a hazır teşekkür mesajları."),
  dict(slug="nikah-sekeri-notu-olusturucu", ad="Nikah şekeri notu oluşturucu", tip="Araç", tarih="22 Ekim 2026",
       ozet="İsim ve tarihli nikah şekeri notları: kısa teşekkür ve dilekler, yuvarlak ya da dikdörtgen etiketleri A4'e yazdırın."),
- dict(slug="nikah-davetiyesi-sozleri", ad="Nikah davetiyesi sözleri", tip="Rehber", tarih="21 Ekim 2026",
-      ozet="Klasik, modern, romantik ve aile ağzından nikah davet metinleri; nikah + kokteyl ve nikah + yemek için örnekler."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
