@@ -125,7 +125,7 @@ SAYFALAR = [
   cta_metin="Tasarımınızı seçin, söz töreninin tarihini, saatini ve evin adresini girin, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır; aile büyüklerinizden kimlerin geleceğini panelinizden izler, ikramı ona göre hazırlarsınız.",
   cta_dugme="Söz davetiyemi oluştur",
   rehber_baslik="Söz töreni hazırlığınız için ücretsiz rehber ve araçlar",
-  rehberler=[("soz-davetiyesi-sozleri","Söz davetiyesi sözleri","Kısa, geleneksel, romantik ve aile ağzından 27 söz davetiyesi sözü; söz ile nişan arasındaki fark."),
+  rehberler=[("soz-davetiyesi-sozleri","Söz davetiyesi sözleri","Kısa, geleneksel, romantik ve aile ağzından 36 söz davetiyesi sözü; söz ile nişan arasındaki fark."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Söz türünü seçip isimlerinizi yazın, size özel davet cümleleri hazırlansın."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Söz, nişan ve düğün davetiyelerini kaç hafta önce göndermeniz gerektiği."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Bilgileri hazırlamaktan WhatsApp'ta paylaşıma kadar adım adım dijital davetiye hazırlama."),
