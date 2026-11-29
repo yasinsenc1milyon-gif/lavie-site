@@ -547,3 +547,30 @@
 .t-nisan .ibtn{border-radius:99px;border-color:var(--acc);color:#3f6aa3}.t-nisan .ibtn.solid{background:#6f97c9;color:#fff}
 .t-nisan footer{font-size:12cqw;color:var(--fg)}
 .inv .gecti{font-style:italic;font-size:4.6cqw;color:var(--soft);margin:0}
+
+/* El Ele */
+.t-elele{--bg:#f7f6f2;--bg2:#efede7;--fg:#1d1b1a;--soft:#5f5a55;--acc:#b3262d;--line2:rgba(29,27,26,.18);--fn:"Caveat",cursive;--fd:"Caveat",cursive;--ft:"Jost",sans-serif;--fn2:"Caveat",cursive}
+.t-elele .hero{gap:2.6cqw;min-height:186cqw;padding:20cqw 12cqw 22cqw}
+.t-elele .ecer{inset:5cqw}
+.t-elele .ecer svg{width:100%;height:100%}
+.t-elele .eller{position:relative;order:1;width:60cqw;height:62cqw;margin:2cqw 0 4cqw}
+.t-elele .hero>*:not(.deco):not(.eyebrow){order:2}
+.t-elele .eller .el1,.t-elele .eller .el2{position:absolute;top:0;width:30cqw}
+.t-elele .eller .el1{left:0;transform:rotate(-6deg)}
+.t-elele .eller .el2{right:0;top:3cqw;transform:rotate(7deg)}
+.t-elele .eller .kz{position:absolute;width:5.4cqw}
+.t-elele .eller .k1{left:26cqw;top:30cqw;transform:rotate(-14deg)}.t-elele .eller .k2{left:31.5cqw;top:24cqw;width:4.4cqw;transform:rotate(18deg)}.t-elele .eller .k3{left:29cqw;top:37cqw;width:4cqw;transform:rotate(6deg)}
+.t-elele .eyebrow{order:0;font-family:"Caveat",cursive;font-size:7.4cqw;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);font-weight:500}
+.t-elele .names{font-family:"Caveat",cursive;font-size:14cqw;line-height:1;font-weight:600}
+.t-elele .names .amp{display:inline;font-size:.8em;margin:0 2cqw;color:var(--fg)}
+.t-elele .hdate{font-family:"Caveat",cursive;font-size:5.4cqw;letter-spacing:.16em;text-transform:uppercase}
+.t-elele .fam{font-family:"Caveat",cursive;font-style:normal;font-size:5cqw;color:var(--soft)}
+.t-elele .scroll{font-family:"Caveat",cursive;font-size:4.6cqw;letter-spacing:0;text-transform:none}
+.t-elele h3{font-family:"Caveat",cursive;font-size:10cqw;font-weight:600;letter-spacing:.02em;color:var(--fg)}
+.t-elele .note p,.t-elele .knot{font-family:"Caveat",cursive;font-style:normal;font-size:6.4cqw;line-height:1.3}
+.t-elele ol li span,.t-elele .venue{font-family:"Caveat",cursive;font-size:7cqw}
+.t-elele .cd b{font-family:"Caveat",cursive;font-weight:600}
+.t-elele .ibtn{border:2px solid var(--fg);color:var(--fg);border-radius:99px;font-family:"Caveat",cursive;font-size:5.4cqw}
+.t-elele .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-elele footer{font-family:"Caveat",cursive;font-size:12cqw}
+.t-elele .akis-sahne{color:var(--fg)}

@@ -137,6 +137,38 @@
       <path d="M150 34 C147 30 150 26 153 29 C156 26 159 30 156 34 L153 37Z M164 22 C162 19 164 16 166 18.5 C168 16 170 19 168 22 L166 24Z M140 22 C138 19 140 16 142 18.5 C144 16 146 19 144 22 L142 24Z"/></g>`, "-10 10 205 120");
   // Kurdele fiyonk (çizim)
   const KFIYONK = (k, m) => elle(k, `<g fill="none" stroke="${m}" stroke-width="2"><path d="M30 20 C18 6 4 8 6 18 C8 28 22 26 30 20Z M30 20 C42 6 56 8 54 18 C52 28 38 26 30 20Z"/><circle cx="30" cy="20" r="2.6" fill="${m}"/><path d="M28 22 C24 30 18 38 10 44 M32 22 C36 30 42 38 50 44"/></g>`, "0 2 60 46");
+  // El Ele: yüzüklü eller (özgün çizim). taraf: "damat" (taranmış ceket kolu) | "gelin" (büzgülü bluz kolu)
+  const ELYUZUK = (k, m, taraf) => {
+    const bg = "var(--bg,#f7f6f2)";
+    // Parmak: tabanı geniş, ucu yuvarlak ve biraz incelen kapsül; açı tabandan döner
+    const parmak = (x, y, uz, w, a) => {
+      const t = w * .42, h = w / 2;
+      return `<path d="M${x - h} ${y} C${x - h} ${y - uz * .5} ${x - t} ${y - uz + t} ${x - t} ${y - uz + t} C${x - t} ${y - uz - t * .9} ${x + t} ${y - uz - t * .9} ${x + t} ${y - uz + t} C${x + t} ${y - uz + t} ${x + h} ${y - uz * .5} ${x + h} ${y}" transform="rotate(${a} ${x} ${y})" fill="${bg}"/>`;
+    };
+    const el = `${parmak(36, 106, 40, 10, -15)}${parmak(48, 100, 56, 11, -6)}${parmak(60, 98, 62, 11, 1)}${parmak(72, 101, 54, 11, 8)}
+      <path d="M80 112 C88 104 96 96 102 90 C106 86 111 89 108 95 C103 104 95 114 88 124" fill="${bg}"/>
+      <path d="M30 104 C32 94 80 92 83 104 C85 116 83 132 79 144 L43 146 C37 134 31 118 30 104Z" fill="${bg}" stroke="none"/>
+      <path d="M31.5 103 C32.5 118 37.5 134 43.5 145 M82 106 C83.5 118 82 132 78.5 143"/>
+      <path d="M42.6 72.5 L53.4 71.4 M42.8 76 L53.6 74.9" transform="rotate(-6 48 100)" stroke-width="1.6"/>`;
+    const kol = taraf === "damat"
+      ? `<path d="M42 142 L80 140 L81 150 L41 152 Z" fill="${bg}"/><path d="M36 151 L86 149 L90 210 L32 210 Z" fill="${bg}"/>
+         <clipPath id="${k}kc"><path d="M36 151 L86 149 L90 210 L32 210 Z"/></clipPath>
+         <g stroke-width="1.5" clip-path="url(#${k}kc)">${Array.from({ length: 16 }, (_, i) => `<path d="M${22 + i * 4.6} 212 L${36 + i * 4.6} 150"/>`).join("")}</g>
+         <path d="M36 151 L86 149 L90 210 L32 210 Z" fill="none" stroke-width="2.2"/>`
+      : `<path d="M43 142 L79 140 L80 150 L42 152 Z" fill="${bg}"/>
+         <path d="M38 151 C34 170 32 192 33 212 L91 212 C92 192 89 170 84 150 C70 147 52 147 38 151Z" fill="${bg}"/>
+         <path d="M48 156 C47 174 45 194 46 211 M60 155 C60 176 60 196 60 211 M72 155 C73 176 74 196 74 211"/>`;
+    return elle(k, `<g fill="none" stroke="${m}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ${taraf === "gelin" ? 'transform="translate(122 0) scale(-1 1)"' : ""}>${el}${kol}</g>`, "14 30 98 184");
+  };
+  // Dalgalı el çizimi çerçeve
+  const DALGA_CERCEVE = (k, m) => {
+    let d = "M10 10";
+    for (let x = 10; x < 190; x += 15) d += ` Q${x + 7.5} ${x % 30 ? 4 : 16} ${x + 15} 10`;
+    for (let y = 10; y < 340; y += 15) d += ` Q${y % 30 ? 196 : 184} ${y + 7.5} 190 ${y + 15}`;
+    for (let x = 190; x > 10; x -= 15) d += ` Q${x - 7.5} ${x % 30 ? 346 : 334} ${x - 15} 340`;
+    for (let y = 340; y > 10; y -= 15) d += ` Q${y % 30 ? 4 : 16} ${y - 7.5} 10 ${y - 15}`;
+    return elle(k, `<path d="${d}Z" fill="none" stroke="${m}" stroke-width="1.6" vector-effect="non-scaling-stroke"/>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ');
+  };
   // Akış ikonları
   const AKIS_IKON = {
     kadeh: `<path d="M10 4 H30 L22 18 V30 M15 31 H29 M12 8 H28" /><path d="M26 2 l6 -2"/>`,
@@ -224,6 +256,7 @@
         <div class="deco nyuzuk">${YUZUK("ny", "#2a2a2a", "#cfe0f3")}</div><div class="deco ntarih">${esc(kisaTarih(d))}</div>` },
     { id: "kalp", ad: "Kalp Balon", yeni: true, cizim: true, mini: ["#f1ebe3", "#6b3d1c", "Allura"], hero: () => `<div class="deco kalpa">${KALP_ALT("ka", "#6b3d1c")}</div><div class="deco kalpu">${KALP_UST("ku", "#6b3d1c")}</div>` },
     { id: "kadeh", ad: "Kadeh Kadehe", yeni: true, cizim: true, mini: ["#f4efe6", "#1d1b1a", "Anton"], hero: () => `<div class="deco kd1">${SAMPANYA("kd1", "#1d1b1a")}</div><div class="deco kd2">${KALPCIZ("kd2", "#1d1b1a")}</div><div class="deco kd3">${KALPCIZ("kd3", "#1d1b1a")}</div><div class="deco el alt1">${KADEH("ka", "#1d1b1a")}</div><div class="deco el alt2">${KADEH("kb", "#1d1b1a")}</div>` },
+    { id: "elele", ad: "El Ele", yeni: true, cizim: true, mini: ["#f7f6f2", "#1d1b1a", "Caveat"], hero: () => `<div class="deco ecer">${DALGA_CERCEVE("ec", "#1d1b1a")}</div><div class="deco eller"><div class="el1">${ELYUZUK("ey1", "#1d1b1a", "damat")}</div><div class="el2">${ELYUZUK("ey2", "#1d1b1a", "gelin")}</div><div class="kz k1">${KALPCIZ("ez1", "#b3262d")}</div><div class="kz k2">${KALPCIZ("ez2", "#b3262d")}</div><div class="kz k3">${KALPCIZ("ez3", "#b3262d")}</div></div>` },
     { id: "mavi", ad: "Mavi Mürekkep", yeni: true, cizim: true, mini: ["#fbfaf6", "#2f5fa8", "Caveat"], hero: () => `<div class="deco mcerceve">${elle("mc", `<rect x="6" y="6" width="188" height="338" rx="10" fill="none" stroke="#2f5fa8" stroke-width="1.6"/><rect x="12" y="12" width="176" height="326" rx="8" fill="none" stroke="#2f5fa8" stroke-width="1"/>`, "0 0 200 350")}</div><div class="deco mk1">${KALPCIZ("mk1", "#2f5fa8")}</div><div class="deco mk2">${SAMPANYA("mk2", "#2f5fa8")}</div><div class="deco mk3">${KALPCIZ("mk3", "#2f5fa8")}</div>` },
     { id: "sade", ad: "Sessiz Lüks", yeni: true, mini: ["#ecebe6", "#2b2a27", "Cormorant Garamond"], hero: d => `<div class="deco kabartma">${esc(ilk(d && d.gelin) || "E")}<i>&amp;</i>${esc(ilk(d && d.damat) || "B")}</div><div class="deco ince ust"></div><div class="deco ince alt"></div>` },
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
