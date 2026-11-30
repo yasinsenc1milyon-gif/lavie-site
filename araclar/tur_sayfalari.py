@@ -91,7 +91,8 @@ SAYFALAR = [
   cta_metin="Tasarımınızı seçin, kına gecesinin tarihini, saatini, adresini ve kıyafet notunuzu girin, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır; kalabalık aile davetinde bile kaç kişinin geleceğini panelinizden izlersiniz.",
   cta_dugme="Kına davetiyemi oluştur",
   rehber_baslik="Kına gecesi hazırlığınız için ücretsiz rehber ve araçlar",
-  rehberler=[("kina-davetiyesi-sozleri","Kına davetiyesi sözleri","Duygusal, geleneksel, kısa ve eğlenceli kına gecesi davet sözleri; davetiye notu örnekleri."),
+  rehberler=[("kina-gecesi-nasil-yapilir","Kına gecesi nasıl yapılır?","Tarih, mekân, bindallı, kına tepsisi ve gecenin akışı: kına gecenizi adım adım planlayın."),
+             ("kina-davetiyesi-sozleri","Kına davetiyesi sözleri","Duygusal, geleneksel, kısa ve eğlenceli kına gecesi davet sözleri; davetiye notu örnekleri."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Kına türünü seçip gelinin adını ve tarihi yazın, size özel davet cümleleri hazırlansın."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Kına ve düğün davetiyelerini kaç hafta önce göndermeniz, LCV son tarihini ne zaman koymanız gerektiği."),
              ("davetli-listesi","Davetli listesi aracı","Kına misafirlerinizi aile, komşu ve arkadaş gruplarına ayırın, kişi sayısını hesaplayın."),
@@ -218,12 +219,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
       ozet="Gelecek yılın düğün tarihini seçme zamanı: bayramlar, Ramazan, iki bayram arası ve uzun hafta sonları tek takvimde."),
+ dict(slug="kina-gecesi-nasil-yapilir", ad="Kına gecesi nasıl yapılır?", tip="Rehber", tarih="30 Kasım 2026",
+      ozet="Kına gecesini adım adım planlayın: tarih ve mekân, davetiye, bindallı, kına tepsisi, gecenin programı ve gelenekler."),
  dict(slug="dugun-hazirlik-listesi", ad="Düğün hazırlık listesi", tip="Rehber", tarih="29 Kasım 2026",
       ozet="12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, gelinlik, davetiye, LCV ve son hafta."),
  dict(slug="tesekkur-mesaji-olusturucu", ad="Teşekkür mesajı oluşturucu", tip="Araç", tarih="28 Kasım 2026",
       ozet="Düğün, nişan ve kına sonrası misafirlere, aile büyüklerine, hediye gönderenlere ve gelemeyenlere WhatsApp'a hazır teşekkür mesajları."),
- dict(slug="nikah-sekeri-notu-olusturucu", ad="Nikah şekeri notu oluşturucu", tip="Araç", tarih="22 Ekim 2026",
-      ozet="İsim ve tarihli nikah şekeri notları: kısa teşekkür ve dilekler, yuvarlak ya da dikdörtgen etiketleri A4'e yazdırın."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
