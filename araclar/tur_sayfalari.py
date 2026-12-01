@@ -219,12 +219,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
       ozet="Gelecek yılın düğün tarihini seçme zamanı: bayramlar, Ramazan, iki bayram arası ve uzun hafta sonları tek takvimde."),
+ dict(slug="masa-plani", ad="Düğün masa planı", tip="Araç", tarih="1 Aralık 2026",
+      ozet="Misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, dolu ve boş sandalyeleri görün, planı Excel'e aktarın."),
  dict(slug="kina-gecesi-nasil-yapilir", ad="Kına gecesi nasıl yapılır?", tip="Rehber", tarih="30 Kasım 2026",
       ozet="Kına gecesini adım adım planlayın: tarih ve mekân, davetiye, bindallı, kına tepsisi, gecenin programı ve gelenekler."),
  dict(slug="dugun-hazirlik-listesi", ad="Düğün hazırlık listesi", tip="Rehber", tarih="29 Kasım 2026",
       ozet="12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, gelinlik, davetiye, LCV ve son hafta."),
- dict(slug="tesekkur-mesaji-olusturucu", ad="Teşekkür mesajı oluşturucu", tip="Araç", tarih="28 Kasım 2026",
-      ozet="Düğün, nişan ve kına sonrası misafirlere, aile büyüklerine, hediye gönderenlere ve gelemeyenlere WhatsApp'a hazır teşekkür mesajları."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}

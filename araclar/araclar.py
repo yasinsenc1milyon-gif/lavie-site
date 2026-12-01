@@ -104,6 +104,21 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .etk-c{font-family:var(--display);font-weight:400;font-size:calc(3.9mm * var(--o));line-height:1.1;color:var(--accent);overflow-wrap:anywhere}
 .etk-t{font-size:calc(2.1mm * var(--o));letter-spacing:.08em;color:#6a6570}
 #baski{display:none}
+.masalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:14px}
+.masa{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0;display:grid;gap:6px;align-content:start}
+.masa.tam{border-color:#8fc29f}.masa.tasti{border-color:#c98f8f;background:#fbf1f1}.masa.tasti .cubuk i{background:#c98f8f}
+.masa-b{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.masa-ad{font:inherit;font-family:var(--display);font-size:1.3rem;line-height:1.15;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}
+.masa-b small{color:var(--muted);font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.masa .cubuk{margin-top:0}.masa-d{justify-content:flex-end;margin-top:2px}
+.mk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.mk li{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.92rem;min-width:0}
+.mk li>span:first-child{overflow-wrap:anywhere}.mk li small{color:var(--muted);font-size:.8rem}
+.mk-d{display:flex;gap:6px;align-items:center;min-width:0}
+.arac .mk-d select{padding:6px 8px;min-width:0;flex:1}
+.bekleyen h3{font-size:1.15rem;margin:16px 0 0;font-weight:500}.bekleyen h3 small{color:var(--muted);font-size:.85rem;font-weight:400}
+.bekleyen .mk{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+@media print{.arac .dugmeler,.arac form,.cta-kutu,.makale,.nav,.ust-serit,.destek,footer,.masa-d{display:none!important}}
 @media print{@page{size:A4;margin:10mm}body.baski-var>:not(#baski){display:none!important}body.baski-var{background:#fff!important}body.baski-var #baski{display:flex!important;flex-wrap:wrap;gap:4mm;width:190mm}#baski .etk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
 
@@ -1182,6 +1197,183 @@ function ciz(){
 ciz();
 """
 
+# ---------------- Masa planı ----------------
+MP_SSS = [("Düğün masa planı nasıl yapılır?", "Önce kesin katılım sayınızı ve salonun masa sayısıyla masa başına kişi sayısını öğrenin. Misafirleri hane hane (örneğin 'Kaya ailesi, 4 kişi') ekleyin, gelin ve damat tarafına ve gruplara ayırın. Ardından önce aile ve büyükleri, sonra akraba, arkadaş ve iş gruplarını kendi içinde bir arada kalacak şekilde masalara yerleştirin. Araçtaki 'Otomatik yerleştir' bu ilk taslağı sizin için çıkarır, siz de istediğiniz kişiyi başka masaya taşırsınız."),
+          ("Bir masaya kaç kişi oturur?", "Bu, salonun kullandığı masaya göre değişir. Yuvarlak düğün masaları çoğunlukla 8 ile 12 kişi arasındadır, ama kesin sayıyı mutlaka salonunuza sorun. Araçta 'Kişi / masa' alanına salonun verdiği sayıyı yazın; tek tek masaların kapasitesini de + ve − düğmeleriyle ayrıca değiştirebilirsiniz."),
+          ("Davetli listemi masa planına aktarabilir miyim?", "Evet. Davetli listesi aracımızı aynı cihazda ve aynı tarayıcıda kullandıysanız, 'Davetli listemden aktar' düğmesi oradaki isimleri, kişi sayılarını, tarafları ve grupları tek dokunuşla buraya getirir. Daha önce aktarılan kayıtlar ikinci kez eklenmez."),
+          ("Masa planım nereye kaydediliyor?", "Planınız yalnızca bu cihazda, bu tarayıcıda saklanır; isimler bize ya da başka bir sunucuya gönderilmez. Başka bir cihazda açmak ya da salonla paylaşmak için 'Excel'e aktar' düğmesiyle planı indirebilirsiniz."),
+          ("Otomatik yerleştir nasıl çalışır?", "Henüz masası olmayan misafirleri taraf ve gruba göre toplar, en kalabalık gruptan başlayarak önce aynı grubun oturduğu masalara, yer kalmazsa boş masalara yerleştirir. Masası olan kimsenin yerini değiştirmez. Sığmayan kayıt kalırsa size bildirir; masa ekleyerek ya da kapasiteyi artırarak yeniden deneyebilirsiniz."),
+          ("Masa planını salona nasıl veririm?", "'Excel'e aktar' ile her misafirin masa numarasını gösteren bir dosya indirirsiniz; Excel, Numbers ya da Google E-Tablolar bu dosyayı doğrudan açar. İsterseniz 'Yazdır' ile sayfayı kâğıda ya da PDF'e de alabilirsiniz.")]
+MP_GOVDE = """
+<div class="arac">
+  <div class="iki">
+    <label class="alan"><span>Masa sayısı</span><input id="mSay" type="number" min="1" max="200" value="10" inputmode="numeric"></label>
+    <label class="alan"><span>Kişi / masa</span><input id="mKap" type="number" min="1" max="40" value="10" inputmode="numeric"></label>
+  </div>
+  <div class="dugmeler" style="margin-top:10px">
+    <button class="btn sec" type="button" id="ayarla">Masaları ayarla</button>
+    <button class="btn sec" type="button" id="masaEkle">+ Masa ekle</button>
+  </div>
+  <form id="ekleForm" class="izgara" autocomplete="off" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+    <div class="uc">
+      <label class="alan genis"><span>Misafir / hane</span><input id="ad" placeholder="Örn. Kaya ailesi" maxlength="60" required></label>
+      <label class="alan"><span>Kişi</span><input id="kisi" type="number" min="1" max="30" value="2" inputmode="numeric"></label>
+      <label class="alan"><span>Grup</span><select id="grup"><option>Aile</option><option>Akraba</option><option>Arkadaş</option><option>İş</option><option>Komşu</option><option>Diğer</option></select></label>
+    </div>
+    <div class="alan"><span>Taraf</span><div class="seg" id="tarafSec"></div></div>
+    <div class="dugmeler" style="margin-top:4px">
+      <button class="btn pri kucuk" type="submit">+ Misafir ekle</button>
+      <button class="btn sec" type="button" id="aktar">Davetli listemden aktar</button>
+    </div>
+  </form>
+  <div class="ozet" id="ozet"></div>
+  <div id="durum"></div>
+  <div class="dugmeler">
+    <button class="btn pri kucuk" type="button" id="otomatik">Otomatik yerleştir</button>
+    <button class="btn sec" type="button" id="sifirla">Yerleşimi sıfırla</button>
+  </div>
+  <p class="not" id="bilgi" aria-live="polite"></p>
+  <div class="bekleyen" id="bekleyen"></div>
+  <div class="masalar" id="masalar"></div>
+  <div class="dugmeler">
+    <button class="btn sec" type="button" id="excel">Excel'e aktar</button>
+    <button class="btn sec" type="button" id="yazdir">Yazdır</button>
+    <button class="btn sec" type="button" id="temizle" style="color:#a14d4d">Her şeyi temizle</button>
+  </div>
+  <p class="not">Masa planınız yalnızca bu cihazda saklanır, bize gönderilmez. Masa adına dokunarak adını değiştirebilirsiniz (örn. "Gelin & damat masası").</p>
+</div>
+<div class="cta-kutu"><b>Masa planı, kesin katılımla başlar</b><p>Kimin kaç kişi geleceğini bilmeden masa düzeni sürekli değişir. Dijital davetiyenizde misafirleriniz katılım durumunu ve kişi sayısını tek dokunuşla bildirir; kimin geleceğini panelinizden takip edip planınızı ona göre kesinleştirirsiniz.</p><a class="btn pri" href="/?tur=Düğün#olustur">Davetiyemi oluştur</a></div>
+<section class="makale">
+<h2>Düğün masa planı hazırlarken 6 ipucu</h2>
+<ol>
+<li><b>Önce kesin sayıyı alın.</b> Masa planını davetiyeler gidip katılım cevapları geldikten sonra kesinleştirin; erken yapılan plan son haftada baştan yazılır.</li>
+<li><b>Salonun masa düzenini öğrenin.</b> Masa sayısını, masa başına kişi sayısını ve masaların yerleşimini (sahne, pist, giriş) salondan isteyin.</li>
+<li><b>Aileleri öne alın.</b> Anne babalar ve büyükler genellikle gelin-damat masasına ve sahneye yakın masalara oturtulur.</li>
+<li><b>Grupları bölmeyin.</b> Birbirini tanıyan misafirleri aynı masaya koymak geceyi herkes için rahatlatır; tek gelen misafirleri tanıdıkları bir gruba katın.</li>
+<li><b>Yaşlıları hoparlörden uzak tutun.</b> Büyükleri müziğin ve pistin dibine değil, rahat konuşabilecekleri ve kolay ulaşabilecekleri masalara yerleştirin.</li>
+<li><b>Çocuklu aileleri düşünün.</b> Bebek arabası ya da mama sandalyesi için kenar masalar daha rahattır.</li>
+</ol>
+<p>Masaya oturacak herkesin listesini <a href="/davetli-listesi">davetli listesi</a> aracında tutuyorsanız tek dokunuşla buraya aktarabilirsiniz. Kişi başı maliyeti görmek için <a href="/dugun-butcesi-hesaplama">düğün bütçesi hesaplama</a>, hazırlıkları sıraya koymak için <a href="/dugun-hazirlik-listesi">düğün hazırlık listesi</a> sayfalarımıza da göz atın.</p>
+<h2>Sıkça sorulanlar</h2>
+""" + sss_html(MP_SSS) + "</section>"
+MP_JS = r"""
+const TARAFLAR = [["gelin","Gelin tarafı"],["damat","Damat tarafı"],["ortak","Ortak"]];
+const yid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const sinir = (n, a, b, v) => Math.max(a, Math.min(b, Math.round(+n) || v));
+let S = oku("lavie_masa", null);
+if (!S || !Array.isArray(S.masalar) || !Array.isArray(S.misafir)) S = { masalar: [], misafir: [] };
+if (!S.masalar.length) S.masalar = Array.from({ length: 10 }, (_, i) => ({ id: yid(), ad: "Masa " + (i + 1), kap: 10 }));
+let TARAF = "gelin";
+const kaydet = () => yaz("lavie_masa", S);
+const bilgi = t => { $("bilgi").textContent = t || ""; };
+const masa = id => S.masalar.find(m => m.id === id);
+const icinde = m => S.misafir.filter(g => g.masa === m.id);
+const dolu = m => icinde(m).reduce((a, g) => a + g.kisi, 0);
+const tarafAd = k => (TARAFLAR.find(t => t[0] === k) || [, ""])[1];
+const anahtar = g => g.taraf + "|" + g.grup;
+$("mSay").value = S.masalar.length; $("mKap").value = (S.masalar[0] || {}).kap || 10;
+function seg(el, ogeler, secili, fn){ el.innerHTML = ogeler.map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===secili}">${v}</button>`).join(""); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.k)); }
+function secenek(g){
+  return `<select data-g="${g.id}" aria-label="${esc(g.ad)} için masa"><option value="">${g.masa ? "Masadan çıkar" : "Masa seç"}</option>`
+    + S.masalar.map(m => `<option value="${m.id}"${m.id === g.masa ? " selected" : ""}>${esc(m.ad)} (${dolu(m)}/${m.kap})</option>`).join("") + "</select>";
+}
+const satir = g => `<li><span>${esc(g.ad)} <small>· ${g.kisi} kişi · ${esc(g.grup)}${g.taraf !== "ortak" ? " · " + esc(tarafAd(g.taraf).replace(" tarafı","")) : ""}</small></span><span class="mk-d">${secenek(g)}<button type="button" class="sil" data-a="gsil" data-id="${g.id}" aria-label="${esc(g.ad)} sil">×</button></span></li>`;
+function ciz(){
+  S.misafir.forEach(g => { if (g.masa && !masa(g.masa)) g.masa = ""; });
+  seg($("tarafSec"), TARAFLAR, TARAF, k => { TARAF = k; ciz(); });
+  const toplam = S.misafir.reduce((a, g) => a + g.kisi, 0);
+  const bekl = S.misafir.filter(g => !g.masa), beklK = bekl.reduce((a, g) => a + g.kisi, 0);
+  const kap = S.masalar.reduce((a, m) => a + m.kap, 0);
+  $("ozet").innerHTML = `<div><b>${toplam}</b><span>Toplam kişi</span></div><div><b>${toplam - beklK}</b><span>Yerleşen</span></div><div><b>${beklK}</b><span>Masası yok</span></div><div><b>${kap}</b><span>Sandalye · ${S.masalar.length} masa</span></div>`;
+  const tasan = S.masalar.filter(m => dolu(m) > m.kap);
+  let d = "";
+  if (toplam > kap) d = `<div class="durum asim">Misafir sayınız masa kapasitesini ${toplam - kap} kişi aşıyor. Masa ekleyin ya da masa başına kişi sayısını artırın.</div>`;
+  else if (tasan.length) d = `<div class="durum asim">${tasan.map(m => esc(m.ad)).join(", ")} kapasitesini aşıyor. Bu masalardan birini başka masaya taşıyın.</div>`;
+  else if (toplam && !beklK) d = `<div class="durum iyi">Herkesin masası hazır. ${kap - toplam} boş sandalyeniz var.</div>`;
+  $("durum").innerHTML = d;
+  $("bekleyen").innerHTML = bekl.length ? `<h3>Masası olmayanlar <small>${beklK} kişi</small></h3><ul class="mk">${bekl.map(satir).join("")}</ul>`
+    : (S.misafir.length ? "" : `<div class="bos" style="border:1px solid var(--line);border-radius:14px;margin-top:12px">Henüz misafir eklemediniz. Yukarıdan ekleyin ya da davetli listenizi aktarın.</div>`);
+  $("masalar").innerHTML = S.masalar.map((m, i) => { const n = dolu(m), ic = icinde(m);
+    return `<div class="masa${n > m.kap ? " tasti" : n === m.kap ? " tam" : ""}" data-m="${m.id}"><div class="masa-b"><button type="button" class="masa-ad" data-a="ad" title="Adını değiştir">${esc(m.ad)}</button><small>${n}/${m.kap}</small></div>
+      <div class="cubuk"><i style="width:${Math.min(100, m.kap ? n / m.kap * 100 : 0)}%"></i></div>
+      ${ic.length ? `<ul class="mk">${ic.map(satir).join("")}</ul>` : `<p class="not" style="margin:8px 0 0">Boş masa</p>`}
+      <div class="adet masa-d"><button type="button" data-a="-" aria-label="${esc(m.ad)} kapasite azalt">−</button><button type="button" data-a="+" aria-label="${esc(m.ad)} kapasite artır">+</button><button type="button" class="sil" data-a="msil" aria-label="${esc(m.ad)} sil">×</button></div></div>`; }).join("");
+}
+document.querySelector(".arac").addEventListener("change", ev => {
+  const s = ev.target.closest("select[data-g]"); if (!s) return;
+  const g = S.misafir.find(x => x.id === s.dataset.g); if (!g) return;
+  g.masa = s.value; const m = masa(g.masa);
+  bilgi(m ? `${g.ad} → ${m.ad}` + (dolu(m) > m.kap ? ` (masa kapasitesi aşıldı)` : "") : `${g.ad} masadan çıkarıldı.`);
+  kaydet(); ciz();
+});
+document.querySelector(".arac").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-a]"); if (!b) return;
+  if (b.dataset.a === "gsil") { const g = S.misafir.find(x => x.id === b.dataset.id); if (!g || !confirm(g.ad + " plandan silinsin mi?")) return; S.misafir = S.misafir.filter(x => x !== g); kaydet(); ciz(); return; }
+  const kutu = b.closest(".masa"); if (!kutu) return; const m = masa(kutu.dataset.m); if (!m) return;
+  if (b.dataset.a === "ad") { const y = prompt("Masa adı", m.ad); if (y && y.trim()) m.ad = y.trim().slice(0, 40); }
+  else if (b.dataset.a === "+") m.kap = Math.min(40, m.kap + 1);
+  else if (b.dataset.a === "-") m.kap = Math.max(1, m.kap - 1);
+  else if (b.dataset.a === "msil") { if (icinde(m).length && !confirm(m.ad + " silinsin mi? Masadaki misafirler 'Masası olmayanlar' listesine geçer.")) return; S.misafir.forEach(g => { if (g.masa === m.id) g.masa = ""; }); S.masalar = S.masalar.filter(x => x !== m); $("mSay").value = S.masalar.length; }
+  kaydet(); ciz();
+});
+$("ekleForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const ad = $("ad").value.trim(); if (!ad) return;
+  S.misafir.push({ id: yid(), ad: ad.slice(0, 60), kisi: sinir($("kisi").value, 1, 30, 1), grup: $("grup").value, taraf: TARAF, masa: "" });
+  kaydet(); bilgi(ad + " eklendi."); $("ad").value = ""; $("kisi").value = 2; $("ad").focus(); ciz();
+});
+$("aktar").onclick = () => {
+  const D = oku("lavie_davetli", []);
+  if (!Array.isArray(D) || !D.length) return bilgi("Bu cihazda kayıtlı bir davetli listesi bulunamadı. Misafirlerinizi buradan tek tek ekleyebilir ya da önce Davetli listesi aracını kullanabilirsiniz.");
+  let n = 0;
+  D.forEach(x => { if (!x || !x.ad || S.misafir.some(g => g.kaynak === x.id)) return; S.misafir.push({ id: yid(), kaynak: x.id, ad: String(x.ad).slice(0, 60), kisi: sinir(x.kisi, 1, 30, 1), grup: x.grup || "Diğer", taraf: TARAFLAR.some(t => t[0] === x.taraf) ? x.taraf : "ortak", masa: "" }); n++; });
+  kaydet(); ciz(); bilgi(n ? `Davetli listenizden ${n} kayıt aktarıldı.` : "Davetli listenizdeki herkes zaten planda.");
+};
+$("ayarla").onclick = () => {
+  const n = sinir($("mSay").value, 1, 200, 10), k = sinir($("mKap").value, 1, 40, 10);
+  const giden = S.masalar.slice(n), etk = S.misafir.filter(g => giden.some(m => m.id === g.masa)).length;
+  if (etk && !confirm(`${giden.length} masa kaldırılacak; bu masalardaki ${etk} kayıt 'Masası olmayanlar' listesine geçecek. Devam edilsin mi?`)) return;
+  S.misafir.forEach(g => { if (giden.some(m => m.id === g.masa)) g.masa = ""; });
+  S.masalar = S.masalar.slice(0, n);
+  while (S.masalar.length < n) S.masalar.push({ id: yid(), ad: "Masa " + (S.masalar.length + 1), kap: k });
+  S.masalar.forEach(m => m.kap = k);
+  $("mSay").value = n; $("mKap").value = k;
+  kaydet(); ciz(); bilgi(`${n} masa, masa başına ${k} kişi olarak ayarlandı.`);
+};
+$("masaEkle").onclick = () => {
+  if (S.masalar.length >= 200) return;
+  S.masalar.push({ id: yid(), ad: "Masa " + (S.masalar.length + 1), kap: sinir($("mKap").value, 1, 40, 10) });
+  $("mSay").value = S.masalar.length; kaydet(); ciz();
+};
+$("otomatik").onclick = () => {
+  const bekl = S.misafir.filter(g => !g.masa);
+  if (!bekl.length) return bilgi(S.misafir.length ? "Herkesin masası zaten var." : "Önce misafir ekleyin.");
+  const gr = {}; bekl.forEach(g => (gr[anahtar(g)] = gr[anahtar(g)] || []).push(g));
+  const top = l => l.reduce((a, g) => a + g.kisi, 0);
+  let kalan = 0;
+  Object.values(gr).sort((a, b) => top(b) - top(a)).forEach(l => l.sort((a, b) => b.kisi - a.kisi).forEach(g => {
+    const puan = m => { const ic = icinde(m); return ic.some(x => anahtar(x) === anahtar(g)) ? 3 : !ic.length ? 2 : ic.some(x => x.taraf === g.taraf) ? 1 : 0; };
+    const aday = S.masalar.filter(m => m.kap - dolu(m) >= g.kisi).sort((a, b) => puan(b) - puan(a));
+    if (aday.length) g.masa = aday[0].id; else kalan++;
+  }));
+  kaydet(); ciz();
+  bilgi(kalan ? `${kalan} kayıt hiçbir masaya sığmadı; masa ekleyin ya da kapasiteyi artırıp yeniden deneyin.` : "Misafirler gruplarına göre masalara yerleştirildi. Dilediğiniz kişiyi listeden başka masaya taşıyabilirsiniz.");
+};
+$("sifirla").onclick = () => { if (S.misafir.some(g => g.masa) && confirm("Tüm misafirler masalardan çıkarılsın mı? Misafir listesi silinmez.")) { S.misafir.forEach(g => g.masa = ""); kaydet(); ciz(); bilgi("Yerleşim sıfırlandı."); } };
+$("temizle").onclick = () => { if (confirm("Tüm misafirler ve masalar silinsin mi? Bu geri alınamaz.")) { S = { masalar: Array.from({ length: 10 }, (_, i) => ({ id: yid(), ad: "Masa " + (i + 1), kap: 10 })), misafir: [] }; $("mSay").value = 10; $("mKap").value = 10; kaydet(); ciz(); bilgi(""); } };
+$("excel").onclick = () => {
+  if (!S.misafir.length) return bilgi("Plan boş; önce misafir ekleyin.");
+  const h = s => `"${String(s ?? "").replace(/"/g,'""')}"`;
+  const sira = [];
+  S.masalar.forEach(m => icinde(m).forEach(g => sira.push([m.ad, g.ad, g.kisi, tarafAd(g.taraf), g.grup])));
+  S.misafir.filter(g => !g.masa).forEach(g => sira.push(["Masası yok", g.ad, g.kisi, tarafAd(g.taraf), g.grup]));
+  const csv = "﻿" + [["Masa","Misafir","Kişi","Taraf","Grup"], ...sira].map(r => r.map(h).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "masa-plani.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("yazdir").onclick = () => window.print();
+ciz();
+"""
+
 ARACLAR = [
  dict(slug="davetli-listesi", ad="Davetli listesi", title="Ücretsiz Düğün Davetli Listesi Hazırlama Aracı (Excel'e Aktar) | LaVie",
       desc="Düğün, nişan ve kına davetli listenizi ücretsiz hazırlayın: gelin ve damat tarafı, gruplar, kişi sayısı, toplamlar ve Excel'e aktarma. Üyelik gerekmez.",
@@ -1219,6 +1411,10 @@ ARACLAR = [
       desc="Ücretsiz düğün sonrası teşekkür mesajı oluşturucu: düğün, nişan, kına ve söz için misafirlere, aile büyüklerine, hediye gönderenlere ve gelemeyenlere WhatsApp'a hazır teşekkür mesajları.",
       h1=("Teşekkür mesajı", "oluşturucu"), giris="Davet türünü ve mesajı kime göndereceğinizi seçin, isimleri yazın; misafirlerinize, aile büyüklerinize, hediye gönderenlere ve gelemeyenlere özel teşekkür mesajları anında hazırlansın. Kopyalayın ya da tek dokunuşla WhatsApp'ta gönderin.",
       govde=TS_GOVDE, js=TS_JS, sss=TS_SSS),
+ dict(slug="masa-plani", ad="Düğün masa planı", title="Düğün Masa Planı Hazırlama Aracı: Misafirleri Masalara Yerleştir | LaVie",
+      desc="Ücretsiz düğün masa planı aracı: masa sayısını ve kapasitesini girin, misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, Excel'e aktarın. Üyelik gerekmez.",
+      h1=("Düğün masa", "planı"), giris="Masa sayısını ve masa başına kişi sayısını girin, misafirlerinizi ekleyin ya da davetli listenizden aktarın; tarafa ve gruba göre masalara yerleştirin, dolu ve boş sandalyeleri anında görün. Planınızı Excel'e aktarıp salonla paylaşın.",
+      govde=MP_GOVDE, js=MP_JS, sss=MP_SSS),
 ]
 
 def araclar_ana():
@@ -1227,11 +1423,11 @@ def araclar_ana():
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ücretsiz Düğün Araçları: Davetli Listesi, Bütçe Hesaplama | LaVie</title>
-<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
+<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
 <meta property="og:type" content="website"><meta property="og:title" content="Ücretsiz düğün araçları · LaVie"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('araclar')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap">
-{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
+{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
