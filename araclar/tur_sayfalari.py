@@ -23,6 +23,7 @@ SAYFALAR = [
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Düğün davetiyesini kaç hafta önce göndermeniz gerektiğini ve hatırlatma zamanlamasını öğrenin."),
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve katılım yanıtlarını toplamanın kolay yolu."),
              ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın, listeyi Excel'e aktarın."),
+             ("masa-plani","Düğün masa planı","Katılımı kesinleşen misafirleri tarafa ve gruba göre masalara yerleştirin, planı Excel'e aktarın."),
              ("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama","Salon, yemek, kıyafet ve diğer kalemleri tek ekranda planlayın."),
              ("dugun-hazirlik-listesi","Düğün hazırlık listesi","12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, davetiye, LCV ve son hafta."),
              ("dijital-davetiye-fiyatlari","Dijital davetiye fiyatları","Dijital davetiyenin fiyatını neyin belirlediği, görsel davetiye ile davetiye sitesi farkı ve gizli maliyetler."),

@@ -200,7 +200,7 @@ YAZILAR = [
 
  dict(slug="lcv-nedir", kisa="LCV nedir?", tur="Düğün",
   guncel=("2026-10-22", "22 Ekim 2026"),
-  ilgili=[("davetli-listesi","Davetli listesi aracı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("dugun-geri-sayim","Düğün geri sayım")],
+  ilgili=[("davetli-listesi","Davetli listesi aracı"),("masa-plani","Düğün masa planı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("dugun-geri-sayim","Düğün geri sayım")],
   cta=("LCV'yi telefonla değil, davetiyenizle toplayın", "LaVie dijital davetiyenizde katılım formu hazır gelir: misafir adını ve kaç kişi geleceğini yazar, yanıt anında panelinize düşer, listeyi Excel'e aktarırsınız. 500 TL, tek seferlik."),
   title="LCV Nedir, Açılımı Ne? Davetiyede LCV Nasıl Yazılır | LaVie",
   desc="LCV açılımı: Lütfen Cevap Veriniz. Davetiyede LCV nasıl yazılır, misafir nasıl cevap verir, son tarih ne olmalı? Hazır LCV ve hatırlatma mesajı örnekleri.",
@@ -530,7 +530,7 @@ YAZILAR = [
        ("Nikah şahitlerinin adı davetiyeye yazılır mı?", "Genellikle yazılmaz; davetiyede gelin ve damadın adları ile davet eden aileler yer alır. Şahitlerinize davetiyenin yanında kişisel bir mesaj ya da telefonla özellikle teşekkür etmek daha anlamlı olur."),
        ("Sadece nikah yapacağız, düğün olmayacak; davetiyede bunu belirtmeli miyiz?", "Belirtmeniz misafirler için faydalıdır. “Nikah törenimizin ardından küçük bir kokteyl vereceğiz” ya da “Nikahımızı sade bir törenle kıyıyoruz” gibi bir cümle, misafirin ne bekleyeceğini bilmesini sağlar ve yanlış beklentileri önler.")]),
  dict(slug="dugun-hazirlik-listesi", kisa="Düğün hazırlık listesi", tur="Düğün",
-  ilgili=[("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("davetli-listesi","Davetli listesi aracı"),("2027-dugun-takvimi","2027 düğün takvimi"),("dugun-geri-sayim","Düğün geri sayım"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
+  ilgili=[("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("davetli-listesi","Davetli listesi aracı"),("masa-plani","Düğün masa planı"),("2027-dugun-takvimi","2027 düğün takvimi"),("dugun-geri-sayim","Düğün geri sayım"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
   cta=("Davetiye maddesini listenizden şimdiden düşün", "LaVie dijital davetiyesi dakikalar içinde hazır olur: zarfı açılan, müzikli, konumlu ve katılım formlu. Bilgiler değişirse panelden güncellersiniz, LCV yanıtları listenize düşer. 500 TL, tek seferlik."),
   title="Düğün Hazırlık Listesi: Aylara Göre Adım Adım Kontrol Listesi | LaVie",
   desc="Düğün hazırlık listesi: 12 ay öncesinden düğün gününe ve sonrasına kadar aylara göre yapılacaklar; mekân, nikah başvurusu, gelinlik, davetiye, LCV, son hafta ve düğün günü kontrol listesi.",
