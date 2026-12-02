@@ -30,6 +30,7 @@ const ESKI_ALANLAR = new Set(["www.laviedavetiye.workers.dev", "laviedavetiye.wo
 
 // Google Search Console doğrulama dosyası (yönlendirmesiz, birebir içerik)
 const GOOGLE_DOGRULAMA = "google26fc845d62d4047b.html";
+const YANDEX_DOGRULAMA = "yandex_414810aa8ce1325a.html";
 
 // Ana sayfa: onaylı gerçek müşteri yorumu varsa Google ürün bilgisine puan ve yorumları ekler
 // (yorumlar sayfada da görünür; yorum yoksa hiçbir şey eklenmez, uydurma puan gösterilmez)
@@ -69,6 +70,7 @@ export default {
     }
     const yol = adres.pathname.replace(/\/+$/, "") || "/";
     if (yol === "/" + GOOGLE_DOGRULAMA) return new Response("google-site-verification: " + GOOGLE_DOGRULAMA, { headers: { "content-type": "text/html; charset=utf-8" } });
+    if (yol === "/" + YANDEX_DOGRULAMA) return new Response('<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n</head>\n<body>Verification: 414810aa8ce1325a</body>\n</html>\n', { headers: { "content-type": "text/html; charset=utf-8" } });
     // Kısa örnek linki: /o/Ferhat-ve-Yasin → isimlerle örnek davetiye
     if (yol.startsWith("/o/")) {
       let ad = ""; try { ad = decodeURIComponent(yol.slice(3)); } catch {}
