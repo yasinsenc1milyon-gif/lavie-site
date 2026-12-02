@@ -60,6 +60,7 @@ SAYFALAR = [
   cta_dugme="Nişan davetiyemi oluştur",
   rehber_baslik="Nişan hazırlığınız için ücretsiz rehber ve araçlar",
   rehberler=[("nisan-davetiyesi-sozleri","Nişan davetiyesi sözleri","Resmi, samimi, kısa ve aile ağzından kopyalayıp kullanabileceğiniz nişan davet metinleri."),
+             ("nisan-hazirliklari","Nişan hazırlıkları","Tarih ve mekândan nişan tepsisine, yüzük takma anından son hafta kontrol listesine adım adım nişan planı."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Nişan türünü seçip isimlerinizi yazın, size özel davet cümleleri hazırlansın."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Tasarım seçiminden WhatsApp'ta paylaşıma kadar adım adım dijital davetiye hazırlama."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Söz, nişan ve düğün davetiyelerini kaç hafta önce göndermeniz gerektiği."),
@@ -218,14 +219,14 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
+      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
       ozet="Gelecek yılın düğün tarihini seçme zamanı: bayramlar, Ramazan, iki bayram arası ve uzun hafta sonları tek takvimde."),
  dict(slug="masa-plani", ad="Düğün masa planı", tip="Araç", tarih="1 Aralık 2026",
       ozet="Misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, dolu ve boş sandalyeleri görün, planı Excel'e aktarın."),
  dict(slug="kina-gecesi-nasil-yapilir", ad="Kına gecesi nasıl yapılır?", tip="Rehber", tarih="30 Kasım 2026",
       ozet="Kına gecesini adım adım planlayın: tarih ve mekân, davetiye, bindallı, kına tepsisi, gecenin programı ve gelenekler."),
- dict(slug="dugun-hazirlik-listesi", ad="Düğün hazırlık listesi", tip="Rehber", tarih="29 Kasım 2026",
-      ozet="12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, gelinlik, davetiye, LCV ve son hafta."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
