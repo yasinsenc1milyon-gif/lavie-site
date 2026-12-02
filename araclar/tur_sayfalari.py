@@ -219,6 +219,8 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="dijital-davetiye-ornekleri", ad="Dijital davetiye örnekleri", tip="Galeri", tarih="3 Aralık 2026",
+      ozet="14 el çizimi tasarımın hepsi tek sayfada: her örneği canlı açın, nişan, düğün, kına ya da söz için kendi isimlerinizle deneyin."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
@@ -346,7 +348,7 @@ def sayfa(s):
   <h2>{e(turq)} davetiyesi hakkında</h2>
   <div class="sss">{sss}</div>
   <h2 style="font-size:1.6rem;margin-top:48px">Diğer davetiye türleri</h2>
-  <div class="diger">{diger}<a href="/">Tüm tasarımlar</a></div>
+  <div class="diger">{diger}<a href="/dijital-davetiye-ornekleri">Tüm tasarım örnekleri</a></div>
 </div></section>
 </main>
 <footer><div class="in"><a href="/" aria-label="LaVie Davetiye"><img src="/logo-acik.svg" alt="La Vie Creative Studio" width="630" height="165"></a><span>© <span id="yil">2026</span> LaVie Davetiye · <a href="https://instagram.com/la.viecreative" target="_blank" rel="noopener">@la.viecreative</a></span></div></footer>
