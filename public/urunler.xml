@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<channel>
+<title>LaVie Davetiye</title>
+<link>https://laviedavetiye.com/</link>
+<description>LaVie Davetiye dijital davetiye ürünleri</description>
+<item>
+<g:id>lavie-nisan</g:id>
+<g:title>Dijital Nişan Davetiyesi | LaVie</g:title>
+<g:description>Zarfı açılan, müzikli ve geri sayımlı dijital nişan davetiyesi. Katılım (LCV) formu, konum, program ve hatıra defteri dahil; misafir listenizi size özel panelden takip edin. El çizimi tasarımlar, aynı gün hazır, WhatsApp'tan tek linkle gönderilir. Tek seferlik ödeme, abonelik yok.</g:description>
+<g:link>https://laviedavetiye.com/dijital-nisan-davetiyesi</g:link>
+<g:image_link>https://laviedavetiye.com/urun/nisan.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>500.00 TRY</g:price>
+<g:condition>new</g:condition>
+<g:brand>LaVie Davetiye</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:product_type>Dijital Davetiye &gt; Dijital Nişan Davetiyesi</g:product_type>
+<g:shipping><g:country>TR</g:country><g:price>0.00 TRY</g:price></g:shipping>
+</item>
+<item>
+<g:id>lavie-dugun</g:id>
+<g:title>Dijital Düğün Davetiyesi | LaVie</g:title>
+<g:description>WhatsApp'tan tek linkle gönderilen dijital düğün davetiyesi: zarf açılışı, müzik, geri sayım, nikah ve düğün programı, konum ve katılım (LCV) formu. Kimin geleceğini panelden görün, listeyi Excel'e aktarın. Bilgileri düğüne kadar sınırsız değiştirin. Tek seferlik ödeme.</g:description>
+<g:link>https://laviedavetiye.com/dijital-dugun-davetiyesi</g:link>
+<g:image_link>https://laviedavetiye.com/urun/dugun.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>500.00 TRY</g:price>
+<g:condition>new</g:condition>
+<g:brand>LaVie Davetiye</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:product_type>Dijital Davetiye &gt; Dijital Düğün Davetiyesi</g:product_type>
+<g:shipping><g:country>TR</g:country><g:price>0.00 TRY</g:price></g:shipping>
+</item>
+<item>
+<g:id>lavie-kina</g:id>
+<g:title>Dijital Kına Davetiyesi | LaVie</g:title>
+<g:description>Kına gecesi için dijital davetiye: zarf açılışı, müzik, konum ve program. Misafirleriniz katılımını tek dokunuşla bildirsin, hatıra defterine mesaj bıraksın. Aynı gün hazır, WhatsApp'tan tek linkle gönderilir. Tek seferlik ödeme.</g:description>
+<g:link>https://laviedavetiye.com/dijital-kina-davetiyesi</g:link>
+<g:image_link>https://laviedavetiye.com/urun/kina.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>500.00 TRY</g:price>
+<g:condition>new</g:condition>
+<g:brand>LaVie Davetiye</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:product_type>Dijital Davetiye &gt; Dijital Kına Davetiyesi</g:product_type>
+<g:shipping><g:country>TR</g:country><g:price>0.00 TRY</g:price></g:shipping>
+</item>
+<item>
+<g:id>lavie-soz</g:id>
+<g:title>Dijital Söz Davetiyesi | LaVie</g:title>
+<g:description>Söz ve kız isteme için zarif dijital davetiye: zarf açılışı, geri sayım, konum ve katılım (LCV) formu. İsimlerinizle kişiselleştirin, WhatsApp'tan tek linkle gönderin. Aynı gün hazır, tek seferlik ödeme.</g:description>
+<g:link>https://laviedavetiye.com/dijital-soz-davetiyesi</g:link>
+<g:image_link>https://laviedavetiye.com/urun/soz.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>500.00 TRY</g:price>
+<g:condition>new</g:condition>
+<g:brand>LaVie Davetiye</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:product_type>Dijital Davetiye &gt; Dijital Söz Davetiyesi</g:product_type>
+<g:shipping><g:country>TR</g:country><g:price>0.00 TRY</g:price></g:shipping>
+</item>
+</channel>
+</rss>
