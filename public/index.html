@@ -497,8 +497,8 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
   <div class="in">
     <div>
       <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
-      <h1 id="heroBaslik">Nişan davetiyeniz, sevdiklerinizin <em>cebinde</em></h1>
-      <p class="lead" id="heroLead">Zarfı açılan, müzikli ve geri sayımlı şık bir nişan davetiyesi. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. Düğün, kına ve söz için de aynı kolaylık.</p>
+      <h1 id="heroBaslik">Dijital nişan davetiyeniz, sevdiklerinizin <em>cebinde</em></h1>
+      <p class="lead" id="heroLead">Zarfı açılan, müzikli ve geri sayımlı şık bir dijital nişan davetiyesi. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. Düğün, kına ve söz için de aynı kolaylık.</p>
       <form class="dene ust-dene" id="deneForm" autocomplete="off">
         <div class="dene-b">Kendi isimlerinizle deneyin</div>
         <div class="dene-s">
@@ -1029,10 +1029,10 @@ function odemeTamam(l){
 }
 // Davet türü seçimi: ana sayfa seçilen türe göre değişir (başlık, örnek davetiye, galeri, form)
 const TUR_METIN = {
-  "Nişan": ["Nişan davetiyeniz", "nişan davetiyesi", "Düğün, kına ve söz için de aynı kolaylık."],
-  "Düğün": ["Düğün davetiyeniz", "düğün davetiyesi", "Nişan, kına ve söz için de aynı kolaylık."],
-  "Kına": ["Kına davetiyeniz", "kına gecesi davetiyesi", "Nişan, düğün ve söz için de aynı kolaylık."],
-  "Söz": ["Söz davetiyeniz", "söz töreni davetiyesi", "Nişan, düğün ve kına için de aynı kolaylık."]
+  "Nişan": ["Dijital nişan davetiyeniz", "dijital nişan davetiyesi", "Düğün, kına ve söz için de aynı kolaylık."],
+  "Düğün": ["Dijital düğün davetiyeniz", "dijital düğün davetiyesi", "Nişan, kına ve söz için de aynı kolaylık."],
+  "Kına": ["Dijital kına davetiyeniz", "dijital kına gecesi davetiyesi", "Nişan, düğün ve söz için de aynı kolaylık."],
+  "Söz": ["Dijital söz davetiyeniz", "dijital söz töreni davetiyesi", "Nişan, düğün ve kına için de aynı kolaylık."]
 };
 function turUygula(tur, gecmis){
   if (!L.TURLER.includes(tur)) return;
