@@ -399,7 +399,7 @@
     ek = ek || {};
     kok.innerHTML = html(d, ek);
     requestAnimationFrame(() => sigdir(kok));
-    if (!kok._sigdir) { kok._sigdir = 1; let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }); }
+    if (!kok._sigdir) { kok._sigdir = 1; let t; const tekrar = () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }; addEventListener("resize", tekrar); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", tekrar); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
     const mf = kok.querySelector("form.mesaj-f");
     if (mf) {
