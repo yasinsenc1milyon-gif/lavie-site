@@ -58,6 +58,11 @@ async function anaSayfa(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const adres = new URL(request.url);
+    // http:// ile gelenleri güvenli adrese kalıcı yönlendir (Google tek adres görsün)
+    if (adres.protocol === "http:" && adres.hostname === ASIL_ALAN && (request.method === "GET" || request.method === "HEAD")) {
+      adres.protocol = "https:"; adres.port = "";
+      return Response.redirect(adres.toString(), 301);
+    }
     if (ESKI_ALANLAR.has(adres.hostname) && !adres.pathname.startsWith("/api/") && (request.method === "GET" || request.method === "HEAD")) {
       adres.hostname = ASIL_ALAN; adres.protocol = "https:"; adres.port = "";
       return Response.redirect(adres.toString(), 301);
