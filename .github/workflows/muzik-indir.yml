@@ -1,0 +1,16 @@
+name: muzik-indir
+on: push
+jobs:
+  indir:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://ai-music-tracks.s3.us-east-1.amazonaws.com/4867a0d6-415c-4437-b1d9-eb64aeb01bf5
+          mkdir m
+          curl -sSfL -o m/pop.mp3 $B/e31da56b-4169-4ac9-9c3b-e365d9020805.mp3
+          curl -sSfL -o m/akustik.mp3 $B/553fd6ca-606b-4950-a828-9eb354efb52f.mp3
+          curl -sSfL -o m/caz.mp3 $B/2221eb7a-aca3-4e8d-abeb-7fa6ef363613.mp3
+          curl -sSfL -o m/kina.mp3 $B/1206c1cf-3237-4161-94dd-9b9d56f7c1b9.mp3
+          ls -la m
+      - uses: actions/upload-artifact@v4
+        with: { name: muzik, path: m }
