@@ -118,6 +118,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .arac .mk-d select{padding:6px 8px;min-width:0;flex:1}
 .bekleyen h3{font-size:1.15rem;margin:16px 0 0;font-weight:500}.bekleyen h3 small{color:var(--muted);font-size:.85rem;font-weight:400}
 .bekleyen .mk{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.satir.taki{grid-template-columns:minmax(0,1fr) auto}.satir.taki b{overflow-wrap:anywhere}.satir.taki small{display:block}
+.tk-m{display:inline-block;margin:4px 0 3px;font-size:.84rem;font-weight:500;color:var(--accent);background:var(--soft);border:1px solid #dcd0e2;border-radius:999px;padding:3px 10px}
+.tk-d{display:flex;gap:6px}.duz{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;line-height:1;color:var(--ink)}
+.arac [hidden]{display:none!important}
 @media print{.arac .dugmeler,.arac form,.cta-kutu,.makale,.nav,.ust-serit,.destek,footer,.masa-d{display:none!important}}
 @media print{@page{size:A4;margin:10mm}body.baski-var>:not(#baski){display:none!important}body.baski-var{background:#fff!important}body.baski-var #baski{display:flex!important;flex-wrap:wrap;gap:4mm;width:190mm}#baski .etk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 """
@@ -1374,6 +1378,136 @@ $("yazdir").onclick = () => window.print();
 ciz();
 """
 
+# ---------------- Takı listesi ----------------
+TL_SSS = [("Düğünde takı listesi nasıl tutulur?", "Takı töreninden önce bu sayfayı güvendiğiniz birinin telefonunda açın. Her takı takıldığında kişinin ya da ailenin adını, tarafını ve ne taktığını (çeyrek, yarım, tam, bilezik, para, döviz) girin. Aynı kişi birden fazla şey taktıysa ayrı ayrı ekleyebilirsiniz. Tören bitince listeyi Excel'e aktarıp saklayın."),
+          ("Listem nereye kaydediliyor, başkası görebilir mi?", "Liste yalnızca listeyi tuttuğunuz telefonda ya da bilgisayarda, bu tarayıcıda saklanır. İsimler ve takılar bize ya da başka bir sunucuya gönderilmez; sayfayı başka bir cihazda açan kimse sizin listenizi göremez."),
+          ("Tarayıcı geçmişini silersem ya da telefonu değiştirirsem liste kaybolur mu?", "Tarayıcının site verilerini temizlerseniz ya da gizli sekmede çalışırsanız liste silinebilir. Bu yüzden tören biter bitmez 'Excel'e aktar' düğmesiyle listeyi indirin ve dosyayı kendinize ya da eşinize gönderin; yeni cihazda bu dosya sizin kalıcı kaydınız olur."),
+          ("Takı listesini kim tutmalı?", "Gelin ve damadın kendisi tören sırasında yazamayacağı için bu işi genellikle güvenilir bir kardeş, kuzen ya da yakın arkadaş üstlenir. Misafirleri tanıyan biri olması isimleri doğru yazmayı kolaylaştırır; gerekirse iki taraftan birer kişi birlikte tutabilir."),
+          ("Araç altınların değerini hesaplıyor mu?", "Hayır. Altın ve döviz fiyatları her gün değiştiği için araç fiyat göstermez; çeyrek, yarım, tam, Cumhuriyet altını ve bilezik adetlerini, nakit toplamını ve döviz tutarlarını ayrı ayrı toplar. Güncel değeri öğrenmek için bu adetleri kuyumcunuzun o günkü fiyatıyla çarpabilirsiniz."),
+          ("Davetli listemdeki isimleri kullanabilir miyim?", "Evet. Davetli listesi aracımızı aynı cihazda ve aynı tarayıcıda kullandıysanız, isim alanına yazmaya başladığınızda oradaki isimler öneri olarak çıkar; dokunup seçmeniz yeterlidir.")]
+TL_GOVDE = """
+<div class="arac">
+  <form id="ekleForm" class="izgara" autocomplete="off">
+    <label class="alan"><span>Kim taktı?</span><input id="ad" list="isimler" placeholder="Örn. Ayşe Teyze ya da Kaya ailesi" maxlength="60" required><datalist id="isimler"></datalist></label>
+    <div class="alan"><span>Taraf</span><div class="seg" id="tarafSec"></div></div>
+    <div class="alan"><span>Ne taktı?</span><div class="seg" id="turSec"></div></div>
+    <div class="iki">
+      <label class="alan"><span id="miktarAd">Adet</span><input id="miktar" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+      <label class="alan" id="dovizAlan" hidden><span>Döviz</span><select id="doviz"><option>€</option><option>$</option><option>£</option><option>Diğer</option></select></label>
+      <label class="alan" id="notAlan"><span>Not (isteğe bağlı)</span><input id="not" maxlength="80" placeholder="Örn. 22 ayar, 15 gr"></label>
+    </div>
+    <div class="dugmeler" style="margin-top:4px">
+      <button class="btn pri kucuk" type="submit" id="kaydetBtn">+ Listeye ekle</button>
+      <button class="btn sec" type="button" id="vazgec" hidden>Vazgeç</button>
+    </div>
+  </form>
+  <p class="not" id="bilgi" aria-live="polite"></p>
+  <div class="ozet" id="ozet"></div>
+  <div class="ara"><input id="ara" type="search" placeholder="İsimde ara"><div class="seg" id="filtre"></div></div>
+  <div class="seg" id="siralama" style="margin-top:8px"></div>
+  <div class="satirlar" id="liste"></div>
+  <div class="dugmeler">
+    <button class="btn sec" type="button" id="excel">Excel'e aktar</button>
+    <button class="btn sec" type="button" id="yazdir">Yazdır</button>
+    <button class="btn sec" type="button" id="temizle" style="color:#a14d4d">Listeyi temizle</button>
+  </div>
+  <p class="not">Takı listeniz yalnızca bu cihazda, bu tarayıcıda saklanır; isimler ve takılar bize gönderilmez. Tören bitince listeyi Excel'e aktarıp saklamayı unutmayın.</p>
+</div>
+<div class="cta-kutu"><b>Takıdan önce davet gelir</b><p>Dijital davetiyenizde misafirleriniz katılım durumunu ve kaç kişi geleceğini tek dokunuşla bildirir; kimin geleceğini panelinizden takip eder, takı töreninde kimseyi atlamazsınız. Tek link, WhatsApp'tan herkese.</p><a class="btn pri" href="/?tur=Düğün#olustur">Bu düğün için davetiye oluştur</a></div>
+<section class="makale">
+<h2>Takı listesi neden tutulur?</h2>
+<p>Takı töreni birkaç dakikada onlarca kişinin sırayla geçtiği, kalabalık ve heyecanlı bir andır. O sırada kimin ne taktığını akılda tutmak mümkün değildir. Liste, düğünden sonra misafirlerinize doğru teşekkür etmenizi sağlar; ileride onların düğününe gittiğinizde de elinizde bir hatırlatma olur.</p>
+<h2>Takı töreninde listeyi tutarken 5 ipucu</h2>
+<ol>
+<li><b>Yazacak kişiyi önceden belirleyin.</b> Misafirleri tanıyan, gece boyunca gelin ve damadın yakınında duracak birine bu sayfayı açtırın.</li>
+<li><b>Tarafı mutlaka seçin.</b> Gelin ve damat tarafını ayırmak, aileler sonradan listeye baktığında işi kolaylaştırır.</li>
+<li><b>Aynı anda iki şey takıldıysa iki kayıt girin.</b> Örneğin bir aile hem bilezik hem çeyrek taktıysa ikisini ayrı satırlara yazın; toplamlar doğru çıkar.</li>
+<li><b>Zarfları ayrıca not edin.</b> Zarfla verilen parayı açtığınızda tutarı ilgili kişinin adına "Para" olarak ekleyin.</li>
+<li><b>Gece biterken listeyi dışa aktarın.</b> "Excel'e aktar" ile dosyayı indirip kendinize gönderin; telefon değişse de kaydınız kalır.</li>
+</ol>
+<p>Düğünden sonra takı takan misafirlerinize göndereceğiniz mesajlar için <a href="/tesekkur-mesaji-olusturucu">teşekkür mesajı oluşturucu</a>, misafirlerinizi önceden toplamak için <a href="/davetli-listesi">davetli listesi</a> ve <a href="/masa-plani">düğün masa planı</a> araçlarımıza da göz atın.</p>
+<h2>Sıkça sorulanlar</h2>
+""" + sss_html(TL_SSS) + "</section>"
+TL_JS = r"""
+const TARAFLAR = [["gelin","Gelin tarafı"],["damat","Damat tarafı"],["ortak","Ortak"]];
+const TURLER = [["ceyrek","Çeyrek altın","adet"],["yarim","Yarım altın","adet"],["tam","Tam altın","adet"],["cumhuriyet","Cumhuriyet altını","adet"],["bilezik","Bilezik","adet"],["kolye","Kolye / set","adet"],["para","Para","tl"],["doviz","Döviz","doviz"],["diger","Diğer","adet"]];
+const ALTIN = ["ceyrek","yarim","tam","cumhuriyet"];
+const yid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const sayi = n => (+n || 0).toLocaleString("tr-TR");
+const tur = k => TURLER.find(t => t[0] === k) || TURLER[TURLER.length - 1];
+const tarafAd = k => (TARAFLAR.find(t => t[0] === k) || [, ""])[1];
+let L = oku("lavie_taki", []); if (!Array.isArray(L)) L = [];
+let TARAF = "gelin", TUR = "ceyrek", FILTRE = "hepsi", SIRA = "yeni", DUZ = "";
+const kaydet = () => yaz("lavie_taki", L);
+const bilgi = t => { $("bilgi").textContent = t || ""; };
+const miktarYazi = x => { const t = tur(x.tur); return t[2] === "tl" ? sayi(x.miktar) + " TL" : t[2] === "doviz" ? sayi(x.miktar) + " " + (x.doviz || "") : (x.miktar > 1 ? x.miktar + " × " : "") + t[1]; };
+function seg(el, ogeler, secili, fn){ el.innerHTML = ogeler.map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===secili}">${v}</button>`).join(""); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.k)); }
+function formCiz(){
+  seg($("tarafSec"), TARAFLAR, TARAF, k => { TARAF = k; formCiz(); });
+  seg($("turSec"), TURLER, TUR, k => { const once = tur(TUR)[2]; TUR = k; if (tur(k)[2] !== once) $("miktar").value = tur(k)[2] === "adet" ? 1 : ""; formCiz(); });
+  const b = tur(TUR)[2];
+  $("miktarAd").textContent = b === "tl" ? "Tutar (TL)" : b === "doviz" ? "Tutar" : "Adet";
+  $("miktar").placeholder = b === "adet" ? "1" : "Örn. 1000";
+  $("dovizAlan").hidden = b !== "doviz";
+  $("kaydetBtn").textContent = DUZ ? "Değişikliği kaydet" : "+ Listeye ekle";
+  $("vazgec").hidden = !DUZ;
+}
+function ciz(){
+  const altin = L.filter(x => ALTIN.includes(x.tur)).reduce((a, x) => a + x.miktar, 0);
+  const nakit = L.filter(x => x.tur === "para").reduce((a, x) => a + x.miktar, 0);
+  const kisi = new Set(L.map(x => x.ad.toLocaleLowerCase("tr").trim())).size;
+  const dokum = [];
+  TURLER.forEach(([k, ad, b]) => { const l = L.filter(x => x.tur === k); if (!l.length) return;
+    if (b === "tl") dokum.push(`${ad}: <b>${sayi(nakit)} TL</b>`);
+    else if (b === "doviz") { const d = {}; l.forEach(x => d[x.doviz] = (d[x.doviz] || 0) + x.miktar); dokum.push(`${ad}: <b>${Object.entries(d).map(([c, n]) => sayi(n) + " " + esc(c)).join(", ")}</b>`); }
+    else dokum.push(`${ad}: <b>${l.reduce((a, x) => a + x.miktar, 0)}</b>`); });
+  const tk = t => L.filter(x => x.taraf === t).length;
+  $("ozet").innerHTML = `<div><b>${L.length}</b><span>Kayıt · ${kisi} kişi / aile</span></div><div><b>${altin}</b><span>Altın adedi (çeyrek, yarım, tam)</span></div><div class="para"><b>${sayi(nakit)}</b><span>Nakit (TL)</span></div><div><b>${tk("gelin")} / ${tk("damat")}</b><span>Gelin / damat tarafı kayıt</span></div>`
+    + (dokum.length ? `<div style="grid-column:1/-1;background:#fff"><span>${dokum.join(" · ").replace(/<b>/g, '<b style="display:inline;font-family:inherit;font-size:.95rem">')}</span></div>` : "");
+  seg($("filtre"), [["hepsi","Hepsi"], ...TARAFLAR.map(([k,v]) => [k, v.replace(" tarafı","")])], FILTRE, k => { FILTRE = k; ciz(); });
+  seg($("siralama"), [["yeni","Son eklenen"],["isim","İsme göre"]], SIRA, k => { SIRA = k; ciz(); });
+  const q = $("ara").value.trim().toLocaleLowerCase("tr");
+  let g = L.filter(x => (FILTRE === "hepsi" || x.taraf === FILTRE) && (!q || (x.ad + " " + (x.not || "")).toLocaleLowerCase("tr").includes(q)));
+  if (SIRA === "isim") g = g.slice().sort((a, b) => a.ad.localeCompare(b.ad, "tr"));
+  $("liste").innerHTML = g.length ? g.map(x => `<div class="satir taki" data-id="${x.id}"><div><b>${esc(x.ad)}</b><span class="tk-m">${esc(miktarYazi(x))}</span><small>${esc(tarafAd(x.taraf))}${x.not ? " · " + esc(x.not) : ""}</small></div>
+      <div class="tk-d"><button type="button" class="duz" data-a="duz" aria-label="${esc(x.ad)} kaydını düzenle">✎</button><button type="button" class="sil" data-a="sil" aria-label="${esc(x.ad)} kaydını sil">×</button></div></div>`).join("")
+    : `<div class="bos">${L.length ? "Aramanıza uyan kayıt yok." : "Henüz kayıt yok. Takı töreninde ilk takıyı yukarıdan ekleyin."}</div>`;
+}
+function formSifirla(){ DUZ = ""; $("ad").value = ""; $("not").value = ""; $("miktar").value = tur(TUR)[2] === "adet" ? 1 : ""; formCiz(); }
+$("ekleForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const ad = $("ad").value.trim(); if (!ad) return;
+  const b = tur(TUR)[2], m = b === "adet" ? Math.max(1, Math.min(999, Math.round(+$("miktar").value) || 1)) : Math.max(0, Math.round((+String($("miktar").value).replace(",", ".") || 0) * 100) / 100);
+  if (b !== "adet" && !m) { bilgi("Lütfen tutarı yazın."); $("miktar").focus(); return; }
+  const kayit = { ad: ad.slice(0, 60), taraf: TARAF, tur: TUR, miktar: m, doviz: b === "doviz" ? $("doviz").value : "", not: $("not").value.trim().slice(0, 80) };
+  if (DUZ) { const x = L.find(y => y.id === DUZ); if (x) Object.assign(x, kayit); bilgi(ad + " kaydı güncellendi."); }
+  else { L.unshift({ id: yid(), zaman: new Date().toISOString(), ...kayit }); bilgi(`${ad}: ${miktarYazi(kayit)} eklendi.`); }
+  kaydet(); formSifirla(); $("ad").focus(); ciz();
+});
+$("vazgec").onclick = () => { formSifirla(); bilgi(""); };
+$("liste").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-a]"); if (!b) return;
+  const id = b.closest(".satir").dataset.id, x = L.find(y => y.id === id); if (!x) return;
+  if (b.dataset.a === "sil") { if (!confirm(x.ad + " (" + miktarYazi(x) + ") silinsin mi?")) return; L = L.filter(y => y.id !== id); if (DUZ === id) formSifirla(); kaydet(); ciz(); return; }
+  DUZ = id; TARAF = x.taraf; TUR = x.tur; $("ad").value = x.ad; $("miktar").value = x.miktar; $("not").value = x.not || "";
+  if (x.doviz) $("doviz").value = x.doviz;
+  formCiz(); bilgi(x.ad + " kaydını düzenliyorsunuz."); $("ekleForm").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("ara").addEventListener("input", ciz);
+$("excel").onclick = () => {
+  if (!L.length) return bilgi("Liste boş; önce kayıt ekleyin.");
+  const h = s => `"${String(s ?? "").replace(/"/g,'""')}"`;
+  const sira = L.slice().reverse().map((x, i) => { const b = tur(x.tur)[2];
+    return [i + 1, x.ad, tarafAd(x.taraf), tur(x.tur)[1], String(x.miktar).replace(".", ","), b === "tl" ? "TL" : b === "doviz" ? x.doviz : "adet", x.not || "", x.zaman ? new Date(x.zaman).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" }) : ""]; });
+  const csv = "﻿" + [["Sıra","Kim taktı","Taraf","Ne taktı","Adet / tutar","Birim","Not","Kayıt zamanı"], ...sira].map(r => r.map(h).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "taki-listesi.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("yazdir").onclick = () => window.print();
+$("temizle").onclick = () => { if (L.length && confirm("Tüm takı listesi silinsin mi? Bu geri alınamaz. Önce Excel'e aktarmanızı öneririz.")) { L = []; kaydet(); formSifirla(); ciz(); bilgi("Liste temizlendi."); } };
+(() => { const D = oku("lavie_davetli", []); if (Array.isArray(D)) $("isimler").innerHTML = [...new Set(D.map(x => x && x.ad).filter(Boolean))].map(n => `<option value="${esc(n)}">`).join(""); })();
+formCiz(); ciz();
+"""
+
 ARACLAR = [
  dict(slug="davetli-listesi", ad="Davetli listesi", title="Ücretsiz Düğün Davetli Listesi Hazırlama Aracı (Excel'e Aktar) | LaVie",
       desc="Düğün, nişan ve kına davetli listenizi ücretsiz hazırlayın: gelin ve damat tarafı, gruplar, kişi sayısı, toplamlar ve Excel'e aktarma. Üyelik gerekmez.",
@@ -1415,6 +1549,10 @@ ARACLAR = [
       desc="Ücretsiz düğün masa planı aracı: masa sayısını ve kapasitesini girin, misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, Excel'e aktarın. Üyelik gerekmez.",
       h1=("Düğün masa", "planı"), giris="Masa sayısını ve masa başına kişi sayısını girin, misafirlerinizi ekleyin ya da davetli listenizden aktarın; tarafa ve gruba göre masalara yerleştirin, dolu ve boş sandalyeleri anında görün. Planınızı Excel'e aktarıp salonla paylaşın.",
       govde=MP_GOVDE, js=MP_JS, sss=MP_SSS),
+ dict(slug="taki-listesi", ad="Düğün takı listesi", title="Düğün Takı Listesi: Kim Ne Taktı? Ücretsiz Takı Defteri, Excel'e Aktar | LaVie",
+      desc="Ücretsiz düğün takı listesi: takı töreninde kim ne taktı kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın. Veriler cihazınızda kalır.",
+      h1=("Düğün takı", "listesi"), giris="Takı töreninde kimin ne taktığını telefondan anında kaydedin: gelin ve damat tarafına göre çeyrek, yarım, tam altın, bilezik, para ve döviz toplamlarını görün, listeyi Excel'e aktarın. Ücretsiz, üyelik gerekmez; isimler cihazınızdan çıkmaz.",
+      govde=TL_GOVDE, js=TL_JS, sss=TL_SSS),
 ]
 
 def araclar_ana():
@@ -1423,11 +1561,11 @@ def araclar_ana():
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ücretsiz Düğün Araçları: Davetli Listesi, Bütçe Hesaplama | LaVie</title>
-<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
+<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
 <meta property="og:type" content="website"><meta property="og:title" content="Ücretsiz düğün araçları · LaVie"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('araclar')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap"></noscript>
-{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
+{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
