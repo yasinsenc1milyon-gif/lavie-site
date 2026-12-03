@@ -220,14 +220,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
+      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="taki-listesi", ad="Düğün takı listesi", tip="Araç", tarih="3 Aralık 2026",
       ozet="Takı töreninde kim ne taktı telefondan kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın."),
  dict(slug="dijital-davetiye-ornekleri", ad="Dijital davetiye örnekleri", tip="Galeri", tarih="3 Aralık 2026",
       ozet="14 el çizimi tasarımın hepsi tek sayfada: her örneği canlı açın, nişan, düğün, kına ya da söz için kendi isimlerinizle deneyin."),
- dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
-      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
- dict(slug="2027-dugun-takvimi", ad="2027 düğün takvimi", tip="Araç", tarih="13 Ekim 2026", sezon="Sezonun içeriği",
-      ozet="Gelecek yılın düğün tarihini seçme zamanı: bayramlar, Ramazan, iki bayram arası ve uzun hafta sonları tek takvimde."),
  dict(slug="masa-plani", ad="Düğün masa planı", tip="Araç", tarih="1 Aralık 2026",
       ozet="Misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, dolu ve boş sandalyeleri görün, planı Excel'e aktarın."),
 ]
