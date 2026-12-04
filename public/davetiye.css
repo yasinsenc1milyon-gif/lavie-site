@@ -583,7 +583,7 @@
 .inv .iban-kutu{display:grid;gap:2.4cqw;justify-items:center;padding:6cqw 5cqw;border:1px solid var(--line2);background:color-mix(in srgb,var(--bg2) 70%,transparent)}
 .inv .iban-ad{font-family:var(--fd);font-size:4.4cqw;letter-spacing:.08em;color:var(--fg)}
 .inv .iban-no{font-family:"Jost",sans-serif;font-size:3.6cqw;letter-spacing:.02em;white-space:nowrap;color:var(--fg);user-select:all;-webkit-user-select:all;word-break:break-word}
-.inv .iban-kutu .ibtn{margin-top:2cqw}
+.inv .iban-kutu .ibtn{margin-top:2cqw;white-space:nowrap;letter-spacing:.14em}
 @keyframes konfeti{0%,100%{translate:0 0}50%{translate:0 1.4cqw}}
 @keyframes balonUc{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-3cqw) rotate(calc(var(--r,0deg) * -1))}}
 @keyframes bulutKay{0%,100%{translate:0 0}50%{translate:4cqw 0}}
