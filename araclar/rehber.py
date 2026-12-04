@@ -1,5 +1,5 @@
 # Rehber yazılarını üretir: python3 araclar/rehber.py  (public/ içine yazar, site haritasını günceller)
-import json, html, os, sys
+import json, html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from tur_sayfalari import U, KOK, CSS, IG, WA, SAYFALAR, site_haritasi, og_gorsel, yeni_eklenenler, YENI_CSS, hub_ld
 
@@ -8,6 +8,48 @@ TARIH = "2026-10-12"
 
 # Her yazı: bölümler (başlık, paragraflar, örnek sözler, madde listesi)
 YAZILAR = [
+ dict(slug="dijital-davetiye-mi-kagit-davetiye-mi", kisa="Dijital davetiye mi, kâğıt davetiye mi?", tur="Düğün",
+  guncel=("2026-12-04", "4 Aralık 2026"),
+  ilgili=[("davetli-listesi","Davetli listesi aracı"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("dijital-davetiye-ornekleri","Dijital davetiye örnekleri")],
+  cta=("Dijital davetiyenizi ödemeden önce görün", "Bilgilerinizi girin; zarfı açılan, konumlu, müzikli ve katılım formlu davetiyenizi telefon önizlemesinde baştan sona inceleyin. Beğenirseniz sipariş verin: 500 TL, tek seferlik; misafir sınırı yok."),
+  title="Dijital Davetiye mi Kağıt Davetiye mi? Karşılaştırma | LaVie",
+  desc="Dijital davetiye mi kağıt davetiye mi? Maliyet, hazırlık süresi, sonradan değiştirme, LCV ve çevre açısından iki seçeneği tabloyla karşılaştırdık.",
+  h1=("Dijital Davetiye mi,", "Kâğıt Davetiye mi?"),
+  giris="Düğün, nişan ya da kına tarihi netleşince sorulan ilk sorulardan biri budur: davetiye bastıracak mıyız, yoksa telefona link olarak mı göndereceğiz? İki seçeneğin de güçlü yanları var ve doğru cevap her aile için aynı değil. Bu rehberde iki seçeneği maliyet, hazırlık süresi, sonradan değiştirebilme, katılım takibi (LCV) ve çevre açısından yan yana koyuyor; hangi durumda hangisinin, ne zaman da ikisinin birlikte mantıklı olduğunu anlatıyoruz. Başka firmaların fiyatlarını burada vermiyoruz; kâğıt davetiye için yalnızca hesaba katmanız gereken kalemleri sıralıyoruz.",
+  tablo=(0, ["Konu", "Kâğıt davetiye", "Dijital davetiye"], [
+    ["Maliyet", "Baskı, zarf, süsleme ve dağıtım masrafı; adet arttıkça toplam büyür", "Çoğunlukla davetli sayısından bağımsız tek ücret (LaVie'de 500 TL, tek seferlik)"],
+    ["Hazırlık süresi", "Tasarım onayı, baskı ve zarflama için matbaanın süresi kadar beklenir", "Bilgiler girildiği gün hazır olur, hemen gönderilebilir"],
+    ["Dağıtım", "Elden ya da kargoyla; şehir dışı misafirlere ulaştırmak zaman alır", "WhatsApp, SMS ya da e-postayla aynı anda herkese ulaşır"],
+    ["Sonradan değiştirme", "Basıldıktan sonra değişmez; hata ya da saat değişikliği yeniden baskı demektir", "Davetiye sitesinde bilgi güncellenir, misafirin elindeki link aynı kalır"],
+    ["Katılım takibi (LCV)", "Yanıtlar telefonla ya da mesajla tek tek toplanır", "Katılım formuyla yanıtlar tek listede toplanır"],
+    ["Konum ve yol tarifi", "Adres yazılır, misafir haritada kendisi arar", "Konum düğmesiyle harita uygulaması tek dokunuşla açılır"],
+    ["Hatıra değeri", "Elde tutulur, saklanır; büyükler için anlamlıdır", "Telefonda kalır; hatıra defteri gibi bölümlerle anı biriktirir"],
+    ["Çevre", "Kâğıt, mürekkep ve dağıtım için yol gerektirir", "Baskı ve taşıma gerektirmez"],
+  ]),
+  bolumler=[
+   ("Kısa karşılaştırma tablosu", ["Ayrıntılara girmeden önce iki seçeneğin temel farklarını tek bakışta görmek isteyenler için sade bir özet hazırladık. Tablodaki dijital davetiye satırları, linkle açılan ve katılım formu olan bir davetiye sitesini anlatıyor; WhatsApp'tan gönderilen tek bir resim, kâğıt davetiyenin dijital kopyası gibidir ve sonradan değiştirme ya da LCV avantajlarını taşımaz."], None, None),
+   ("Maliyet: hangi kalemleri hesaplamalısınız?", ["Kâğıt davetiyenin fiyatı yalnızca birim fiyattan ibaret değildir. Toplam tutarı; seçtiğiniz kâğıt ve baskı türü, adet, zarf ve süslemeler ile davetiyeleri misafirlere ulaştırmanın maliyeti birlikte belirler. Davetli sayısı arttıkça bu kalemlerin hepsi büyür. Dijital davetiyede ise ücret çoğu hizmette davetli sayısından bağımsızdır; davetiyeyi beş kişiye de gönderseniz beş yüz kişiye de gönderseniz aynı tutarı ödersiniz.",
+     "Karşılaştırma yaparken kâğıt davetiye için şu kalemleri tek tek yazın, dijital teklif için de neyin fiyata dahil olduğunu sorun. Ayrıntılı bir fiyat rehberi için [dijital davetiye fiyatları](/dijital-davetiye-fiyatlari) yazımıza, kalemleri bütçenize yerleştirmek için [düğün bütçesi hesaplama](/dugun-butcesi-hesaplama) aracımıza bakabilirsiniz."],
+    None, ["Tasarım ve baskı (adet arttıkça toplam artar)", "Zarf, mühür, kurdele, isim etiketi gibi ek malzemeler", "Son dakika eklenen misafirler için ek baskı", "Elden dağıtım için harcanan zaman, yol ya da kargo ücreti", "Bilgi değişirse yeniden baskı ihtimali", "LCV'yi telefonla toplamak için harcanan zaman"]),
+   ("Hazırlık süresi ve dağıtım", ["Kâğıt davetiyede süreç birkaç adımdan oluşur: model seçimi, metnin yazılması, tasarımın onaylanması, baskı, zarflama ve en sonunda dağıtım. Baskı süresi matbaaya ve yoğunluğa göre değişir; düğün sezonunda bu süre uzayabilir. Dağıtım ise çoğu zaman en yorucu kısımdır: akrabaları tek tek ziyaret etmek, şehir dışındaki misafirlere kargo göndermek haftalar alabilir.",
+     "Dijital davetiyede bilgileri girdiğiniz anda davetiye hazırdır; linki WhatsApp'tan, SMS'le ya da e-postayla aynı gün tüm listeye ulaştırırsınız. Yurt dışındaki bir akrabanız da davetiyeyi yakınınızdaki komşunuzla aynı dakikada alır. Gönderim zamanlaması için [davetiye ne zaman gönderilir](/davetiye-ne-zaman-gonderilir) rehberimize, toplu gönderimin pratik yolları için [WhatsApp'tan davetiye gönderme](/whatsapp-davetiye-gonderme) yazımıza göz atabilirsiniz."], None, None),
+   ("Sonradan değiştirebilme", ["Düğün planlarında değişiklik sanıldığından sık olur: salon saati kayar, mekân değişir, kına gecesinin günü öne alınır ya da davetiyede bir isim yanlış yazılmış çıkar. Kâğıt davetiyede bunun tek çözümü ya yeniden baskı ya da herkesi tek tek arayıp haber vermektir.",
+     "Linkle açılan bir dijital davetiyede ise bilgiyi siz güncellediğinizde değişiklik herkesin telefonunda anında görünür; misafirlerin elindeki link değişmez. LaVie'de saat, mekân, program, davet notu, tasarım ya da müziği panelinizden kendiniz düzeltirsiniz ve bunun için ek ücret ödemezsiniz. Önemli bir değişiklikte misafirlere kısa bir hatırlatma mesajı göndermek yine de iyi bir inceliktir."], None, None),
+   ("Katılım takibi (LCV)", ["Salon, yemek sayısı ve masa düzeni kesin misafir sayısına göre planlanır; bu yüzden kimin geleceğini bilmek, davetiyenin en önemli işlerinden biridir. Kâğıt davetiyede LCV için genellikle bir telefon numarası yazılır, ancak yanıtların önemli bir kısmı gelmez ve çift ya da aileler son haftalarda misafirleri tek tek aramak zorunda kalır.",
+     "Dijital davetiyedeki katılım formu bu işi kolaylaştırır: misafir davetiyeyi açtığı ekranda gelip gelmeyeceğini ve kaç kişi olacağını işaretler, yanıt doğrudan size ulaşır. LaVie'de gelecek ve gelemeyecek kişi sayılarını panelden canlı takip eder, listeyi Excel'e aktarabilirsiniz. LCV'nin anlamı ve nasıl yazıldığı için [LCV nedir](/lcv-nedir) yazımızı, listeyi baştan düzenlemek için [davetli listesi](/davetli-listesi) aracımızı kullanabilirsiniz."], None, None),
+   ("Gelenek, hatıra ve aile büyükleri", ["Kâğıt davetiyenin dijital davetiyeye göre en güçlü yanı, elde tutulabilen bir hatıra olmasıdır. Pek çok ailede davetiyenin elden verilmesi bir saygı göstergesi olarak görülür; özellikle aile büyükleri, davetiyeyi bir ziyaretle almayı önemser. Davetiyeyi yıllarca saklayan, çerçeveleten çiftler de vardır.",
+     "Bu duyguyu küçümsememek gerekir. Öte yandan telefonu rahatça kullanan misafirlerin çoğu için dijital davetiye daha pratiktir: konum, saat ve program hep elinin altındadır. Dijital davetiyede de hatıra tarafı tamamen kaybolmaz; hatıra defteri bölümüne misafirlerin bıraktığı iyi dilekler, düğünden sonra da okuyabileceğiniz bir anıya dönüşür."], None, None),
+   ("Çevre açısından", ["Kâğıt davetiye; kâğıt, mürekkep, zarf ve dağıtım için yol gerektirir. Davetiyelerin büyük kısmı düğünden sonra saklanmaz. Dijital davetiye ise baskı ve taşıma gerektirmediği için bu açıdan daha sade bir seçenektir. Çevreye duyarlı olmak isteyen ama kâğıt davetiyeden tamamen vazgeçmek istemeyen aileler, baskı adedini azaltarak ortalama bir yol bulabilir."], None, None),
+   ("Hangisi kime uygun?", ["Doğru seçim; davetinizin büyüklüğüne, misafirlerinizin yaşına ve nerede yaşadıklarına, zamanınıza ve bütçenize göre değişir. Aşağıdaki durumlar karar vermenize yardımcı olabilir:"],
+    None, ["Davetli listeniz kalabalıksa ve kesin misafir sayısına ihtiyacınız varsa: dijital davetiye", "Misafirlerinizin bir kısmı şehir dışında ya da yurt dışındaysa: dijital davetiye", "Tarih yakınsa ve baskıyı bekleyecek vaktiniz yoksa: dijital davetiye", "Programda değişiklik ihtimali varsa (mekân, saat, kına günü): dijital davetiye", "Ailenizde davetiyeyi elden vermek önemli bir gelenekse: kâğıt davetiye ya da karma kullanım", "Davetiyeyi hatıra olarak saklamak istiyorsanız: az sayıda kâğıt davetiye", "Küçük ve samimi bir söz ya da nişan için: kısa bir dijital davetiye çoğu zaman yeterlidir"]),
+   ("İkisini birlikte kullanmak", ["Birçok aile artık iki seçeneği birlikte kullanıyor: davetli listesinin büyük bölümüne dijital davetiye gönderiliyor, aile büyükleri ve hatıra için az sayıda kâğıt davetiye bastırılıyor. Böylece baskı adedi ve dağıtım yükü azalırken geleneksel incelik de korunmuş olur.",
+     "Karma kullanımda kâğıt davetiyenin üzerine dijital davetiyenizin linkini ya da karekodunu eklemek iki dünyayı birleştirir: davetiyeyi elden alan misafir de konuma, programa ve katılım formuna telefonundan ulaşır. Tasarım fikri almak için [dijital davetiye örnekleri](/dijital-davetiye-ornekleri) sayfamızdaki canlı örnekleri inceleyebilir, davetiye metnini [düğün davetiyesi sözleri](/dugun-davetiyesi-sozleri) rehberimizden seçebilirsiniz."], None, None),
+  ],
+  sss=[("Dijital davetiye kaba ya da saygısız bulunur mu?", "Telefonla iletişimin bu kadar yaygın olduğu bir dönemde dijital davetiye pek çok çevrede olağan karşılanıyor. Yine de bazı aile büyükleri davetiyenin elden verilmesini önemseyebilir. Bu kişilere ayrıca telefon ederek ya da az sayıda kâğıt davetiye vererek hem pratik hem de özenli bir yol izleyebilirsiniz."),
+       ("Kâğıt davetiye mi daha ucuz, dijital davetiye mi?", "Kâğıt davetiyenin toplam maliyeti adet, kâğıt ve baskı türü, zarf, süsleme ve dağıtıma göre değişir ve davetli sayısıyla birlikte artar. Dijital davetiyede ücret çoğunlukla davetli sayısından bağımsızdır. LaVie'de hazır tasarımlı dijital davetiye 500 TL tek seferliktir; kişiye özel Profesyonel Tasarım paketi 2.000 TL'den başlar."),
+       ("Hem kâğıt hem dijital davetiye kullanabilir miyim?", "Evet, birçok aile böyle yapıyor. Listenin büyük kısmına dijital davetiye gönderip aile büyükleri ve hatıra için az sayıda kâğıt davetiye bastırabilirsiniz. Kâğıt davetiyeye dijital davetiyenin linkini ya da karekodunu eklerseniz herkes katılım formuna ve konuma ulaşabilir."),
+       ("Dijital davetiyeyi gönderdikten sonra bilgileri değiştirebilir miyim?", "Linkle açılan bir davetiye sitesinde evet. LaVie'de saat, mekân, program, davet notu, tasarım ya da müziği panelinizden kendiniz güncellersiniz; misafirlerinizin elindeki link aynı kalır ve ek ücret ödemezsiniz. Resim olarak gönderilen davetiyelerde ise yeni bir görsel hazırlayıp yeniden göndermeniz gerekir."),
+       ("Yaşlı misafirler dijital davetiyeyi açabilir mi?", "WhatsApp kullanabilen herkes linke dokunarak davetiyeyi açabilir; ayrıca uygulama yüklemesi gerekmez. Telefon kullanmayan ya da davetiyeyi elden almak isteyecek misafirleriniz varsa onlar için birkaç kâğıt davetiye bastırmak ya da telefonla davet etmek en güzel çözümdür.")]),
  dict(slug="dugun-davetiyesi-sozleri", kisa="Düğün davetiyesi sözleri", tur="Düğün",
   title="Düğün Davetiyesi Sözleri: 48 Kısa, Anlamlı ve Dualı Örnek | LaVie",
   desc="48 düğün davetiyesi sözü: kısa, klasik, dualı, modern, aile ağzından ve esprili örnekler. Tek tıkla kopyalayın, dijital düğün davetiyenize ekleyin.",
@@ -676,7 +718,21 @@ YAZI_CSS = """
 .meta{font-size:.84rem;color:var(--muted);margin-top:-6px}
 .makale .metinler{gap:10px}.makale .metin{padding:14px 16px;gap:8px 14px}.makale .metin p{font-size:1.1rem;margin:0}
 @media(max-width:560px){.makale .metin button{padding:6px 12px}}
+.tablo-kap{overflow-x:auto;margin:8px 0 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.kars{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+.kars th,.kars td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);color:#3d3a44;line-height:1.55}
+.kars thead th{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.kars tbody th{font-weight:500;color:#2a2730}.kars tr:last-child th,.kars tr:last-child td{border-bottom:0}
+@media(max-width:560px){.kars{min-width:0;font-size:.84rem}.kars th,.kars td{padding:9px 8px}.kars thead th{letter-spacing:.06em}}
 """
+
+def linkle(metin):
+    """Paragraf içindeki [metin](/slug) kalıplarını site içi bağlantıya çevirir; hedef public/ içinde olmalı."""
+    def r(m):
+        hedef = m.group(2)
+        assert os.path.exists(os.path.join(KOK, hedef.strip("/").split("#")[0] + ".html")), hedef
+        return f'<a href="{hedef}">{m.group(1)}</a>'
+    return re.sub(r"\[([^\]]+)\]\((/[a-z0-9-]+)\)", r, e(metin))
 
 def yazi(y):
     url = f"{U}/{y['slug']}"
@@ -692,7 +748,10 @@ def yazi(y):
     ic = "".join(f'<li><a href="#b{i}">{e(b[0])}</a></li>' for i,b in enumerate(y["bolumler"]))
     govde = ""
     for i,(baslik, paragraflar, ornekler, liste) in enumerate(y["bolumler"]):
-        govde += f'<h2 id="b{i}">{e(baslik)}</h2>' + "".join(f"<p>{e(p)}</p>" for p in paragraflar)
+        govde += f'<h2 id="b{i}">{e(baslik)}</h2>' + "".join(f"<p>{linkle(p)}</p>" for p in paragraflar)
+        if y.get("tablo") and y["tablo"][0] == i:
+            _, basliklar, satirlar = y["tablo"]
+            govde += '<div class="tablo-kap"><table class="kars"><thead><tr>' + "".join(f"<th scope=\"col\">{e(h)}</th>" for h in basliklar) + "</tr></thead><tbody>" + "".join("<tr>" + f"<th scope=\"row\">{e(r[0])}</th>" + "".join(f"<td>{e(c)}</td>" for c in r[1:]) + "</tr>" for r in satirlar) + "</tbody></table></div>"
         if ornekler: govde += '<div class="metinler">' + "".join(f'<div class="metin"><p>“{e(m)}”</p><button type="button" data-m="{e(m)}">Kopyala</button></div>' for m in ornekler) + "</div>"
         if liste: govde += '<ul class="liste">' + "".join(f"<li>{e(x)}</li>" for x in liste) + "</ul>"
         if i == 1:

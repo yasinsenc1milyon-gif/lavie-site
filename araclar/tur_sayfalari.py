@@ -220,14 +220,14 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="dijital-davetiye-mi-kagit-davetiye-mi", ad="Dijital davetiye mi, kâğıt davetiye mi?", tip="Rehber", tarih="4 Aralık 2026",
+      ozet="Maliyet, hazırlık süresi, sonradan değiştirme, LCV ve çevre açısından iki seçeneğin sade karşılaştırması ve karma kullanım önerileri."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="taki-listesi", ad="Düğün takı listesi", tip="Araç", tarih="3 Aralık 2026",
       ozet="Takı töreninde kim ne taktı telefondan kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın."),
  dict(slug="dijital-davetiye-ornekleri", ad="Dijital davetiye örnekleri", tip="Galeri", tarih="3 Aralık 2026",
       ozet="14 el çizimi tasarımın hepsi tek sayfada: her örneği canlı açın, nişan, düğün, kına ya da söz için kendi isimlerinizle deneyin."),
- dict(slug="masa-plani", ad="Düğün masa planı", tip="Araç", tarih="1 Aralık 2026",
-      ozet="Misafirleri tarafa ve gruba göre masalara yerleştirin, otomatik yerleşim alın, dolu ve boş sandalyeleri görün, planı Excel'e aktarın."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
