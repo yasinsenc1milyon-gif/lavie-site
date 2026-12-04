@@ -6,7 +6,7 @@ def og_gorsel(slug):
     """Sayfaya özel paylaşım görseli varsa onu, yoksa genel LaVie görselini döndürür."""
     return f"{U}/og/{slug}.jpg" if os.path.exists(os.path.join(KOK, "og", slug + ".jpg")) else f"{U}/og/lavie.jpg"
 
-TASARIM_AD = {"elele": "El Ele", "kalp": "Kalp Balon", "nisan": "Mavi Pırlanta", "sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
+TASARIM_AD = {"sehzade": "Şehzade", "minik": "Minik Şehzade", "balon": "Balon Partisi", "pasta": "Pasta ve Mum", "bulut": "Bulutların Üstü", "nur": "Nur", "elele": "El Ele", "kalp": "Kalp Balon", "nisan": "Mavi Pırlanta", "sofra": "Akşam Sofrası", "araba": "Gelin Arabası", "kurdele": "Kırmızı Kurdele", "kadeh": "Kadeh Kadehe", "dans": "İlk Dans", "mavi": "Mavi Mürekkep", "mektup": "Mühürlü Mektup", "kemer": "Bahar Kemeri", "mocha": "Mocha Editoryal", "ay": "Ay Işığı", "fiyonk": "Saten Fiyonk", "limon": "Limon Bahçesi", "sade": "Sessiz Lüks", "zeytin": "Zeytin Gölgesi", "pamuk": "Pamuk Şeker", "papatya": "Papatya Sabahı", "gece": "Yıldızlı Gece", "seftali": "Şeftali Çiçeği", "lavanta": "Lavanta Rüzgârı", "gul": "Pudra Gülü", "nane": "Nane Şekeri", "ege": "Ege Çinisi", "mono": "Siyah İnci", "altin": "Altın Varak", "kina": "Lale Kına", "foto": "Anı Karesi"}
 
 SAYFALAR = [
  dict(slug="dijital-dugun-davetiyesi", tur="Düğün", kisa="düğün", baslik="Dijital Düğün Davetiyesi",
@@ -161,7 +161,117 @@ SAYFALAR = [
        ("Söz töreni evde yapılıyorsa misafirler adresi nasıl bulur?","Davetiyeye evin adresini ve konumunu eklediğinizde misafirleriniz tek dokunuşla haritada yol tarifi alır. Apartman, kat ya da daire numarası gibi ayrıntıları davet notuna yazabilirsiniz.")]),
 ]
 
-ORTAK_OZ = ["Zarf açılışı ve müzik","Canlı geri sayım","Program akışı ve yol tarifi","Katılım formu (LCV)","Size özel panel ve Excel listesi","Hatıra defteri","5 tasarım, 7 yazı stili","Panelden sınırsız düzenleme"]
+# ---- Özel gün türleri (ayrı tasarımlar, /ozel-gun-davetiyesi oluşturucusu) ----
+OZEL_SAYFALAR = [
+ dict(slug="sunnet-davetiyesi", tur="Sünnet", kisa="sünnet", baslik="Dijital Sünnet Davetiyesi", ozel=True,
+  title="Sünnet Davetiyesi · Dijital, Müzikli, LCV Takipli | LaVie",
+  desc="Dijital sünnet davetiyesi: taçlı şehzade tasarımları, zarf açılışı, müzik, geri sayım, konum ve katılım takibi. WhatsApp'tan tek link, 500 TL tek seferlik.",
+  cta_baslik="Sünnet davetiyenizi bugün hazırlayın", cta_dugme="Sünnet davetiyemi oluştur",
+  cta_metin="Tasarımı seçin, şehzadenizin adını ve tarihi yazın, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır.",
+  rehber_baslik="Hazırlık için ücretsiz rehber ve araçlar",
+  rehberler=[("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Aile büyüklerine ve arkadaşlara gönderebileceğiniz hazır davet mesajları."),
+             ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın, Excel'e aktarın."),
+             ("lcv-nedir","LCV nedir?","Katılım yanıtlarını toplamanın kolay yolu."),
+             ("taki-listesi","Takı listesi","Sünnet düğününde takılan altın ve hediyeleri kaydedin, toplamları görün.")],
+  tasarim="sehzade", oneri=["sehzade","minik"],
+  lead="Şehzadeniz için taçlı, zarfı açılan, müzikli bir dijital sünnet davetiyesi. Misafirleriniz linke dokunur, davetiyeyi açar, yol tarifini ve programı görür; geleceğini tek dokunuşla bildirir. Siz de kimin geleceğini panelinizden takip edersiniz.",
+  neden=[("Salon ve yemek için net sayı","Kaç kişinin geleceği panelinizde anlık görünür; salona ve yemek firmasına doğru sayı verirsiniz."),
+         ("Herkese aynı gün ulaşır","Uzaktaki akrabalara tek tek davetiye götürmek yerine linki WhatsApp'tan gönderirsiniz."),
+         ("Değişiklik sorun değil","Saat ya da salon değişirse panelden düzeltirsiniz; herkesteki link aynı kalır."),
+         ("Takvime ve yol tarifine tek dokunuş","Misafirleriniz tarihi takvimine ekler, mekâna haritadan yol tarifi alır.")],
+  metinler=["Oğlumuz Emir'in sünnet düğününde sizleri de aramızda görmekten mutluluk duyarız.",
+            "Şehzademizin bu mutlu gününde sevincimizi sizlerle paylaşmak istiyoruz. Sünnet düğünümüze davetlisiniz.",
+            "Küçük şehzademiz erkekliğe ilk adımını atıyor. Bu güzel günde yanımızda olmanızı dileriz.",
+            "Oğlumuzun sünnet törenini ve ardından vereceğimiz yemeği şereflendirmenizi rica ederiz.",
+            "Allah'ın izniyle oğlumuzu sünnet ettiriyoruz. Dualarınız ve katılımınızla mutluluğumuza ortak olun."],
+  sss=[("Dijital sünnet davetiyesi nasıl gönderilir?","Davetiyeniz hazır olduğunda size özel bir link verilir. Bu linki WhatsApp gruplarına, SMS ile ya da sosyal medyadan dilediğiniz kadar kişiye gönderebilirsiniz; misafirlerin uygulama indirmesi gerekmez."),
+       ("Sünnet davetiyesine neler yazılır?","Çocuğun adı, sünnet düğününün tarihi ve saati, mekân ve adres, aile adı ve kısa bir davet notu yeterlidir. Dijital davetiyede bunlara program akışı, konum ve katılım formu da eklenir."),
+       ("Sünnet davetiyesi ne zaman gönderilmeli?","Genellikle sünnet düğününden 3-4 hafta önce gönderilir. Dijital davetiye anında ulaştığı için daha geç de gönderebilirsiniz; ancak erken göndermek katılım sayısını öğrenmenizi kolaylaştırır."),
+       ("Kaç kişinin geleceğini görebilir miyim?","Evet. Misafirleriniz davetiyedeki formdan gelip gelmeyeceğini ve kaç kişi olacağını bildirir; listeyi panelinizden anlık takip eder, Excel'e aktarabilirsiniz."),
+       ("Davetiyeye IBAN ekleyebilir miyim?","Evet, isteğe bağlı olarak panelinizden hesap sahibi adını ve IBAN'ı ekleyebilirsiniz; davetiyede “IBAN'ı kopyala” düğmeli bir hediye bölümü görünür."),
+       ("Fiyatı ne kadar?","Dijital sünnet davetiyesi 500 TL, tek seferlik ödemedir; abonelik yoktur. Önce davetiyenizi canlı önizlemede görür, beğenirseniz ödersiniz.")]),
+ dict(slug="dogum-gunu-davetiyesi", tur="Doğum Günü", kisa="doğum günü", baslik="Dijital Doğum Günü Davetiyesi", ozel=True,
+  title="Doğum Günü Davetiyesi · Dijital, Balonlu, LCV Takipli | LaVie",
+  desc="Dijital doğum günü davetiyesi: balonlu ve pastalı tasarımlar, zarf açılışı, müzik, geri sayım ve katılım takibi. WhatsApp'tan tek link, 500 TL tek seferlik.",
+  cta_baslik="Doğum günü davetiyenizi bugün hazırlayın", cta_dugme="Doğum günü davetiyemi oluştur",
+  cta_metin="Tasarımı seçin, ismi ve yaşı yazın, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır.",
+  rehber_baslik="Parti hazırlığı için ücretsiz araçlar",
+  rehberler=[("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Davet ve hatırlatma için hazır mesaj örnekleri."),
+             ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın."),
+             ("lcv-nedir","LCV nedir?","Katılım yanıtlarını toplamanın kolay yolu.")],
+  tasarim="balon", oneri=["balon","pasta"],
+  lead="Çocuğunuzun ya da sevdiğinizin doğum günü için balonları uçuşan, pastası mum yanan dijital bir davetiye. Misafirleriniz zarfı açar, programı ve konumu görür, geleceğini tek dokunuşla bildirir; siz de kaç kişilik hazırlık yapacağınızı panelden görürsünüz.",
+  neden=[("Kaç kişilik hazırlık yapacağınızı bilin","Pasta, ikram ve hediye paketleri için katılım sayısı panelinizde anlık görünür."),
+         ("Okul ve veli grubuna tek link","Sınıf ya da veli WhatsApp grubuna tek link gönderirsiniz; herkes aynı bilgiye ulaşır."),
+         ("Eğlenceli ve hareketli","Uçuşan balonlar, yanan mumlar ve müzikle davetiye daha açılırken partiyi başlatır."),
+         ("Değişiklik anında güncellenir","Saat ya da mekân değişirse panelden düzeltirsiniz; link aynı kalır.")],
+  metinler=["Defne 3 yaşında! Doğum günü partimizde sizi de aramızda görmek isteriz. Bol oyun, bol pasta!",
+            "Bir yaş daha büyüyoruz ve bunu sizinle kutlamak istiyoruz. Doğum günü partimize davetlisiniz!",
+            "Balonlar hazır, pasta hazır, bir tek siz eksiksiniz. Doğum günü partimize bekliyoruz.",
+            "Mumlarımızı birlikte üflemek için sizi de aramızda görmek isteriz.",
+            "Bu yıl doğum günümü sevdiklerimle kutlamak istiyorum. Gelirseniz çok mutlu olurum."],
+  sss=[("Dijital doğum günü davetiyesi nasıl hazırlanır?","Tasarımı seçip ismi, yaşı, tarihi, saati ve mekânı yazarsınız; davetiyeniz canlı önizlemede anında belirir. Beğenirseniz ödeme yaparsınız ve size özel linkiniz açılır."),
+       ("Çocuk doğum günü için uygun mu?","Evet. Balon Partisi tasarımımız çocuk doğum günleri için hazırlandı. Pasta ve Mum tasarımı ise yetişkin doğum günlerinde de şık durur."),
+       ("Veli grubuna nasıl gönderirim?","Size verilen linki sınıfın ya da velilerin WhatsApp grubuna paylaşmanız yeterli. Her veli formdan katılımını ve kaç kişi geleceğini bildirir."),
+       ("Kaç kişinin geleceğini görebilir miyim?","Evet. Gelecek ve gelemeyecek misafirler isimleriyle panelinizde listelenir; listeyi Excel'e aktarabilirsiniz."),
+       ("Davetiyeye müzik ekleyebilir miyim?","Evet. Davetiye açıldığında çalan bir müzik seçebilir ya da müziği kapalı bırakabilirsiniz."),
+       ("Fiyatı ne kadar?","Dijital doğum günü davetiyesi 500 TL, tek seferlik ödemedir; abonelik yoktur.")]),
+ dict(slug="baby-shower-davetiyesi", tur="Baby Shower", kisa="baby shower", baslik="Dijital Baby Shower Davetiyesi", ozel=True,
+  title="Baby Shower Davetiyesi · Dijital, Bulutlu, LCV Takipli | LaVie",
+  desc="Dijital baby shower davetiyesi: bulutlu, yıldızlı pastel tasarım, zarf açılışı, müzik, konum ve katılım takibi. WhatsApp'tan tek link, 500 TL tek seferlik.",
+  cta_baslik="Baby shower davetiyenizi bugün hazırlayın", cta_dugme="Baby shower davetiyemi oluştur",
+  cta_metin="Tasarımı seçin, bebeğin adını ve tarihi yazın, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır.",
+  rehber_baslik="Hazırlık için ücretsiz araçlar",
+  rehberler=[("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Davet ve hatırlatma için hazır mesaj örnekleri."),
+             ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın."),
+             ("dugunde-taki-yerine-iban","Davetiyeye IBAN eklemek","Hediye göndermek isteyenler için hesap bilgisini kibarca paylaşmanın yolları.")],
+  tasarim="bulut", oneri=["bulut","balon"],
+  lead="Minik bebeğinizi beklerken bu mutluluğu sevdiklerinizle paylaşın: bulutların üstünde, yıldızları sallanan pastel bir dijital baby shower davetiyesi. Misafirleriniz geleceğini tek dokunuşla bildirir, siz de listeyi panelinizden takip edersiniz.",
+  neden=[("Yorulmadan davet edin","Hamilelik döneminde tek tek davetiye dağıtmak yerine tek linki WhatsApp'tan gönderirsiniz."),
+         ("Kaç kişi geleceğini bilin","İkram ve oyunlar için katılım sayısı panelinizde anlık görünür."),
+         ("Cinsiyet sürprizi için de uygun","Pastel ve nötr renkli tasarım, cinsiyet partisi (gender reveal) davetleri için de uyar."),
+         ("Hediye listesi ve IBAN","İsterseniz davetiyeye hediye notu ve IBAN ekleyebilirsiniz.")],
+  metinler=["Minik kızımız Ada'yı beklerken bu mutluluğu sizinle paylaşmak istiyoruz. Baby shower'ımıza davetlisiniz.",
+            "Ailemize yeni bir üye katılıyor! Bu heyecanı birlikte kutlamak için sizi de aramızda görmek isteriz.",
+            "Minik ayaklar yolda. Baby shower'ımızda bizimle olun, bu güzel bekleyişi birlikte kutlayalım.",
+            "Bebeğimizi beklerken küçük bir kutlama yapıyoruz. Varlığınız bizi çok mutlu eder.",
+            "Kız mı erkek mi? Cevabı birlikte öğrenmek için cinsiyet partimize davetlisiniz!"],
+  sss=[("Baby shower davetiyesi ne zaman gönderilir?","Genellikle kutlamadan 3-4 hafta önce gönderilir. Dijital davetiye anında ulaştığı için son haftalarda da gönderebilirsiniz."),
+       ("Baby shower davetiyesine neler yazılır?","Bebeğin (ya da annenin) adı, tarih ve saat, mekân, kısa bir davet notu ve varsa hediye listesi bilgisi yazılır."),
+       ("Cinsiyet partisi için kullanabilir miyim?","Evet. Davet notunu ve başlığı değiştirerek aynı tasarımı cinsiyet partisi (gender reveal) davetiyesi olarak kullanabilirsiniz."),
+       ("Kaç kişinin geleceğini görebilir miyim?","Evet. Misafirleriniz formdan katılımını bildirir; listeyi panelinizden takip eder, Excel'e aktarabilirsiniz."),
+       ("Hediye için IBAN ekleyebilir miyim?","Evet, isteğe bağlı olarak panelinizden IBAN ekleyebilirsiniz; davetiyede kopyalanabilir bir hediye bölümü görünür."),
+       ("Fiyatı ne kadar?","Dijital baby shower davetiyesi 500 TL, tek seferlik ödemedir; abonelik yoktur.")]),
+ dict(slug="mevlit-davetiyesi", tur="Mevlit", kisa="mevlit", baslik="Dijital Mevlit Davetiyesi", ozel=True,
+  title="Mevlit Davetiyesi · Dijital Mevlid-i Şerif Davetiyesi | LaVie",
+  desc="Dijital mevlit davetiyesi: cami ve kandil motifli zarif tasarım, zarf açılışı, program, konum ve katılım takibi. WhatsApp'tan tek link, 500 TL tek seferlik.",
+  cta_baslik="Mevlit davetiyenizi bugün hazırlayın", cta_dugme="Mevlit davetiyemi oluştur",
+  cta_metin="Tasarımı seçin, mevlidin okunacağı kişinin adını, tarihi ve camiyi yazın, canlı önizlemede görün. Beğenirseniz 500 TL tek seferlik ödemeyle linkiniz genellikle aynı gün açılır.",
+  rehber_baslik="Hazırlık için ücretsiz araçlar",
+  rehberler=[("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Aile büyüklerine ve tanıdıklara gönderebileceğiniz hazır davet mesajları."),
+             ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın."),
+             ("lcv-nedir","LCV nedir?","Katılım yanıtlarını toplamanın kolay yolu.")],
+  tasarim="nur", oneri=["nur"],
+  lead="Merhum bir yakınınızın ruhuna, yeni doğan bebeğiniz ya da yeni eviniz için okutacağınız mevlide; cami ve kandil motifli, zarif bir dijital davetiye. Misafirleriniz programı ve yol tarifini görür, katılımını bildirir.",
+  neden=[("Herkese aynı gün ulaşır","Akrabalara ve komşulara tek tek haber vermek yerine linki WhatsApp'tan gönderirsiniz."),
+         ("Yol tarifi tek dokunuşla","Caminin ya da evin konumu haritada açılır; misafirleriniz kolayca bulur."),
+         ("İkram için net sayı","Kaç kişinin geleceği panelinizde görünür; ikramı buna göre hazırlarsınız."),
+         ("Sade ve saygılı tasarım","Koyu yeşil ve altın tonlarında, cami ve kandil motifli ölçülü bir tasarım.")],
+  metinler=["Merhum babamız Ahmet Yılmaz'ın ruhuna okunacak Mevlid-i Şerif'e teşriflerinizi rica ederiz.",
+            "Oğlumuzun dünyaya gelişinin şükrü olarak okutacağımız Mevlid-i Şerif'e davetlisiniz.",
+            "Yeni evimizin hayırlı olması dileğiyle okutacağımız mevlide katılımınızı rica ederiz.",
+            "Rahmetli annemizin vefatının yıl dönümünde okunacak mevlide dualarınızla katılmanızı dileriz.",
+            "Hayırlı bir başlangıç için okutacağımız Mevlid-i Şerif'te sizleri de aramızda görmekten memnuniyet duyarız."],
+  sss=[("Mevlit davetiyesine neler yazılır?","Mevlidin kimin için ya da hangi vesileyle okunacağı, tarih ve saat, cami ya da ev adresi, aile adı ve varsa ikram bilgisi yazılır."),
+       ("Mevlit davetiyesi ne zaman gönderilir?","Genellikle mevlitten 1-2 hafta önce gönderilir. Dijital davetiye anında ulaştığı için birkaç gün önce de gönderilebilir."),
+       ("Davetiyede müzik çalar mı?","Müzik isteğe bağlıdır; mevlit davetiyelerinde müziği kapalı bırakabilirsiniz."),
+       ("Kaç kişinin geleceğini görebilir miyim?","Evet. Misafirleriniz formdan katılımını bildirir; listeyi panelinizden takip edersiniz."),
+       ("Hayır için hesap bilgisi ekleyebilir miyim?","Evet, isteğe bağlı olarak panelinizden IBAN ekleyebilirsiniz; mevlit davetiyelerinde bu bölüm “Hayır ve bağış” başlığıyla görünür."),
+       ("Fiyatı ne kadar?","Dijital mevlit davetiyesi 500 TL, tek seferlik ödemedir; abonelik yoktur.")]),
+]
+SAYFALAR += OZEL_SAYFALAR
+
+ORTAK_OZ = ["Zarf açılışı ve müzik","Canlı geri sayım ve takvime ekle","Program akışı ve yol tarifi","Katılım formu (LCV)","Size özel panel ve Excel listesi","Hatıra defteri","İsteğe bağlı IBAN / hediye bölümü","Panelden sınırsız düzenleme"]
 IG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 TIK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'
 WA='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>'
@@ -258,7 +368,7 @@ def hub_ld(slug, ad, aciklama, ogeler):
 
 def sayfa(s):
     turq = s["tur"]
-    olustur = f"/?tur={turq}&t={s['tasarim']}#olustur"
+    olustur = (f"/ozel-gun-davetiyesi?tur={turq}&t={s['tasarim']}#olustur" if s.get("ozel") else f"/?tur={turq}&t={s['tasarim']}#olustur")
     demo = f"/d?c=ornek&tur={turq}&t={s['tasarim']}"
     url = f"{U}/{s['slug']}"
     faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in s["sss"]]}
@@ -336,7 +446,7 @@ def sayfa(s):
 <section class="blk"><div class="in">
   <div class="eyebrow">Tasarımlar</div>
   <h2>{e(turq)} için önerdiğimiz tasarımlar</h2>
-  <p class="lead">On tasarımın hepsi her davet türüne uyar; başlık davet türünüze göre kendiliğinden değişir.</p>
+  <p class="lead">{"Özel gün tasarımlarımız düğün tasarımlarından ayrıdır; başlık davet türünüze göre kendiliğinden değişir." if s.get("ozel") else "Tasarımların hepsi nişan, düğün, kına ve söz için uyar; başlık davet türünüze göre kendiliğinden değişir."}</p>
   <div class="tas">{tas}</div>
 </div></section>
 
@@ -370,11 +480,24 @@ document.querySelectorAll("[data-m]").forEach(b => b.onclick = async () => {{
 </html>
 """
 
+def son_degisim(dosya):
+    """Site haritası lastmod: dosyanın son git kaydı; kaydedilmemiş değişiklik varsa bugün."""
+    import subprocess, datetime
+    yol = os.path.join(KOK, dosya)
+    try:
+        degisik = subprocess.run(["git", "status", "--porcelain", "--", yol], capture_output=True, text=True, cwd=KOK).stdout.strip()
+        if not degisik:
+            t = subprocess.run(["git", "log", "-1", "--format=%cs", "--", yol], capture_output=True, text=True, cwd=KOK).stdout.strip()
+            if t: return t
+    except Exception:
+        pass
+    return datetime.date.today().isoformat()
+
 def site_haritasi(ekler=()):
     sm = ['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-          f'  <url><loc>{U}/</loc><lastmod>2026-10-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>']
-    sm += [f'  <url><loc>{U}/{s["slug"]}</loc><lastmod>2026-10-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>' for s in SAYFALAR]
-    sm += [f'  <url><loc>{U}/{x}</loc><lastmod>2026-10-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in ekler]
+          f'  <url><loc>{U}/</loc><lastmod>{son_degisim("index.html")}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>']
+    sm += [f'  <url><loc>{U}/{s["slug"]}</loc><lastmod>{son_degisim(s["slug"] + ".html")}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>' for s in SAYFALAR]
+    sm += [f'  <url><loc>{U}/{x}</loc><lastmod>{son_degisim(x + ".html")}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>' for x in ekler]
     sm.append("</urlset>")
     open(os.path.join(KOK, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
 

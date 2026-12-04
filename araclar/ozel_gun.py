@@ -71,7 +71,8 @@ def uret():
     s = degistir(s, 'id="deneWa" target="_blank" rel="noopener">Eşinize gönderin</a>', 'id="deneWa" target="_blank" rel="noopener">Ailenize gönderin</a>')
     s = degistir(s, '<a class="btn sec" href="/d?c=ornek" target="_blank"', '<a class="btn sec" href="/d?c=ornek&amp;tur=S%C3%BCnnet&amp;t=sehzade" target="_blank"')
     s = degistir(s, '<iframe id="demoIframe" src="/d?c=ornek"', '<iframe id="demoIframe" src="/d?c=ornek&amp;tur=S%C3%BCnnet&amp;t=sehzade"')
-    bant = "".join(f'\n    <a class="tur" href="/{SLUG}?tur={k}"><b>{t}</b><span>{a}</span></a>' for (t, k), a in zip(TURLER, ["Sünnet düğünümüze davetlisiniz", "Doğum günü partimize davetlisiniz", "Baby shower'ımıza davetlisiniz", "Mevlid-i Şerif'e davetlisiniz"]))
+    TUR_SAYFA = ["sunnet-davetiyesi", "dogum-gunu-davetiyesi", "baby-shower-davetiyesi", "mevlit-davetiyesi"]
+    bant = "".join(f'\n    <a class="tur" href="/{ts}"><b>{t}</b><span>{a}</span></a>' for (t, k), a, ts in zip(TURLER, ["Sünnet düğünümüze davetlisiniz", "Doğum günü partimize davetlisiniz", "Baby shower'ımıza davetlisiniz", "Mevlid-i Şerif'e davetlisiniz"], TUR_SAYFA))
     s = re.sub(r'(<div class="band" aria-label="Davet türleri">\s*<div class="in">).*?(\n  </div>\n</div>)', lambda m: m.group(1) + bant + m.group(2), s, count=1, flags=re.S)
     s = degistir(s, '"Hatıra defteri","14 özel tasarım, size özel link"]', '"Hatıra defteri","IBAN ve takvime ekle","Size özel tasarımlar ve link"]')
     s = degistir(s, "ya da düğününüzün konseptine göre sıfırdan tasarlanan bir davetiye.", "ya da etkinliğinizin konseptine göre sıfırdan tasarlanan bir davetiye.")
@@ -85,8 +86,7 @@ def uret():
     # SSS
     sss_html = "\n".join(f"      <details><summary>{q}</summary><p>{a}</p></details>" for q, a in SSS)
     s = re.sub(r'(<div class="sss">\n).*?(\n    </div>\n  </div>\n</section>)', lambda m: m.group(1) + sss_html + m.group(2), s, count=1, flags=re.S)
-    s = degistir(s, "<p>Düğün, nişan, kına ve söz için zarfı açılan, müzikli dijital davetiye siteleri.</p>", "<p>Sünnet, doğum günü, baby shower, mevlit, düğün ve nişan için zarfı açılan, müzikli dijital davetiye siteleri.</p>")
-    s = degistir(s, '<li><a href="/ozel-gun-davetiyesi">Sünnet, doğum günü, mevlit</a></li>', '<li><a href="/">Düğün ve nişan davetiyesi</a></li>')
+    s = degistir(s, '<li><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a></li>', '<li><a href="/">Düğün ve nişan davetiyesi</a></li>\n        <li><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a></li>')
     s = degistir(s, '<a class="logo img" href="#" aria-label="LaVie Davetiye"><img src="logo.svg"', '<a class="logo img" href="/" aria-label="LaVie Davetiye"><img src="/logo.svg"')
     s = degistir(s, '<img src="logo-acik.svg"', '<img src="/logo-acik.svg"')
     # Göreli dosya yolları (sayfa kökte olduğu için zaten çalışır, yine de sabitle)
