@@ -250,6 +250,24 @@
 </g>`, "0 2 80 58");
   const stars = () => Array.from({ length: 18 }, (_, i) => `<i class="deco star" style="left:${(i*53)%96+2}%;top:${(i*37)%92+3}%;opacity:${.3+(i%4)*.15}"></i>`).join("");
 
+  // ===== Özel gün koleksiyonu (sünnet, doğum günü, baby shower, mevlit) süsleri =====
+  const TAC = (renk, tas) => `<svg viewBox="0 0 100 74"><g fill="${renk}"><path d="M11 58 L5 20 L29 40 L50 9 L71 40 L95 20 L89 58 Z"/><rect x="10" y="61" width="80" height="10" rx="2"/><circle cx="5" cy="17" r="4.4"/><circle cx="50" cy="6" r="5.4"/><circle cx="95" cy="17" r="4.4"/></g><g fill="${tas}"><circle cx="30" cy="66" r="2.6"/><circle cx="50" cy="66" r="3.2"/><circle cx="70" cy="66" r="2.6"/><path d="M50 36 l6 9 -6 9 -6 -9z"/><circle cx="28" cy="50" r="3"/><circle cx="72" cy="50" r="3"/></g></svg>`;
+  const BAYRAK = renkler => { let u = ""; for (let i = 0; i < 10; i++) { const t = .05 + i * .1, x = 200 * t, y = (1 - t) * (1 - t) * 3 + 2 * (1 - t) * t * 24 + t * t * 3; u += `<path d="M${(x - 7).toFixed(1)} ${y.toFixed(1)} L${(x + 7).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y + 15).toFixed(1)}Z" fill="${renkler[i % renkler.length]}"/>`; }
+    return `<svg viewBox="0 0 200 42" preserveAspectRatio="none"><path d="M0 3 Q100 45 200 3" stroke="#8b8172" stroke-width=".7" fill="none"/>${u}</svg>`; };
+  const BALON = c => `<svg viewBox="0 0 40 92"><path d="M20 49 Q13 63 22 73 Q29 82 19 92" stroke="#a49a90" stroke-width=".8" fill="none"/><ellipse cx="20" cy="24" rx="16.5" ry="20.5" fill="${c}"/><path d="M16.6 44 L23.4 44 L20 49.5Z" fill="${c}"/><ellipse cx="13" cy="15" rx="3.6" ry="6.4" fill="#fff" opacity=".5" transform="rotate(22 13 15)"/></svg>`;
+  const konfeti = (renkler, n) => Array.from({ length: n }, (_, i) => { const x = (i * 37 + 11) % 96 + 2, y = (i * 53 + 7) % 170 + 4, r = (i * 47) % 180, w = 1.2 + (i % 3) * .5;
+    return `<i class="deco kf${i % 3 ? "" : " yuv"}" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;height:${i % 3 ? w * 2.2 : w}cqw;background:${renkler[i % renkler.length]};transform:rotate(${r}deg);animation-delay:${-i * .37}s"></i>`; }).join("");
+  const PASTA = `<svg viewBox="0 0 120 132"><ellipse cx="60" cy="124" rx="52" ry="6" fill="#e9d3cf"/><path d="M14 84 H106 V118 Q60 124 14 118Z" fill="#f4c6c3"/><path d="M14 84 H106 V92 Q100 100 94 92 Q88 102 80 92 Q72 101 64 92 Q56 102 48 92 Q40 100 32 92 Q24 101 14 92Z" fill="#fffaf7"/>
+      <path d="M30 56 H90 V84 H30Z" fill="#f7d9d4"/><path d="M30 56 H90 V63 Q85 70 79 63 Q73 71 66 63 Q59 70 52 63 Q45 71 38 63 Q34 69 30 63Z" fill="#fffaf7"/>
+      ${[[44, "#9fc3d9"], [60, "#e7b75f"], [76, "#c58fb8"]].map(([x, c]) => `<rect x="${x - 2.4}" y="34" width="4.8" height="22" rx="1.4" fill="${c}"/><path d="M${x - 2.4} 40 l4.8 -3 M${x - 2.4} 47 l4.8 -3" stroke="#fff" stroke-width="1" opacity=".7"/><path class="alev" d="M${x} 22 C${x + 4} 27 ${x + 3} 33 ${x} 33 C${x - 3} 33 ${x - 4} 27 ${x} 22Z" fill="#f4a63a"/><ellipse class="alev" cx="${x}" cy="30" rx="1.4" ry="2.2" fill="#fff4c9"/>`).join("")}
+      ${[22, 36, 52, 68, 84, 98].map((x, i) => `<circle cx="${x}" cy="${104 + (i % 2) * 6}" r="2" fill="#fffaf7" opacity=".8"/>`).join("")}</svg>`;
+  const BULUT = `<svg viewBox="0 0 100 50"><path d="M18 46 a14 14 0 0 1 4-27 a18 18 0 0 1 33-8 a14 14 0 0 1 24 8 a12.5 12.5 0 0 1 3 27Z" fill="#fff"/></svg>`;
+  const ASILI_YILDIZ = (uz, c) => `<svg viewBox="0 0 20 ${uz + 22}"><path d="M10 0 V${uz}" stroke="#c9b9a6" stroke-width=".6"/><path d="M10 ${uz - 2} l2.9 5.9 6.5 .9 -4.7 4.6 1.1 6.5 -5.8 -3.1 -5.8 3.1 1.1 -6.5 -4.7 -4.6 6.5 -.9z" fill="${c}"/></svg>`;
+  const CAMI = renk => `<svg viewBox="0 0 200 112"><g fill="${renk}" fill-opacity=".16" stroke="${renk}" stroke-width="1"><path d="M62 104 V72 Q62 33 100 28 Q138 33 138 72 V104Z"/><path d="M40 104 V82 Q40 66 52 64 Q64 66 64 82 V104Z"/><path d="M136 104 V82 Q136 66 148 64 Q160 66 160 82 V104Z"/><path d="M22 104 V44 H30 V104Z"/><path d="M20 44 L26 18 L32 44Z"/><path d="M170 104 V44 H178 V104Z"/><path d="M168 44 L174 18 L180 44Z"/><path d="M14 104 H186 V109 H14Z"/>
+      <path d="M86 104 V86 Q86 76 100 74 Q114 76 114 86 V104" fill-opacity=".3"/></g><g stroke="${renk}" stroke-width="1" fill="none"><path d="M100 28 V12 M26 18 V9 M174 18 V9"/></g><path d="M103 3 A6 6 0 1 0 103 15 A4.6 4.6 0 1 1 103 3Z" fill="${renk}"/></svg>`;
+  const KANDIL = renk => `<svg viewBox="0 0 30 96"><path d="M15 0 V30" stroke="${renk}" stroke-width=".7"/><path d="M8 34 H22 L19 30 H11Z" fill="${renk}"/><path d="M8 34 L4 50 L8 68 H22 L26 50 L22 34Z" fill="${renk}" fill-opacity=".18" stroke="${renk}" stroke-width=".9"/><ellipse class="isik" cx="15" cy="52" rx="5" ry="8" fill="#ffd98a"/><path d="M8 68 L15 78 L22 68" fill="${renk}"/><path d="M15 78 V90" stroke="${renk}" stroke-width=".7"/><circle cx="15" cy="92" r="2.2" fill="${renk}"/></svg>`;
+  const GEOMETRI = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56"><g fill="none" stroke="#d8b46a" stroke-width=".7" opacity=".55"><rect x="17" y="17" width="22" height="22"/><rect x="17" y="17" width="22" height="22" transform="rotate(45 28 28)"/><circle cx="28" cy="28" r="3"/><path d="M0 0 L8 8 M56 0 L48 8 M0 56 L8 48 M56 56 L48 48"/></g></svg>')}")`;
+
   const TASARIMLAR = [
     { id: "nisan", ad: "Mavi Pırlanta", eski: true, cizim: true, mini: ["#fbf8ee", "#2a2a2a", "Sacramento"], hero: d => `<div class="deco ncer">${elle("nc", `<path d="M10 8 C60 4 140 10 190 6 C194 120 188 230 192 344 C130 348 70 342 8 346 C4 230 12 120 10 8Z" fill="none" stroke="#a9c4e4" stroke-width="7" stroke-opacity=".75"/><path d="M18 18 C70 15 130 20 182 16 C185 120 179 230 183 334 C130 337 70 332 17 336 C14 230 21 120 18 18Z" fill="none" stroke="#a9c4e4" stroke-width="3" stroke-opacity=".6"/>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>
         <svg class="deco nyay" viewBox="0 0 300 120"><path id="ny-${esc((d && d.slug) || "o")}" d="M20 100 Q150 0 280 100" fill="none"/><text text-anchor="middle"><textPath href="#ny-${esc((d && d.slug) || "o")}" startOffset="50%">${esc((d && d.gelin) || "Gelin")} &amp; ${esc((d && d.damat) || "Damat")} ${d && d.tur === "Nişan" ? "nişanlanıyor" : d && d.tur === "Söz" ? "söz kesiyor" : d && d.tur === "Kına" ? "kına gecesinde" : "evleniyor"}</textPath></text></svg>
@@ -286,9 +304,30 @@
     { id: "gul", eski: true, ad: "Pudra Gülü", mini: ["#f3e6e3", "#a8676b", "Great Vibes"], hero: () => `<div class="deco arch"></div>` },
     { id: "nane", eski: true, ad: "Nane Şekeri", mini: ["#e6f4ee", "#2f6656", "Parisienne"], hero: () => `<div class="deco serit ust"></div><div class="deco serit alt"></div><div class="deco fiyonk">${HEART("#fff")}</div>` },
     { id: "ege", eski: true, ad: "Ege Çinisi", mini: ["#fbfaf6", "#2a4c9a", "Marcellus"], hero: () => `<div class="deco tile top" style="background-image:${TILE}"></div><div class="deco tile bot" style="background-image:${TILE}"></div>` },
-    { id: "mono", eski: true, ad: "Siyah İnci", mini: ["#141414", "#fbfbfa", "Bodoni Moda"], hero: () => `<div class="deco hbar" style="top:12cqw"></div><div class="deco hbar" style="bottom:12cqw"></div>` }
+    { id: "mono", eski: true, ad: "Siyah İnci", mini: ["#141414", "#fbfbfa", "Bodoni Moda"], hero: () => `<div class="deco hbar" style="top:12cqw"></div><div class="deco hbar" style="bottom:12cqw"></div>` },
+    // ---- Özel gün koleksiyonu (düğün/nişan/kına/söz listelerinde görünmez) ----
+    { id: "sehzade", ad: "Şehzade", ozel: true, buyuk: true, yeni: true, mini: ["#12204a", "#e3c57f", "Cinzel"], hero: () => `${takimyildiz()}<div class="deco cerceve"></div><div class="deco tac">${TAC("#e3c57f", "#12204a")}</div><div class="deco pr a">${PARILTI}</div><div class="deco pr b">${PARILTI}</div><div class="deco pr c">${PARILTI}</div>` },
+    { id: "minik", ad: "Minik Şehzade", ozel: true, yeni: true, mini: ["#f7f2e7", "#24407e", "Great Vibes"], hero: () => `<div class="deco bayrak">${BAYRAK(["#24407e", "#d2a64b", "#b8312f", "#7fa3c8"])}</div><div class="deco tac">${TAC("#d2a64b", "#24407e")}</div><div class="deco ince-cer"></div>` },
+    { id: "balon", ad: "Balon Partisi", ozel: true, yeni: true, mini: ["#fff7ef", "#e0617a", "Caveat"], hero: () => `${konfeti(["#f6a5b6", "#8ccbe8", "#f7cf6b", "#a7d8b0", "#c7a8e8"], 22)}${[[4, 10, 20, "#f28da3", -8], [76, 6, 18, "#7fc4e6", 7], [62, 24, 13, "#f5c95c", 4], [14, 136, 15, "#a2d6ad", -5], [78, 128, 17, "#c4a2e6", 8]].map(([x, y, w, c, r], i) => `<div class="deco balon" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;--r:${r}deg;animation-delay:${-i * 1.3}s">${BALON(c)}</div>`).join("")}` },
+    { id: "pasta", ad: "Pasta ve Mum", ozel: true, yeni: true, mini: ["#f9ebe7", "#8c4a55", "Great Vibes"], hero: () => `${konfeti(["#e9a6ae", "#e7c98d", "#b9cfe0", "#d8b4d6"], 16)}<div class="deco pasta">${PASTA}</div><div class="deco ince-cer"></div>` },
+    { id: "bulut", ad: "Bulutların Üstü", ozel: true, yeni: true, mini: ["#eef3f7", "#55657f", "Allura"], hero: () => `${[[-10, 30, 44, 0], [62, 18, 46, 1], [-6, 150, 40, 2], [64, 158, 42, 3]].map(([x, y, w, i]) => `<div class="deco bulut" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;animation-delay:${-i * 3}s">${BULUT}</div>`).join("")}${[[18, 0, 46, "#e7bf7b", 0], [32, 0, 30, "#e5b3bd", 1], [68, 0, 38, "#a9c2dd", 2], [82, 0, 26, "#e7bf7b", 3]].map(([x, y, uz, c, i]) => `<div class="deco asili" style="left:${x}cqw;top:${y}cqw;width:5cqw;animation-delay:${-i * .9}s">${ASILI_YILDIZ(uz, c)}</div>`).join("")}<div class="deco hilal">${HILAL}</div>` },
+    { id: "nur", ad: "Nur", ozel: true, buyuk: true, yeni: true, mini: ["#0f3a2e", "#d8b46a", "Cinzel"], hero: () => `<div class="deco geo" style="background-image:${GEOMETRI}"></div><div class="deco kemer">${KEMER}</div><div class="deco cami">${CAMI("#d8b46a")}</div><div class="deco kandil sol">${KANDIL("#d8b46a")}</div><div class="deco kandil sag">${KANDIL("#d8b46a")}</div>` }
   ];
-  const TURLER = ["Düğün", "Nişan", "Kına", "Söz"];
+  const DUGUN_TURLER = ["Düğün", "Nişan", "Kına", "Söz"];
+  const OZEL_TURLER = ["Sünnet", "Doğum Günü", "Baby Shower", "Mevlit"];
+  const OZEL = typeof window !== "undefined" && !!window.LAVIE_OZEL; // Özel gün sayfası: tür ve tasarım listeleri ayrı
+  const TURLER = OZEL ? OZEL_TURLER : DUGUN_TURLER;
+  const TUM_TURLER = DUGUN_TURLER.concat(OZEL_TURLER);
+  const ozelMi = tur => OZEL_TURLER.includes(tur);
+  // Davetiyedeki isimler: düğün türlerinde "Elif & Burak", özel günlerde tek isim
+  const adlar = d => ozelMi(d && d.tur) ? String((d && d.gelin) || "") : `${(d && d.gelin) || ""} & ${(d && d.damat) || ""}`;
+  // Özel günlerde örnek bilgiler (önizleme ve örnek davetiye)
+  const ORNEK_OZEL = {
+    "Sünnet": { gelin: "Emir", damat: "", aile: "Yılmaz ailesi", not: "Oğlumuz Emir'in sünnet düğününde sizleri de aramızda görmekten mutluluk duyarız.", mekan: "Dragos Kır Bahçesi", tasarim: "sehzade" },
+    "Doğum Günü": { gelin: "Defne", damat: "3 yaşında!", aile: "", not: "Defne'nin doğum günü partisinde sizi de aramızda görmek isteriz. Bol oyun, bol pasta!", mekan: "Minik Adımlar Oyun Evi", tasarim: "balon" },
+    "Baby Shower": { gelin: "Ada", damat: "yolda", aile: "", not: "Minik kızımız Ada'yı beklerken bu mutluluğu sizinle paylaşmak istiyoruz.", mekan: "Bahçe Kafe", tasarim: "bulut" },
+    "Mevlit": { gelin: "Ahmet Yılmaz", damat: "ruhuna okunacaktır", aile: "Yılmaz ailesi", not: "Merhum babamız Ahmet Yılmaz'ın ruhuna okunacak Mevlid-i Şerif'e teşriflerinizi rica ederiz.", mekan: "Kartal Merkez Camii", tasarim: "nur" }
+  };
   const YAZILAR = [["", "Tasarımın yazısı", null], ["el", "El yazısı", "Great Vibes"], ["zarif", "Zarif", "Pinyon Script"], ["klasik", "Klasik", "Cormorant Garamond"], ["modern", "Modern", "Italiana"], ["bodoni", "Moda", "Bodoni Moda"], ["sade", "Sade", "Marcellus"]];
   const KATILIM_NOTLARI = ["Çocuklarımıza iyi uykular dileriz.", "Lütfen katılım durumunuzu düğünden bir hafta önce bildiriniz.", "Davetiyemiz kişiye özeldir.", "Kıyafet önerisi: şık ve açık renkler."];
   // Türe göre örnek program akışı (örnek davetiyelerde ve önizlemede)
@@ -296,9 +335,49 @@
     "Düğün": "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği\n22:00 Eğlence",
     "Nişan": "19:30 Karşılama\n20:00 Nişan töreni\n20:30 Akşam yemeği\n22:00 Eğlence",
     "Kına": "19:30 Karşılama\n20:30 Kına töreni\n21:00 İkramlar\n22:00 Eğlence",
-    "Söz": "18:30 Karşılama\n19:00 Söz töreni\n19:30 İkramlar\n20:30 Sohbet"
+    "Söz": "18:30 Karşılama\n19:00 Söz töreni\n19:30 İkramlar\n20:30 Sohbet",
+    "Sünnet": "14:00 Karşılama\n15:00 Sünnet töreni\n16:00 Yemek\n18:00 Eğlence",
+    "Doğum Günü": "15:00 Karşılama\n15:30 Oyunlar\n16:30 Pasta kesimi\n17:00 Eğlence",
+    "Baby Shower": "14:00 Karşılama\n14:30 Oyunlar\n15:30 Hediyeler\n16:00 Pasta ve ikram",
+    "Mevlit": "13:30 Karşılama\n14:00 Kur'an-ı Kerim tilaveti\n14:30 Mevlid-i Şerif\n15:30 İkram"
   };
-  const UST = { "Düğün": "Evleniyoruz", "Nişan": "Nişanlanıyoruz", "Kına": "Kına gecemize davetlisiniz", "Söz": "Söz törenimize davetlisiniz" };
+  const UST = { "Düğün": "Evleniyoruz", "Nişan": "Nişanlanıyoruz", "Kına": "Kına gecemize davetlisiniz", "Söz": "Söz törenimize davetlisiniz",
+    "Sünnet": "Sünnet düğünümüze davetlisiniz", "Doğum Günü": "Doğum günü partimize davetlisiniz", "Baby Shower": "Baby shower'ımıza davetlisiniz", "Mevlit": "Mevlid-i Şerif'e davetlisiniz" };
+  // IBAN: TR + 24 rakam ve mod-97 kontrolü
+  const ibanTemiz = v => String(v || "").replace(/\s+/g, "").toUpperCase();
+  function ibanGecerli(v) {
+    const i = ibanTemiz(v);
+    if (!/^TR\d{24}$/.test(i)) return false;
+    const n = (i.slice(4) + i.slice(0, 4)).replace(/[A-Z]/g, c => String(c.charCodeAt(0) - 55));
+    let k = 0; for (const ch of n) k = (k * 10 + Number(ch)) % 97;
+    return k === 1;
+  }
+  const ibanYaz = v => ibanTemiz(v).replace(/(.{4})/g, "$1 ").trim();
+  // Takvime ekle: Google Takvim linki ve .ics dosyası
+  function takvimBilgi(d) {
+    const t = hedef(d); if (!t) return null;
+    const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
+    const iki = n => String(n).padStart(2, "0");
+    const yerel = x => `${x.getFullYear()}${iki(x.getMonth() + 1)}${iki(x.getDate())}`;
+    const yerelSaat = x => `${yerel(x)}T${iki(x.getHours())}${iki(x.getMinutes())}00`;
+    const bitis = new Date(t.getTime() + (saatVar ? 4 * 3600e3 : 864e5));
+    return { baslik: `${adlar(d)} · ${d.tur || "Davet"}`, bas: saatVar ? yerelSaat(t) : yerel(t), son: saatVar ? yerelSaat(bitis) : yerel(bitis),
+      yer: [d.mekan, d.adres].filter(Boolean).join(", "), aciklama: (typeof location !== "undefined" ? location.href : "") };
+  }
+  function googleTakvim(d) {
+    const b = takvimBilgi(d); if (!b) return "";
+    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: b.baslik, dates: `${b.bas}/${b.son}`, details: b.aciklama, location: b.yer, ctz: "Europe/Istanbul" }).toString();
+  }
+  function icsIndir(d) {
+    const b = takvimBilgi(d); if (!b) return;
+    const k = s => String(s || "").replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+    const tarihli = b.bas.includes("T") ? `DTSTART;TZID=Europe/Istanbul:${b.bas}\r\nDTEND;TZID=Europe/Istanbul:${b.son}` : `DTSTART;VALUE=DATE:${b.bas}\r\nDTEND;VALUE=DATE:${b.son}`;
+    const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//LaVie Davetiye//TR\r\nBEGIN:VEVENT\r\nUID:${Date.now()}@laviedavetiye.com\r\nDTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z\r\n${tarihli}\r\nSUMMARY:${k(b.baslik)}\r\nLOCATION:${k(b.yer)}\r\nDESCRIPTION:${k(b.aciklama)}\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:${k(b.baslik)}\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    a.download = "davetiye.ics"; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }
 
   function hedef(d) {
     let tr = String(d.tarih || "").trim();
@@ -321,7 +400,10 @@
     ek = ek || {};
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
     const tur = UST[d.tur] ? d.tur : "Düğün";
-    const gelin = esc(d.gelin || "Gelin"), damat = esc(d.damat || "Damat");
+    const oz = ozelMi(tur);
+    // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
+    const bh = v => t.buyuk ? String(v).toLocaleUpperCase("tr-TR") : v;
+    const gelin = esc(bh(d.gelin || (oz ? "İsim" : "Gelin"))), damat = esc(d.damat || (oz ? "" : "Damat"));
     const prog = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean).map(l => {
       const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/);
       return m ? `<li><b>${esc(m[1].replace(".", ":"))}</b><span>${esc(m[2])}</span></li>` : `<li><b></b><span>${esc(l)}</span></li>`;
@@ -334,13 +416,14 @@
     return `<div class="inv t-${t.id}${t.yeni || t.premium ? " koleksiyon" : ""}${yazi}">
       <section class="hero">${t.hero(d)}
         <div class="eyebrow">${esc(UST[tur])}</div>
-        <h1 class="names">${gelin}<span class="amp">&amp;</span>${damat}</h1>
+        ${oz ? `<h1 class="names tek">${gelin}</h1>${damat ? `<div class="altad">${damat}</div>` : ""}` : `<h1 class="names">${gelin}<span class="amp">&amp;</span>${damat}</h1>`}
         <div class="hdate">${esc(uzunTarih(d))}</div>
         ${d.aile ? `<div class="fam">${esc(d.aile)}</div>` : ""}
         <div class="scroll">Aşağı kaydırın</div>
       </section>
       ${d.not ? `<section class="note"><p>${esc(d.not)}</p></section>` : ""}
-      ${t0 ? `<section><h3>Büyük güne kalan</h3><div class="cd" data-t="${t0.getTime()}"></div></section>` : ""}
+      ${t0 ? `<section><h3>${tur === "Mevlit" ? "Mevlide kalan" : oz ? "Güzel güne kalan" : "Büyük güne kalan"}</h3><div class="cd" data-t="${t0.getTime()}"></div>
+        ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}</section>` : ""}
       ${prog && t.cizim ? `<section class="akis-b"><h3>Program</h3><p style="margin-bottom:6cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><div class="akis-sahne"><div class="aks avize">${AK_AVIZE("av")}</div><div class="aks sise">${AK_SISE("ss")}</div><div class="akis">${akis}</div><div class="aks el1">${AK_ELKADEH("e1", "coupe")}</div><div class="aks el2">${AK_ELKADEH("e2", "martini")}</div><div class="aks tepsi">${AK_TEPSI("tp")}</div><div class="aks pasta">${AK_PASTA("ps")}</div></div></section>` : prog ? `<section><h3>Program</h3><p style="margin-bottom:5cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><ol>${prog}</ol></section>` : ""}
       ${d.mekan || d.adres ? `<section><h3>Konum</h3><div class="venue">${esc(d.mekan)}</div><div class="addr">${esc(d.adres)}</div>
         <a class="ibtn" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Yol tarifi al</a></section>` : ""}
@@ -353,8 +436,12 @@
           <button class="ibtn solid" type="submit">Yanıtımı gönder</button>
           <div class="rsvp-ok" hidden></div>
         </form></section>
+      ${ibanGecerli(d.iban) ? `<section class="hediye"><h3>${tur === "Mevlit" ? "Hayır ve bağış" : "Hediye"}</h3>
+        <p class="hnot">${esc(d.hediyeNotu || (tur === "Mevlit" ? "Hayır yapmak isteyenler için hesap bilgilerimiz:" : "Bizim için en güzel hediye, o gün yanımızda olmanız. Yine de hediye göndermek isteyenler için:"))}</p>
+        <div class="iban-kutu">${d.ibanAd ? `<div class="iban-ad">${esc(d.ibanAd)}</div>` : ""}<div class="iban-no">${esc(ibanYaz(d.iban))}</div>
+        <button type="button" class="ibtn solid" data-iban="${esc(ibanTemiz(d.iban))}">IBAN'ı kopyala</button></div></section>` : ""}
       ${d.defter === "kapali" ? "" : `<section class="defter"><h3>Hatıra Defteri</h3>
-        <p style="color:var(--soft);margin-bottom:5cqw">Bize güzel bir not bırakın, ömür boyu saklayalım.</p>
+        <p style="color:var(--soft);margin-bottom:5cqw">${tur === "Mevlit" ? "Dualarınızı ve güzel sözlerinizi bırakın." : "Bize güzel bir not bırakın, ömür boyu saklayalım."}</p>
         <form class="mesaj-f">
           <input name="isim" placeholder="Adınız" aria-label="Adınız" maxlength="60" required>
           <textarea name="mesaj" placeholder="Mesajınız" aria-label="Mesajınız" maxlength="400" rows="3" required></textarea>
@@ -363,7 +450,7 @@
         </form>
         <div class="mesajlar">${(ek.mesajlar || []).map(mesajKart).join("")}</div>
       </section>`}
-      <footer>${gelin} &amp; ${damat}<a class="lv-imza" href="https://laviedavetiye.com/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener"><span>LaVie Davetiye ile hazırlandı</span></a></footer>
+      <footer>${oz ? gelin : `${gelin} &amp; ${damat}`}<a class="lv-imza" href="https://laviedavetiye.com/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener"><span>LaVie Davetiye ile hazırlandı</span></a></footer>
     </div>`;
   }
 
@@ -418,6 +505,15 @@
     });
     }
     sayac();
+    const ib = kok.querySelector("[data-iban]");
+    if (ib) ib.addEventListener("click", async () => {
+      const v = ib.dataset.iban;
+      try { await navigator.clipboard.writeText(v); ib.textContent = "Kopyalandı ✓"; }
+      catch { const r = document.createRange(), n = kok.querySelector(".iban-no"); r.selectNodeContents(n); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); ib.textContent = "Seçildi, kopyalayın"; }
+      setTimeout(() => { ib.textContent = "IBAN'ı kopyala"; }, 2200);
+    });
+    const ic = kok.querySelector("[data-ics]");
+    if (ic) ic.addEventListener("click", () => icsIndir(d));
     const f = kok.querySelector("form.rsvp");
     const ok = f.querySelector(".rsvp-ok");
     const btn = f.querySelector("button");
@@ -459,6 +555,9 @@
       img.src = url;
     });
   }
-  const SECILEBILIR = TASARIMLAR.filter(t => !t.eski);
-  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, TURLER, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla };
+  // Düğün/nişan/kına/söz tasarımları ile özel gün tasarımları birbirine karışmaz
+  const DUGUN_SECILEBILIR = TASARIMLAR.filter(t => !t.eski && !t.ozel);
+  const OZEL_SECILEBILIR = TASARIMLAR.filter(t => t.ozel);
+  const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
+  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

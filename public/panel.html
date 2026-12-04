@@ -133,7 +133,7 @@ function sureUyari(c){
 function iskelet(){
   const c = V.cift;
   app.innerHTML = `<div class="brand"><img src="/logo.svg" alt="LaVie Davetiye" style="height:38px;width:auto;display:block"></div>
-    <h1>${esc(c.gelin)} &amp; ${esc(c.damat)}</h1>
+    <h1>${esc(window.Lavie.adlar(c))}</h1>
     ${V.ornek ? `<div class="note">Bu örnek bir paneldir; burada değişiklik yapılamaz.</div>` : sureUyari(c)}
     <div class="linkbox">
       <span class="muted">Misafirlerinizle paylaşacağınız davetiye linki</span>
@@ -251,21 +251,30 @@ function bilgiCiz(p){
   if (!TASLAK) TASLAK = { ...V.cift };
   const inp = (k, l, t="text", ek="") => `<label class="f"><span>${l}</span><input name="${k}" type="${t}" value="${esc(TASLAK[k])}" ${ek}></label>`;
   const ta = (k, l, r=3) => `<label class="f"><span>${l}</span><textarea name="${k}" rows="${r}">${esc(TASLAK[k])}</textarea></label>`;
+  // Düğün türleri ile özel gün türleri (sünnet, doğum günü...) ayrı listelerdir, birbirine karışmaz
+  const OZ = L.ozelMi(V.cift.tur), TURL = OZ ? L.OZEL_TURLER : L.DUGUN_TURLER, TASL = (OZ ? L.OZEL_SECILEBILIR : L.DUGUN_SECILEBILIR).concat(L.TASARIMLAR.filter(t => t.id === TASLAK.tasarim && !(OZ ? L.OZEL_SECILEBILIR : L.DUGUN_SECILEBILIR).includes(t)));
+  const ibanUyari = () => { const v = (TASLAK.iban || "").trim(); return !v ? "" : L.ibanGecerli(v) ? "✓ Geçerli IBAN" : "IBAN hatalı görünüyor: TR ile başlayan 26 karakter olmalı."; };
   p.innerHTML = `<div class="duz">
     <form id="bf">
-      <div class="f"><span>Davet türü</span><div class="seg" data-alan="tur">${L.TURLER.map(t => `<button type="button" data-v="${t}" aria-pressed="${TASLAK.tur===t}">${t}</button>`).join("")}</div></div>
-      <div class="f"><span>Tasarım</span><div class="seg" data-alan="tasarim">${L.TASARIMLAR.filter(t => !t.eski || t.id === TASLAK.tasarim).map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.ad}</button>`).join("")}</div></div>
+      <div class="f"><span>Davet türü</span><div class="seg" data-alan="tur">${TURL.map(t => `<button type="button" data-v="${t}" aria-pressed="${TASLAK.tur===t}">${t}</button>`).join("")}</div></div>
+      <div class="f"><span>Tasarım</span><div class="seg" data-alan="tasarim">${TASL.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.ad}</button>`).join("")}</div></div>
       <div class="f" id="fotoF" ${TASLAK.tasarim==="foto"?"":"hidden"}><span>Fotoğrafınız (Anı Karesi)</span>
         <label class="b" style="justify-self:start;cursor:pointer"><input type="file" id="fotoDosya" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><span id="fotoYazi">${TASLAK.foto ? "Fotoğrafı değiştir" : "Fotoğraf yükle"}</span></label>
         <span class="muted" style="font-size:.8rem">Davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur.</span></div>
       <div class="f"><span>İsimlerin yazı stili</span><div class="seg yz" data-alan="yazi">${L.YAZILAR.map(([k, ad, font]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.yazi||"")===k}" ${font?`style="font-family:'${font}',serif"`:""}>${ad}</button>`).join("")}</div></div>
-      <div class="row">${inp("gelin","Gelin","text",'maxlength="60"')}${inp("damat","Damat","text",'maxlength="60"')}</div>
+      <div class="row">${OZ ? inp("gelin","İsim","text",'maxlength="60"') + inp("damat","Alt satır (isteğe bağlı)","text",'maxlength="60" placeholder="Örn. 7 yaşında"') : inp("gelin","Gelin","text",'maxlength="60"') + inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
       ${inp("aile","Aile isimleri")}${ta("not","Davet notu")}
       ${inp("mekan","Mekân")}${inp("adres","Adres")}${inp("konum","Konum linki (Google Maps)","url")}
       ${ta("program","Program (her satıra bir tane)",4)}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
+      <div class="f hediye-f"><span>Hediye / IBAN (isteğe bağlı)</span>
+        <p class="muted" style="font-size:.82rem;margin:0 0 4px">Doldurursanız davetiyenizde “IBAN'ı kopyala” düğmeli bir hediye bölümü görünür. Boş bırakırsanız hiç görünmez.</p>
+        <input name="ibanAd" maxlength="80" value="${esc(TASLAK.ibanAd)}" placeholder="Hesap sahibinin adı soyadı">
+        <input name="iban" maxlength="34" inputmode="text" autocomplete="off" value="${esc(L.ibanYaz(TASLAK.iban || ""))}" placeholder="TR00 0000 0000 0000 0000 0000 00">
+        <p class="muted" id="ibanDurum" style="font-size:.8rem;margin:0">${ibanUyari()}</p>
+        <input name="hediyeNotu" maxlength="240" value="${esc(TASLAK.hediyeNotu)}" placeholder="Not (isteğe bağlı) · Örn. Takı yerine dilerseniz bu hesaba gönderebilirsiniz."></div>
       <div class="f"><span>Müzik (dokununca dinlersiniz)</span><div class="seg" data-alan="muzik">${window.LavieMuzik.PARCALAR.concat([{ id: "yok", ad: "Müzik olmasın" }]).map(m => `<button type="button" data-v="${m.id}" aria-pressed="${(window.LavieMuzik.bul(TASLAK.muzik)||{id:"yok"}).id===m.id}">${m.ad}</button>`).join("")}</div></div>
       <div class="bar"><button class="b main" type="submit" ${V.ornek?"disabled":""}>Kaydet ve yayınla</button><button class="b" type="button" id="geri">Değişiklikleri geri al</button></div>
       <span class="muted">Kaydettiğinizde davetiyeniz anında güncellenir, linkiniz değişmez.</span>
@@ -275,7 +284,7 @@ function bilgiCiz(p){
   const onizle = () => L.ciz($("oz"), TASLAK, async () => {}, { mesajlar: V.mesajlar });
   onizle();
   const f = $("bf");
-  f.addEventListener("input", e => { if (e.target.name) { TASLAK[e.target.name] = e.target.value; onizle(); } });
+  f.addEventListener("input", e => { if (e.target.name) { TASLAK[e.target.name] = e.target.name === "iban" ? L.ibanTemiz(e.target.value) : e.target.value; if (e.target.name === "iban") $("ibanDurum").textContent = ibanUyari(); onizle(); } });
   f.querySelectorAll(".seg[data-alan]").forEach(sg => sg.addEventListener("click", e => {
     const b = e.target.closest("[data-v]"); if (!b) return;
     TASLAK[sg.dataset.alan] = b.dataset.v;
@@ -294,7 +303,8 @@ function bilgiCiz(p){
   $("geri").onclick = () => { TASLAK = { ...V.cift }; bilgiCiz(p); toast("Değişiklikler geri alındı"); };
   f.addEventListener("submit", async e => {
     e.preventDefault();
-    if (!TASLAK.gelin?.trim() || !TASLAK.damat?.trim() || !TASLAK.tarih) return toast("Gelin, damat ve tarih boş olamaz.");
+    if (!TASLAK.gelin?.trim() || (!OZ && !TASLAK.damat?.trim()) || !TASLAK.tarih) return toast(OZ ? "İsim ve tarih boş olamaz." : "Gelin, damat ve tarih boş olamaz.");
+    if (TASLAK.iban && !L.ibanGecerli(TASLAK.iban)) return toast("IBAN hatalı görünüyor; düzeltin ya da boş bırakın.");
     const btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Kaydediliyor...";
     try { const j = await islem({ islem: "guncelle", alanlar: TASLAK }); V.cift = j.cift; TASLAK = { ...j.cift }; iskelet(); SEKME = "bilgi"; ciz(); toast("Kaydedildi, davetiyeniz güncellendi"); }
     catch { btn.disabled = false; btn.textContent = "Kaydet ve yayınla"; toast("Kaydedilemedi, tekrar deneyin."); }

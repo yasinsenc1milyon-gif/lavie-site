@@ -1,5 +1,5 @@
 // Vitrinden gelen sipariş: çiftin davetiyesini "bekliyor" durumunda oluşturur
-import { anahtarYap, govde, json, slugYap, temizle, uc } from "../../lib/ortak.js";
+import { anahtarYap, govde, isimTamam, json, slugYap, temizle, uc } from "../../lib/ortak.js";
 
 import { odemeAcik } from "../../lib/odeme.js";
 
@@ -8,9 +8,11 @@ export const onRequestPost = uc(async ({ request, env, db }) => {
   if (!d) return json({ ok: false, hata: "veri" }, 400);
   const a = temizle(d);
   const ref = /^[a-z0-9_-]{2,40}$/i.test(String(d.ref || "")) ? String(d.ref).toLowerCase() : "";
-  if (!a.gelin || !a.damat || !a.tarih) return json({ ok: false, hata: "eksik" }, 400);
+  if (!isimTamam(a) || !a.tarih) return json({ ok: false, hata: "eksik" }, 400);
 
-  const kok = slugYap(`${a.gelin}-${a.damat}`) || "davetiye";
+  // Siparişte IBAN alınmaz; panelden eklenir
+  a.iban = ""; a.ibanAd = ""; a.hediyeNotu = "";
+  const kok = slugYap(a.damat ? `${a.gelin}-${a.damat}` : a.gelin) || "davetiye";
   for (let n = 1; n <= 200; n++) {
     const slug = n === 1 ? kok : `${kok}-${n}`;
     if (slug === "ornek" || slug === "elif-burak") continue;

@@ -1,5 +1,5 @@
 // Çiftin paneli: yanıtlar, hatıra defteri, bilgi düzenleme ve yorum
-import { CIFT_DUZENLER, ciftGetir, ciftKaydet, govde, json, mesajlariGetir, ornekMi, temizle, uc, yanitlariGetir } from "../../lib/ortak.js";
+import { CIFT_DUZENLER, OZEL_TURLER, ciftGetir, isimTamam, ciftKaydet, govde, json, mesajlariGetir, ornekMi, temizle, uc, yanitlariGetir } from "../../lib/ortak.js";
 
 const gecerliId = id => /^\d{1,12}$/.test(String(id || ""));
 
@@ -31,7 +31,7 @@ export const onRequest = uc(async ({ request, db }) => {
   if (d.islem === "guncelle" && d.alanlar && typeof d.alanlar === "object") {
     const izinli = Object.fromEntries(CIFT_DUZENLER.filter(x => x in d.alanlar).map(x => [x, d.alanlar[x]]));
     const yeni = temizle({ ...c, ...izinli });
-    if (!yeni.gelin || !yeni.damat || !yeni.tarih) return json({ ok: false, hata: "eksik" }, 400);
+    if (!isimTamam(yeni) || !yeni.tarih) return json({ ok: false, hata: "eksik" }, 400);
     for (const x of CIFT_DUZENLER) c[x] = yeni[x];
     await ciftKaydet(db, c);
     const { anahtar, telefon, olusturma, durum, ...acik } = c;
@@ -49,7 +49,7 @@ export const onRequest = uc(async ({ request, db }) => {
     const puan = Math.min(Math.max(parseInt(d.puan, 10) || 5, 1), 5);
     const yorum = String(d.yorum || "").trim().slice(0, 500);
     if (yorum.length < 5) return json({ ok: false, hata: "eksik" }, 400);
-    const ad = `${String(c.gelin).split(" ")[0]} & ${String(c.damat).split(" ")[0]}`;
+    const ad = OZEL_TURLER.includes(c.tur) ? String(c.gelin).split(" ")[0] : `${String(c.gelin).split(" ")[0]} & ${String(c.damat).split(" ")[0]}`;
     await db.prepare("INSERT INTO yorumlar (slug, ad, tur, puan, yorum, onay, zaman) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT(slug) DO UPDATE SET ad = excluded.ad, tur = excluded.tur, puan = excluded.puan, yorum = excluded.yorum, onay = 0, zaman = excluded.zaman")
       .bind(c.slug, ad, c.tur, puan, yorum, new Date().toISOString()).run();
     return json({ ok: true });

@@ -753,6 +753,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
         <li><a href="/dijital-dugun-davetiyesi">Düğün davetiyesi</a></li>
         <li><a href="/dijital-kina-davetiyesi">Kına davetiyesi</a></li>
         <li><a href="/dijital-soz-davetiyesi">Söz davetiyesi</a></li>
+        <li><a href="/ozel-gun-davetiyesi">Sünnet, doğum günü, mevlit</a></li>
         <li><a href="/dijital-davetiye-ornekleri">Davetiye örnekleri</a></li>
       </ul>
     </div>
@@ -792,11 +793,14 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 <script src="muzik.js"></script>
 <script>
 const A = window.LAVIE_AYAR, L = window.Lavie;
-const S = { tasarim: "kadeh", tur: "Nişan", paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
+// Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
+const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Nişan";
+const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
 // Tür sayfalarından gelen ön seçimler (?tur=Kına&t=gul)
 { const q = new URLSearchParams(location.search), tr = q.get("tur"), ts = q.get("t");
   if (tr && L.TURLER.includes(tr)) S.tur = tr; window._ilkTur = S.tur;
-  if (ts && L.TASARIMLAR.some(t => t.id === ts)) S.tasarim = ts; }
+  if (OZEL) S.tasarim = L.ORNEK_OZEL[S.tur].tasarim;
+  if (ts && L.TASARIMLAR.some(t => t.id === ts && !!t.ozel === OZEL)) S.tasarim = ts; }
 const $ = id => document.getElementById(id);
 const ALANLAR = ["gelin","damat","tarih","saat","mekan","adres","konum","aile","not","program","katilimNotu","telefon"];
 const TIK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>`;
@@ -840,7 +844,7 @@ function galeriCiz(){
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(S.tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
   </div>`).join("");
   $("galeri").querySelectorAll(".ekran").forEach(el => {
-    try { L.ciz(el, { ...ORNEK, tasarim: el.dataset.t, tur: S.tur, program: L.ORNEK_PROGRAM[S.tur] || ORNEK.program }, async () => {}, { mesajlar: [] }); } catch (_) {}
+    try { L.ciz(el, { ...ORNEK, ...(OZEL ? L.ORNEK_OZEL[S.tur] : {}), tasarim: el.dataset.t, tur: S.tur, program: L.ORNEK_PROGRAM[S.tur] || ORNEK.program }, async () => {}, { mesajlar: [] }); } catch (_) {}
   });
   $("galeri").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; ciz(true); $("olustur").scrollIntoView(); });
 }
@@ -855,7 +859,7 @@ function seritCiz(){
     const [bg, fg, font] = t.mini;
     const b = document.createElement("button"); b.className = "tpl"; b.type = "button";
     b.setAttribute("aria-pressed", String(S.tasarim === t.id));
-    b.innerHTML = `<div class="mini" style="background:${bg};color:${fg}"><em>${L.esc(L.UST[S.tur].split(" ")[0])}</em><i style="font-family:'${font}',serif">${L.esc((d.gelin||"E")[0])} &amp; ${L.esc((d.damat||"B")[0])}</i></div><span class="n">${t.ad}</span>${t.premium ? '<span class="yeni">Yeni</span>' : ""}`;
+    b.innerHTML = `<div class="mini" style="background:${bg};color:${fg}"><em>${L.esc(L.UST[S.tur].split(" ")[0])}</em><i style="font-family:'${font}',serif">${OZEL ? L.esc((d.gelin||"E")[0]) : `${L.esc((d.gelin||"E")[0])} &amp; ${L.esc((d.damat||"B")[0])}`}</i></div><span class="n">${t.ad}</span>${t.premium ? '<span class="yeni">Yeni</span>' : ""}`;
     b.onclick = () => { S.tasarim = t.id; ciz(true); };
     st.appendChild(b);
   });
@@ -867,7 +871,7 @@ function seg(el, ogeler, anahtar){
 }
 function yaziCiz(){
   const el = $("yaziSec"), d = veri(true), varsayilan = L.TASARIMLAR.find(t => t.id === S.tasarim).mini[2];
-  const ad = `${(d.gelin||"E")[0]} & ${(d.damat||"B")[0]}`;
+  const ad = OZEL ? (d.gelin || "Emir") : `${(d.gelin||"E")[0]} & ${(d.damat||"B")[0]}`;
   el.innerHTML = L.YAZILAR.map(([k, yazi, font]) => `<button type="button" data-y="${k}" aria-pressed="${S.yazi===k}" style="font-family:'${font||varsayilan}',serif${k==="bodoni"?";font-style:italic":""}">${L.esc(ad)}<small>${yazi}</small></button>`).join("");
   el.querySelectorAll("[data-y]").forEach(b => b.onclick = () => { S.yazi = b.dataset.y; ciz(); });
 }
@@ -896,13 +900,13 @@ function paketCiz(){
     pk.appendChild(l);
   });
 }
-const takipLinki = (c, k) => `${location.origin}/?siparis=${encodeURIComponent(c)}&k=${encodeURIComponent(k)}`;
+const takipLinki = (c, k) => `${location.origin}${KOK}?siparis=${encodeURIComponent(c)}&k=${encodeURIComponent(k)}`;
 function mesaj(kod, k){
   const d = veri(), p = A.PAKETLER.find(x => x.id === S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   return ["Merhaba LaVie, sipariş vermek istiyorum.","",
     kod?`Sipariş kodu: ${kod}`:null,
     kod&&k?`Sipariş takip linkim: ${takipLinki(kod, k)}`:null,
-    `Tasarım: ${t.ad}`,`Tür: ${d.tur}`,`Gelin: ${d.gelin}`,`Damat: ${d.damat}`,
+    `Tasarım: ${t.ad}`,`Tür: ${d.tur}`, ...(OZEL ? [`İsim: ${d.gelin}`, d.damat ? `Alt satır: ${d.damat}` : null] : [`Gelin: ${d.gelin}`,`Damat: ${d.damat}`]),
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
     d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Yazı stili: ${(L.YAZILAR.find(y => y[0] === d.yazi) || L.YAZILAR[0])[1]}`, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`,
@@ -911,6 +915,7 @@ function mesaj(kod, k){
 function ciz(basa){
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); yaziCiz(); muzikCiz(); paketCiz();
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
+  if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
   const sc = $("screen"), y = sc.scrollTop;
@@ -928,10 +933,11 @@ function siparisSifirla(){
 }
 $("order").addEventListener("click", async () => {
   const d = veri();
-  if (!d.gelin || !d.damat || !d.tarih || d.telefon.replace(/\D/g,"").length < 10) {
+  const damatEksik = !OZEL && !d.damat;
+  if (!d.gelin || damatEksik || !d.tarih || d.telefon.replace(/\D/g,"").length < 10) {
     const hicbiri = !d.gelin && !d.damat && !d.tarih && !d.telefon;
-    $("note").textContent = hicbiri ? "Gelin, damat, tarih ve telefonunuzu yazın; gerisini sonra ekleyebilirsiniz." : "Eksik bilgi: " + [!d.gelin&&"gelin",!d.damat&&"damat",!d.tarih&&"tarih",d.telefon.replace(/\D/g,"").length<10&&"telefon"].filter(Boolean).join(", ") + "."; $("note").hidden = false; document.getElementById("f").scrollIntoView({block:"start",behavior:"smooth"});
-    $(!d.gelin ? "gelin" : !d.damat ? "damat" : !d.tarih ? "tarih" : "telefon").focus(); return;
+    $("note").textContent = hicbiri ? (OZEL ? "İsim, tarih ve telefonunuzu yazın; gerisini sonra ekleyebilirsiniz." : "Gelin, damat, tarih ve telefonunuzu yazın; gerisini sonra ekleyebilirsiniz.") : "Eksik bilgi: " + [!d.gelin&&(OZEL?"isim":"gelin"),damatEksik&&"damat",!d.tarih&&"tarih",d.telefon.replace(/\D/g,"").length<10&&"telefon"].filter(Boolean).join(", ") + "."; $("note").hidden = false; document.getElementById("f").scrollIntoView({block:"start",behavior:"smooth"});
+    $(!d.gelin ? "gelin" : damatEksik ? "damat" : !d.tarih ? "tarih" : "telefon").focus(); return;
   }
   $("order").disabled = true; $("order").textContent = "Hazırlanıyor...";
   let j = null;
@@ -971,7 +977,7 @@ function odemeSec(){
   const d = O.d, t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   sheet(`<div class="ust"><span class="lb">Son adım</span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
     <h3>Ödeme</h3><p class="mut">Davetiyeniz hazır, ödemeyle birlikte yayına girer.</p>
-    <div class="okart"><div class="ozet"><div><b>${L.esc(d.gelin)} &amp; ${L.esc(d.damat)} · ${L.esc(d.tur || S.tur)}</b><div class="mut">${L.esc(t ? t.ad : "")} · ${L.esc(L.uzunTarih(d))}</div></div><strong>${fiyat()} TL</strong></div></div>
+    <div class="okart"><div class="ozet"><div><b>${L.esc(L.adlar({ ...d, tur: d.tur || S.tur }))} · ${L.esc(d.tur || S.tur)}</b><div class="mut">${L.esc(t ? t.ad : "")} · ${L.esc(L.uzunTarih(d))}</div></div><strong>${fiyat()} TL</strong></div></div>
     <div class="lb" style="margin-top:16px">Ödeme yöntemi</div>
     <button type="button" class="sec" data-y="kart" aria-pressed="${O.yontem === "kart"}"><span class="rd"></span><span><b>Kart ile öde <span class="hiz">Anında yayında</span></b><small>Ödeme onaylanınca davetiyeniz kendiliğinden yayına girer, linkleriniz burada belirir.</small><span class="etk"><i>VISA</i><i>Mastercard</i><i>TROY</i><i>3D Secure</i></span></span></button>
     <button type="button" class="sec" data-y="havale" aria-pressed="${O.yontem === "havale"}"><span class="rd"></span><span><b>Havale / EFT</b><small>Hesap bilgilerini WhatsApp'tan iletiriz; ödemeniz görülünce davetiyeniz aynı gün yayına alınır.</small></span></button>
@@ -1032,18 +1038,23 @@ const TUR_METIN = {
   "Nişan": ["Dijital nişan davetiyeniz", "dijital nişan davetiyesi", "Düğün, kına ve söz için de aynı kolaylık."],
   "Düğün": ["Dijital düğün davetiyeniz", "dijital düğün davetiyesi", "Nişan, kına ve söz için de aynı kolaylık."],
   "Kına": ["Dijital kına davetiyeniz", "dijital kına gecesi davetiyesi", "Nişan, düğün ve söz için de aynı kolaylık."],
-  "Söz": ["Dijital söz davetiyeniz", "dijital söz töreni davetiyesi", "Nişan, düğün ve kına için de aynı kolaylık."]
+  "Söz": ["Dijital söz davetiyeniz", "dijital söz töreni davetiyesi", "Nişan, düğün ve kına için de aynı kolaylık."],
+  "Sünnet": ["Dijital sünnet davetiyeniz", "dijital sünnet düğünü davetiyesi", "Doğum günü, baby shower ve mevlit için de aynı kolaylık."],
+  "Doğum Günü": ["Dijital doğum günü davetiyeniz", "dijital doğum günü davetiyesi", "Sünnet, baby shower ve mevlit için de aynı kolaylık."],
+  "Baby Shower": ["Dijital baby shower davetiyeniz", "dijital baby shower davetiyesi", "Sünnet, doğum günü ve mevlit için de aynı kolaylık."],
+  "Mevlit": ["Dijital mevlit davetiyeniz", "dijital mevlit davetiyesi", "Sünnet, doğum günü ve baby shower için de aynı kolaylık."]
 };
 function turUygula(tur, gecmis){
   if (!L.TURLER.includes(tur)) return;
+  if (OZEL && S.tur !== tur && L.SECILEBILIR.some(t => t.id === L.ORNEK_OZEL[tur].tasarim)) S.tasarim = L.ORNEK_OZEL[tur].tasarim;
   S.tur = tur; const m = TUR_METIN[tur];
   $("heroBaslik").innerHTML = `${m[0]}, sevdiklerinizin <em>cebinde</em>`;
   $("heroLead").textContent = `Zarfı açılan, müzikli ve geri sayımlı şık bir ${m[1]}. Misafirleriniz katılımını tek dokunuşla bildirir; siz de herkesi size özel panelinizden takip edersiniz. ${m[2]}`;
   document.querySelectorAll("#turSec a").forEach(a => a.setAttribute("aria-current", String(a.dataset.tur === tur)));
-  const fr = $("demoIframe"), q = new URLSearchParams(fr.getAttribute("src").split("?")[1] || "c=ornek"); q.set("tur", tur); fr.src = "/d?" + q.toString();
+  const fr = $("demoIframe"), q = new URLSearchParams(fr.getAttribute("src").split("?")[1] || "c=ornek"); q.set("tur", tur); if (OZEL) q.set("t", S.tasarim); fr.src = "/d?" + q.toString();
   document.querySelectorAll('a[href^="/d?c=ornek"]').forEach(a => { const u = new URLSearchParams(a.getAttribute("href").split("?")[1]); u.set("tur", tur); a.href = "/d?" + u.toString(); });
   ciz(true);
-  if (gecmis) try { history.replaceState(null, "", tur === "Nişan" ? "/" : "/?tur=" + encodeURIComponent(tur)); } catch {}
+  if (gecmis) try { history.replaceState(null, "", tur === ILK_TUR ? KOK : KOK + "?tur=" + encodeURIComponent(tur)); } catch {}
 }
 $("turSec").addEventListener("click", e => { const a = e.target.closest("a[data-tur]"); if (!a) return; e.preventDefault(); turUygula(a.dataset.tur, true); });
 turUygula(window._ilkTur || S.tur, false);
@@ -1152,13 +1163,13 @@ ciz(true);
   f.addEventListener("submit", e=>{
     e.preventDefault();
     const G=bas(g.value.replace(/\s+/g," ").trim()), D=bas(d.value.replace(/\s+/g," ").trim());
-    if(!G||!D){ (G?d:g).focus(); return; }
-    const q=new URLSearchParams({c:"ornek",gelin:G,damat:D,tur:(typeof S!=="undefined"?S.tur:"Nişan")}).toString();
+    const OZ=!!window.LAVIE_OZEL; if(!G||(!D&&!OZ)){ (G?d:g).focus(); return; }
+    const q=new URLSearchParams({c:"ornek",gelin:G,damat:D,tur:(typeof S!=="undefined"?S.tur:"Nişan"),...(OZ&&typeof S!=="undefined"?{t:S.tasarim}:{})}).toString();
     fr.src="/d?"+q;
     document.querySelectorAll('a[href^="/d?c=ornek"]:not(.eylem a)').forEach(a=>a.href="/d?"+q);
-    document.getElementById("deneOlustur").href="/?"+new URLSearchParams({gelin:G,damat:D}).toString()+"#olustur";
-    const kisa=`${location.origin}/o/${G.replace(/ /g,"_")}-ve-${D.replace(/ /g,"_")}`;
-    document.getElementById("deneWa").href="https://wa.me/?text="+encodeURIComponent(`Bak bizim davetiyemiz böyle olabilir 💌 ${kisa}`);
+    document.getElementById("deneOlustur").href=location.pathname+"?"+new URLSearchParams({gelin:G,damat:D,...(OZ&&typeof S!=="undefined"?{tur:S.tur}:{})}).toString()+"#olustur";
+    const kisa=OZ?`${location.origin}/d?${q}`:`${location.origin}/o/${G.replace(/ /g,"_")}-ve-${D.replace(/ /g,"_")}`;
+    document.getElementById("deneWa").href="https://wa.me/?text="+encodeURIComponent(OZ?`Bak davetiyemiz böyle olabilir 💌 ${kisa}`:`Bak bizim davetiyemiz böyle olabilir 💌 ${kisa}`);
     document.getElementById("deneSon").hidden=false;
     window.lavieOlay && window.lavieOlay("dene");
     if(window.innerWidth<900) fr.scrollIntoView({behavior:"smooth",block:"center"});

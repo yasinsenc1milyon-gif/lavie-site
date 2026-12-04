@@ -146,15 +146,18 @@ html,body{margin:0;background:#e9e6e3}
   const tSec = new URLSearchParams(location.search).get("t");
   if (slug === "ornek" && tSec && window.Lavie.TASARIMLAR.some(t => t.id === tSec)) d.tasarim = tSec;
   const turSec = new URLSearchParams(location.search).get("tur");
-  if (slug === "ornek" && turSec && window.Lavie.TURLER.includes(turSec)) d.tur = turSec;
+  if (slug === "ornek" && turSec && window.Lavie.TUM_TURLER.includes(turSec)) d.tur = turSec;
+  // Örnek davetiye özel gün türünde açılırsa (sünnet, doğum günü...) o türün örnek bilgileri gelir
+  if (slug === "ornek" && window.Lavie.ozelMi(d.tur)) { const o = window.Lavie.ORNEK_OZEL[d.tur]; Object.assign(d, { gelin: o.gelin, damat: o.damat, aile: o.aile, not: o.not, mekan: o.mekan }); if (!tSec) d.tasarim = o.tasarim; }
   if (slug === "ornek") d.program = window.Lavie.ORNEK_PROGRAM[d.tur] || d.program;
   // Vitrinde "kendi isimlerinizle deneyin" için (?gelin=Elif&damat=Burak)
   if (slug === "ornek") {
     const q = new URLSearchParams(location.search), temiz = v => (v || "").replace(/\s+/g, " ").trim().slice(0, 20);
     if (temiz(q.get("gelin"))) d.gelin = temiz(q.get("gelin"));
     if (temiz(q.get("damat"))) d.damat = temiz(q.get("damat"));
+    else if (window.Lavie.ozelMi(d.tur) && temiz(q.get("gelin"))) d.damat = "";
   }
-  document.title = `${d.gelin} & ${d.damat} · ${d.tur || "Davetiye"}`;
+  document.title = `${window.Lavie.adlar(d)} · ${d.tur || "Davetiye"}`;
 
   window.Lavie.ciz(kok, d, async v => {
     const r2 = await fetch(API + "/yanit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ c: slug, ...v }) });
@@ -191,7 +194,7 @@ html,body{margin:0;background:#e9e6e3}
       <div class="sahne">
         <div class="govde">
           <div class="arka"></div>
-          <div class="kart"><small>${esc(UST[d.tur] || "Davetiyemiz")}</small><span>${esc(d.gelin)} &amp; ${esc(d.damat)}</span></div>
+          <div class="kart"><small>${esc(UST[d.tur] || "Davetiyemiz")}</small><span>${esc(window.Lavie.adlar(d))}</span></div>
           <svg class="cep" viewBox="0 0 290 200" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="zSol" x1="0" x2="1"><stop offset="0" stop-color="var(--zp2)"/><stop offset="1" stop-color="var(--zp)"/></linearGradient>
@@ -221,8 +224,8 @@ html,body{margin:0;background:#e9e6e3}
                 <circle cx="50" cy="50" r="31" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="2.4"/>
                 <circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1" transform="translate(-.8 -.8)"/>
                 <g font-family="Cinzel, serif" font-size="21" text-anchor="middle" letter-spacing="1">
-                  <text x="50" y="58.2" fill="#fff" fill-opacity=".28">${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan></text>
-                  <text x="50" y="57" fill="#000" fill-opacity=".42">${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan></text>
+                  <text x="50" y="58.2" fill="#fff" fill-opacity=".28">${window.Lavie.ozelMi(d.tur) ? `<tspan font-size="26" dy="1.5">${esc(bas(d.gelin))}</tspan>` : `${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan>`}</text>
+                  <text x="50" y="57" fill="#000" fill-opacity=".42">${window.Lavie.ozelMi(d.tur) ? `<tspan font-size="26" dy="1.5">${esc(bas(d.gelin))}</tspan>` : `${esc(bas(d.gelin))}<tspan font-size="12" dy="-3.5" dx="1.5">&amp;</tspan><tspan dy="3.5" dx="1.5">${esc(bas(d.damat))}</tspan>`}</text>
                 </g>
               </svg></div>`).join("")}<i class="catlak"></i></div>
           </div>
