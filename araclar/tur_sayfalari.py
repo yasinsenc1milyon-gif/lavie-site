@@ -28,6 +28,7 @@ SAYFALAR = [
              ("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama","Salon, yemek, kıyafet ve diğer kalemleri tek ekranda planlayın."),
              ("dugun-hazirlik-listesi","Düğün hazırlık listesi","12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, davetiye, LCV ve son hafta."),
              ("dijital-davetiye-fiyatlari","Dijital davetiye fiyatları","Dijital davetiyenin fiyatını neyin belirlediği, görsel davetiye ile davetiye sitesi farkı ve gizli maliyetler."),
+             ("dijital-davetiye-mi-kagit-davetiye-mi","Dijital davetiye mi, kâğıt davetiye mi?","Hazırlık süresi, sonradan değiştirme, LCV ve maliyet açısından iki seçeneğin karşılaştırması; ikisini birlikte kullanma önerileri."),
              ("whatsapp-davetiye-gonderme","WhatsApp'tan davetiye gönderme","Aile büyüklerine, arkadaşlara ve iş arkadaşlarına örnek davet mesajları; grup mu bire bir mi, hatırlatma mesajları."),
              ("2027-dugun-takvimi","2027 düğün takvimi","Bayramlar, Ramazan ve uzun hafta sonlarıyla düğün tarihi seçerken nelere dikkat etmeli."),
              ("dugun-hashtag-olusturucu","Düğün hashtag oluşturucu","Misafirlerinizin fotoğraf paylaşırken kullanacağı size özel Instagram etiketi."),
@@ -220,10 +221,10 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
- dict(slug="dijital-davetiye-mi-kagit-davetiye-mi", ad="Dijital davetiye mi, kâğıt davetiye mi?", tip="Rehber", tarih="4 Aralık 2026",
-      ozet="Maliyet, hazırlık süresi, sonradan değiştirme, LCV ve çevre açısından iki seçeneğin sade karşılaştırması ve karma kullanım önerileri."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
+ dict(slug="dijital-davetiye-mi-kagit-davetiye-mi", ad="Dijital davetiye mi, kâğıt davetiye mi?", tip="Rehber", tarih="4 Aralık 2026",
+      ozet="Maliyet, hazırlık süresi, sonradan değiştirme, LCV ve çevre açısından iki seçeneğin sade karşılaştırması ve karma kullanım önerileri."),
  dict(slug="taki-listesi", ad="Düğün takı listesi", tip="Araç", tarih="3 Aralık 2026",
       ozet="Takı töreninde kim ne taktı telefondan kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın."),
  dict(slug="dijital-davetiye-ornekleri", ad="Dijital davetiye örnekleri", tip="Galeri", tarih="3 Aralık 2026",
