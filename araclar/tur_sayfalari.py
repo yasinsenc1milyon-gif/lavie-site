@@ -25,6 +25,7 @@ SAYFALAR = [
              ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın, listeyi Excel'e aktarın."),
              ("masa-plani","Düğün masa planı","Katılımı kesinleşen misafirleri tarafa ve gruba göre masalara yerleştirin, planı Excel'e aktarın."),
              ("taki-listesi","Düğün takı listesi","Takı töreninde kim ne taktı kaydedin; altın, para ve döviz toplamlarını görün, Excel'e aktarın."),
+             ("ceyiz-listesi","Çeyiz listesi","Oda oda hazır çeyiz listesi: alınanları işaretleyin, kimin alacağını yazın, listeyi Excel'e aktarın."),
              ("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama","Salon, yemek, kıyafet ve diğer kalemleri tek ekranda planlayın."),
              ("dugun-hazirlik-listesi","Düğün hazırlık listesi","12 ay öncesinden düğün gününe kadar aylara göre yapılacaklar: mekân, nikah başvurusu, davetiye, LCV ve son hafta."),
              ("dijital-davetiye-fiyatlari","Dijital davetiye fiyatları","Dijital davetiyenin fiyatını neyin belirlediği, görsel davetiye ile davetiye sitesi farkı ve gizli maliyetler."),
@@ -331,18 +332,14 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
+      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="ceyiz-listesi", ad="Çeyiz listesi", tip="Araç", tarih="5 Aralık 2026",
       ozet="Oda oda hazır çeyiz listesi: aldıklarınızı işaretleyin, kimin alacağını yazın, alınacakları WhatsApp'ta paylaşın, Excel'e aktarın."),
  dict(slug="ozel-gun-davetiyesi", ad="Sünnet, doğum günü, baby shower ve mevlit davetiyesi", tip="Yeni", tarih="4 Aralık 2026",
       ozet="Özel günler için ayrı tasarımlar: şehzade taçlı sünnet, balonlu doğum günü, bulutlu baby shower ve nur mevlit davetiyesi."),
  dict(slug="dugunde-taki-yerine-iban", ad="Düğünde takı yerine IBAN", tip="Rehber", tarih="4 Aralık 2026",
       ozet="Davetiyeye IBAN yazmak ayıp mı? Dikkat edilecekler, kibar örnek cümleler ve dijital davetiyeye IBAN ekleme."),
- dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
-      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
- dict(slug="dijital-davetiye-mi-kagit-davetiye-mi", ad="Dijital davetiye mi, kâğıt davetiye mi?", tip="Rehber", tarih="4 Aralık 2026",
-      ozet="Maliyet, hazırlık süresi, sonradan değiştirme, LCV ve çevre açısından iki seçeneğin sade karşılaştırması ve karma kullanım önerileri."),
- dict(slug="taki-listesi", ad="Düğün takı listesi", tip="Araç", tarih="3 Aralık 2026",
-      ozet="Takı töreninde kim ne taktı telefondan kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
