@@ -121,6 +121,12 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .satir.taki{grid-template-columns:minmax(0,1fr) auto}.satir.taki b{overflow-wrap:anywhere}.satir.taki small{display:block}
 .tk-m{display:inline-block;margin:4px 0 3px;font-size:.84rem;font-weight:500;color:var(--accent);background:var(--soft);border:1px solid #dcd0e2;border-radius:999px;padding:3px 10px}
 .tk-d{display:flex;gap:6px}.duz{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;line-height:1;color:var(--ink)}
+.satir.cy{grid-template-columns:minmax(0,1fr) auto}.cy-l{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}.cy-l>span{min-width:0}.cy-l b{overflow-wrap:anywhere}.cy-l small{display:block}
+.arac .cy-l input{width:22px;height:22px;min-width:22px;padding:0;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.cy-kat{margin-top:14px}.cy-bas{font:inherit;display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;padding:4px 2px;cursor:pointer;color:var(--ink);text-align:left}
+.cy-bas b{font-family:var(--display);font-weight:400;font-size:1.3rem;margin-right:8px}.cy-bas small{color:var(--muted);font-size:.82rem;white-space:nowrap}.cy-bas i{font-style:normal;color:var(--muted)}
+.cy-kat .satirlar{margin-top:8px}
+@media print{.arac .ara,.arac .tk-d,.arac #bilgi{display:none!important}.cy-kat{break-inside:avoid}}
 .arac [hidden]{display:none!important}
 @media print{.arac .dugmeler,.arac form,.cta-kutu,.makale,.nav,.ust-serit,.destek,footer,.masa-d{display:none!important}}
 @media print{@page{size:A4;margin:10mm}body.baski-var>:not(#baski){display:none!important}body.baski-var{background:#fff!important}body.baski-var #baski{display:flex!important;flex-wrap:wrap;gap:4mm;width:190mm}#baski .etk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -1508,6 +1514,157 @@ $("temizle").onclick = () => { if (L.length && confirm("Tüm takı listesi silin
 formCiz(); ciz();
 """
 
+# ---------------- Çeyiz listesi ----------------
+CY_KATEGORILER = [
+ ("mutfak", "Mutfak", ["Yemek takımı", "Kahvaltı takımı", "Çay takımı ve çay bardakları", "Türk kahvesi fincan takımı", "Su ve meşrubat bardakları", "Çatal, kaşık, bıçak takımı", "Tencere seti", "Düdüklü tencere", "Tava seti", "Çaydanlık", "Cezve", "Bıçak seti ve kesme tahtası", "Saklama kapları", "Fırın kapları ve kek kalıbı", "Servis tabakları ve kâseler", "Kepçe, spatula, süzgeç ve rende seti", "Mutfak havlusu ve önlük"]),
+ ("aletler", "Küçük ev aletleri", ["Çay makinesi", "Türk kahvesi makinesi", "Su ısıtıcısı (kettle)", "Tost makinesi", "Blender seti", "Mikser", "Ütü", "Elektrikli süpürge", "Saç kurutma makinesi"]),
+ ("beyaz", "Beyaz eşya ve elektronik", ["Buzdolabı", "Çamaşır makinesi", "Bulaşık makinesi", "Fırın ve ocak", "Davlumbaz ya da aspiratör", "Televizyon"]),
+ ("yatak", "Yatak odası", ["Nevresim takımı", "Yedek nevresim takımı", "Yatak örtüsü / pike", "Battaniye", "Yorgan", "Yastıklar", "Alez (yatak koruyucu)"]),
+ ("banyo", "Banyo", ["Bornoz takımı", "Havlu seti", "Banyo paspası", "Banyo aksesuar seti", "Kirli sepeti"]),
+ ("salon", "Salon ve ev tekstili", ["Perdeler", "Halı", "Kırlentler", "Koltuk örtüsü / şal", "Masa örtüsü ve runner", "Vazo ve dekoratif objeler"]),
+ ("bohca", "Gelin ve damat bohçası", ["Gecelik ve sabahlık takımı", "Pijama takımları", "Ev terlikleri", "Damat için pijama takımı", "Damat için tıraş seti", "Bohça havluları"]),
+ ("temizlik", "Temizlik ve düzen", ["Kova ve mop seti", "Çamaşır kurutmalığı", "Ütü masası", "Elbise askıları", "Toz bezleri ve temizlik fırçaları"]),
+ ("diger", "Diğer", []),
+]
+CY_SSS = [("Çeyiz listesi nasıl hazırlanır?", "En kolay yol, evi oda oda düşünmektir: mutfak, yatak odası, banyo, salon, küçük ev aletleri ve beyaz eşya. Bu araç sizin için hazır bir başlangıç listesi açar; ihtiyacınız olmayanları silin, eksik olanları ekleyin, aldıklarınızın yanındaki kutuyu işaretleyin. Böylece neyin alındığını, neyin kaldığını her an görürsünüz."),
+          ("Çeyiz listem nereye kaydediliyor?", "Listeniz yalnızca kendi telefonunuzda ya da bilgisayarınızda, bu tarayıcıda saklanır. Bize ya da başka bir sunucuya hiçbir bilgi gönderilmez. Tarayıcı verilerini temizlerseniz liste silinebileceği için ara ara 'Excel'e aktar' ile yedek almanızı öneririz."),
+          ("Çeyizi kim alır, gelin tarafı mı damat tarafı mı?", "Bu konuda herkes için geçerli tek bir kural yok; yöreye ve ailelere göre değişir. Bazı ailelerde mutfak ve ev tekstili gelin tarafından, beyaz eşya ve mobilya damat tarafından alınır, bazılarında masraflar ortak karşılanır. En sağlıklısı bunu baştan iki aileyle konuşmaktır. Araçta her eşya için 'Kim alıyor?' seçeneğini işaretleyerek paylaşımı netleştirebilirsiniz."),
+          ("Çeyiz alışverişine ne zaman başlanmalı?", "Kesin bir süre yok; tarihiniz ve bütçeniz belirler. Tekstil ve mutfak eşyaları gibi bozulmayan ürünleri kampanyaları takip ederek zamana yayarak almak bütçeyi rahatlatır. Beyaz eşya ve elektronik gibi garantili ürünleri ise eve taşınma tarihine yakın almak ve teslimatı o tarihe göre planlamak daha pratiktir."),
+          ("Listeyi eşimle ya da ailemle nasıl paylaşırım?", "'Alınacakları WhatsApp'ta gönder' düğmesi, henüz alınmamış eşyaları oda oda sıralanmış bir mesaj olarak WhatsApp'a aktarır. Tüm listeyi paylaşmak için 'Excel'e aktar' ile dosyayı indirip gönderebilirsiniz. Liste her cihazda ayrı tutulduğu için bir kişinin listeyi güncel tutması karışıklığı önler."),
+          ("Hazır listede olmayan bir eşyayı ekleyebilir miyim?", "Evet. Üstteki formdan odayı seçip eşyanın adını yazmanız yeterli; isterseniz kimin alacağını ve 'marka, renk, adet' gibi bir not da ekleyebilirsiniz. Hazır listedeki her eşyayı düzenleyebilir ya da silebilirsiniz.")]
+CY_GOVDE = """
+<div class="arac">
+  <form id="ekleForm" class="izgara" autocomplete="off">
+    <div class="iki tek">
+      <label class="alan"><span>Oda / kategori</span><select id="kat"></select></label>
+      <label class="alan"><span>Eşya</span><input id="ad" placeholder="Örn. Waffle makinesi" maxlength="60" required></label>
+    </div>
+    <div class="alan"><span>Kim alıyor?</span><div class="seg" id="kimSec"></div></div>
+    <label class="alan"><span>Not (isteğe bağlı)</span><input id="not" maxlength="80" placeholder="Örn. 6 kişilik, beyaz, kampanyayı bekle"></label>
+    <div class="dugmeler" style="margin-top:4px">
+      <button class="btn pri kucuk" type="submit" id="kaydetBtn">+ Listeye ekle</button>
+      <button class="btn sec" type="button" id="vazgec" hidden>Vazgeç</button>
+    </div>
+  </form>
+  <p class="not" id="bilgi" aria-live="polite"></p>
+  <div class="ozet" id="ozet"></div>
+  <div class="ara"><input id="ara" type="search" placeholder="Eşyada ara"><div class="seg" id="filtre"></div></div>
+  <div id="kategoriler"></div>
+  <div class="dugmeler">
+    <button class="btn pri kucuk" type="button" id="wa">Alınacakları WhatsApp'ta gönder</button>
+    <button class="btn sec" type="button" id="kopyala">Alınacakları kopyala</button>
+    <button class="btn sec" type="button" id="excel">Excel'e aktar</button>
+    <button class="btn sec" type="button" id="yazdir">Yazdır</button>
+    <button class="btn sec" type="button" id="sifirla" style="color:#a14d4d">Listeyi sıfırla</button>
+  </div>
+  <p class="not">Çeyiz listeniz yalnızca bu cihazda, bu tarayıcıda saklanır; hiçbir bilgi bize gönderilmez. Hazır liste bir başlangıç önerisidir, kendi evinize göre silip ekleyin.</p>
+</div>
+<div class="cta-kutu"><b>Çeyiz tamam, sıra davetiyede</b><p>Ev hazırlanırken davetiyeyi de dert etmeyin: LaVie dijital davetiyesi dakikalar içinde hazır olur; zarfı açılan, müzikli, konumlu ve katılım formlu. Tek link, WhatsApp'tan herkese.</p><a class="btn pri" href="/?tur=Düğün#olustur">Düğün davetiyemi oluştur</a></div>
+<section class="makale">
+<h2>Çeyiz listesi neden tutulur?</h2>
+<p>Çeyiz hazırlığı aylara yayılan, iki ailenin de katkı verdiği bir alışveriştir. Liste tutulmadığında aynı eşya iki kez alınabilir, bir oda unutulabilir ya da kimin neyi üstlendiği karışabilir. Oda oda ayrılmış bir liste, neyin alındığını ve neyin kaldığını tek bakışta gösterir; mağazaya giderken de elinizin altındadır.</p>
+<h2>Çeyiz listesi hazırlarken 5 ipucu</h2>
+<ol>
+<li><b>Önce evinizi tanıyın.</b> Mutfağın dolap sayısı, banyonun büyüklüğü ya da evde ankastre ürünler olup olmadığı listeyi baştan değiştirir. Hazır listeden ihtiyacınız olmayanları silin.</li>
+<li><b>Kimin neyi alacağını baştan konuşun.</b> Her eşya için "Kim alıyor?" seçeneğini işaretlemek iki aile arasındaki paylaşımı netleştirir.</li>
+<li><b>Ölçüleri not edin.</b> Perde, halı, nevresim ve beyaz eşya için ölçüyü not alanına yazın; mağazada tahmin yürütmezsiniz.</li>
+<li><b>Bütçeyi listeyle birlikte düşünün.</b> Çeyiz için ayırdığınız payı <a href="/dugun-butcesi-hesaplama">düğün bütçesi hesaplama</a> aracında diğer kalemlerle birlikte planlayın.</li>
+<li><b>Ara ara yedek alın.</b> "Excel'e aktar" ile listenin bir kopyasını kendinize gönderin; telefon değişse de listeniz kaybolmaz.</li>
+</ol>
+<p>Düğün öncesi yapılacakların tamamı için <a href="/dugun-hazirlik-listesi">düğün hazırlık listesi</a> rehberimize, nişan aşamasındaysanız <a href="/nisan-hazirliklari">nişan hazırlıkları</a> yazımıza, misafirlerinizi toplamak için <a href="/davetli-listesi">davetli listesi</a> aracımıza göz atın.</p>
+<h2>Sıkça sorulanlar</h2>
+""" + sss_html(CY_SSS) + "</section>"
+CY_JS = "const KATEGORILER = " + json.dumps([{"k":k,"ad":a,"l":l} for k,a,l in CY_KATEGORILER], ensure_ascii=False) + ";\n" + r"""
+const KIM = [["","Belirsiz"],["gelin","Gelin tarafı"],["damat","Damat tarafı"],["ortak","Ortak"],["hediye","Hediye"]];
+const yid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const katAd = k => (KATEGORILER.find(c => c.k === k) || KATEGORILER[KATEGORILER.length - 1]).ad;
+const kimAd = k => (KIM.find(x => x[0] === k) || KIM[0])[1];
+const varsayilan = () => KATEGORILER.flatMap(c => c.l.map(ad => ({ id: yid(), k: c.k, ad, ok: false, kim: "", not: "" })));
+let L = oku("lavie_ceyiz", null); if (!Array.isArray(L)) L = varsayilan();
+let KAPALI = new Set(oku("lavie_ceyiz_kapali", []));
+let KIMS = "", FILTRE = "hepsi", DUZ = "";
+const kaydet = () => yaz("lavie_ceyiz", L);
+const bilgi = t => { $("bilgi").textContent = t || ""; };
+function seg(el, ogeler, secili, fn){ el.innerHTML = ogeler.map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===secili}">${v}</button>`).join(""); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.k)); }
+$("kat").innerHTML = KATEGORILER.map(c => `<option value="${c.k}">${esc(c.ad)}</option>`).join("");
+function formCiz(){
+  seg($("kimSec"), KIM, KIMS, k => { KIMS = k; formCiz(); });
+  $("kaydetBtn").textContent = DUZ ? "Değişikliği kaydet" : "+ Listeye ekle";
+  $("vazgec").hidden = !DUZ;
+}
+function ciz(){
+  const top = L.length, ok = L.filter(x => x.ok).length, yuzde = top ? Math.round(ok / top * 100) : 0;
+  const kimSay = KIM.slice(1).map(([k, v]) => [v, L.filter(x => x.kim === k).length]).filter(x => x[1]);
+  $("ozet").innerHTML = `<div><b>${top}</b><span>Listedeki eşya</span></div><div><b>${ok}</b><span>Alındı</span></div><div><b>${top - ok}</b><span>Alınacak</span></div><div><b>%${yuzde}</b><span>Tamamlandı</span></div>`
+    + (kimSay.length ? `<div style="grid-column:1/-1;background:#fff"><span>${kimSay.map(([v, n]) => esc(v) + ": " + n).join(" · ")}</span></div>` : "");
+  seg($("filtre"), [["hepsi","Hepsi"],["kalan","Alınacaklar"],["alinan","Alınanlar"]], FILTRE, k => { FILTRE = k; ciz(); });
+  const q = $("ara").value.trim().toLocaleLowerCase("tr");
+  const uy = x => (FILTRE === "hepsi" || (FILTRE === "kalan" ? !x.ok : x.ok)) && (!q || (x.ad + " " + (x.not || "")).toLocaleLowerCase("tr").includes(q));
+  const html = KATEGORILER.map(c => {
+    const hep = L.filter(x => x.k === c.k); if (!hep.length) return "";
+    const g = hep.filter(uy); if (!g.length && (q || FILTRE !== "hepsi")) return "";
+    const a = hep.filter(x => x.ok).length, kapali = KAPALI.has(c.k) && !q;
+    return `<section class="cy-kat" data-k="${c.k}"><button type="button" class="cy-bas" aria-expanded="${!kapali}"><span><b>${esc(c.ad)}</b><small>${a} / ${hep.length} alındı</small></span><i aria-hidden="true">${kapali ? "▸" : "▾"}</i></button>
+      <div class="cubuk"><i style="width:${Math.round(a / hep.length * 100)}%"></i></div>
+      <div class="satirlar"${kapali ? " hidden" : ""}>${g.length ? g.map(x => `<div class="satir cy${x.ok ? " gecti" : ""}" data-id="${x.id}"><label class="cy-l"><input type="checkbox"${x.ok ? " checked" : ""} aria-label="${esc(x.ad)} alındı"><span><b>${esc(x.ad)}</b>${x.kim || x.not ? `<small>${[x.kim ? kimAd(x.kim) : "", x.not || ""].filter(Boolean).map(esc).join(" · ")}</small>` : ""}</span></label>
+        <div class="tk-d"><button type="button" class="duz" data-a="duz" aria-label="${esc(x.ad)} düzenle">✎</button><button type="button" class="sil" data-a="sil" aria-label="${esc(x.ad)} sil">×</button></div></div>`).join("") : `<div class="bos">Bu odada aramanıza uyan eşya yok.</div>`}</div></section>`;
+  }).join("");
+  $("kategoriler").innerHTML = html || `<div class="satirlar"><div class="bos">${L.length ? "Aramanıza uyan eşya yok." : "Liste boş. Yukarıdan eşya ekleyin ya da 'Listeyi sıfırla' ile hazır listeyi geri getirin."}</div></div>`;
+}
+function formSifirla(){ DUZ = ""; $("ad").value = ""; $("not").value = ""; KIMS = ""; formCiz(); }
+$("ekleForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const ad = $("ad").value.trim(); if (!ad) return;
+  const kayit = { k: $("kat").value, ad: ad.slice(0, 60), kim: KIMS, not: $("not").value.trim().slice(0, 80) };
+  if (DUZ) { const x = L.find(y => y.id === DUZ); if (x) Object.assign(x, kayit); bilgi(ad + " güncellendi."); }
+  else { L.push({ id: yid(), ok: false, ...kayit }); KAPALI.delete(kayit.k); yaz("lavie_ceyiz_kapali", [...KAPALI]); bilgi(`${ad}, ${katAd(kayit.k)} listesine eklendi.`); }
+  kaydet(); formSifirla(); $("ad").focus(); ciz();
+});
+$("vazgec").onclick = () => { formSifirla(); bilgi(""); };
+$("kategoriler").addEventListener("change", ev => {
+  if (ev.target.type !== "checkbox") return;
+  const x = L.find(y => y.id === ev.target.closest(".satir").dataset.id); if (!x) return;
+  x.ok = ev.target.checked; kaydet(); ciz();
+});
+$("kategoriler").addEventListener("click", ev => {
+  const bas = ev.target.closest(".cy-bas");
+  if (bas) { const k = bas.closest(".cy-kat").dataset.k; KAPALI.has(k) ? KAPALI.delete(k) : KAPALI.add(k); yaz("lavie_ceyiz_kapali", [...KAPALI]); ciz(); return; }
+  const b = ev.target.closest("button[data-a]"); if (!b) return;
+  const id = b.closest(".satir").dataset.id, x = L.find(y => y.id === id); if (!x) return;
+  if (b.dataset.a === "sil") { if (!confirm(x.ad + " listeden silinsin mi?")) return; L = L.filter(y => y.id !== id); if (DUZ === id) formSifirla(); kaydet(); ciz(); return; }
+  DUZ = id; KIMS = x.kim || ""; $("kat").value = x.k; $("ad").value = x.ad; $("not").value = x.not || "";
+  formCiz(); bilgi(x.ad + " eşyasını düzenliyorsunuz."); $("ekleForm").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("ara").addEventListener("input", ciz);
+function kalanMetin(sinir){
+  const kalan = L.filter(x => !x.ok); if (!kalan.length) return "";
+  let t = "Çeyiz listemizde alınacaklar:\n", n = 0;
+  for (const c of KATEGORILER) {
+    const l = kalan.filter(x => x.k === c.k); if (!l.length) continue;
+    const blok = "\n*" + c.ad + "*\n" + l.map(x => "- " + x.ad + (x.not ? " (" + x.not + ")" : "")).join("\n") + "\n";
+    if (sinir && t.length + blok.length > sinir) { t += "\n…ve " + (kalan.length - n) + " eşya daha"; break; }
+    t += blok; n += l.length;
+  }
+  return t.trim() + "\n\nlaviedavetiye.com/ceyiz-listesi";
+}
+$("wa").onclick = () => { const t = kalanMetin(1800); if (!t) return bilgi("Alınacak eşya kalmadı, tebrikler!"); window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+$("kopyala").onclick = async () => {
+  const t = kalanMetin(0); if (!t) return bilgi("Alınacak eşya kalmadı, tebrikler!");
+  try { await navigator.clipboard.writeText(t); bilgi("Alınacaklar listesi kopyalandı."); }
+  catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); bilgi("Alınacaklar listesi kopyalandı."); } catch { bilgi("Kopyalanamadı."); } a.remove(); }
+};
+$("excel").onclick = () => {
+  if (!L.length) return bilgi("Liste boş; önce eşya ekleyin.");
+  const h = s => `"${String(s ?? "").replace(/"/g,'""')}"`;
+  const satir = KATEGORILER.flatMap(c => L.filter(x => x.k === c.k).map(x => [c.ad, x.ad, x.kim ? kimAd(x.kim) : "", x.ok ? "Alındı" : "Alınacak", x.not || ""]));
+  const csv = "﻿" + [["Oda / kategori","Eşya","Kim alıyor","Durum","Not"], ...satir].map(r => r.map(h).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "ceyiz-listesi.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$("yazdir").onclick = () => window.print();
+$("sifirla").onclick = () => { if (confirm("Liste hazır başlangıç listesine döndürülsün mü? Eklediğiniz eşyalar ve işaretleriniz silinir. Önce Excel'e aktarmanızı öneririz.")) { L = varsayilan(); KAPALI = new Set(); yaz("lavie_ceyiz_kapali", []); kaydet(); formSifirla(); ciz(); bilgi("Liste sıfırlandı."); } };
+formCiz(); ciz();
+"""
+
 ARACLAR = [
  dict(slug="davetli-listesi", ad="Davetli listesi", title="Ücretsiz Düğün Davetli Listesi Hazırlama Aracı (Excel'e Aktar) | LaVie",
       desc="Düğün, nişan ve kına davetli listenizi ücretsiz hazırlayın: gelin ve damat tarafı, gruplar, kişi sayısı, toplamlar ve Excel'e aktarma. Üyelik gerekmez.",
@@ -1553,6 +1710,10 @@ ARACLAR = [
       desc="Ücretsiz düğün takı listesi: takı töreninde kim ne taktı kaydedin; çeyrek, yarım, tam, bilezik, para ve döviz toplamlarını görün, Excel'e aktarın. Veriler cihazınızda kalır.",
       h1=("Düğün takı", "listesi"), giris="Takı töreninde kimin ne taktığını telefondan anında kaydedin: gelin ve damat tarafına göre çeyrek, yarım, tam altın, bilezik, para ve döviz toplamlarını görün, listeyi Excel'e aktarın. Ücretsiz, üyelik gerekmez; isimler cihazınızdan çıkmaz.",
       govde=TL_GOVDE, js=TL_JS, sss=TL_SSS),
+ dict(slug="ceyiz-listesi", ad="Çeyiz listesi", title="Çeyiz Listesi: Oda Oda Hazır Liste, Alındı İşaretle, Excel'e Aktar | LaVie",
+      desc="Ücretsiz çeyiz listesi: mutfak, yatak odası, banyo, salon, beyaz eşya ve bohça için hazır liste. Aldıklarınızı işaretleyin, kimin alacağını yazın, Excel'e aktarın.",
+      h1=("Çeyiz", "listesi"), giris="Oda oda hazır çeyiz listesiyle başlayın: aldıklarınızı işaretleyin, ihtiyacınız olmayanları silin, eksikleri ekleyin. Kimin alacağını not edin, alınacakları WhatsApp'ta paylaşın, listeyi Excel'e aktarın. Ücretsiz, üyelik gerekmez; listeniz cihazınızda kalır.",
+      govde=CY_GOVDE, js=CY_JS, sss=CY_SSS),
 ]
 
 def araclar_ana():
@@ -1561,11 +1722,11 @@ def araclar_ana():
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ücretsiz Düğün Araçları: Davetli Listesi, Bütçe Hesaplama | LaVie</title>
-<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
+<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
 <meta property="og:type" content="website"><meta property="og:title" content="Ücretsiz düğün araçları · LaVie"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('araclar')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap"></noscript>
-{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
+{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
