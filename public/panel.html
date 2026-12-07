@@ -276,7 +276,6 @@ function bilgiCiz(p){
       <div class="f" id="fotolarF" ${(L.TASARIMLAR.find(t => t.id === TASLAK.tasarim) || {}).fotolu ? "" : "hidden"}><span>Fotoğraflarınız</span>
         <div id="fotolarSec" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px"></div>
         <span class="muted" style="font-size:.8rem">Fotoğraflarınızı tek seferde birlikte seçebilirsiniz. Kaydetmeyi unutmayın.</span></div>
-      <div class="f"><span>İsimlerin yazı stili</span><div class="seg yz" data-alan="yazi">${L.YAZILAR.map(([k, ad, font]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.yazi||"")===k}" ${font?`style="font-family:'${font}',serif"`:""}>${ad}</button>`).join("")}</div></div>
       <div class="row">${OZ ? inp("gelin","İsim","text",'maxlength="60"') + inp("damat","Alt satır (isteğe bağlı)","text",'maxlength="60" placeholder="Örn. 7 yaşında"') : inp("gelin","Gelin","text",'maxlength="60"') + inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
       ${inp("aile","Aile isimleri","text",'placeholder="Örn. Yılmaz ve Demir aileleri"')}${ta("not","Davet notu",3,"Örn. Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.")}

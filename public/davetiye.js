@@ -631,7 +631,7 @@
     const akis = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean).map((l, i) => {
       const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l;
       return `<div class="ak ${i % 2 ? "sag" : "sol"}"><div class="ak-m"><b>${esc(saat)}</b><span>${esc(ad)}</span></div></div>`; }).join("");
-    const yazi = YAZILAR.some(y => y[0] && y[0] === d.yazi) ? ` y-${d.yazi}` : "";
+    const yazi = ""; // Yazı stili seçimi kaldırıldı: her tasarım kendi yazısını kullanır
     return `<div class="inv t-${t.id}${t.yeni || t.premium ? " koleksiyon" : ""}${yazi}">
       <section class="hero">${t.hero(d)}
         <div class="eyebrow">${esc(UST[tur])}</div>

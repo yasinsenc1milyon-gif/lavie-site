@@ -608,7 +608,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
       <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l5 5L20 6"/></svg></div><b>Katılım formu</b><p>Misafirler gelip gelmeyeceğini ve kaç kişi olacağını iki dokunuşla bildirir.</p></div>
       <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b>Konum ve program</b><p>Program akışı ve tek dokunuşla Google Haritalar'da yol tarifi.</p></div>
       <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg></div><b>Hatıra defteri</b><p>Misafirlerinizin güzel sözleri davetiyede ve panelinizde saklanır.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div><b>Yazı stili ve not</b><p>İsimleriniz için yazı stili, katılım formuna özel bir not.</p></div>
+      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div><b>Katılım notu</b><p>Katılım formuna size özel bir not ekleyin.</p></div>
       <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><b>Kendiniz düzenleyin</b><p>Saat, mekân, program, tasarım ve müziği dilediğiniz an değiştirin.</p></div>
       <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>Uygulama gerekmez</b><p>Misafirler linke dokunur, davetiye telefonun tarayıcısında açılır.</p></div>
     </div>
@@ -697,7 +697,6 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
           <details class="detay" id="detay">
             <summary><span class="ac">+ Ayrıntıları şimdi ekleyin</span><span class="kapa">− Ayrıntıları gizle</span><small>İsteğe bağlı</small></summary>
             <div class="detay-ic">
-              <div class="f"><span class="label">İsimlerin yazı stili</span><div class="seg yazi-seg" id="yaziSec"></div></div>
               <div class="row">
                 <div class="f"><label class="label" for="saat">Saat</label><input id="saat" type="time" data-ornek="19:30" placeholder="Saat seçin"></div>
                 <div class="f"><label class="label" for="aile">Aile</label><input id="aile" placeholder="Örn. Yılmaz ailesi" data-ornek="Yılmaz ailesi"></div>
@@ -842,7 +841,7 @@ const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
 const $ = id => document.getElementById(id);
 const ALANLAR = ["gelin","damat","tarih","saat","mekan","adres","konum","aile","not","program","katilimNotu","telefon"];
 const TIK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>`;
-const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Yazı stili ve katılım notu seçimi","Hatıra defteri","IBAN ve takvime ekle","Size özel tasarımlar ve link"];
+const ORTAK = ["Zarf açılışı ve müzik","Canlı geri sayım, program ve konum","Katılım formu ve size özel panel","Katılım notu seçimi","Hatıra defteri","IBAN ve takvime ekle","Size özel tasarımlar ve link"];
 
 // Sabit metinler ve bağlantılar
 const DESTEK = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, dijital davetiye hakkında bilgi almak istiyorum.");
@@ -968,13 +967,13 @@ function mesaj(kod, k){
     `Tasarım: ${t.ad}`,`Tür: ${d.tur}`, ...(OZEL ? [`İsim: ${d.gelin}`, d.damat ? `Alt satır: ${d.damat}` : null] : [`Gelin: ${d.gelin}`,`Damat: ${d.damat}`]),
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
-    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Yazı stili: ${(L.YAZILAR.find(y => y[0] === d.yazi) || L.YAZILAR[0])[1]}`, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`,
+    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`,
     d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
   // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
   if (proTasarim(S.tasarim)) S.paket = "pro"; else if (S.paket === "pro") S.paket = A.PAKETLER[0].id;
-  seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); yaziCiz(); muzikCiz(); paketCiz();
+  seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); muzikCiz(); paketCiz();
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
