@@ -142,7 +142,7 @@ function sureUyari(c){
 function iskelet(){
   const c = V.cift;
   app.innerHTML = `<div class="brand"><img src="/logo.svg" alt="LaVie Davetiye" style="height:38px;width:auto;display:block"></div>
-    <div class="pro-rozet"><b>✦ Profesyonel Tasarım</b><span>Premium panel · öncelikli destek</span></div>
+    <div class="pro-rozet"><b>✦ Premium Tasarım</b><span>Premium panel · öncelikli destek</span></div>
     <h1>${esc(window.Lavie.adlar(c))}</h1>
     ${V.ornek ? `<div class="note">Bu örnek bir paneldir; burada değişiklik yapılamaz.</div>` : sureUyari(c)}
     <div class="linkbox">
@@ -269,7 +269,7 @@ function bilgiCiz(p){
   p.innerHTML = `<div class="duz">
     <form id="bf">
       <div class="f"><span>Davet türü</span><div class="seg" data-alan="tur">${TURL.map(t => `<button type="button" data-v="${t}" aria-pressed="${TASLAK.tur===t}">${t}</button>`).join("")}</div></div>
-      <div class="f"><span>Tasarım</span>${V.pro ? `<span class="muted" style="font-size:.8rem;margin-top:-2px">Satın aldığınız Profesyonel tasarım. Tüm içeriği buradan düzenleyebilirsiniz; farklı bir model için bize WhatsApp'tan yazın.</span>` : ""}<div class="seg" data-alan="tasarim">${TASL.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.pro ? "✦ " : ""}${t.ad}</button>`).join("")}</div></div>
+      <div class="f"><span>Tasarım</span>${V.pro ? `<span class="muted" style="font-size:.8rem;margin-top:-2px">Satın aldığınız Premium tasarım. Tüm içeriği buradan düzenleyebilirsiniz; farklı bir model için bize WhatsApp'tan yazın.</span>` : ""}<div class="seg" data-alan="tasarim">${TASL.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.pro ? "✦ " : ""}${t.ad}</button>`).join("")}</div></div>
       <div class="f" id="fotoF" ${TASLAK.tasarim==="foto"?"":"hidden"}><span>Fotoğrafınız (Anı Karesi)</span>
         <label class="b" style="justify-self:start;cursor:pointer"><input type="file" id="fotoDosya" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><span id="fotoYazi">${TASLAK.foto ? "Fotoğrafı değiştir" : "Fotoğraf yükle"}</span></label>
         <span class="muted" style="font-size:.8rem">Davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur.</span></div>

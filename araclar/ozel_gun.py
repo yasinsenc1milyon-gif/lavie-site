@@ -22,7 +22,8 @@ def degistir(s, eski, yeni, adet=1):
     return s.replace(eski, yeni)
 
 def uret():
-    s = open(os.path.join(KOK, "index.html"), encoding="utf-8").read()
+    # Ana sayfa yeniden tasarlandığı için özel gün sayfası kendi şablonundan üretilir (araclar/ozel_sablon.html)
+    s = open(os.path.join(os.path.dirname(__file__), "ozel_sablon.html"), encoding="utf-8").read()
 
     # --- head: başlık, açıklama, yapısal veri ---
     bas = s.index("<title>")
