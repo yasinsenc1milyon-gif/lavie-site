@@ -704,7 +704,7 @@
 .t-bordo .hero .eyebrow{margin:10cqw 0 8cqw;font-size:3.1cqw;letter-spacing:.22em;line-height:1.75;color:var(--fg);max-width:86cqw;text-wrap:balance}
 .t-bordo .b-adlar{font-family:var(--ft);margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
 .t-bordo .b-bas{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:17cqw;letter-spacing:.01em;line-height:.95;overflow-wrap:anywhere;max-width:100%}
-.t-bordo .b-soy{font-family:"Pinyon Script",cursive;font-size:10cqw;line-height:1;margin-top:-2.2cqw;position:relative}
+.t-bordo .b-soy{font-family:"Pinyon Script",cursive;font-size:10cqw;line-height:1;margin-top:-.6cqw;position:relative}
 .t-bordo .b-ve{font-family:"Cormorant Garamond",serif;font-size:4.4cqw;letter-spacing:.3em;text-transform:uppercase;margin:9cqw 0 6cqw;padding-left:.3em;opacity:.85}
 .t-bordo .altad{font-family:"Pinyon Script",cursive;font-size:9cqw;margin-top:3cqw}
 .t-bordo .fam{margin-top:8cqw;font-size:4cqw}
@@ -745,7 +745,7 @@
 .t-bordo .b-dt img{width:11.5cqw}
 .t-bordo .b-dt b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:6.4cqw;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
 .t-bordo .b-dt small{font-size:3.6cqw;color:var(--soft);font-style:italic}
-.t-bordo .b-harita{margin:0 -6cqw 6cqw;aspect-ratio:4/3;background:#3a1219}
+.t-bordo .b-harita{width:72cqw;margin:0 auto 5cqw;aspect-ratio:16/11;background:#3a1219;border:1px solid var(--line2)}
 .t-bordo .b-harita iframe{width:100%;height:100%;border:0;display:block}
 .t-bordo .b-link{font-family:"Cormorant Garamond",serif;font-size:5.6cqw;letter-spacing:.12em;color:var(--fg);text-underline-offset:1.4cqw;text-decoration-thickness:1px}
 /* Program: ortada çizgi, iki yanda yazı ve çizim */
