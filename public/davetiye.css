@@ -711,19 +711,24 @@
 .t-bordo .scroll{margin-top:auto;padding-top:12cqw}
 /* Kuşlu şerit + tarih + altın çerçeveli fotoğraflar */
 .t-bordo .b-serit{padding-top:6cqw}
-.t-bordo .b-kus{position:relative;width:96cqw;max-width:none;margin:0 -8cqw;left:50%;transform:translateX(-50%)}
+.t-bordo .b-kus{position:relative;width:92cqw;max-width:none;left:50%;transform:translateX(-50%)}
 .t-bordo .b-kus img{width:100%}
-.t-bordo .b-kus span{position:absolute;left:28%;right:28%;top:63%;transform:translateY(-50%) rotate(-3deg);text-align:center;font-family:"Pinyon Script",cursive;font-size:5.6cqw;line-height:1;white-space:nowrap;color:var(--fg)}
+.t-bordo .b-kus span{position:absolute;left:28%;right:28%;top:63%;transform:translateY(-50%) rotate(-3deg);text-align:center;font-family:"Pinyon Script",cursive;font-size:5cqw;line-height:1;white-space:nowrap;color:var(--fg)}
 .t-bordo .b-tn{font-family:"Cormorant Garamond",serif;font-size:7cqw;letter-spacing:.04em;margin-top:5cqw}
 .t-bordo .b-galeri{position:relative;margin:12cqw auto 0;display:grid;grid-template-columns:1fr 1fr;gap:4cqw 5cqw;align-items:center;width:84cqw}
 .t-bordo .b-cer{position:relative;margin:0;filter:drop-shadow(0 1.6cqw 2cqw rgba(0,0,0,.45))}
 .t-bordo .b-cer img{position:relative;width:100%;z-index:1}
 .t-bordo .b-foto{position:absolute;z-index:0;background:#1b0509 center/cover no-repeat}
 .t-bordo .b-galeri.n1{grid-template-columns:1fr;width:56cqw}
-.t-bordo .b-galeri.n2 .c2,.t-bordo .b-galeri.n4 .c2{margin-top:-14cqw}
+.t-bordo .b-galeri.n2 .c2{margin-top:-14cqw}
 .t-bordo .b-galeri.n3 .c3{grid-column:1/-1;width:50%;justify-self:center}
-.t-bordo .b-galeri.n4 .c3{margin-top:-4cqw}
-.t-bordo .b-galeri.n4 .c4{margin-top:-10cqw}
+/* 4 fotoğrafta Canva'daki serbest dizilim */
+.t-bordo .b-galeri.n4{display:block;width:100cqw;max-width:none;left:50%;transform:translateX(-50%);aspect-ratio:1179/1310;margin-top:14cqw}
+.t-bordo .b-galeri.n4 .b-cer{position:absolute;margin:0}
+.t-bordo .b-galeri.n4 .c1{left:14.4%;width:34.1%;top:19.6%}
+.t-bordo .b-galeri.n4 .c2{left:51.7%;width:31.6%;top:0}
+.t-bordo .b-galeri.n4 .c3{left:52.4%;width:33.8%;top:47.5%}
+.t-bordo .b-galeri.n4 .c4{left:18%;width:33.6%;top:66.2%}
 /* Geri sayım */
 .t-bordo .b-kilit{width:26cqw;margin:0 auto 9cqw}
 .t-bordo .cd b{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--fg)}
@@ -775,5 +780,5 @@
 .t-bordo .b-son .b-arma{width:56cqw}
 .t-bordo footer{font-family:var(--ft);font-size:5cqw;color:var(--soft)}
 .t-bordo .b-foto.bos{background:radial-gradient(circle at 50% 40%,#5a2630,#2f0b12 75%);display:grid;place-items:center}
-.t-bordo .b-foto.bos span{font-family:"Pinyon Script",cursive;font-size:5cqw;color:rgba(243,234,217,.55)}
+.t-bordo .b-foto.bos span{font-family:"Pinyon Script",cursive;font-size:3.8cqw;color:rgba(243,234,217,.55)}
 .t-bordo .b-sayac h3{font-size:8.4cqw}
