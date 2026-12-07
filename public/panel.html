@@ -152,6 +152,7 @@ function iskelet(){
         <button class="b main" id="kopya" type="button">Linki kopyala</button>
         <a class="b" href="https://wa.me/?text=${encodeURIComponent("Davetiyemiz: " + davetLink())}" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>
         <a class="b" href="${esc(davetLink())}" target="_blank" rel="noopener">Davetiyeyi aç</a>
+        ${V.ornek ? "" : `<button class="b main" type="button" id="duzenleAc">✎ Davetiyeyi düzenle</button>`}
       </div>
     </div>
     ${V.ornek ? "" : `<div class="linkbox" style="background:#f6f1f7">
@@ -174,6 +175,7 @@ function iskelet(){
   $("kopya").onclick = () => kopyala(davetLink());
   if ($("onerKopya")) $("onerKopya").onclick = () => kopyala(location.origin + "/?ref=" + slug);
   $("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) { SEKME = b.dataset.s; ciz(); } });
+  if ($("duzenleAc")) $("duzenleAc").onclick = () => { SEKME = "bilgi"; ciz(); $("tabs").scrollIntoView({ behavior: "smooth" }); };
 }
 
 function ciz(){
