@@ -391,13 +391,66 @@
     const t = new Date(tr + "T" + saat);
     return isNaN(t) ? null : t;
   }
-  function uzunTarih(d) { const t = hedef(d); return t ? t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : ""; }
-  function gun(d) { const t = hedef(d); return t ? t.toLocaleDateString("tr-TR", { weekday: "long" }) : ""; }
+  function uzunTarih(d) { const t = hedef(d); return t ? t.toLocaleDateString(yerel(), { day: "numeric", month: "long", year: "numeric" }) : ""; }
+  function gun(d) { const t = hedef(d); return t ? t.toLocaleDateString(yerel(), { weekday: "long" }) : ""; }
   function haritaLinki(d) {
     const l = String(d.konum || "").trim();
     if (/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.)/i.test(l)) return l;
     return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(((d.mekan || "") + " " + (d.adres || "")).trim());
   }
+
+
+  // ---- İngilizce dil desteği (Premium): şablon metinleri çevrilir, misafirin/çiftin yazdıkları olduğu gibi kalır ----
+  const SOZ = [
+    ["Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day."],
+    ["Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day."],
+    ["Bu güzel günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our special day"],
+    ["Bu mutlu günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our happy day"],
+    ["Bizim için en güzel hediye, o gün yanımızda olmanız. Yine de hediye göndermek isteyenler için:", "Your presence is the greatest gift of all. If you still wish to send a gift:"],
+    ["Bize güzel bir not bırakın, ömür boyu saklayalım.", "Leave us a sweet note — we'll treasure it forever."],
+    ["Çektiğiniz fotoğrafları bizimle paylaşmak için albümümüze yükleyebilirsiniz.", "Share the photos you take with us by uploading them to our album."],
+    ["Çektiğiniz fotoğrafları bizimle paylaşmak için lütfen tıklayınız.", "Tap here to share the photos you take with us."],
+    ["Düğün mekanını harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map."],
+    ["Mekânı harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map."],
+    ["Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek.", "Thank you! Your message will appear once the couple approves it."],
+    ["Teşekkürler, mesajınız deftere eklendi.", "Thank you, your message has been added."],
+    ["Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz.", "Thank you — we can't wait to celebrate with you!"],
+    ["Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.", "Your reply could not be sent. Please check your connection and try again."],
+    ["Lütfen adınızı ve mesajınızı yazın.", "Please enter your name and message."],
+    ["Mesaj gönderilemedi, tekrar deneyin.", "Message could not be sent, please try again."],
+    ["Bu mutlu güne ortak olan herkese teşekkür ederiz.", "Thank you to everyone who shared this happy day with us."],
+    ["Yanıtınız için teşekkürler.", "Thank you for your reply."],
+    ["Lütfen adınızı yazın.", "Please enter your name."],
+    ["LaVie Davetiye ile hazırlandı", "Made with LaVie Davetiye"],
+    ["Büyük Güne Kalan Süre", "Countdown to the Big Day"], ["Güzel Güne Kalan Süre", "Countdown to Our Day"],
+    ["Google Maps'te Aç", "Open in Google Maps"], ["Müziği aç veya kapat", "Play or pause music"], ["Dinlemek için tıklayın", "Tap to listen"],
+    ["Size bir davetiyemiz var", "You're invited"], ["Size bir mektup var", "You have a letter"],
+    ["Açmak için lütfen tıklayın", "Tap to open"], ["Açmak için tıklayınız", "Tap to open"], ["Açmak için dokunun", "Tap to open"],
+    ["Davetiyeyi aç", "Open the invitation"], ["Davetiye zarfı", "Invitation envelope"], ["Konum haritası", "Location map"],
+    ["Maalesef katılamayacağım", "Sorry, I can't attend"], ["Katılacağım", "I'll attend"], ["Yanıtımı gönder", "Send my reply"],
+    ["Adınız soyadınız", "Your full name"], ["Kişi sayısı", "Number of guests"], ["Mesajınız", "Your message"], ["Mesaj bırak", "Leave a message"],
+    ["IBAN'ı kopyala", "Copy IBAN"], ["Kopyalandı ✓", "Copied ✓"], ["Seçildi, kopyalayın", "Selected — copy it"], ["Gönderiliyor...", "Sending..."],
+    ["Düğün Programı", "Wedding Schedule"], ["Nişan Programı", "Engagement Schedule"], ["Söz Programı", "Promise Ceremony Schedule"], ["Kına Programı", "Henna Night Schedule"],
+    ["Evleniyoruz", "We're getting married"], ["Nişanlanıyoruz", "We're getting engaged"], ["Kına gecesi", "Henna night"], ["Söz töreni", "Promise ceremony"],
+    ["Takvime ekleyin", "Add to calendar"], ["Apple / Diğer", "Apple / Other"], ["Aşağı kaydırın", "Scroll down"], ["Fotoğrafınız", "Your photo"],
+    ["Katılım Bildirimi", "RSVP"], ["Hatıra Defteri", "Guestbook"], ["Teşekkür Ederiz", "Thank You"], ["Fotoğraf yükle", "Upload photos"],
+    ["İçin tıklayınız", "Tap to open"], ["için tıklayınız", "tap to open"], ["Ve o gün geldi", "The day has come"]
+  ];
+  // Kısa kelimeler yalnızca etiket içinde tam eşleşirse çevrilir (kullanıcı metnine dokunmamak için)
+  const SOZ_ETIKET = [["Detaylar", "Details"], ["Program", "Schedule"], ["Hediye", "Gift"], ["Fotoğraf", "Photos"], ["Saat", "Time"], ["Katılım", "RSVP"],
+    ["1 kişi", "1 guest"], ["2 kişi", "2 guests"], ["3 kişi", "3 guests"], ["4 kişi", "4 guests"], ["5+ kişi", "5+ guests"], ["Davetiyemiz", "Our invitation"], ["Gelin", "Bride"], ["Damat", "Groom"]];
+  const SOZ_MAP = new Map(SOZ.concat(SOZ_ETIKET));
+  const enMi = d => !!d && d.dil === "en" && PRO_TASARIM_ID.includes(d.tasarim);
+  const PRO_TASARIM_ID = ["bordo", "galeri", "dantel"];
+  const tx = (s, en) => en ? (SOZ_MAP.get(s) || s) : s;
+  function cevir(h) {
+    for (const [a, b] of SOZ) h = h.split(a).join(b);
+    for (const [a, b] of SOZ_ETIKET) h = h.split(">" + a + "<").join(">" + b + "<");
+    return h.replace(/<span class="b-ve">ve<\/span>/g, '<span class="b-ve">and</span>').replace(/aria-label="Katılım"/g, 'aria-label="Attendance"')
+      .replace(/placeholder="Adınız" aria-label="Adınız"/g, 'placeholder="Your name" aria-label="Your name"').replace(/class="cd" data-t=/g, 'class="cd" data-l="en" data-t=');
+  }
+  let DIL_EN = false; // uzunTarih/gun bu render için hangi dilde yazsın
+  const yerel = () => DIL_EN ? "en-GB" : "tr-TR";
 
   // Ortak bölümler (her tasarımda aynı form ve düğmeler; ciz() bunlara bağlanır)
   const katilimBlok = (d, baslik) => `<section><h3>${baslik || "Katılım"}</h3>
@@ -493,7 +546,7 @@
     const gelinAd = d.gelin || (oz ? "İsim" : "Gelin"), damatAd = d.damat || (oz ? "" : "Damat");
     const ilkAd = s => String(s || "").trim().split(/\s+/)[0] || "";
     const adlarTxt = oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} <i>&amp;</i> ${esc(ilkAd(damatAd))}`;
-    const ayAd = t0 ? t0.toLocaleDateString("tr-TR", { month: "long" }) : "";
+    const ayAd = t0 ? t0.toLocaleDateString(yerel(), { month: "long" }) : "";
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = BORDO_IKON[akisIkon(ad)];
@@ -617,9 +670,10 @@
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
     const tur = UST[d.tur] ? d.tur : "Düğün";
     const oz = ozelMi(tur);
-    if (t.id === "bordo") return bordoHtml(d, ek, oz, tur);
-    if (t.id === "galeri") return galeriHtml(d, ek, oz, tur);
-    if (t.id === "dantel") return dantelHtml(d, ek, oz, tur);
+    const en = enMi(d); DIL_EN = en;
+    const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : "";
+    DIL_EN = false;
+    if (pro) return en ? cevir(pro) : pro;
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
     const bh = v => t.buyuk ? String(v).toLocaleUpperCase("tr-TR") : v;
     const gelin = esc(bh(d.gelin || (oz ? "İsim" : "Gelin"))), damat = esc(d.damat || (oz ? "" : "Damat"));
@@ -646,7 +700,6 @@
       ${prog && t.cizim ? `<section class="akis-b"><h3>Program</h3><p style="margin-bottom:6cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><div class="akis-sahne"><div class="aks avize">${AK_AVIZE("av")}</div><div class="aks sise">${AK_SISE("ss")}</div><div class="akis">${akis}</div><div class="aks el1">${AK_ELKADEH("e1", "coupe")}</div><div class="aks el2">${AK_ELKADEH("e2", "martini")}</div><div class="aks tepsi">${AK_TEPSI("tp")}</div><div class="aks pasta">${AK_PASTA("ps")}</div></div></section>` : prog ? `<section><h3>Program</h3><p style="margin-bottom:5cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><ol>${prog}</ol></section>` : ""}
       ${d.mekan || d.adres ? `<section><h3>Konum</h3><div class="venue">${esc(d.mekan)}</div><div class="addr">${esc(d.adres)}</div>
         <a class="ibtn" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Yol tarifi al</a></section>` : ""}
-      ${fotoBlok(d)}
       ${katilimBlok(d)}
       ${hediyeBlok(d, tur)}
       ${defterBlok(d, ek, tur)}
@@ -655,15 +708,15 @@
   }
 
   function mesajKart(m) {
-    const z = m.zaman ? new Date(m.zaman).toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) : "";
+    const z = m.zaman ? new Date(m.zaman).toLocaleDateString(DIL_EN ? "en-GB" : "tr-TR", { day: "numeric", month: "long" }) : "";
     return `<figure class="mk"><blockquote>${esc(m.mesaj)}</blockquote><figcaption>${esc(m.isim)}${z ? ` · ${esc(z)}` : ""}</figcaption></figure>`;
   }
   function sayac() {
     document.querySelectorAll(".inv .cd[data-t]").forEach(el => {
       const ms = Math.max(0, Number(el.dataset.t) - Date.now());
-      if (ms === 0) { if (!el.dataset.bitti) { el.dataset.bitti = "1"; const h = el.previousElementSibling; if (h) h.textContent = "Ve o gün geldi"; el.outerHTML = `<p class="gecti">Bu mutlu güne ortak olan herkese teşekkür ederiz.</p>`; } return; }
+      if (ms === 0) { if (!el.dataset.bitti) { el.dataset.bitti = "1"; const h = el.previousElementSibling; const en = el.dataset.l === "en"; if (h) h.textContent = tx("Ve o gün geldi", en); el.outerHTML = `<p class="gecti">${tx("Bu mutlu güne ortak olan herkese teşekkür ederiz.", en)}</p>`; } return; }
       const g = Math.floor(ms / 864e5), s = Math.floor(ms / 36e5) % 24, dk = Math.floor(ms / 6e4) % 60, sn = Math.floor(ms / 1e3) % 60;
-      el.innerHTML = [[g, "Gün"], [s, "Saat"], [dk, "Dakika"], [sn, "Saniye"]].map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><small>${l}</small></div>`).join("");
+      el.innerHTML = (el.dataset.l === "en" ? [[g, "Days"], [s, "Hours"], [dk, "Minutes"], [sn, "Seconds"]] : [[g, "Gün"], [s, "Saat"], [dk, "Dakika"], [sn, "Saniye"]]).map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><small>${l}</small></div>`).join("");
     });
   }
   setInterval(sayac, 1000);
@@ -688,6 +741,7 @@
   function ciz(kok, d, yanitGonder, ek) {
     ek = ek || {};
     kok.innerHTML = html(d, ek);
+    const en = enMi(d), T = x => tx(x, en);
     requestAnimationFrame(() => sigdir(kok));
     if (!kok._sigdir) { kok._sigdir = 1; let t; const tekrar = () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }; addEventListener("resize", tekrar); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", tekrar); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
@@ -703,13 +757,13 @@
     mf.addEventListener("submit", async e => {
       e.preventDefault();
       const isim = mf.isim.value.trim(), mesaj = mf.mesaj.value.trim();
-      if (!isim || !mesaj) { mok.textContent = "Lütfen adınızı ve mesajınızı yazın."; mok.hidden = false; return; }
-      mbtn.disabled = true; mok.hidden = false; mok.textContent = "Gönderiliyor...";
+      if (!isim || !mesaj) { mok.textContent = T("Lütfen adınızı ve mesajınızı yazın."); mok.hidden = false; return; }
+      mbtn.disabled = true; mok.hidden = false; mok.textContent = T("Gönderiliyor...");
       try {
         const k = ek.mesajGonder ? await ek.mesajGonder({ isim, mesaj }) : { isim, mesaj, zaman: new Date().toISOString() };
-        if (k && k.beklemede) { mf.reset(); mok.textContent = "Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek."; }
-        else { kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", mesajKart(k || { isim, mesaj })); mf.reset(); mok.textContent = "Teşekkürler, mesajınız deftere eklendi."; }
-      } catch { mok.textContent = "Mesaj gönderilemedi, tekrar deneyin."; }
+        if (k && k.beklemede) { mf.reset(); mok.textContent = T("Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek."); }
+        else { DIL_EN = en; const kart = mesajKart(k || { isim, mesaj }); DIL_EN = false; kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", kart); mf.reset(); mok.textContent = T("Teşekkürler, mesajınız deftere eklendi."); }
+      } catch { mok.textContent = T("Mesaj gönderilemedi, tekrar deneyin."); }
       finally { mbtn.disabled = false; }
     });
     }
@@ -717,9 +771,9 @@
     const ib = kok.querySelector("[data-iban]");
     if (ib) ib.addEventListener("click", async () => {
       const v = ib.dataset.iban;
-      try { await navigator.clipboard.writeText(v); ib.textContent = "Kopyalandı ✓"; }
-      catch { const r = document.createRange(), n = kok.querySelector(".iban-no"); r.selectNodeContents(n); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); ib.textContent = "Seçildi, kopyalayın"; }
-      setTimeout(() => { ib.textContent = "IBAN'ı kopyala"; }, 2200);
+      try { await navigator.clipboard.writeText(v); ib.textContent = T("Kopyalandı ✓"); }
+      catch { const r = document.createRange(), n = kok.querySelector(".iban-no"); r.selectNodeContents(n); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); ib.textContent = T("Seçildi, kopyalayın"); }
+      setTimeout(() => { ib.textContent = T("IBAN'ı kopyala"); }, 2200);
     });
     const ic = kok.querySelector("[data-ics]");
     if (ic) ic.addEventListener("click", () => icsIndir(d));
@@ -729,18 +783,18 @@
     f.addEventListener("submit", async e => {
       e.preventDefault();
       const isim = f.isim.value.trim();
-      if (!isim) { ok.textContent = "Lütfen adınızı yazın."; ok.hidden = false; return; }
+      if (!isim) { ok.textContent = T("Lütfen adınızı yazın."); ok.hidden = false; return; }
       const durum = f.durum.value;
       const veri = { isim, kisi: durum === "Katılacak" ? Number(f.kisi.value) : 0, durum };
-      btn.disabled = true; ok.hidden = false; ok.textContent = "Gönderiliyor...";
+      btn.disabled = true; ok.hidden = false; ok.textContent = T("Gönderiliyor...");
       try {
         await yanitGonder(veri);
         f.isim.value = "";
-        ok.textContent = durum === "Katılacak" ? "Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz." : "Yanıtınız için teşekkürler.";
+        ok.textContent = durum === "Katılacak" ? T("Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz.") : T("Yanıtınız için teşekkürler.");
         if (d.slug && d.slug !== "ornek" && !f.querySelector(".lv-oner")) f.insertAdjacentHTML("beforeend",
-          `<a class="lv-oner" href="/?ref=d-${esc(d.slug)}" target="_blank" rel="noopener" style="display:block;margin-top:5cqw;padding:4cqw;border:1px dashed var(--line2);color:var(--soft);font-size:3.4cqw;text-decoration:none;line-height:1.5">Bu davetiyeyi beğendiniz mi? Siz de kendi dijital davetiyenizi <b style="color:var(--acc)">LaVie Davetiye</b> ile oluşturun →</a>`);
+          `<a class="lv-oner" href="/?ref=d-${esc(d.slug)}" target="_blank" rel="noopener" style="display:block;margin-top:5cqw;padding:4cqw;border:1px dashed var(--line2);color:var(--soft);font-size:3.4cqw;text-decoration:none;line-height:1.5">${en ? `Love this invitation? Create your own digital invitation with <b style="color:var(--acc)">LaVie Davetiye</b> →` : `Bu davetiyeyi beğendiniz mi? Siz de kendi dijital davetiyenizi <b style="color:var(--acc)">LaVie Davetiye</b> ile oluşturun →`}</a>`);
       } catch (err) {
-        ok.textContent = "Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.";
+        ok.textContent = T("Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
       } finally { btn.disabled = false; }
     });
   }
@@ -784,5 +838,5 @@
     const oz = ozelMi(d.tur || "Düğün");
     return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft" style="background-image:url(/tasarim/galeri/ornek-cift.webp)"></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
   }
-  window.Lavie = { kapakHtml, sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  window.Lavie = { kapakHtml, sigdir, cevir, enMi, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

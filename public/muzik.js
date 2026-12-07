@@ -6,6 +6,8 @@
   ];
   const ESKI = { kutu: "piyano" }; // eski kayıtlar için
   const bul = id => PARCALAR.find(p => p.id === (ESKI[id] || id)) || null;
+  // Standart paket ilk parçaları, Premium tüm arşivi kullanır (pro: true olan parçalar yalnızca Premium)
+  const liste = pro => PARCALAR.filter(p => pro || !p.pro);
 
   let ses = null, aktif = null, sonId = null, zaman = null, acik = false;
 
@@ -40,5 +42,5 @@
   const calisiyor = () => acik;
   document.addEventListener("visibilitychange", () => { if (document.hidden) durdur(); });
 
-  window.LavieMuzik = { PARCALAR, bul, baslat, durdur, calisiyor, calan: () => (calisiyor() ? aktif : null) };
+  window.LavieMuzik = { PARCALAR, bul, liste, baslat, durdur, calisiyor, calan: () => (calisiyor() ? aktif : null) };
 })();

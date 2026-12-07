@@ -488,6 +488,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 #okutu .oadim p{margin:0;display:flex;gap:10px;align-items:baseline}
 #okutu .oadim .no{flex:none;width:20px;height:20px;border-radius:50%;background:#5b2a3c;color:#fff;font-size:.72rem;display:inline-grid;place-items:center;transform:translateY(-1px)}
 #okutu .oadim .mini{margin-left:6px;font:inherit;font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid #d8c9bb;background:#fff;cursor:pointer}
+.pro-et{font:500 .62rem/1 "Jost",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#5a1a26;padding:4px 7px;border-radius:99px;vertical-align:middle;margin-left:6px}
 </style>
 </head>
 <body>
@@ -713,6 +714,9 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
               <div class="f"><label class="label" for="katilimNotu">Katılım notu</label><input id="katilimNotu" maxlength="240" placeholder="Örn. Çocuklarımıza iyi uykular dileriz.">
                 <div class="seg hazir" id="knHazir"></div><span class="hint">Katılım formunun üstünde görünür. Hazır cümlelerden birine dokunabilir ya da kendiniz yazabilirsiniz.</span></div>
 
+              <div id="dilAlan" hidden><h3 class="fsec">Davetiye dili <span class="pro-et">Premium</span></h3>
+              <div class="f"><div class="seg" id="dilSec"></div><span class="hint">Davetiyenizdeki tüm başlık, düğme ve tarihler seçtiğiniz dilde görünür. İsimler ve sizin yazdığınız metinler olduğu gibi kalır; İngilizce davetiyede notunuzu ve programınızı İngilizce yazabilirsiniz.</span></div></div>
+
               <h3 class="fsec">Müzik</h3>
               <div class="f"><div class="seg" id="muzikSec"></div><span class="hint">Davetiye zarfı açılınca çalar. Dinlemek için parçaya dokunun.</span></div>
 
@@ -829,7 +833,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 const A = window.LAVIE_AYAR, L = window.Lavie;
 // Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
 const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Nişan";
-const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
+const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "", dil: "tr" };
 // Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
 const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
 const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
@@ -904,7 +908,7 @@ function proGaleriCiz(){
 }
 
 let FOTO = "", FOTOLAR = [];
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, dil:S.paket === "pro" ? S.dil : "tr", foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
@@ -932,7 +936,8 @@ function yaziCiz(){
 function muzikCiz(){
   const M = window.LavieMuzik, el = $("muzikSec");
   el.innerHTML = "";
-  M.PARCALAR.concat([{ id: "yok", ad: "Müzik olmasın" }]).forEach(p => {
+  const pro = S.paket === "pro"; if (!M.liste(pro).some(p => p.id === S.muzik) && S.muzik !== "yok") S.muzik = "piyano";
+  M.liste(pro).concat([{ id: "yok", ad: "Müzik olmasın" }]).forEach(p => {
     const b = document.createElement("button"); b.type = "button";
     const calan = M.calan() === p.id;
     b.innerHTML = p.id === "yok" ? p.ad : `${calan ? "■" : "▶"} ${L.esc(p.ad)}`;
@@ -967,13 +972,14 @@ function mesaj(kod, k){
     `Tasarım: ${t.ad}`,`Tür: ${d.tur}`, ...(OZEL ? [`İsim: ${d.gelin}`, d.damat ? `Alt satır: ${d.damat}` : null] : [`Gelin: ${d.gelin}`,`Damat: ${d.damat}`]),
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
-    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`,
+    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`, d.dil==="en"?"Davetiye dili: İngilizce":null,
     d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
   // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
   if (proTasarim(S.tasarim)) S.paket = "pro"; else if (S.paket === "pro") S.paket = A.PAKETLER[0].id;
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); muzikCiz(); paketCiz();
+  if (S.paket !== "pro") S.dil = "tr"; $("dilAlan").hidden = S.paket !== "pro"; seg($("dilSec"), [["tr", "Türkçe"], ["en", "English"]], "dil");
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }

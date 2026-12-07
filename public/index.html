@@ -605,6 +605,27 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 a.kap{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kap-ip{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:500 12px/1 "Jost",sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,6,10,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(201,164,106,.55);padding:8px 13px;border-radius:99px;pointer-events:none}
 a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
+.pro-et{font:500 .62rem/1 "Jost",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#5a1a26;padding:4px 7px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.kars{max-width:760px;margin:40px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--paper)}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) 104px 120px;align-items:stretch;border-top:1px solid var(--line)}
+.kr:first-child{border-top:0}
+.kr > span{padding:15px 16px;display:flex;align-items:center;font-size:.94rem;line-height:1.4}
+.kr .ks,.kr .kp{justify-content:center;text-align:center;flex-direction:column;gap:2px}
+.kr .ks{color:var(--muted)}
+.kr .kp{background:var(--deep);color:var(--deep-ink);border-left:1px solid rgba(198,161,91,.25)}
+.kr .kp b{font-weight:500;color:#e7c98a}
+.kr .ev{width:22px;height:22px;color:var(--accent)}
+.kr .kp .ev{color:#e7c98a}
+.kr .yok{color:var(--line2,#c9bfb5);font-size:1.1rem}
+.kh > span{padding-top:22px;padding-bottom:18px}
+.kh b{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.35rem;font-weight:500;letter-spacing:.02em}
+.kh .ks b{color:var(--ink,#211f27)}
+.kh small{font-size:.78rem;letter-spacing:.06em;opacity:.8}
+.kh .kp{border-top-right-radius:0}
+.kf > span{padding-top:14px;padding-bottom:18px}
+.kf a{font-size:.82rem;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.kf .kp a{color:#e7c98a}
+@media (max-width:560px){.kr{grid-template-columns:minmax(0,1fr) 72px 88px}.kr > span{padding:13px 10px;font-size:.86rem}.kr .kl{padding-left:14px}.kh b{font-size:1.12rem}.kr .kp b{font-size:.8rem}.kh .kp b{font-size:1.12rem}}
 </style>
 </head>
 <body>
@@ -676,22 +697,17 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
   </div>
 </section>
 
-<section class="blk" id="ozellikler" style="padding-top:0">
+<section class="blk" id="karsilastir" style="padding-top:0">
   <div class="in">
-    <div class="head bel">
-      <div class="eyebrow">Neler var</div>
-      <h2 class="t">Tek linkte <em>her şey</em></h2>
-      <p class="lead">Tek bir linkte; misafirlerinizin ihtiyaç duyduğu her şey ve sizin takip etmeniz gereken her bilgi.</p>
+    <div class="head c bel">
+      <div class="eyebrow">Karşılaştırın</div>
+      <h2 class="t">Standart mı, <em>Premium</em> mu?</h2>
+      <p class="lead">İki pakette de davetiyeniz tek linkte, sınırsız misafirle paylaşılır. Premium; fotoğraflarınız, özel açılışı ve İngilizce seçeneğiyle bir adım öteye taşır.</p>
     </div>
-    <div class="feats bel">
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="13" rx="1"/><path d="M3 7l9 7 9-7"/></svg></div><b>Zarf ve müzik</b><p>Davetiye, açılan bir zarfla ve seçtiğiniz müzikle karşılar.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><b>Canlı geri sayım</b><p>Büyük güne kalan gün, saat ve dakika saniye saniye işler.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l5 5L20 6"/></svg></div><b>Katılım formu</b><p>Misafirler gelip gelmeyeceğini ve kaç kişi olacağını iki dokunuşla bildirir.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-6.1-7-11a7 7 0 0114 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><b>Konum ve program</b><p>Program akışı ve tek dokunuşla Google Haritalar'da yol tarifi.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg></div><b>Hatıra defteri</b><p>Misafirlerinizin güzel sözleri davetiyede ve panelinizde saklanır.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div><b>Katılım notu</b><p>Katılım formuna size özel bir not ekleyin.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><b>Kendiniz düzenleyin</b><p>Saat, mekân, program, tasarım ve müziği dilediğiniz an değiştirin.</p></div>
-      <div class="feat"><div class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>Uygulama gerekmez</b><p>Misafirler linke dokunur, davetiye telefonun tarayıcısında açılır.</p></div>
+    <div class="kars bel" role="table" aria-label="Standart ve Premium karşılaştırması">
+      <div class="kr kh"><span class="kl"></span><span class="ks"><b>Standart</b><small>500 TL</small></span><span class="kp"><b>Premium</b><small>2.000 TL</small></span></div>
+      <div class="kr"><span class="kl">Zarf açılışı, geri sayım, program ve konum</span><span class="ks"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Katılım formu ve size özel takip paneli</span><span class="ks"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Hatıra defteri ve IBAN ile hediye</span><span class="ks"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Sınırsız düzenleme, uygulama gerekmez</span><span class="ks"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Müzik</span><span class="ks">2 parça</span><span class="kp"><b>Geniş müzik arşivi</b></span></div><div class="kr"><span class="kl">Fotoğraflı tasarım ve çerçeveli galeri</span><span class="ks"><span class="yok" aria-label="Yok">—</span></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Tasarıma özel açılış (mühürlü mektup, tablo, zarf)</span><span class="ks"><span class="yok" aria-label="Yok">—</span></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Misafirlerin fotoğraf yüklediği Google Drive albümü</span><span class="ks"><span class="yok" aria-label="Yok">—</span></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">İngilizce davetiye</span><span class="ks"><span class="yok" aria-label="Yok">—</span></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><div class="kr"><span class="kl">Öncelikli WhatsApp desteği</span><span class="ks"><span class="yok" aria-label="Yok">—</span></span><span class="kp"><svg class="ev" viewBox="0 0 24 24" aria-label="Var"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="kr kf"><span class="kl"></span><span class="ks"><a href="#tasarimlar">Tasarımlar</a></span><span class="kp"><a href="#premium">Premium'u gör</a></span></div>
     </div>
   </div>
 </section>
@@ -730,16 +746,7 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
   </div>
 </section>
 
-<section class="blk" id="yorumlar" hidden style="padding-top:0">
-  <div class="in">
-    <div class="head c">
-      <div class="eyebrow">Çiftlerimizden</div>
-      <h2 class="t">Davetiyesini <em>LaVie</em> ile hazırlayanlar</h2>
-      <p class="lead">Çiftlerimizin Instagram ve WhatsApp üzerinden bize yazdıkları, izinleriyle.</p>
-    </div>
-    <div class="yorumlar" id="ylist"></div>
-  </div>
-</section>
+
 
 <section class="blk" id="paketler">
   <div class="in">
@@ -805,6 +812,9 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 
               <div class="f"><label class="label" for="katilimNotu">Katılım notu</label><input id="katilimNotu" maxlength="240" placeholder="Örn. Çocuklarımıza iyi uykular dileriz.">
                 <div class="seg hazir" id="knHazir"></div><span class="hint">Katılım formunun üstünde görünür. Hazır cümlelerden birine dokunabilir ya da kendiniz yazabilirsiniz.</span></div>
+
+              <div id="dilAlan" hidden><h3 class="fsec">Davetiye dili <span class="pro-et">Premium</span></h3>
+              <div class="f"><div class="seg" id="dilSec"></div><span class="hint">Davetiyenizdeki tüm başlık, düğme ve tarihler seçtiğiniz dilde görünür. İsimler ve sizin yazdığınız metinler olduğu gibi kalır; İngilizce davetiyede notunuzu ve programınızı İngilizce yazabilirsiniz.</span></div></div>
 
               <h3 class="fsec">Müzik</h3>
               <div class="f"><div class="seg" id="muzikSec"></div><span class="hint">Davetiye zarfı açılınca çalar. Dinlemek için parçaya dokunun.</span></div>
@@ -922,7 +932,7 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 const A = window.LAVIE_AYAR, L = window.Lavie;
 // Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
 const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Düğün";
-const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
+const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "", dil: "tr" };
 // Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
 const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
 const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
@@ -998,7 +1008,7 @@ function proGaleriCiz(){
 }
 
 let FOTO = "", FOTOLAR = [];
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, dil:S.paket === "pro" ? S.dil : "tr", foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
@@ -1026,7 +1036,8 @@ function yaziCiz(){
 function muzikCiz(){
   const M = window.LavieMuzik, el = $("muzikSec");
   el.innerHTML = "";
-  M.PARCALAR.concat([{ id: "yok", ad: "Müzik olmasın" }]).forEach(p => {
+  const pro = S.paket === "pro"; if (!M.liste(pro).some(p => p.id === S.muzik) && S.muzik !== "yok") S.muzik = "piyano";
+  M.liste(pro).concat([{ id: "yok", ad: "Müzik olmasın" }]).forEach(p => {
     const b = document.createElement("button"); b.type = "button";
     const calan = M.calan() === p.id;
     b.innerHTML = p.id === "yok" ? p.ad : `${calan ? "■" : "▶"} ${L.esc(p.ad)}`;
@@ -1061,13 +1072,14 @@ function mesaj(kod, k){
     `Tasarım: ${t.ad}`,`Tür: ${d.tur}`, ...(OZEL ? [`İsim: ${d.gelin}`, d.damat ? `Alt satır: ${d.damat}` : null] : [`Gelin: ${d.gelin}`,`Damat: ${d.damat}`]),
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
-    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`,
+    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`, d.dil==="en"?"Davetiye dili: İngilizce":null,
     d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
   // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
   if (proTasarim(S.tasarim)) S.paket = "pro"; else if (S.paket === "pro") S.paket = A.PAKETLER[0].id;
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); muzikCiz(); paketCiz();
+  if (S.paket !== "pro") S.dil = "tr"; $("dilAlan").hidden = S.paket !== "pro"; seg($("dilSec"), [["tr", "Türkçe"], ["en", "English"]], "dil");
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
@@ -1326,7 +1338,7 @@ function yorumKart(y){
   const alt = y.kaynak ? `${L.esc(y.ad)}<span class="kaynak">${L.esc(y.kaynak)}</span>` : `${L.esc(y.ad)} · ${L.esc(y.tur)}`;
   return `<figure class="yk">${yildiz}<blockquote>${L.esc(y.yorum)}</blockquote><figcaption>${alt}</figcaption></figure>`;
 }
-function yorumCiz(liste){
+function yorumCiz(liste){ if (!$("yorumlar")) return;
   if (!liste.length) return;
   $("ylist").innerHTML = liste.map(yorumKart).join("");
   $("yorumlar").hidden = false;
