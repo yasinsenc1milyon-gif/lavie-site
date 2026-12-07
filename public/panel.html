@@ -262,7 +262,7 @@ function bilgiCiz(p){
   const L = window.Lavie;
   if (!TASLAK) TASLAK = { ...V.cift };
   const inp = (k, l, t="text", ek="") => `<label class="f"><span>${l}</span><input name="${k}" type="${t}" value="${esc(TASLAK[k])}" ${ek}></label>`;
-  const ta = (k, l, r=3) => `<label class="f"><span>${l}</span><textarea name="${k}" rows="${r}">${esc(TASLAK[k])}</textarea></label>`;
+  const ta = (k, l, r=3, ph="") => `<label class="f"><span>${l}</span><textarea name="${k}" rows="${r}" placeholder="${esc(ph)}">${esc(TASLAK[k])}</textarea></label>`;
   // Düğün türleri ile özel gün türleri (sünnet, doğum günü...) ayrı listelerdir, birbirine karışmaz
   const OZ = L.ozelMi(V.cift.tur), TURL = OZ ? L.OZEL_TURLER : L.DUGUN_TURLER, BAZ = V.pro ? L.TASARIMLAR.filter(t => t.id === V.cift.tasarim) : OZ ? L.OZEL_SECILEBILIR : L.DUGUN_SECILEBILIR, TASL = BAZ.concat(L.TASARIMLAR.filter(t => t.id === TASLAK.tasarim && !BAZ.includes(t)));
   const ibanUyari = () => { const v = (TASLAK.iban || "").trim(); return !v ? "" : L.ibanGecerli(v) ? "✓ Geçerli IBAN" : "IBAN hatalı görünüyor: TR ile başlayan 26 karakter olmalı."; };
@@ -279,9 +279,9 @@ function bilgiCiz(p){
       <div class="f"><span>İsimlerin yazı stili</span><div class="seg yz" data-alan="yazi">${L.YAZILAR.map(([k, ad, font]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.yazi||"")===k}" ${font?`style="font-family:'${font}',serif"`:""}>${ad}</button>`).join("")}</div></div>
       <div class="row">${OZ ? inp("gelin","İsim","text",'maxlength="60"') + inp("damat","Alt satır (isteğe bağlı)","text",'maxlength="60" placeholder="Örn. 7 yaşında"') : inp("gelin","Gelin","text",'maxlength="60"') + inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
-      ${inp("aile","Aile isimleri")}${ta("not","Davet notu")}
-      ${inp("mekan","Mekân")}${inp("adres","Adres")}${inp("konum","Konum linki (Google Maps)","url")}
-      ${ta("program","Program (her satıra bir tane)",4)}
+      ${inp("aile","Aile isimleri","text",'placeholder="Örn. Yılmaz ve Demir aileleri"')}${ta("not","Davet notu",3,"Örn. Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.")}
+      ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}
+      ${ta("program","Program (her satıra bir tane)",4,"Örn.\n" + (L.ORNEK_PROGRAM[TASLAK.tur] || "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği"))}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
       <div class="f hediye-f"><span>Hediye / IBAN (isteğe bağlı)</span>
