@@ -972,3 +972,13 @@
 .d-ktep .tp{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(90deg)}
 .d-ktep .zf{position:absolute;left:14%;top:13%;width:72%}
 .d-ktep .mh{position:absolute;left:50%;top:38%;width:15%;transform:translateX(-50%)}
+
+/* Bordo Vintage kart kapağı: mühürlü bordo zarf */
+.b-kapak{position:absolute;inset:0;background:#2a080e;color:#f3ead9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8cqw;text-align:center}
+.b-kapak small{font-family:"Jost",sans-serif;font-size:3cqw;letter-spacing:.28em;text-transform:uppercase;color:rgba(243,234,217,.75)}
+.b-kzarf{position:relative;width:78cqw;aspect-ratio:1.45;background:linear-gradient(180deg,#5b2f2c,#48221f);border-radius:1cqw;box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.6)}
+.b-kzarf::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 49.5%,rgba(0,0,0,.18) 50%,transparent 51%),linear-gradient(20deg,transparent 49.5%,rgba(0,0,0,.18) 50%,transparent 51%)}
+.b-kzarf .kp{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(180deg,#5b2f2c,#4d2623);clip-path:polygon(0 0,100% 0,52% 100%,48% 100%);filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.35))}
+.b-kmuh{position:absolute;left:50%;top:62%;width:27%;transform:translate(-50%,-50%)}
+.b-kmuh img{display:block;width:100%}
+.b-kmuh b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Pinyon Script",cursive;font-weight:400;font-size:7cqw;color:#9a7634;text-shadow:0 .3cqw 0 rgba(255,243,205,.6);padding-top:4%}

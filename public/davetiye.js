@@ -770,6 +770,8 @@
   const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
   // Galeri kartı kapağı: açılış ekranının görünümü (zarf yerine çerçeveli fotoğraf olan tasarımlar)
   function kapakHtml(d) {
+    if ((d.tasarim || "") === "bordo") { const bas = x => (String(x || "").trim()[0] || "").toLocaleUpperCase("tr-TR"); const oz = ozelMi(d.tur || "Düğün");
+      return `<div class="b-kapak"><small>Size bir davetiyemiz var</small><div class="b-kzarf"><i class="kp"></i><span class="b-kmuh"><img src="/tasarim/bordo/muhur-bos.webp" alt=""><b>${oz ? esc(bas(d.gelin)) : esc(bas(d.gelin)) + esc(bas(d.damat))}</b></span></div><small>Açmak için dokunun</small></div>`; }
     if ((d.tasarim || "") === "dantel") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
       return `<div class="d-kapak"><small>Size bir mektup var</small><div class="d-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="d-ktep"><img class="tp" src="/tasarim/dantel/tepsi.webp" alt=""><img class="zf" src="/tasarim/dantel/zarf.webp" alt=""><img class="mh" src="/tasarim/dantel/muhur.webp" alt=""></div><small>Açmak için lütfen tıklayın</small></div>`; }
     if ((d.tasarim || "") !== "galeri") return "";
