@@ -17,6 +17,7 @@ import { veritabani } from "./lib/ortak.js";
 import { davetiyeSayfasi } from "./lib/onizleme.js";
 import { indexNowGonder } from "./lib/indexnow.js";
 import { sureTemizligi } from "./lib/temizlik.js";
+import { CANVA_ONEK, canvaSun } from "./lib/canva.js";
 
 const ROTALAR = {
   "/api/cift": cift, "/api/yanit": yanit, "/api/mesaj": mesaj, "/api/panel": panel,
@@ -80,6 +81,11 @@ export default {
       const gelen = new URL(request.url).searchParams;
       for (const k of ["t", "tur", "ref"]) if (gelen.get(k)) q.set(k, gelen.get(k));
       return Response.redirect(new URL("/d?" + q.toString(), request.url).toString(), 302);
+    }
+    // Canva'da tasarlanan davetiyeler: /v/<ad>/ → …my.canva.site/… (yönetim panelinden eklenir)
+    if (adres.pathname.startsWith(CANVA_ONEK) && (request.method === "GET" || request.method === "HEAD")) {
+      try { const r = await canvaSun(request, await veritabani(env)); if (r) return r; } catch (e) { console.error("canva", e && e.message); }
+      return new Response("Davetiye bulunamadı", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     if (yol === "/blog") return Response.redirect(new URL("/rehber", request.url).toString(), 301);
     if ((yol === "/" || yol === "/index.html") && request.method === "GET") return anaSayfa(request, env);

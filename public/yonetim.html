@@ -355,6 +355,18 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
       <!-- Ayarlar -->
       <section class="icerik" data-g="ayar" hidden>
         <div class="kart">
+          <div class="bas"><h2><svg class="i"><use href="#i-goz"/></svg>Canva davetiyeleri</h2></div>
+          <div class="gov">
+            <p class="msg" style="margin:0 0 12px">Canva'da "Web sitesi olarak yayınla" ile aldığınız <b>…my.canva.site/…</b> linkini yapıştırın, kısa bir ad yazın. Davetiye <b>laviedavetiye.com/v/ad</b> adresinden açılır; Canva'da güncellediğinizde burası da güncellenir.</p>
+            <div class="row" style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+              <label class="f"><span>Canva linki</span><input id="cvLink" type="url" placeholder="https://….my.canva.site/…" autocomplete="off"></label>
+              <label class="f"><span>Kısa ad</span><input id="cvAd" placeholder="ornek: deniz-ali" autocomplete="off"></label>
+              <button class="b main" id="cvEkle" type="button">Ekle</button>
+            </div>
+            <div id="cvListe" style="margin-top:12px;display:grid;gap:8px"></div>
+          </div>
+        </div>
+        <div class="kart">
           <div class="bas"><h2><svg class="i"><use href="#i-kart"/></svg>Shopier ödeme bağlantısı</h2><div class="ayar-ac"><button class="b" id="spTest" type="button">Bağlantıyı test et</button><button class="b main" id="spBagla" type="button">Bildirimleri bağla</button></div></div>
           <div class="gov">
             <p class="msg" style="margin:0">Müşteri kartla ödediğinde Shopier siteye haber verir, davetiye kendiliğinden yayına girer. Alan adı değiştiğinde ya da ödemeler otomatik düşmüyorsa <b>Bildirimleri bağla</b>'ya bir kez basın.</p>
@@ -415,7 +427,7 @@ const basHarf = c => ((c.gelin||"?").trim().charAt(0)+(c.damat||"").trim().charA
 
 /* Görünüm geçişi */
 function goster(v){
-  if(!GORUNUM[v]) v="genel"; GOR=v;
+  if(!GORUNUM[v]) v="genel"; GOR=v; if(v==="ayar") cvYukle();
   document.querySelectorAll("section[data-g]").forEach(s=>s.hidden=s.dataset.g!==v);
   document.querySelectorAll("#nav button").forEach(b=>{ if(b.dataset.v===v) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
   $("baslik").textContent=GORUNUM[v][0];
@@ -693,6 +705,27 @@ $("spBagla").onclick=async()=>{ const b=$("spBagla"); b.disabled=true; sonucYaz(
 $("ixGonder").onclick=async()=>{ sonucYaz("ixSonuc","Bildiriliyor...");
   try{ const r=(await api("POST",{islem:"indexnow"})).sonuc; r.ok?sonucYaz("ixSonuc",`✓ ${r.adet} sayfa Bing, Yandex ve diğer arama motorlarına bildirildi.`,"ok"):sonucYaz("ixSonuc",r.durum===429?"Arama motorları kısa süre önce bildirim aldı; birkaç saat sonra tekrar deneyin. (Pazartesi kendiliğinden yapılır.)":`✗ Bildirilemedi: ${r.durum||""} ${r.hata||""}`,r.durum===429?"":"no"); }
   catch(e){ sonucYaz("ixSonuc","Bildirilemedi: "+e.message,"no"); } };
+
+/* Canva davetiyeleri */
+const cvLinki = ad => location.origin + "/v/" + ad + "/";
+async function cvYukle(){
+  try { const l=(await api("POST",{islem:"canva-liste"})).liste;
+    $("cvListe").innerHTML = l.length ? l.map(x=>`<div class="dsat" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #eee4da;border-radius:12px">
+      <span><b>${esc(cvLinki(x.ad).replace(/^https?:\/\//,""))}</b><br><small class="msg" style="word-break:break-all">${esc(x.link)}</small></span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><a class="b" target="_blank" rel="noopener" href="${esc(cvLinki(x.ad))}">Aç</a><button class="b" type="button" data-cvk="${esc(cvLinki(x.ad))}">Linki kopyala</button><button class="b ghost danger" type="button" data-cvs="${esc(x.ad)}">Sil</button></span></div>`).join("")
+      : `<p class="msg" style="margin:0">Henüz Canva davetiyesi eklenmedi.</p>`;
+  } catch(e){ $("cvListe").innerHTML=`<p class="msg err">Liste alınamadı: ${esc(e.message)}</p>`; }
+}
+$("cvLink").addEventListener("input",()=>{ if(!$("cvAd").value){ const m=$("cvLink").value.match(/my\.canva\.site\/([^\/?#]+)/); if(m) $("cvAd").placeholder=m[1]; } });
+$("cvEkle").onclick=async()=>{ const link=$("cvLink").value.trim(), ad=$("cvAd").value.trim()||$("cvAd").placeholder.replace(/^ornek: .*/,"");
+  if(!/my\.canva\.site/.test(link)) return toast("Canva'nın …my.canva.site/… linkini yapıştırın.");
+  if(!ad) return toast("Kısa bir ad yazın (ör. deniz-ali).");
+  try { const r=await api("POST",{islem:"canva-ekle",ad,link}); $("cvLink").value=""; $("cvAd").value=""; await cvYukle();
+    try { await navigator.clipboard.writeText(cvLinki(r.ad)); toast("Eklendi, link kopyalandı"); } catch { toast("Eklendi"); } }
+  catch(e){ toast(e.message==="link"?"Bu bir Canva yayın linki değil.":e.message==="ad"?"Geçerli bir ad yazın.":"Eklenemedi: "+e.message); } };
+$("cvListe").addEventListener("click",async e=>{ const k=e.target.closest("[data-cvk]"), s=e.target.closest("[data-cvs]");
+  if(k){ try{ await navigator.clipboard.writeText(k.dataset.cvk); toast("Link kopyalandı"); }catch{ toast(k.dataset.cvk); } }
+  if(s && confirm("Bu Canva davetiyesinin LaVie linki kaldırılsın mı? (Canva'daki tasarım silinmez)")){ try{ await api("POST",{islem:"canva-sil",ad:s.dataset.cvs}); cvYukle(); toast("Kaldırıldı"); }catch(err){ toast(err.message); } } });
 
 if (SIFRE) { $("sifre").value=SIFRE; giris(); }
 </script>
