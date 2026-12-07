@@ -474,6 +474,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
   #sss details p{font-size:.92rem}
 }
 footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.site .sosyal a{font-size:.8rem;padding:5px 11px;border:1px solid rgba(255,255,255,.22);border-radius:99px;text-decoration:none;color:inherit;opacity:.9}footer.site .sosyal a:hover{opacity:1;border-color:rgba(255,255,255,.5)}
+#okutu .oadim{margin:14px 0 4px;padding:14px 16px;background:#fbf7f2;border:1px solid #eadfd4;border-radius:14px;display:grid;gap:9px;font-size:.9rem;line-height:1.45;text-align:left}
+#okutu .oadim p{margin:0;display:flex;gap:10px;align-items:baseline}
+#okutu .oadim .no{flex:none;width:20px;height:20px;border-radius:50%;background:#5b2a3c;color:#fff;font-size:.72rem;display:inline-grid;place-items:center;transform:translateY(-1px)}
+#okutu .oadim .mini{margin-left:6px;font:inherit;font-size:.78rem;padding:3px 10px;border-radius:99px;border:1px solid #d8c9bb;background:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1006,11 +1010,17 @@ function odemeBekle(){
   sheet(`<div class="ust"><span class="lb">Kartla ödeme</span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
     <div class="c"><div class="spin"></div><h3 style="font-size:1.7rem">Ödemeniz bekleniyor</h3>
     <p class="mut">Açılan Shopier sayfasında ödemeyi tamamlayın, sonra bu sayfaya dönün. Ödeme görüldüğü anda davetiyeniz yayına girer.</p></div>
-    <div class="uyari">Shopier'de telefon alanına <b>+90 ${L.esc(telGoster(O.d.telefon))}</b> yazın; ödemenizi bu numarayla otomatik tanıyoruz.</div>
+    <div class="oadim">
+      <p><span class="no">1</span><span><b>Telefon:</b> +90 ${L.esc(telGoster(O.d.telefon))} <span class="mut">(ödemenizi bu numarayla tanıyoruz)</span></span></p>
+      <p><span class="no">2</span><span><b>E-posta, ad ve soyad</b> yazın, <b>“Ödemeye geç”</b>e basın.</span></p>
+      <p><span class="no">3</span><span><b>Not</b> alanına sipariş kodunuzu yazabilirsiniz: <b>${L.esc(O.c)}</b> <button type="button" class="mini" data-kop="${L.esc(O.c)}">Kopyala</button></span></p>
+      <p><span class="no">4</span><span>Kart bilgilerinizi girip 3D Secure ile onaylayın.</span></p>
+    </div>
     ${takipKutu()}
     <button type="button" class="btn sec" id="oTekrar">Ödeme sayfasını tekrar aç</button>
     <a class="bagl" target="_blank" rel="noopener" href="${L.esc(O.url)}" style="margin-top:8px">Ödeme formu açılmadıysa ürün sayfasından ödeyin</a>
-    <a class="bagl" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kartla ödeme yaptım. Sipariş kodum: " + O.c)}">Ödeme yaptım ama burada görünmüyor</a>`);
+    <a class="bagl" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kartla ödeme yaptım. Sipariş kodum: " + O.c)}">Ödeme yaptım ama burada görünmüyor</a>
+    <a class="bagl" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kartla ödemede sorun yaşadım, havale/EFT ile ödemek istiyorum. Sipariş kodum: " + O.c)}">Kartla ödeyemedim, havale/EFT ile ödemek istiyorum</a>`);
   $("oTekrar").onclick = () => shopierAc(O.url);
   kopyaBagla();
   clearInterval(OZAMAN);
