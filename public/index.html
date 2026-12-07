@@ -131,6 +131,7 @@ main>.hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;
 .dene-s .btn{padding:10px 16px}
 @media (max-width:420px){.dene-s{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.dene-s .btn{grid-column:1/-1}}
 .ust-dene{margin:26px 0 0;max-width:520px}
+.secili{margin:-4px 0 10px;font-size:.95rem;color:var(--muted)}.secili b{color:var(--ink);font-weight:500}.secili a{color:var(--accent);margin-left:4px}
 .hizli{margin:-4px 0 14px;font-size:.92rem;color:var(--muted);line-height:1.5}
 .detay{margin-top:18px;border:1px dashed var(--line);border-radius:14px;background:var(--paper)}
 .detay summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font-weight:500;color:var(--accent)}
@@ -710,12 +711,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 
 <section class="blk make" id="olustur">
   <div class="in">
-    <div class="head">
-      <div class="eyebrow">Davetiyeni oluştur</div>
-      <h2 class="t">Tasarımını seç, <em>bilgilerini yaz</em></h2>
-      <p class="lead">Yazdıklarınız telefondaki önizlemede anında görünür. Beğendiğinizde siparişi oluşturun, kartla ya da havale/EFT ile ödeyin; linkiniz ve size özel paneliniz hemen açılsın.</p>
-    </div>
-    <div class="strip" id="strip" role="group" aria-label="Tasarımlar"></div>
+    <div class="strip" id="strip" role="group" aria-label="Tasarımlar" hidden></div>
     <div class="main">
       <div class="stage" id="stage">
         <div class="stage-top"><span class="label">Canlı önizleme</span><button class="mini-btn" id="fullBtn" type="button">Tam ekran</button></div>
@@ -724,6 +720,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
       <div class="formcard">
         <form id="f" autocomplete="off">
           <h3 class="fsec">Hızlı sipariş</h3>
+          <p class="secili" id="secili"></p>
           <p class="hizli">Sadece 4 bilgi yeter. Mekân, program ve diğer ayrıntıları isterseniz şimdi, isterseniz sipariş sonrası size özel panelinizden eklersiniz.</p>
           <div class="f"><span class="label">Davet türü</span><div class="seg" id="types"></div></div>
           <div class="row">
@@ -1034,6 +1031,7 @@ function ciz(basa){
   });
   sc.scrollTop = basa ? 0 : y;
   const p = paketBul(S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
+  $("secili").innerHTML = `Seçtiğiniz tasarım: <b>${L.esc(t.ad)}</b> · ${L.esc(p.ad)} <a href="#${S.paket === "pro" ? "premium" : "tasarimlar"}">Değiştir</a>`;
   $("sum").innerHTML = `${L.esc(t.ad)} · ${L.esc(p.ad)}<br><b>${p.fiyat.toLocaleString("tr-TR")} TL</b>`;
   siparisSifirla();
 }
