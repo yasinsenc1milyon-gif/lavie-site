@@ -280,7 +280,7 @@ function bilgiCiz(p){
       <div class="row">${OZ ? inp("gelin","İsim","text",'maxlength="60"') + inp("damat","Alt satır (isteğe bağlı)","text",'maxlength="60" placeholder="Örn. 7 yaşında"') : inp("gelin","Gelin","text",'maxlength="60"') + inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
       ${inp("aile","Aile isimleri","text",'placeholder="Örn. Yılmaz ve Demir aileleri"')}${ta("not","Davet notu",3,"Örn. Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.")}
-      ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}${inp("fotoLink","Fotoğraf albümü linki (isteğe bağlı)","url",'placeholder="Örn. Google Drive veya Google Fotoğraflar paylaşım linki"')}
+      ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}
       ${ta("program","Program (her satıra bir tane)",4,"Örn.\n" + (L.ORNEK_PROGRAM[TASLAK.tur] || "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği"))}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
@@ -290,6 +290,11 @@ function bilgiCiz(p){
         <input name="iban" maxlength="34" inputmode="text" autocomplete="off" value="${esc(L.ibanYaz(TASLAK.iban || ""))}" placeholder="TR00 0000 0000 0000 0000 0000 00">
         <p class="muted" id="ibanDurum" style="font-size:.8rem;margin:0">${ibanUyari()}</p>
         <input name="hediyeNotu" maxlength="240" value="${esc(TASLAK.hediyeNotu)}" placeholder="Not (isteğe bağlı) · Örn. Takı yerine dilerseniz bu hesaba gönderebilirsiniz."></div>
+      <div class="f hediye-f"><span>Misafir fotoğrafları (isteğe bağlı)</span>
+        <p class="muted" style="font-size:.82rem;margin:0 0 4px">Misafirleriniz düğünde çektikleri fotoğrafları doğrudan sizin albümünüze yüklesin. Linki eklerseniz davetiyenizde “Fotoğraf yükle” düğmesi görünür.</p>
+        <input name="fotoLink" type="url" maxlength="200" value="${esc(TASLAK.fotoLink)}" placeholder="https://drive.google.com/drive/folders/…">
+        <details style="font-size:.8rem;color:var(--muted)"><summary style="cursor:pointer">Google Drive linki nasıl alınır?</summary>
+          <ol style="margin:6px 0 0;padding-left:18px;line-height:1.6"><li>Google Drive'da yeni bir klasör oluşturun (örn. “Düğün Fotoğrafları”).</li><li>Klasöre sağ tıklayın / ⋮ menüsünden <b>Paylaş</b>'a dokunun.</li><li>Genel erişimi <b>“Bağlantıya sahip olan herkes”</b> ve rolü <b>“Düzenleyen”</b> yapın; böylece misafirler fotoğraf yükleyebilir.</li><li><b>Bağlantıyı kopyala</b>'ya dokunup buraya yapıştırın, sonra kaydedin.</li></ol></details></div>
       <div class="f"><span>Müzik (dokununca dinlersiniz)</span><div class="seg" data-alan="muzik">${window.LavieMuzik.PARCALAR.concat([{ id: "yok", ad: "Müzik olmasın" }]).map(m => `<button type="button" data-v="${m.id}" aria-pressed="${(window.LavieMuzik.bul(TASLAK.muzik)||{id:"yok"}).id===m.id}">${m.ad}</button>`).join("")}</div></div>
       <div class="bar"><button class="b main" type="submit" ${V.ornek?"disabled":""}>Kaydet ve yayınla</button><button class="b" type="button" id="geri">Değişiklikleri geri al</button></div>
       <span class="muted">Kaydettiğinizde davetiyeniz anında güncellenir, linkiniz değişmez.</span>
