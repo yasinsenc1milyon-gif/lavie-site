@@ -263,11 +263,12 @@ html,body{margin:0;background:#e9e6e3}
   const galeriAcilis = d.tasarim === "galeri";
   if (galeriAcilis) {
     const f0 = (Array.isArray(d.fotolar) ? d.fotolar : []).find(x => /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(String(x || "")));
+    const f0g = f0 || (slug === "ornek" ? "/tasarim/galeri/ornek-cift.webp" : "");
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("g-acilis");
     zarf.innerHTML = `<div class="ic">
       <div class="g-ad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
-      <div class="sahne"><div class="g-tablo"><div class="g-ft" style="${f0 ? `background-image:url('${String(f0).replace(/'/g, "%27")}')` : ""}">${f0 ? "" : "<span>Fotoğrafınız</span>"}</div><img src="/tasarim/galeri/buyuk.webp" alt=""></div></div>
+      <div class="sahne"><div class="g-tablo"><div class="g-ft" style="${f0g ? `background-image:url('${String(f0g).replace(/'/g, "%27")}')` : ""}">${f0g ? "" : "<span>Fotoğrafınız</span>"}</div><img src="/tasarim/galeri/buyuk.webp" alt=""></div></div>
       <div class="g-ipucu">Açmak için tıklayınız</div>
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
     </div>`;

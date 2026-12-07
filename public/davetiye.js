@@ -691,7 +691,7 @@
     if ((d.tasarim || "") !== "galeri") return "";
     const ilk = s => String(s || "").trim().split(/\s+/)[0] || "";
     const oz = ozelMi(d.tur || "Düğün");
-    return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft"><span>Fotoğrafınız</span></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
+    return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft" style="background-image:url(/tasarim/galeri/ornek-cift.webp)"></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
   }
   window.Lavie = { kapakHtml, sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();
