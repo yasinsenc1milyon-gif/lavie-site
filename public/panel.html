@@ -262,12 +262,12 @@ function bilgiCiz(p){
   const inp = (k, l, t="text", ek="") => `<label class="f"><span>${l}</span><input name="${k}" type="${t}" value="${esc(TASLAK[k])}" ${ek}></label>`;
   const ta = (k, l, r=3) => `<label class="f"><span>${l}</span><textarea name="${k}" rows="${r}">${esc(TASLAK[k])}</textarea></label>`;
   // Düğün türleri ile özel gün türleri (sünnet, doğum günü...) ayrı listelerdir, birbirine karışmaz
-  const OZ = L.ozelMi(V.cift.tur), TURL = OZ ? L.OZEL_TURLER : L.DUGUN_TURLER, BAZ = OZ ? L.OZEL_SECILEBILIR : V.pro ? L.PRO_SECILEBILIR.concat(L.DUGUN_SECILEBILIR) : L.DUGUN_SECILEBILIR, TASL = BAZ.concat(L.TASARIMLAR.filter(t => t.id === TASLAK.tasarim && !BAZ.includes(t)));
+  const OZ = L.ozelMi(V.cift.tur), TURL = OZ ? L.OZEL_TURLER : L.DUGUN_TURLER, BAZ = V.pro ? L.TASARIMLAR.filter(t => t.id === V.cift.tasarim) : OZ ? L.OZEL_SECILEBILIR : L.DUGUN_SECILEBILIR, TASL = BAZ.concat(L.TASARIMLAR.filter(t => t.id === TASLAK.tasarim && !BAZ.includes(t)));
   const ibanUyari = () => { const v = (TASLAK.iban || "").trim(); return !v ? "" : L.ibanGecerli(v) ? "✓ Geçerli IBAN" : "IBAN hatalı görünüyor: TR ile başlayan 26 karakter olmalı."; };
   p.innerHTML = `<div class="duz">
     <form id="bf">
       <div class="f"><span>Davet türü</span><div class="seg" data-alan="tur">${TURL.map(t => `<button type="button" data-v="${t}" aria-pressed="${TASLAK.tur===t}">${t}</button>`).join("")}</div></div>
-      <div class="f"><span>Tasarım</span><div class="seg" data-alan="tasarim">${TASL.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.pro ? "✦ " : ""}${t.ad}</button>`).join("")}</div></div>
+      <div class="f"><span>Tasarım</span>${V.pro ? `<span class="muted" style="font-size:.8rem;margin-top:-2px">Satın aldığınız Profesyonel tasarım. Tüm içeriği buradan düzenleyebilirsiniz; farklı bir model için bize WhatsApp'tan yazın.</span>` : ""}<div class="seg" data-alan="tasarim">${TASL.map(t => `<button type="button" data-v="${t.id}" aria-pressed="${TASLAK.tasarim===t.id}">${t.pro ? "✦ " : ""}${t.ad}</button>`).join("")}</div></div>
       <div class="f" id="fotoF" ${TASLAK.tasarim==="foto"?"":"hidden"}><span>Fotoğrafınız (Anı Karesi)</span>
         <label class="b" style="justify-self:start;cursor:pointer"><input type="file" id="fotoDosya" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><span id="fotoYazi">${TASLAK.foto ? "Fotoğrafı değiştir" : "Fotoğraf yükle"}</span></label>
         <span class="muted" style="font-size:.8rem">Davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur.</span></div>
