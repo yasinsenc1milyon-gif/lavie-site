@@ -679,7 +679,7 @@
       // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
       const sinir = ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       // Satır içi/flex öğelerde kendi genişliği de ölçülür
-      const tasma = () => Math.max(el.scrollWidth, el.getBoundingClientRect().width * 0) > sinir + 1;
+      const tasma = () => el.scrollWidth > sinir;
       if (!(sinir > 0) || !tasma()) return;
       let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
       while (tasma() && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }

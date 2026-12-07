@@ -990,3 +990,5 @@
 .g-kapak,.d-kapak{padding:0 4cqw}
 .g-kapak .g-kad,.d-kapak .d-kad{max-width:100%}
 .t-bordo .b-adlar{width:100%;min-width:0}
+.t-dantel .d-td-ic{inset:19% 18%}
+.t-dantel .d-td-ic small{white-space:normal;text-wrap:balance;line-height:1.3;max-width:100%}
