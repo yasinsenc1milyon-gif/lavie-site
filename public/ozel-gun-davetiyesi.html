@@ -948,7 +948,8 @@ function muzikCiz(){
 }
 function paketCiz(){
   const pk = $("pk"); pk.innerHTML = "";
-  A.PAKETLER.concat(!OZEL && A.PRO_PAKET && L.PRO_SECILEBILIR.length ? [A.PRO_PAKET] : []).forEach(p => {
+  // Seçilen tasarımın paketi tek seçenek olarak görünür: koleksiyon tasarımında yalnızca Profesyonel, diğerlerinde yalnızca standart
+  (S.paket === "pro" && A.PRO_PAKET ? [A.PRO_PAKET] : A.PAKETLER).forEach(p => {
     const l = document.createElement("label");
     l.innerHTML = `<input type="radio" name="pk" ${S.paket===p.id?"checked":""}><span><b>${L.esc(p.ad)}</b><small>${L.esc(p.aciklama)}</small></span><span class="price">${p.fiyat.toLocaleString("tr-TR")} TL</span>`;
     l.querySelector("input").onchange = () => { S.paket = p.id;
