@@ -672,14 +672,17 @@
   // ek: { mesajlar, mesajGonder: async ({isim,mesaj}) => kayıt }
   // Tek kelimelik uzun başlıklar (NİŞANLANIYORUZ gibi) dar ekranda taşmasın: sığana kadar küçült
   function sigdir(kok) {
-    kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names, .zarf .kart small").forEach(el => {
+    // Uzun isim ve yazılar bulundukları alana sığana kadar küçülür (premium tasarımların çerçeveleri ve açılış ekranları dahil)
+    kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b").forEach(el => {
       el.style.fontSize = "";
       const ust = el.parentElement, cs = getComputedStyle(ust);
       // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
       const sinir = ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (!(sinir > 0) || el.scrollWidth <= sinir + 1) return;
+      // Satır içi/flex öğelerde kendi genişliği de ölçülür
+      const tasma = () => Math.max(el.scrollWidth, el.getBoundingClientRect().width * 0) > sinir + 1;
+      if (!(sinir > 0) || !tasma()) return;
       let fs = parseFloat(getComputedStyle(el).fontSize), n = 0;
-      while (el.scrollWidth > sinir + 1 && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }
+      while (tasma() && fs > 7 && n++ < 40) { fs *= .95; el.style.fontSize = fs + "px"; }
     });
   }
   function ciz(kok, d, yanitGonder, ek) {

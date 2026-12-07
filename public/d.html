@@ -130,7 +130,8 @@ html,body{margin:0;background:#e9e6e3}
 .zarf.g-acilis{background:linear-gradient(rgba(25,15,8,.18),rgba(25,15,8,.32)),url(/tasarim/galeri/guller.webp) center/cover;transition:opacity .85s ease}
 .zarf.g-acilis::after{display:none}
 .zarf.g-acilis .ic{gap:22px}
-.g-acilis .g-ad{font-family:"Pinyon Script",cursive;font-size:clamp(2.6rem,14vw,4.2rem);line-height:1.1;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.55);white-space:nowrap}
+.g-acilis .ic{max-width:100%}
+.g-acilis .g-ad{max-width:100%;font-family:"Pinyon Script",cursive;font-size:clamp(2.6rem,14vw,4.2rem);line-height:1.1;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.55);white-space:nowrap}
 .g-acilis .sahne{width:82%;perspective:none}
 .g-acilis .g-tablo{position:relative;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55));transition:transform .8s cubic-bezier(.3,.7,.3,1)}
 .g-acilis .g-tablo img{display:block;width:100%;position:relative}
@@ -307,6 +308,8 @@ html,body{margin:0;background:#e9e6e3}
   }
   document.body.appendChild(zarf);
   document.body.style.overflow = "hidden";
+  // Açılış ekranındaki isimler ekrana sığsın
+  const zSig = () => window.Lavie.sigdir(zarf); requestAnimationFrame(zSig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(zSig);
 
   // Müzik düğmesi
   const M = window.LavieMuzik;

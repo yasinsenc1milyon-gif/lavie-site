@@ -982,3 +982,11 @@
 .b-kmuh{position:absolute;left:50%;top:62%;width:27%;transform:translate(-50%,-50%)}
 .b-kmuh img{display:block;width:100%}
 .b-kmuh b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Pinyon Script",cursive;font-weight:400;font-size:7cqw;color:#9a7634;text-shadow:0 .3cqw 0 rgba(255,243,205,.6);padding-top:4%}
+
+/* Otomatik sığdırma için tek satır */
+.t-galeri .g-yazi b,.t-galeri .g-yazi span,.t-dantel .d-td-ic span,.t-dantel .d-td-ic small,.t-bordo .b-bas,.t-bordo .b-soy{white-space:nowrap;max-width:100%}
+.t-dantel .d-td-ic small{overflow-wrap:normal}
+.t-galeri .g-yazi,.t-dantel .d-td-ic,.t-dantel .d-sod-ic{overflow:hidden}
+.g-kapak,.d-kapak{padding:0 4cqw}
+.g-kapak .g-kad,.d-kapak .d-kad{max-width:100%}
+.t-bordo .b-adlar{width:100%;min-width:0}
