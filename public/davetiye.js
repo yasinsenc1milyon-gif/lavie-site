@@ -445,7 +445,7 @@
     const fotolar = (Array.isArray(d.fotolar) ? d.fotolar : []).filter(gecerliFoto).slice(0, 4);
     // Fotoğraf yoksa önizlemede ve örnek sayfada boş çerçeveler görünür; gerçek davetiyede galeri gizlenir
     const ornekGaleri = !fotolar.length && (d._ornek || d.slug === "ornek");
-    const kareler = fotolar.length ? fotolar : ornekGaleri ? [0, 0, 0, 0] : [];
+    const kareler = fotolar.length ? fotolar : ornekGaleri ? [1, 2, 3, 4].map(n => `${BG}ornek-${n}.webp`) : [];
     const galeri = kareler.length ? `<div class="b-galeri n${kareler.length}">${kareler.map((f, i) => { const c = CERCEVELER[i];
         return `<figure class="b-cer c${i + 1}"><div class="b-foto${f ? "" : " bos"}" style="left:${c[1]}%;top:${c[2]}%;width:${c[3]}%;height:${c[4]}%;${c[5] ? `border-radius:${c[5]};` : ""}${f ? `background-image:url('${esc(f).replace(/'/g, "%27")}')` : ""}">${f ? "" : "<span>Fotoğrafınız</span>"}</div>${bimg(c[0])}</figure>`; }).join("")}</div>` : "";
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
