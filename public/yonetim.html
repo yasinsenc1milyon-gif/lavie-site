@@ -383,8 +383,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 
 <script>
 const API = "/api/yonetim";
-const TASARIM = {elele:"El Ele",kalp:"Kalp Balon",nisan:"Mavi Pırlanta",sofra:"Akşam Sofrası",araba:"Gelin Arabası",kurdele:"Kırmızı Kurdele",kadeh:"Kadeh Kadehe",dans:"İlk Dans",mavi:"Mavi Mürekkep",mektup:"Mühürlü Mektup",kemer:"Bahar Kemeri",mocha:"Mocha Editoryal",ay:"Ay Işığı",fiyonk:"Saten Fiyonk",limon:"Limon Bahçesi",sade:"Sessiz Lüks",zeytin:"Zeytin Gölgesi",pamuk:"Pamuk Şeker",papatya:"Papatya Sabahı",gece:"Yıldızlı Gece",seftali:"Şeftali Çiçeği",lavanta:"Lavanta Rüzgârı",gul:"Pudra Gülü",nane:"Nane Şekeri",ege:"Ege Çinisi",mono:"Siyah İnci",altin:"Altın Varak",kina:"Lale Kına",foto:"Anı Karesi"};
-const TUR = ["Düğün","Nişan","Kına","Söz"];
+const TASARIM = {sehzade:"Şehzade",minik:"Minik Şehzade",balon:"Balon Partisi",pasta:"Pasta ve Mum",bulut:"Bulutların Üstü",nur:"Nur",elele:"El Ele",kalp:"Kalp Balon",nisan:"Mavi Pırlanta",sofra:"Akşam Sofrası",araba:"Gelin Arabası",kurdele:"Kırmızı Kurdele",kadeh:"Kadeh Kadehe",dans:"İlk Dans",mavi:"Mavi Mürekkep",mektup:"Mühürlü Mektup",kemer:"Bahar Kemeri",mocha:"Mocha Editoryal",ay:"Ay Işığı",fiyonk:"Saten Fiyonk",limon:"Limon Bahçesi",sade:"Sessiz Lüks",zeytin:"Zeytin Gölgesi",pamuk:"Pamuk Şeker",papatya:"Papatya Sabahı",gece:"Yıldızlı Gece",seftali:"Şeftali Çiçeği",lavanta:"Lavanta Rüzgârı",gul:"Pudra Gülü",nane:"Nane Şekeri",ege:"Ege Çinisi",mono:"Siyah İnci",altin:"Altın Varak",kina:"Lale Kına",foto:"Anı Karesi"};
+const TUR = ["Düğün","Nişan","Kına","Söz","Sünnet","Doğum Günü","Baby Shower","Mevlit"];
+const OZEL_TUR = ["Sünnet","Doğum Günü","Baby Shower","Mevlit"];
+const adlar = c => OZEL_TUR.includes(c.tur) ? String(c.gelin||"") : `${c.gelin||""} & ${c.damat||""}`;
 const DURUM = {bekliyor:"Ödeme bekliyor",aktif:"Yayında",kapali:"Kapalı"};
 const GORUNUM = {genel:["Genel bakış",""],siparis:["Siparişler","Davetiyeleri yayınlayın, düzenleyin ve çiftlere gönderin."],yorum:["Yorumlar","Çiftlerin bıraktığı yorumları onaylayın; onaylananlar sitede görünür."],ayar:["Ayarlar","Ödeme ve arama motoru bağlantıları."]};
 const $ = id => document.getElementById(id);
@@ -554,7 +556,7 @@ function kart(c){
   const m = (k,v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   return `<article class="sp ${esc(c.durum)}" data-s="${esc(c.slug)}">
     <div class="ust3"><span class="mono">${esc(basHarf(c))}</span>
-      <div class="ad"><h2 class="names">${esc(c.gelin)} &amp; ${esc(c.damat)}</h2><div class="alt1">${esc(c.tur)} · ${esc(TASARIM[c.tasarim]||c.tasarim)}${c.olusturma?" · "+esc(gecen(c.olusturma)):""}</div></div>
+      <div class="ad"><h2 class="names">${esc(adlar(c))}</h2><div class="alt1">${esc(c.tur)} · ${esc(TASARIM[c.tasarim]||c.tasarim)}${c.olusturma?" · "+esc(gecen(c.olusturma)):""}</div></div>
       <span class="pill ${esc(c.durum)}">${DURUM[c.durum]||esc(c.durum)}</span></div>
     ${c.durum==="aktif"&&!c.linkGonderildi?`<div class="uyari-serit">Davetiye yayında ama linkler çifte henüz gönderilmedi. Aşağıdaki yeşil düğmeyle WhatsApp'tan gönderin.</div>`:""}
     <dl class="meta">
@@ -569,6 +571,8 @@ function kart(c){
     </dl>
     <div class="acts">
       ${c.durum==="bekliyor"?`<button class="b main" data-a="aktif">${ik("tik")}Ödeme alındı, yayınla</button><button class="b" data-a="odemeAra">${ik("kart")}Shopier'de ödeme ara</button>`:""}
+      ${c.durum==="bekliyor"&&wa?`<a class="b green" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(hatirlatma(c))}">${ik("wa")}Müşteriye yaz</a>`:""}
+      ${c.durum==="kapali"&&wa?`<a class="b" target="_blank" rel="noopener" href="https://wa.me/${wa}">${ik("wa")}Müşteriye yaz</a>`:""}
       ${c.durum==="aktif"&&wa?`<a class="b green" data-gonder="${esc(c.slug)}" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent(mesaj(c))}">${ik("wa")}${c.linkGonderildi?"Linkleri tekrar gönder":"Linkleri çifte gönder"}</a>`:""}
       ${c.durum==="aktif"?`<a class="b" target="_blank" rel="noopener" href="${esc(c.linkler.davetiye)}">${ik("goz")}Davetiyeyi aç</a>`:""}
       <button class="b" data-a="kopyaD">${ik("kopya")}Davetiye linki</button>
@@ -582,8 +586,15 @@ function kart(c){
     ${ac?formHTML(c):""}
   </article>`;
 }
+// Ödeme bekleyen siparişte müşteriye samimi, kısa hatırlatma
+function hatirlatma(c){
+  const ad = String(c.gelin||"").split(" ")[0];
+  const selam = OZEL_TUR.includes(c.tur) ? "Merhaba" : `Merhaba ${ad} Hanım`;
+  const tur = String(c.tur||"davet").toLocaleLowerCase("tr");
+  return `${selam} 😊 LaVie Davetiye'den yazıyorum. ${tur.charAt(0).toLocaleUpperCase("tr")+tur.slice(1)} davetiyenizi gördüm, çok güzel seçim! Ödeme adımı yarım kalmış galiba, bir sorun mu oldu? İsterseniz linki tekrar atayım, havale de olur 💌`;
+}
 function mesaj(c){
-  return `Merhaba, ${c.gelin} & ${c.damat} davetiyeniz hazır!\n\nMisafirlerinizle paylaşacağınız davetiye linki:\n${c.linkler.davetiye}\n\nKatılım yanıtlarını görebileceğiniz size özel panel (paylaşmayın):\n${c.linkler.panel}\n\nMutluluklar dileriz. LaVie`;
+  return `Merhaba, ${adlar(c)} davetiyeniz hazır!\n\nMisafirlerinizle paylaşacağınız davetiye linki:\n${c.linkler.davetiye}\n\nKatılım yanıtlarını görebileceğiniz size özel panel (paylaşmayın):\n${c.linkler.panel}\n\nMutluluklar dileriz. LaVie`;
 }
 function formHTML(c){
   const inp=(k,l,t="text")=>`<label class="f"><span>${l}</span><input name="${k}" type="${t}" value="${esc(c[k])}"></label>`;
