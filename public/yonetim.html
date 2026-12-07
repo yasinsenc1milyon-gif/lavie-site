@@ -590,8 +590,8 @@ function kart(c){
 function hatirlatma(c){
   const ad = String(c.gelin||"").split(" ")[0];
   const selam = OZEL_TUR.includes(c.tur) ? "Merhaba" : `Merhaba ${ad} Hanım`;
-  const tur = String(c.tur||"davet").toLocaleLowerCase("tr");
-  return `${selam} 😊 LaVie Davetiye'den yazıyorum. ${tur.charAt(0).toLocaleUpperCase("tr")+tur.slice(1)} davetiyenizi gördüm, çok güzel seçim! Ödeme adımı yarım kalmış galiba, bir sorun mu oldu? İsterseniz linki tekrar atayım, havale de olur 💌`;
+  const tur = String(c.tur||"").toLocaleLowerCase("tr");
+  return `${selam} 😊 LaVie Davetiye'den yazıyorum. Sitemizde ${tur ? tur+" " : ""}davetiyenizi oluşturduğunuzu gördüm, çok güzel olmuş! Takıldığınız bir yer ya da sormak istediğiniz bir şey olursa buradan yazabilirsiniz, seve seve yardımcı olurum 💌`;
 }
 function mesaj(c){
   return `Merhaba, ${adlar(c)} davetiyeniz hazır!\n\nMisafirlerinizle paylaşacağınız davetiye linki:\n${c.linkler.davetiye}\n\nKatılım yanıtlarını görebileceğiniz size özel panel (paylaşmayın):\n${c.linkler.panel}\n\nMutluluklar dileriz. LaVie`;
