@@ -425,7 +425,6 @@
 
   // ---- Bordo Vintage: Canva tasarımından uyarlanan premium şablon (görseller /tasarim/bordo/) ----
   const BG = "/tasarim/bordo/";
-  const BORDO_SERIT = { "Nişan": "She Said Yes!", "Söz": "Söz Verdik", "Kına": "Kına Gecemiz", "Düğün": "Evleniyoruz", "Sünnet": "Sünnet Şölenimiz", "Doğum Günü": "İyi ki Doğdun", "Baby Shower": "Bebeğimiz Geliyor", "Mevlit": "Hayırlı Olsun" };
   const BORDO_IKON = { kadeh: "kokteyl", yuzuk: "yuzuk", tabak: "tabak", pasta: "pasta" };
   const CERCEVELER = [["cerceve-dikdortgen", 15.5, 12.9, 69, 74.1], ["cerceve-oval", 16.4, 19.8, 67.3, 61.4, "50%"], ["cerceve-kare", 17.7, 14.8, 64.1, 70], ["cerceve-yuvarlak", 13.4, 12, 73.6, 76.9, "50%"]];
   const gecerliFoto = f => /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(String(f || ""));
@@ -461,7 +460,7 @@
         ${d.aile ? `<div class="fam">${esc(d.aile)}</div>` : ""}
         <div class="scroll">Aşağı kaydırın</div>
       </section>
-      <section class="b-serit"><div class="b-kus">${bimg("kuslar", "", "")}<span>${esc(BORDO_SERIT[tur] || UST[tur] || "")}</span></div>
+      <section class="b-serit"><div class="b-kus">${bimg("kuslar", "", "")}<span>She Said Yes!</span></div>
         ${tarihNokta ? `<div class="b-tn">${esc(tarihNokta)}</div>` : ""}${galeri}</section>
       ${d.not ? `<section class="note"><p>${esc(d.not)}</p></section>` : ""}
       ${t0 ? `<section class="b-sayac">${bimg("kilit", "b-kilit", "")}<h3>${tur === "Mevlit" ? "Mevlide Kalan Süre" : oz ? "Güzel Güne Kalan Süre" : "Büyük Güne Kalan Süre"}</h3><div class="cd" data-t="${t0.getTime()}"></div>
