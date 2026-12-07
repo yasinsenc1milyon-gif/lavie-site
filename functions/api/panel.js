@@ -1,5 +1,5 @@
 // Çiftin paneli: yanıtlar, hatıra defteri, bilgi düzenleme ve yorum
-import { CIFT_DUZENLER, OZEL_TURLER, ciftGetir, isimTamam, ciftKaydet, govde, json, mesajlariGetir, ornekMi, temizle, uc, yanitlariGetir } from "../../lib/ortak.js";
+import { CIFT_DUZENLER, OZEL_TURLER, PRO_TASARIMLAR, proMu, ciftGetir, isimTamam, ciftKaydet, govde, json, mesajlariGetir, ornekMi, temizle, uc, yanitlariGetir } from "../../lib/ortak.js";
 
 const gecerliId = id => /^\d{1,12}$/.test(String(id || ""));
 
@@ -23,7 +23,7 @@ export const onRequest = uc(async ({ request, db }) => {
     return json({
       ok: true, cift: acik, yanitlar, mesajlar,
       yorum: yorum ? { puan: yorum.puan, yorum: yorum.yorum, onay: !!yorum.onay } : null,
-      ornek: ornekMi(c.slug)
+      ornek: ornekMi(c.slug), pro: proMu(c)
     });
   }
 
@@ -32,10 +32,13 @@ export const onRequest = uc(async ({ request, db }) => {
     const izinli = Object.fromEntries(CIFT_DUZENLER.filter(x => x in d.alanlar).map(x => [x, d.alanlar[x]]));
     const yeni = temizle({ ...c, ...izinli });
     if (!isimTamam(yeni) || !yeni.tarih) return json({ ok: false, hata: "eksik" }, 400);
+    // Standart (500 TL) davetiye Profesyonel koleksiyon tasarımına geçemez
+    if (!proMu(c) && PRO_TASARIMLAR.includes(yeni.tasarim)) return json({ ok: false, hata: "pro" }, 403);
+    if (proMu(c)) c.paket = "pro";
     for (const x of CIFT_DUZENLER) c[x] = yeni[x];
     await ciftKaydet(db, c);
     const { anahtar, telefon, olusturma, durum, ...acik } = c;
-    return json({ ok: true, cift: acik });
+    return json({ ok: true, cift: acik, pro: proMu(c) });
   }
   if (d.islem === "mesaj-onay" && gecerliId(d.id)) {
     await db.prepare("UPDATE mesajlar SET onay = ? WHERE slug = ? AND id = ?").bind(d.onay ? 1 : 0, c.slug, Number(d.id)).run();

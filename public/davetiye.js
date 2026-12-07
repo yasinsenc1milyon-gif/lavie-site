@@ -280,7 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
-    { id: "bordo", ad: "Bordo Vintage", yeni: true, premium: true, fotolu: true, mini: ["#2a080e", "#f3ead9", "Pinyon Script"], hero: () => "" },
+    { id: "bordo", ad: "Bordo Vintage", yeni: true, premium: true, pro: true, fotolu: true, mini: ["#2a080e", "#f3ead9", "Pinyon Script"], hero: () => "" },
     // ---- 2027 koleksiyonu ----
     { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco mumh">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
     { id: "kemer", ad: "Bahar Kemeri", yeni: true, mini: ["#dfe4d4", "#4b5a3f", "Instrument Serif"], hero: () => `<div class="deco kemerkart"></div><div class="deco okl sol">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco okl sag">${OKALIPTUS("#6f8463", "rgba(167,186,150,.45)")}</div><div class="deco kir">${KIRCICEK("#b9946a")}</div>` },
@@ -622,8 +622,10 @@
     });
   }
   // Düğün/nişan/kına/söz tasarımları ile özel gün tasarımları birbirine karışmaz
-  const DUGUN_SECILEBILIR = TASARIMLAR.filter(t => !t.eski && !t.ozel);
+  const DUGUN_SECILEBILIR = TASARIMLAR.filter(t => !t.eski && !t.ozel && !t.pro);
+  // Profesyonel Tasarım (2.000 TL) koleksiyonu: ayrı sergilenir, ayrı ödenir
+  const PRO_SECILEBILIR = TASARIMLAR.filter(t => t.pro && !t.eski);
   const OZEL_SECILEBILIR = TASARIMLAR.filter(t => t.ozel);
   const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
-  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

@@ -16,6 +16,8 @@ window.LAVIE_AYAR = {
   PAKETLER: [
     { id: "site", ad: "Davetiye sitesi", aciklama: "Size özel link, geri sayım, program, konum ve katılım formu", fiyat: 500 }
   ],
+  // Profesyonel Tasarım koleksiyonundan seçilen davetiyeler (fotoğraf galerisi, premium çizimler)
+  PRO_PAKET: { id: "pro", ad: "Profesyonel Tasarım", aciklama: "Premium koleksiyon: altın çerçeveli fotoğraf galerisi, özel çizimler, öncelikli destek", fiyat: 2000 },
 
   // Müşterilerin izniyle eklenen gerçek yorumlar (sadece baş harfler)
   MUSTERI_YORUMLARI: [

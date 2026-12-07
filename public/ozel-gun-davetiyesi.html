@@ -277,6 +277,11 @@ footer.site .logo.img img{height:56px}
 .foto-sec small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:2px}
 .foto-kare{flex:none;width:58px;height:78px;border-radius:8px;background:#efe9e4 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:1.4rem}
 .foto-kare:empty::before{content:"+"}
+.fotolar-sec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fotolar-sec label{position:relative;aspect-ratio:3/4;border:1px dashed var(--line);border-radius:10px;background:#efe9e4 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.fotolar-sec label input{position:absolute;opacity:0;width:1px;height:1px}
+.fotolar-sec label.dolu{border-style:solid}
+.fotolar-sec button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2421;color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
 .tpl .yeni{position:absolute;top:6px;right:6px;background:#b08a4f;color:#fff;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
 .tpl{position:relative}
 .stage-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:360px}
@@ -327,6 +332,11 @@ footer.site .logo.img img{height:56px}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{flex:0 0 18px;width:18px;height:18px;color:var(--accent);margin-top:3px}
 .plan li.ek{font-weight:500}
+.pro-blk{background:linear-gradient(180deg,transparent,#f1e7dc 18%,#f1e7dc 82%,transparent)}
+.pro-blk .eyebrow{color:#8a5a2b}
+.pro-galeri{grid-template-columns:repeat(auto-fit,minmax(0,250px));justify-content:center}
+.pro-galeri .tk .kap{border:1px solid #c9a46a;box-shadow:0 22px 40px -24px rgba(90,26,38,.55)}
+.pro-galeri .tk .ad span{color:#8a5a2b;font-weight:500}
 .plan.pro{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
 .plan.pro .fiyat small,.plan.pro .alt,.plan.pro .tek{color:var(--deep-mut)}
 .plan.pro li svg{color:var(--gold-2)}
@@ -489,7 +499,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 <header class="nav" id="nav">
   <div class="in">
     <a class="logo img" href="/" aria-label="LaVie Davetiye"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a>
-    <nav aria-label="Sayfa"><a href="#tasarimlar">Tasarımlar</a><a href="#ozellikler">Özellikler</a><a href="#paketler">Paketler</a><a href="#sss">Sorular</a></nav>
+    <nav aria-label="Sayfa"><a href="#tasarimlar">Tasarımlar</a><a href="#profesyonel" class="nav-pro">Profesyonel</a><a href="#ozellikler">Özellikler</a><a href="#paketler">Paketler</a><a href="#sss">Sorular</a></nav>
     <div class="sag"><a class="igb" id="igNav" target="_blank" rel="noopener" aria-label="Instagram: @la.viecreative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="btn pri" href="#olustur">Davetiyemi oluştur</a></div>
   </div>
 </header>
@@ -571,6 +581,17 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
     </div>
     <div class="galeri" id="galeri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
+  </div>
+</section>
+
+<section class="blk pro-blk" id="profesyonel" hidden>
+  <div class="in">
+    <div class="head c bel">
+      <div class="eyebrow">Profesyonel Tasarım · 2.000 TL</div>
+      <h2 class="t">Premium <em>koleksiyon</em></h2>
+      <p class="lead">Altın çerçeveli fotoğraf galerisi, el çizimi süslemeler ve mühürlü zarf. Bilgilerinizi girin, davetiyeniz aynı anda hazır; tüm detayları panelinizden dilediğiniz zaman düzenleyin.</p>
+    </div>
+    <div class="galeri pro-galeri" id="proGaleri"></div>
   </div>
 </section>
 
@@ -668,6 +689,9 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
           <span class="hint">Tarih kesin değilse tahmini seçin, sonra panelinizden değiştirebilirsiniz. Telefonunuzla ödemenizi eşleştiririz.</span>
           <div class="f foto-f" id="fotoAlan" hidden><span class="label">Fotoğrafınız</span>
             <label class="foto-sec"><input type="file" id="fotoDosya" accept="image/*"><span class="foto-kare" id="fotoKare"></span><span><b id="fotoYazi">Fotoğraf seçin</b><small>Anı Karesi tasarımında davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur; sonra panelinizden değiştirebilirsiniz.</small></span></label></div>
+          <div class="f foto-f" id="fotolarAlan" hidden><span class="label">Fotoğraflarınız <small style="font-weight:400;color:var(--muted)">(en çok 4, isteğe bağlı)</small></span>
+            <div class="fotolar-sec" id="fotolarSec"></div>
+            <span class="hint">Davetiyede altın çerçevelerin içinde görünür. Sonra panelinizden değiştirebilirsiniz.</span></div>
           <button type="button" class="onz" id="onzBtn">Davetiyemi önizle</button>
 
           <details class="detay" id="detay">
@@ -807,6 +831,9 @@ const A = window.LAVIE_AYAR, L = window.Lavie;
 // Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
 const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Nişan";
 const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
+// Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
+const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
+const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
 // Tür sayfalarından gelen ön seçimler (?tur=Kına&t=gul)
 { const q = new URLSearchParams(location.search), tr = q.get("tur"), ts = q.get("t");
   if (tr && L.TURLER.includes(tr)) S.tur = tr; window._ilkTur = S.tur;
@@ -841,7 +868,8 @@ function planCiz(){
     <div class="fiyat">2.000<small>TL'den başlayan</small></div>
     <p class="alt">Özel şablon koleksiyonumuzdan seçebileceğiniz ya da etkinliğinizin konseptine göre sıfırdan tasarlanan bir davetiye.</p>
     <ul>${PRO.map(x => `<li>${TIK}<span>${x}</span></li>`).join("")}</ul>
-    <a class="btn altin" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, Profesyonel Tasarım paketi hakkında bilgi ve teklif almak istiyorum.")}">Teklif alın</a>
+    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#profesyonel">Koleksiyonu görün</a>` : ""}
+    <a class="btn ${!OZEL && L.PRO_SECILEBILIR.length ? "sec" : "altin"}" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, Profesyonel Tasarım paketi hakkında bilgi ve teklif almak istiyorum.")}" ${!OZEL && L.PRO_SECILEBILIR.length ? 'style="background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35)"' : ""}>Kişiye özel teklif alın</a>
   </div>`);
   $("plans").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.paket = b.dataset.p; ciz(); $("olustur").scrollIntoView(); });
 }
@@ -858,15 +886,31 @@ function galeriCiz(){
     try { L.ciz(el, { ...ORNEK, ...(OZEL ? L.ORNEK_OZEL[S.tur] : {}), tasarim: el.dataset.t, tur: S.tur, program: L.ORNEK_PROGRAM[S.tur] || ORNEK.program }, async () => {}, { mesajlar: [] }); } catch (_) {}
   });
   $("galeri").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; ciz(true); $("olustur").scrollIntoView(); });
+  proGaleriCiz();
+}
+// Profesyonel Tasarım koleksiyonu: standart tasarımlardan ayrı vitrin, 2.000 TL
+if (OZEL) document.querySelectorAll(".nav-pro").forEach(e => e.remove());
+function proGaleriCiz(){
+  const el = $("proGaleri"); if (!el) return;
+  const liste = OZEL ? [] : L.PRO_SECILEBILIR;
+  $("profesyonel").hidden = !liste.length; if (!liste.length) return;
+  const tur = L.DUGUN_TURLER.includes(S.tur) ? S.tur : "Nişan";
+  el.innerHTML = liste.map(t => `<div class="tk">
+    <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
+    <div class="ad"><b>${L.esc(t.ad)}</b><span>${A.PRO_PAKET.fiyat.toLocaleString("tr-TR")} TL</span></div>
+    <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
+  </div>`).join("");
+  el.querySelectorAll(".ekran").forEach(e => { try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
+  el.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; S.paket = "pro"; ciz(true); $("olustur").scrollIntoView(); });
 }
 
-let FOTO = "";
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+let FOTO = "", FOTOLAR = [];
+function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
   const d = veri(true);
-  L.SECILEBILIR.forEach(t => {
+  (S.paket === "pro" ? L.PRO_SECILEBILIR : L.SECILEBILIR).forEach(t => {
     const [bg, fg, font] = t.mini;
     const b = document.createElement("button"); b.className = "tpl"; b.type = "button";
     b.setAttribute("aria-pressed", String(S.tasarim === t.id));
@@ -904,16 +948,19 @@ function muzikCiz(){
 }
 function paketCiz(){
   const pk = $("pk"); pk.innerHTML = "";
-  A.PAKETLER.forEach(p => {
+  A.PAKETLER.concat(!OZEL && A.PRO_PAKET && L.PRO_SECILEBILIR.length ? [A.PRO_PAKET] : []).forEach(p => {
     const l = document.createElement("label");
-    l.innerHTML = `<input type="radio" name="pk" ${S.paket===p.id?"checked":""}><span><b>${L.esc(p.ad)}</b><small>${L.esc(p.aciklama)}</small></span><span class="price">${p.fiyat} TL</span>`;
-    l.querySelector("input").onchange = () => { S.paket = p.id; ciz(); };
+    l.innerHTML = `<input type="radio" name="pk" ${S.paket===p.id?"checked":""}><span><b>${L.esc(p.ad)}</b><small>${L.esc(p.aciklama)}</small></span><span class="price">${p.fiyat.toLocaleString("tr-TR")} TL</span>`;
+    l.querySelector("input").onchange = () => { S.paket = p.id;
+      if (p.id === "pro" && !proTasarim(S.tasarim)) S.tasarim = L.PRO_SECILEBILIR[0].id;
+      if (p.id !== "pro" && proTasarim(S.tasarim)) S.tasarim = OZEL ? "sehzade" : "kadeh";
+      ciz(true); };
     pk.appendChild(l);
   });
 }
 const takipLinki = (c, k) => `${location.origin}${KOK}?siparis=${encodeURIComponent(c)}&k=${encodeURIComponent(k)}`;
 function mesaj(kod, k){
-  const d = veri(), p = A.PAKETLER.find(x => x.id === S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
+  const d = veri(), p = paketBul(S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   return ["Merhaba LaVie, sipariş vermek istiyorum.","",
     kod?`Sipariş kodu: ${kod}`:null,
     kod&&k?`Sipariş takip linkim: ${takipLinki(kod, k)}`:null,
@@ -924,18 +971,21 @@ function mesaj(kod, k){
     d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
+  // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
+  if (proTasarim(S.tasarim)) S.paket = "pro"; else if (S.paket === "pro") S.paket = A.PAKETLER[0].id;
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); yaziCiz(); muzikCiz(); paketCiz();
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
+  $("fotolarAlan").hidden = !(L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotolu;
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
     mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }]
   });
   sc.scrollTop = basa ? 0 : y;
-  const p = A.PAKETLER.find(x => x.id === S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
-  $("sum").innerHTML = `${L.esc(t.ad)} · ${L.esc(p.ad)}<br><b>${p.fiyat} TL</b>`;
+  const p = paketBul(S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
+  $("sum").innerHTML = `${L.esc(t.ad)} · ${L.esc(p.ad)}<br><b>${p.fiyat.toLocaleString("tr-TR")} TL</b>`;
   siparisSifirla();
 }
 function siparisSifirla(){
@@ -983,7 +1033,7 @@ const KILIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function sheet(html){ $("okutu").innerHTML = html; $("osheet").hidden = false; document.body.style.overflow = "hidden"; }
 function sheetKapat(){ $("osheet").hidden = true; document.body.style.overflow = ""; clearInterval(OZAMAN); try { localStorage.removeItem("lavie_odeme"); } catch {} }
 $("osheet").addEventListener("click", e => { if (e.target.id === "osheet" || e.target.closest("[data-kapat]")) sheetKapat(); });
-const fiyat = () => (A.PAKETLER.find(x => x.id === S.paket) || A.PAKETLER[0]).fiyat;
+const fiyat = () => paketBul(S.paket).fiyat;
 function odemeSec(){
   const d = O.d, t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   sheet(`<div class="ust"><span class="lb">Son adım</span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
@@ -1115,6 +1165,19 @@ $("fotoDosya").addEventListener("change", async e => {
   try { FOTO = await L.fotoHazirla(dosya); $("fotoKare").style.backgroundImage = `url('${FOTO}')`; $("fotoKare").textContent = " "; $("fotoYazi").textContent = "Fotoğrafı değiştir"; ciz(); }
   catch (_) { $("fotoYazi").textContent = "Bu dosya açılamadı, başka bir fotoğraf deneyin"; }
 });
+function fotolarCiz(){
+  $("fotolarSec").innerHTML = [0,1,2,3].map(i => FOTOLAR[i]
+    ? `<label class="dolu" style="background-image:url('${FOTOLAR[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır">✕</button></label>`
+    : i === FOTOLAR.length ? `<label aria-label="Fotoğraf ekle"><input type="file" accept="image/*" data-ekle>+</label>` : `<label style="opacity:.45;cursor:default">+</label>`).join("");
+}
+$("fotolarSec").addEventListener("change", async e => {
+  const dosya = e.target.files && e.target.files[0]; if (!dosya || FOTOLAR.length >= 4) return;
+  e.target.closest("label").textContent = "…";
+  try { FOTOLAR.push(await L.fotoHazirla(dosya, 900, 230000)); } catch (_) { alert("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
+  fotolarCiz(); ciz();
+});
+$("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return; e.preventDefault(); FOTOLAR.splice(Number(b.dataset.sil), 1); fotolarCiz(); ciz(); });
+fotolarCiz();
 $("onzBtn").addEventListener("click", () => { $("stage").classList.add("full"); $("fullBtn").textContent = "Kapat"; });
 $("fullBtn").addEventListener("click", () => { const f = $("stage").classList.toggle("full"); $("fullBtn").textContent = f ? "Kapat" : "Tam ekran"; });
 
