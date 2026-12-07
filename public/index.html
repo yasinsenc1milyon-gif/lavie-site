@@ -338,7 +338,7 @@ main>.hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;
 .plan li.ek{font-weight:500}
 .pro-blk{background:linear-gradient(180deg,transparent,#f1e7dc 18%,#f1e7dc 82%,transparent)}
 .pro-blk .eyebrow{color:#8a5a2b}
-.pro-galeri{grid-template-columns:repeat(auto-fit,minmax(0,250px));justify-content:center}
+
 .pro-galeri .tk .kap{border:1px solid #c9a46a;box-shadow:0 22px 40px -24px rgba(90,26,38,.55)}
 .pro-galeri .tk .ad span{color:#8a5a2b;font-weight:500}
 .plan.pro{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
@@ -530,8 +530,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 
 /* Premium koleksiyon */
 .premium{background:var(--ivory);border-bottom:1px solid #e6d9c6}
-.premium .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-@media (max-width:900px){.premium .in{grid-template-columns:minmax(0,1fr);gap:36px}}
+
 .premium h2.t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;color:var(--oxblood);margin-top:0}
 .premium .lead{color:#5d4a46}
 .premium-liste{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
@@ -539,8 +538,8 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 .premium-liste li::before{content:"";flex:0 0 7px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
 .premium-fiyat{margin:28px 0 0;color:#5d4a46}
 .premium-fiyat b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:2.3rem;color:var(--oxblood);margin-right:6px}
-.premium .pro-galeri{margin-top:0;justify-content:start;grid-template-columns:repeat(auto-fit,minmax(0,300px))}
-@media (max-width:900px){.premium .pro-galeri{justify-content:center}}
+.premium .pro-galeri{margin-top:44px}
+
 .pro-galeri .tk .kap{border:1px solid #c9a46a}
 .pro-galeri .tk .eylem button{background:var(--oxblood);border-color:var(--oxblood)}
 .standart-bas h2.t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin-top:0}
@@ -564,6 +563,17 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 .standart-bas .std-fiyat{grid-column:2;grid-row:1/span 2;text-align:right;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .standart-bas .std-fiyat span{display:block;font-family:var(--body);font-size:.82rem;color:var(--muted);margin-top:6px}
 @media (max-width:640px){.standart-bas{grid-template-columns:1fr}.standart-bas .std-fiyat{grid-column:1;grid-row:auto;text-align:left;font-size:2.1rem}}
+
+.premium .standart-bas{border-bottom-color:#e0cfb4}
+.premium .standart-bas h2.t{color:var(--oxblood)}
+.premium .std-fiyat{color:var(--oxblood)}
+.tk.yakinda .kap{background:radial-gradient(90% 70% at 50% 35%,#4a1420,var(--oxblood) 75%);border:1px dashed rgba(198,161,91,.6);display:grid;place-items:center}
+.tk.yakinda .ykn{display:grid;gap:6px;justify-items:center;text-align:center;color:var(--ivory);padding:12px}
+.tk.yakinda .ykn span{color:var(--gold-2);font-size:1.3rem}
+.tk.yakinda .ykn b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:1.7rem;line-height:1}
+.tk.yakinda .ykn small{font-size:.78rem;color:var(--ivory-mut)}
+.tk.yakinda .ad b{color:var(--muted)}
+.tk.yakinda:hover .kap{transform:none}
 </style>
 </head>
 <body>
@@ -589,7 +599,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
       <p class="lead" id="heroLead">Altın çerçeveli fotoğraflarınız, size özel arma ve müzik eşliğinde açılan zarf. Misafirleriniz katılımını tek dokunuşla bildirir, siz her şeyi panelinizden takip edersiniz.</p>
       <div class="cta">
         <a class="btn altin-b" href="#premium">Premium koleksiyonu görün</a>
-        <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar <small>500 TL</small></a>
+        <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar</a>
       </div>
       <dl class="hero-fiyat">
         <div><dt>Premium Tasarım</dt><dd>2.000<small>TL</small></dd></div>
@@ -613,18 +623,13 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 <section class="blk premium" id="premium">
   <span id="profesyonel" aria-hidden="true"></span>
   <div class="in">
-    <div class="premium-bas">
+    <div class="head standart-bas bel">
       <h2 class="t">Premium Tasarım</h2>
-      <p class="lead">Atölyemizde tek tek çizilen koleksiyon. Altın çerçeveli fotoğraf galerisi, arma ve mühürlü zarf; bilgilerinizi girdiğiniz anda davetiyeniz hazır.</p>
-      <ul class="premium-liste">
-        <li>4 fotoğraflık altın çerçeveli galeri</li>
-        <li>Baş harflerinizle arma ve mühür</li>
-        <li>Harita, ikonlu program, geri sayım</li>
-        <li>Premium panel ve öncelikli WhatsApp desteği</li>
-      </ul>
-      <p class="premium-fiyat"><b>2.000</b><span>TL</span><small>tek seferlik ödeme</small></p>
+      <p class="lead">Altın çerçeveli fotoğraf galerisi, size özel arma ve mühürlü zarf. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
+      <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
     </div>
     <div class="galeri pro-galeri" id="proGaleri"></div>
+    <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
 </section>
 
@@ -961,11 +966,12 @@ function proGaleriCiz(){
   const liste = OZEL ? [] : L.PRO_SECILEBILIR;
   $("premium").hidden = !liste.length; if (!liste.length) return;
   const tur = L.DUGUN_TURLER.includes(S.tur) ? S.tur : "Nişan";
+  const yakinda = Array.from({ length: Math.max(0, 5 - liste.length) }, () => `<div class="tk yakinda" aria-hidden="true"><div class="kap"><div class="ykn"><span>✦</span><b>Çok yakında</b><small>Yeni Premium tasarım</small></div></div><div class="ad"><b>Çok yakında</b></div></div>`).join("");
   el.innerHTML = liste.map(t => `<div class="tk">
     <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
     <div class="ad"><b>${L.esc(t.ad)}</b><span>${A.PRO_PAKET.fiyat.toLocaleString("tr-TR")} TL</span></div>
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
-  </div>`).join("");
+  </div>`).join("") + yakinda;
   el.querySelectorAll(".ekran").forEach(e => { try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
   el.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; S.paket = "pro"; ciz(true); $("olustur").scrollIntoView(); });
 }
