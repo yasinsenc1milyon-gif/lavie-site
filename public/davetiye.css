@@ -830,21 +830,20 @@
 .t-galeri .altad{font-family:var(--fn);font-size:8cqw}
 .t-galeri .g-plak{display:block;width:34cqw;margin:5cqw auto 1cqw;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.5));border-radius:50%}
 .t-galeri .g-plak img{transition:transform .6s}
-.t-galeri .g-plak.caliyor img{animation:plakDon 6s linear infinite}
 @keyframes plakDon{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.t-galeri .g-plak.caliyor img{animation:none}}
 .t-galeri .g-dinle{display:block;font-family:"Cinzel",serif;font-size:2.8cqw;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
-.t-galeri .g-duvar{position:relative;width:96cqw;max-width:none;left:50%;transform:translateX(-50%);aspect-ratio:100/102;margin-top:8cqw}
+.t-galeri .g-duvar{position:relative;width:96cqw;max-width:none;left:50%;transform:translateX(-50%);aspect-ratio:100/110;margin-top:8cqw}
 .t-galeri .g-cer{position:absolute;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(0,0,0,.55))}
 .t-galeri .g-cer img{width:100%}
 .t-galeri .g-save{left:50%;top:0;width:44%}
-.t-galeri .g-ayak{left:6%;top:11%;width:36%}
-.t-galeri .g-oval{left:49%;top:42%;width:47%}
-.t-galeri .g-kare{left:22%;top:66%;width:31%}
+.t-galeri .g-ayak{left:5%;top:8%;width:36%}
+.t-galeri .g-oval{left:50%;top:37%;width:46%}
+.t-galeri .g-kare{left:12%;top:66%;width:30%}
 .t-galeri .g-yazi{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6efe4;line-height:1.05;padding:2%}
-.t-galeri .g-yazi b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:7.4cqw}
-.t-galeri .g-yazi span{font-family:"Pinyon Script",cursive;font-size:5.4cqw}
-.t-galeri .g-kare .g-yazi b,.t-galeri .g-kare .g-yazi span{font-size:6cqw}
+.t-galeri .g-yazi b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:5.8cqw}
+.t-galeri .g-yazi span{font-family:"Pinyon Script",cursive;font-size:4.4cqw}
+.t-galeri .g-kare .g-yazi b,.t-galeri .g-kare .g-yazi span{font-size:4.8cqw}
 .t-galeri .fam{margin-top:4cqw;font-size:4.2cqw;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
 .t-galeri .note{padding:14cqw 9cqw}
 .t-galeri .note p{font-family:var(--ft);font-style:italic;font-size:5.4cqw}
@@ -855,7 +854,7 @@
 .t-galeri .b-dt img{width:10cqw}
 .t-galeri .b-dt b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:6.2cqw}
 .t-galeri .g-mekan{position:relative;width:62cqw;margin:0 auto 3cqw}
-.t-galeri .g-mekan .g-yazi b{font-size:9cqw;line-height:1.1;overflow-wrap:anywhere}
+.t-galeri .g-mekan .g-yazi b{font-size:7cqw;line-height:1.1;overflow-wrap:anywhere}
 .t-galeri .g-adres{display:block;font-size:3.8cqw;color:var(--soft);font-style:italic;margin-bottom:4cqw}
 .t-galeri .b-link{font-size:5.4cqw}
 .t-galeri .b-program{padding:16cqw 6cqw}
