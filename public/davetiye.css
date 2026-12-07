@@ -783,3 +783,4 @@
 .t-bordo .b-foto.bos{background:radial-gradient(circle at 50% 40%,#5a2630,#2f0b12 75%);display:grid;place-items:center}
 .t-bordo .b-foto.bos span{font-family:"Pinyon Script",cursive;font-size:3.8cqw;color:rgba(243,234,217,.55)}
 .t-bordo .b-sayac h3{font-size:8.4cqw}
+.t-bordo .b-mono:not(.tek){transform:translate(calc(-50% - 1.4cqw),calc(-50% + 1cqw))}
