@@ -84,8 +84,9 @@ export default {
     }
     // Canva'da tasarlanan davetiyeler: /v/<ad>/ → …my.canva.site/… (yönetim panelinden eklenir)
     if (adres.pathname.startsWith(CANVA_ONEK) && (request.method === "GET" || request.method === "HEAD")) {
-      try { const r = await canvaSun(request, await veritabani(env)); if (r) return r; } catch (e) { console.error("canva", e && e.message); }
-      return new Response("Davetiye bulunamadı", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+      let neden = "kayit_yok";
+      try { const r = await canvaSun(request, await veritabani(env)); if (r) return r; } catch (e) { neden = "hata: " + (e && e.message); console.error("canva", e && e.message); }
+      return new Response("Davetiye bulunamadı (" + neden + ")", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     if (yol === "/blog") return Response.redirect(new URL("/rehber", request.url).toString(), 301);
     if ((yol === "/" || yol === "/index.html") && request.method === "GET") return anaSayfa(request, env);
