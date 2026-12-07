@@ -973,7 +973,7 @@ function proGaleriCiz(){
     <div class="ad"><b>${L.esc(t.ad)}</b><span>${A.PRO_PAKET.fiyat.toLocaleString("tr-TR")} TL</span></div>
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
   </div>`).join("") + yakinda;
-  el.querySelectorAll(".ekran").forEach(e => { try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
+  el.querySelectorAll(".ekran").forEach(e => { const kp = L.kapakHtml && L.kapakHtml({ ...ORNEK, tasarim: e.dataset.t, tur }); if (kp) { e.innerHTML = kp; return; } try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
   el.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; S.paket = "pro"; ciz(true); $("olustur").scrollIntoView(); });
 }
 

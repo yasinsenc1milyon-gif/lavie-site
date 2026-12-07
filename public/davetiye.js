@@ -686,5 +686,12 @@
   const PRO_SECILEBILIR = TASARIMLAR.filter(t => t.pro && !t.eski);
   const OZEL_SECILEBILIR = TASARIMLAR.filter(t => t.ozel);
   const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
-  window.Lavie = { sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  // Galeri kartı kapağı: açılış ekranının görünümü (zarf yerine çerçeveli fotoğraf olan tasarımlar)
+  function kapakHtml(d) {
+    if ((d.tasarim || "") !== "galeri") return "";
+    const ilk = s => String(s || "").trim().split(/\s+/)[0] || "";
+    const oz = ozelMi(d.tur || "Düğün");
+    return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft"><span>Fotoğrafınız</span></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
+  }
+  window.Lavie = { kapakHtml, sigdir, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();
