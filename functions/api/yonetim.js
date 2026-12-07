@@ -2,7 +2,6 @@
 import { shopierTest } from "../../lib/shopier.js";
 import { trafikOzeti } from "./ziyaret.js";
 import { indexNowGonder } from "../../lib/indexnow.js";
-import { canvaEkle, canvaListe, canvaSil } from "../../lib/canva.js";
 import { bildirimBagla, odemeAra, odemeAcik, urunId } from "../../lib/odeme.js";
 import { ALANLAR, DURUMLAR, ciftGetir, ciftKaydet, ciftVerisiniSil, govde, json, linkler, temizle, uc, yorumSatiri } from "../../lib/ortak.js";
 
@@ -33,9 +32,6 @@ export const onRequest = uc(async ({ request, env, db }) => {
   }
   if (d && d.islem === "trafik") return json({ ok: true, sonuc: await trafikOzeti(db, d.gun) });
   if (d && d.islem === "indexnow") return json({ ok: true, sonuc: await indexNowGonder(env, new URL(request.url).origin) });
-  if (d && d.islem === "canva-liste") return json({ ok: true, liste: await canvaListe(db) });
-  if (d && d.islem === "canva-ekle") { const r = await canvaEkle(db, d.ad, d.link); return json(r, r.ok ? 200 : 400); }
-  if (d && d.islem === "canva-sil") return json(await canvaSil(db, d.ad));
   if (d && d.islem === "shopier-bagla") return json({ ok: true, sonuc: await bildirimBagla(env, db, new URL(request.url).origin) });
   if (!d || !d.slug) return json({ ok: false, hata: "veri" }, 400);
   const slug = String(d.slug);
