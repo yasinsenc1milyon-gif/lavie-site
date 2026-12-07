@@ -598,7 +598,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
       <h1 id="heroBaslik">Dijital düğün davetiyeniz, mühürlü bir zarfla açılsın</h1>
       <p class="lead" id="heroLead">Altın çerçeveli fotoğraflarınız, size özel arma ve müzik eşliğinde açılan zarf. Misafirleriniz katılımını tek dokunuşla bildirir, siz her şeyi panelinizden takip edersiniz.</p>
       <div class="cta">
-        <a class="btn altin-b" href="#premium">Premium koleksiyonu görün</a>
+        <a class="btn altin-b" href="#premium">Premium tasarımlar</a>
         <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar</a>
       </div>
       <dl class="hero-fiyat">
@@ -625,7 +625,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
   <div class="in">
     <div class="head standart-bas bel">
       <h2 class="t">Premium Tasarım</h2>
-      <p class="lead">Altın çerçeveli fotoğraf galerisi, size özel arma ve mühürlü zarf. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
+      <p class="lead">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı; bilgilerinizi girin, size özel davetiyeniz dakikalar içinde hazır olsun.</p>
       <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
     </div>
     <div class="galeri pro-galeri" id="proGaleri"></div>
@@ -939,7 +939,7 @@ function planCiz(){
     <div class="fiyat">2.000<small>TL</small></div>
     <p class="alt">Premium koleksiyonumuzdan seçtiğiniz, altın çerçeveli fotoğraf galerili davetiye. Konseptinize göre sıfırdan tasarım için teklif alabilirsiniz.</p>
     <ul>${PRO.map(x => `<li>${TIK}<span>${x}</span></li>`).join("")}</ul>
-    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium koleksiyonu görün</a>` : ""}
+    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium tasarımlar</a>` : ""}
     <a class="btn ${!OZEL && L.PRO_SECILEBILIR.length ? "sec" : "altin"}" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kişiye özel Premium Tasarım hakkında bilgi ve teklif almak istiyorum.")}" ${!OZEL && L.PRO_SECILEBILIR.length ? 'style="background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35)"' : ""}>Kişiye özel teklif alın</a>
   </div>`);
   $("plans").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.paket = b.dataset.p; ciz(); $("olustur").scrollIntoView(); });
