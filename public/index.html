@@ -602,6 +602,9 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 .biz-sayi dd{margin:2px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;color:var(--gold-2)}
 .biz-ig{color:var(--ivory);border-bottom:1px solid rgba(246,239,228,.35);text-decoration:none;font-size:.95rem}
 .biz-ig:hover{color:var(--gold-2);border-color:var(--gold-2)}
+a.kap{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kap-ip{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:500 12px/1 "Jost",sans-serif;letter-spacing:.04em;color:#fff;background:rgba(20,6,10,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(201,164,106,.55);padding:8px 13px;border-radius:99px;pointer-events:none}
+a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -968,7 +971,7 @@ function planCiz(){
 const ORNEK = { gelin: "Elif", damat: "Burak", tarih: "2027-06-12", saat: "19:30", mekan: "Dragos Kır Bahçesi", adres: "Kartal / İstanbul", aile: "Yılmaz ve Demir aileleri", not: "Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.", program: "", tur: "Düğün", muzik: "yok", yazi: "" };
 function galeriCiz(){
   $("galeri").innerHTML = L.SECILEBILIR.map(t => `<div class="tk">
-    <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
+    <a class="kap" href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(S.tur)}" target="_blank" rel="noopener" aria-label="${L.esc(t.ad)} canlı önizle"><div class="ekran" data-t="${t.id}"></div><span class="kap-ip">Önizlemek için dokunun</span></a>
     <div class="ad"><b>${L.esc(t.ad)}</b></div>
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(S.tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
   </div>`).join("");
@@ -987,7 +990,7 @@ function proGaleriCiz(){
   const tur = L.DUGUN_TURLER.includes(S.tur) ? S.tur : "Nişan";
   const yakinda = Array.from({ length: Math.max(0, 5 - liste.length) }, () => `<div class="tk yakinda" aria-hidden="true"><div class="kap"><div class="ykn"><span>✦</span><b>Çok yakında</b><small>Yeni Premium tasarım</small></div></div><div class="ad"><b>Çok yakında</b></div></div>`).join("");
   el.innerHTML = liste.map(t => `<div class="tk">
-    <div class="kap"><div class="ekran" data-t="${t.id}"></div></div>
+    <a class="kap" href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener" aria-label="${L.esc(t.ad)} canlı önizle"><div class="ekran" data-t="${t.id}"></div><span class="kap-ip">Önizlemek için dokunun</span></a>
     <div class="ad"><b>${L.esc(t.ad)}</b><span>${A.PRO_PAKET.fiyat.toLocaleString("tr-TR")} TL</span></div>
     <div class="eylem"><a href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener">Canlı önizle</a><button type="button" data-sec="${t.id}">Bununla başla</button></div>
   </div>`).join("") + yakinda;
