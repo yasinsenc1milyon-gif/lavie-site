@@ -924,7 +924,7 @@
 .t-dantel .d-acilir{padding:12cqw 0 4cqw}
 .t-dantel .d-acilir > section{padding-top:4cqw}
 /* 4) Detaylar tepsisi */
-.t-dantel .d-detay-bas{padding:22cqw 0}
+.t-dantel section.d-detay-bas{padding:22cqw 0}
 .t-dantel .d-tepsi{width:90cqw;aspect-ratio:100/68;margin:0 auto}
 .t-dantel .d-tp{position:absolute;left:50%;top:50%;width:60%;transform:translate(-50%,-50%) rotate(90deg)}
 .t-dantel .d-tul{position:absolute;left:30%;top:6%;width:44%;opacity:.9}
