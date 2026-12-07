@@ -603,7 +603,7 @@
         ${defterBlok(d, ek, tur)}
       </div>
       <section class="d-bordo d-son">
-        <div class="d-fy">${dimg("fiyonk", "", "")}<i class="h1">${esc(ilkAd(gelinAd).slice(0, 1).toLocaleLowerCase("tr-TR"))}</i>${oz ? "" : `<i class="h2">${esc(ilkAd(damatAd).slice(0, 1).toLocaleLowerCase("tr-TR"))}</i>`}</div>
+        <div class="d-fy">${dimg("fiyonk", "", "")}</div>
         <h3>Teşekkür Ederiz</h3>
         <div class="d-kabartma k2">${oz ? esc(gelinAd) : `${esc(ilkAd(gelinAd))} &amp; ${esc(ilkAd(damatAd))}`}</div>
         ${dimg("i-sulama", "d-sulama", "")}
