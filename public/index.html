@@ -598,13 +598,13 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
       <h1 id="heroBaslik">Dijital düğün davetiyeniz, mühürlü bir zarfla açılsın</h1>
       <p class="lead" id="heroLead">Standart, Premium ve kişiye özel tasarımlarla düğün, nişan, söz ve kına davetiyenizi dakikalar içinde hazırlayın. Misafirleriniz katılımını tek dokunuşla bildirir, siz her şeyi panelinizden takip edersiniz; takıldığınız her an WhatsApp'tan yanınızdayız.</p>
       <div class="cta">
-        <a class="btn altin-b" href="#premium">Premium tasarımlar</a>
-        <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar</a>
+        <a class="btn altin-b" href="#premium">Premium Tasarımlar</a>
+        <a class="btn cizgi" href="#tasarimlar">Standart Tasarımlar</a>
       </div>
       <dl class="hero-fiyat">
         <div><dt>Premium Tasarım</dt><dd>2.000<small>TL</small></dd></div>
         <div><dt>Standart Tasarım</dt><dd>500<small>TL</small></dd></div>
-        <div><dt>Ödeme</dt><dd>Tek sefer, abonelik yok</dd></div>
+        <div><dt>Ödeme</dt><dd>Tek Seferlik</dd></div>
       </dl>
       <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
     </div>
@@ -632,15 +632,6 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
 </section>
-
-<div class="band" aria-label="Davet türleri">
-  <div class="in">
-    <a class="tur" href="/dijital-dugun-davetiyesi"><b>Düğün</b><span>Evleniyoruz</span></a>
-    <a class="tur" href="/dijital-nisan-davetiyesi"><b>Nişan</b><span>Nişanlanıyoruz</span></a>
-    <a class="tur" href="/dijital-soz-davetiyesi"><b>Söz</b><span>Söz törenimize davetlisiniz</span></a>
-    <a class="tur" href="/dijital-kina-davetiyesi"><b>Kına</b><span>Kına gecemize davetlisiniz</span></a>
-  </div>
-</div>
 
 <section class="blk" id="tasarimlar" style="padding-top:0">
   <div class="in">
@@ -939,7 +930,7 @@ function planCiz(){
     <div class="fiyat">2.000<small>TL</small></div>
     <p class="alt">Premium koleksiyonumuzdan seçtiğiniz, altın çerçeveli fotoğraf galerili davetiye. Konseptinize göre sıfırdan tasarım için teklif alabilirsiniz.</p>
     <ul>${PRO.map(x => `<li>${TIK}<span>${x}</span></li>`).join("")}</ul>
-    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium tasarımlar</a>` : ""}
+    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium Tasarımlar</a>` : ""}
     <a class="btn ${!OZEL && L.PRO_SECILEBILIR.length ? "sec" : "altin"}" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kişiye özel Premium Tasarım hakkında bilgi ve teklif almak istiyorum.")}" ${!OZEL && L.PRO_SECILEBILIR.length ? 'style="background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35)"' : ""}>Kişiye özel teklif alın</a>
   </div>`);
   $("plans").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.paket = b.dataset.p; ciz(); $("olustur").scrollIntoView(); });
