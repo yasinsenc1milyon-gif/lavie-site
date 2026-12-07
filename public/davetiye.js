@@ -280,6 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
+    { id: "galeri", ad: "Yağlı Boya", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, mini: ["#3d3a1e", "#f6efe4", "Pinyon Script"], hero: () => "" },
     { id: "bordo", ad: "Bordo Vintage", yeni: true, premium: true, pro: true, fotolu: true, mini: ["#2a080e", "#f3ead9", "Pinyon Script"], hero: () => "" },
     // ---- 2027 koleksiyonu ----
     { id: "mektup", ad: "Mühürlü Mektup", yeni: true, mini: ["#f3ece0", "#6e1f2a", "Imperial Script"], hero: d => `<div class="deco dal sol">${OKALIPTUS("#8a9a7b", "rgba(160,178,140,.35)")}</div><div class="deco dal sag">${KIRCICEK("#b78a7a")}</div><div class="deco velin"></div><div class="deco mumh">${MUHUR(d, "mektup", "#6e1f2a", "#a8414f", "#f3d9c9")}</div>` },
@@ -421,6 +422,8 @@
         </form>
         <div class="mesajlar">${(ek.mesajlar || []).map(mesajKart).join("")}</div>
       </section>`}`;
+  // Misafirlerin düğün fotoğraflarını yükleyeceği paylaşımlı albüm linki (çiftin Drive/Google Fotoğraflar albümü)
+  const fotoBlok = (d, baslik) => /^https:\/\//i.test(String(d.fotoLink || "")) ? `<section class="foto-pay"><h3>${baslik || "Fotoğraflarınız"}</h3><p>Çektiğiniz fotoğrafları bizimle paylaşmak için albümümüze yükleyebilirsiniz.</p><a class="ibtn" href="${esc(d.fotoLink)}" target="_blank" rel="noopener">Fotoğraf yükle</a></section>` : "";
   const imzaLink = d => `<a class="lv-imza" href="https://laviedavetiye.com/${d.slug && d.slug !== "ornek" ? "?ref=d-" + esc(d.slug) : ""}" target="_blank" rel="noopener"><span>LaVie Davetiye ile hazırlandı</span></a>`;
 
   // ---- Bordo Vintage: Canva tasarımından uyarlanan premium şablon (görseller /tasarim/bordo/) ----
@@ -471,10 +474,65 @@
         ${d.mekan || d.adres ? `<div class="b-dt">${bimg("konum")}<b>${esc((d.mekan || "").toLocaleUpperCase("tr-TR"))}</b>${d.adres ? `<small>${esc(d.adres)}</small>` : ""}</div>${harita}
         <a class="b-link" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Google Maps'te Aç</a>` : ""}</section>
       ${program ? `<section class="b-program">${ayrac}<h3>Program</h3><div class="b-akis">${program}</div></section>` : ""}
+      ${fotoBlok(d, "Fotoğraf")}
       <div class="b-kat">${ayrac}${katilimBlok(d, "Katılım Bildirimi")}</div>
       ${hediyeBlok(d, tur)}
       ${defterBlok(d, ek, tur)}
       <section class="b-son"><h3>Teşekkür Ederiz</h3><div class="b-arma">${bimg("arma", "", "")}${mono}</div></section>
+      <footer>${oz ? esc(gelinAd) : `${esc(gelinAd)} &amp; ${esc(damatAd)}`}${imzaLink(d)}</footer>
+    </div>`;
+  }
+
+
+  // ---- Yağlı Boya: müze duvarı gibi antika çerçeveler, yağlı boya zeminler (görseller /tasarim/galeri/) ----
+  const GG = "/tasarim/galeri/";
+  const gimg = (ad, sinif, alt) => `<img class="${sinif || ""}" src="${GG}${ad}.webp" alt="${alt || ""}" loading="lazy" decoding="async">`;
+  function galeriHtml(d, ek, oz, tur) {
+    const t0 = hedef(d);
+    const gelinAd = d.gelin || (oz ? "İsim" : "Gelin"), damatAd = d.damat || (oz ? "" : "Damat");
+    const ilkAd = s => String(s || "").trim().split(/\s+/)[0] || "";
+    const adlarTxt = oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} <i>&amp;</i> ${esc(ilkAd(damatAd))}`;
+    const ayAd = t0 ? t0.toLocaleDateString("tr-TR", { month: "long" }) : "";
+    const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
+    const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
+    const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = BORDO_IKON[akisIkon(ad)];
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      return `<div class="b-sat ${i % 2 ? "sol" : "sag"}"><div class="b-pm"><em>${esc(bas)}</em>${saat ? `<strong>${esc(saat.replace(":", " : "))}</strong>` : ""}</div><div class="b-pi">${ik ? bimg(ik) : ""}</div></div>`; }).join("");
+    const muzikVar = d.muzik !== "yok";
+    return `<div class="inv t-galeri koleksiyon">
+      <section class="hero g-zemin g-gul">
+        <p class="g-davet">${oz ? "Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız." : "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız."}</p>
+        <h1 class="names g-adlar">${adlarTxt}</h1>
+        ${oz && damatAd ? `<div class="altad">${esc(damatAd)}</div>` : ""}
+        ${muzikVar ? `<button type="button" class="g-plak" data-plak aria-label="Müziği aç veya kapat">${gimg("plak", "", "")}</button><span class="g-dinle">Dinlemek için tıklayın</span>` : ""}
+        <div class="g-duvar">
+          <div class="g-cer g-save">${gimg("save", "", "Save the Date")}</div>
+          ${t0 ? `<div class="g-cer g-ayak">${gimg("oval-ayak")}<div class="g-yazi" style="left:21.6%;top:22%;width:56%;height:62.9%"><b>${t0.getDate()}</b><span>${esc(ayAd)}</span><b>${t0.getFullYear()}</b></div></div>` : ""}
+          <div class="g-cer g-oval">${gimg("oval-eller", "", "")}</div>
+          ${saatVar ? `<div class="g-cer g-kare">${gimg("kare")}<div class="g-yazi" style="left:20.3%;top:17.6%;width:59.3%;height:62.7%"><span>Saat</span><b>${esc(String(d.saat).trim().replace(".", ":"))}</b></div></div>` : ""}
+        </div>
+        ${d.aile ? `<div class="fam">${esc(d.aile)}</div>` : ""}
+      </section>
+      ${d.not ? `<section class="note g-zemin g-yesil"><p>${esc(d.not)}</p></section>` : ""}
+      <section class="g-zemin g-yesil g-detay">
+        ${t0 ? `<h3>${tur === "Mevlit" ? "Mevlide Kalan Süre" : oz ? "Güzel Güne Kalan Süre" : "Büyük Güne Kalan Süre"}</h3><div class="cd" data-t="${t0.getTime()}"></div>
+        ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}` : ""}
+        <h3 class="g-alt">Detaylar</h3>
+        ${t0 ? `<div class="b-dt">${bimg("takvim")}<b>${esc(uzunTarih(d).toLocaleUpperCase("tr-TR"))}</b><small>${esc(gun(d))}</small></div>` : ""}
+        ${saatVar ? `<div class="b-dt">${bimg("saat")}<b>${esc(String(d.saat).trim().replace(".", ":"))}</b></div>` : ""}
+        ${d.mekan || d.adres ? `<div class="b-dt">${bimg("konum")}</div>
+        ${d.mekan ? `<div class="g-cer g-mekan">${gimg("dikdortgen")}<div class="g-yazi" style="left:14.3%;top:17.9%;width:71.1%;height:64.4%"><b>${esc(d.mekan)}</b></div></div>` : ""}
+        ${d.adres ? `<small class="g-adres">${esc(d.adres)}</small>` : ""}
+        <a class="b-link" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Google Maps'te Aç</a>` : ""}
+      </section>
+      ${program ? `<section class="g-zemin g-orman b-program"><h3>Program</h3><div class="b-akis">${program}</div></section>` : ""}
+      <div class="g-zemin g-yesil g-alt-blok">
+        ${fotoBlok(d, "Fotoğraf")}
+        ${katilimBlok(d, "Katılım Bildirimi")}
+        ${hediyeBlok(d, tur)}
+        ${defterBlok(d, ek, tur)}
+      </div>
+      <section class="g-zemin g-eller g-son"><h3>Teşekkür Ederiz</h3></section>
       <footer>${oz ? esc(gelinAd) : `${esc(gelinAd)} &amp; ${esc(damatAd)}`}${imzaLink(d)}</footer>
     </div>`;
   }
@@ -485,6 +543,7 @@
     const tur = UST[d.tur] ? d.tur : "Düğün";
     const oz = ozelMi(tur);
     if (t.id === "bordo") return bordoHtml(d, ek, oz, tur);
+    if (t.id === "galeri") return galeriHtml(d, ek, oz, tur);
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
     const bh = v => t.buyuk ? String(v).toLocaleUpperCase("tr-TR") : v;
     const gelin = esc(bh(d.gelin || (oz ? "İsim" : "Gelin"))), damat = esc(d.damat || (oz ? "" : "Damat"));
@@ -511,6 +570,7 @@
       ${prog && t.cizim ? `<section class="akis-b"><h3>Program</h3><p style="margin-bottom:6cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><div class="akis-sahne"><div class="aks avize">${AK_AVIZE("av")}</div><div class="aks sise">${AK_SISE("ss")}</div><div class="akis">${akis}</div><div class="aks el1">${AK_ELKADEH("e1", "coupe")}</div><div class="aks el2">${AK_ELKADEH("e2", "martini")}</div><div class="aks tepsi">${AK_TEPSI("tp")}</div><div class="aks pasta">${AK_PASTA("ps")}</div></div></section>` : prog ? `<section><h3>Program</h3><p style="margin-bottom:5cqw;color:var(--soft)">${esc(gun(d))}, ${esc(uzunTarih(d))}</p><ol>${prog}</ol></section>` : ""}
       ${d.mekan || d.adres ? `<section><h3>Konum</h3><div class="venue">${esc(d.mekan)}</div><div class="addr">${esc(d.adres)}</div>
         <a class="ibtn" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Yol tarifi al</a></section>` : ""}
+      ${fotoBlok(d)}
       ${katilimBlok(d)}
       ${hediyeBlok(d, tur)}
       ${defterBlok(d, ek, tur)}

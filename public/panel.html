@@ -273,14 +273,14 @@ function bilgiCiz(p){
       <div class="f" id="fotoF" ${TASLAK.tasarim==="foto"?"":"hidden"}><span>Fotoğrafınız (Anı Karesi)</span>
         <label class="b" style="justify-self:start;cursor:pointer"><input type="file" id="fotoDosya" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"><span id="fotoYazi">${TASLAK.foto ? "Fotoğrafı değiştir" : "Fotoğraf yükle"}</span></label>
         <span class="muted" style="font-size:.8rem">Davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur.</span></div>
-      <div class="f" id="fotolarF" ${(L.TASARIMLAR.find(t => t.id === TASLAK.tasarim) || {}).fotolu ? "" : "hidden"}><span>Fotoğraflarınız (en çok 4)</span>
+      <div class="f" id="fotolarF" ${(L.TASARIMLAR.find(t => t.id === TASLAK.tasarim) || {}).fotolu ? "" : "hidden"}><span>Fotoğraflarınız</span>
         <div id="fotolarSec" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px"></div>
         <span class="muted" style="font-size:.8rem">Altın çerçevelerin içinde görünür. Kaydetmeyi unutmayın.</span></div>
       <div class="f"><span>İsimlerin yazı stili</span><div class="seg yz" data-alan="yazi">${L.YAZILAR.map(([k, ad, font]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.yazi||"")===k}" ${font?`style="font-family:'${font}',serif"`:""}>${ad}</button>`).join("")}</div></div>
       <div class="row">${OZ ? inp("gelin","İsim","text",'maxlength="60"') + inp("damat","Alt satır (isteğe bağlı)","text",'maxlength="60" placeholder="Örn. 7 yaşında"') : inp("gelin","Gelin","text",'maxlength="60"') + inp("damat","Damat","text",'maxlength="60"')}</div>
       <div class="row">${inp("tarih","Tarih","date")}${inp("saat","Saat","time")}</div>
       ${inp("aile","Aile isimleri","text",'placeholder="Örn. Yılmaz ve Demir aileleri"')}${ta("not","Davet notu",3,"Örn. Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.")}
-      ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}
+      ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}${inp("fotoLink","Fotoğraf albümü linki (isteğe bağlı)","url",'placeholder="Örn. Google Drive veya Google Fotoğraflar paylaşım linki"')}
       ${ta("program","Program (her satıra bir tane)",4,"Örn.\n" + (L.ORNEK_PROGRAM[TASLAK.tur] || "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği"))}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
@@ -315,12 +315,13 @@ function bilgiCiz(p){
     catch { $("fotoYazi").textContent = "Fotoğraf yükle"; toast("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
   });
   const fotolarCiz = () => { const F = Array.isArray(TASLAK.fotolar) ? TASLAK.fotolar : [];
-    $("fotolarSec").innerHTML = [0, 1, 2, 3].map(i => { const st = "position:relative;aspect-ratio:3/4;border:1px dashed #d8cfc6;border-radius:10px;display:grid;place-items:center;cursor:pointer;background:#f3eee9 center/cover no-repeat;";
+    const N = (L.TASARIMLAR.find(t => t.id === TASLAK.tasarim) || {}).fotoSayi || 4;
+    $("fotolarSec").innerHTML = Array.from({ length: N }, (_, i) => i).map(i => { const st = "position:relative;aspect-ratio:3/4;border:1px dashed #d8cfc6;border-radius:10px;display:grid;place-items:center;cursor:pointer;background:#f3eee9 center/cover no-repeat;";
       return F[i] ? `<span style="${st}border-style:solid;background-image:url('${F[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır" style="position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2421;color:#fff;cursor:pointer">✕</button></span>`
         : i === F.length ? `<label style="${st}"><input type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">+</label>` : `<span style="${st}opacity:.4;cursor:default">+</span>`; }).join(""); };
   fotolarCiz();
   $("fotolarSec").addEventListener("change", async e => { const dosya = e.target.files && e.target.files[0]; if (!dosya) return;
-    const F = Array.isArray(TASLAK.fotolar) ? TASLAK.fotolar.slice() : []; if (F.length >= 4) return;
+    const F = Array.isArray(TASLAK.fotolar) ? TASLAK.fotolar.slice() : []; if (F.length >= ((L.TASARIMLAR.find(t => t.id === TASLAK.tasarim) || {}).fotoSayi || 4)) return;
     try { F.push(await L.fotoHazirla(dosya, 900, 230000)); TASLAK.fotolar = F; toast("Fotoğraf eklendi; kaydetmeyi unutmayın"); } catch { toast("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
     fotolarCiz(); onizle(); });
   $("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return;

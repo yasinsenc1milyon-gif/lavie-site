@@ -761,7 +761,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
           <span class="hint">Tarih kesin değilse tahmini seçin, sonra panelinizden değiştirebilirsiniz. Telefonunuzla ödemenizi eşleştiririz.</span>
           <div class="f foto-f" id="fotoAlan" hidden><span class="label">Fotoğrafınız</span>
             <label class="foto-sec"><input type="file" id="fotoDosya" accept="image/*"><span class="foto-kare" id="fotoKare"></span><span><b id="fotoYazi">Fotoğraf seçin</b><small>Anı Karesi tasarımında davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur; sonra panelinizden değiştirebilirsiniz.</small></span></label></div>
-          <div class="f foto-f" id="fotolarAlan" hidden><span class="label">Fotoğraflarınız <small style="font-weight:400;color:var(--muted)">(en çok 4, isteğe bağlı)</small></span>
+          <div class="f foto-f" id="fotolarAlan" hidden><span class="label">Fotoğraflarınız <small style="font-weight:400;color:var(--muted)">(isteğe bağlı)</small></span>
             <div class="fotolar-sec" id="fotolarSec"></div>
             <span class="hint">Davetiyede altın çerçevelerin içinde görünür. Sonra panelinizden değiştirebilirsiniz.</span></div>
           <button type="button" class="onz" id="onzBtn">Davetiyemi önizle</button>
@@ -1053,6 +1053,7 @@ function ciz(basa){
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
   $("fotolarAlan").hidden = !(L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotolu;
+  if (!$("fotolarAlan").hidden && $("fotolarSec").children.length !== ((L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4)) fotolarCiz();
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
     mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }]
@@ -1240,12 +1241,15 @@ $("fotoDosya").addEventListener("change", async e => {
   catch (_) { $("fotoYazi").textContent = "Bu dosya açılamadı, başka bir fotoğraf deneyin"; }
 });
 function fotolarCiz(){
-  $("fotolarSec").innerHTML = [0,1,2,3].map(i => FOTOLAR[i]
+  const N = (L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4;
+  if (FOTOLAR.length > N) FOTOLAR.length = N;
+  $("fotolarSec").style.gridTemplateColumns = `repeat(${Math.max(N, 3)},1fr)`;
+  $("fotolarSec").innerHTML = Array.from({ length: N }, (_, i) => i).map(i => FOTOLAR[i]
     ? `<label class="dolu" style="background-image:url('${FOTOLAR[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır">✕</button></label>`
     : i === FOTOLAR.length ? `<label aria-label="Fotoğraf ekle"><input type="file" accept="image/*" data-ekle>+</label>` : `<label style="opacity:.45;cursor:default">+</label>`).join("");
 }
 $("fotolarSec").addEventListener("change", async e => {
-  const dosya = e.target.files && e.target.files[0]; if (!dosya || FOTOLAR.length >= 4) return;
+  const dosya = e.target.files && e.target.files[0]; if (!dosya || FOTOLAR.length >= ((L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4)) return;
   e.target.closest("label").textContent = "…";
   try { FOTOLAR.push(await L.fotoHazirla(dosya, 900, 230000)); } catch (_) { alert("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
   fotolarCiz(); ciz();

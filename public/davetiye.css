@@ -784,3 +784,89 @@
 .t-bordo .b-foto.bos span{font-family:"Pinyon Script",cursive;font-size:3.8cqw;color:rgba(243,234,217,.55)}
 .t-bordo .b-sayac h3{font-size:8.4cqw}
 .t-bordo .b-mono:not(.tek){transform:translate(calc(-50% - 1.4cqw),calc(-50% + 1cqw))}
+
+.t-galeri.koleksiyon section::before{display:none}
+.t-galeri .cd b{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--fg)}
+.t-galeri .takvim{margin-top:8cqw}
+.t-galeri .b-dt{display:flex;flex-direction:column;align-items:center;gap:1.6cqw;margin-bottom:7cqw}
+.t-galeri .b-dt img{width:11.5cqw}
+.t-galeri .b-dt b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:6.4cqw;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.t-galeri .b-dt small{font-size:3.6cqw;color:var(--soft);font-style:italic}
+.t-galeri .b-link{font-family:"Cormorant Garamond",serif;font-size:5.6cqw;letter-spacing:.12em;color:var(--fg);text-underline-offset:1.4cqw;text-decoration-thickness:1px}
+.t-galeri .b-akis{margin:0 auto;position:relative;width:84cqw}
+.t-galeri .b-akis::before{content:"";position:absolute;left:50%;top:3cqw;bottom:3cqw;width:1px;background:var(--fg)}
+.t-galeri .b-sat{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:19cqw;position:relative}
+.t-galeri .b-sat::after{content:"";position:absolute;top:50%;width:3.4cqw;height:1px;background:var(--fg)}
+.t-galeri .b-sat.sol::after{right:50%}
+.t-galeri .b-sat.sag::after{left:50%}
+.t-galeri .b-pm{display:flex;flex-direction:column;gap:1cqw}
+.t-galeri .b-pm em{font-family:"Pinyon Script",cursive;font-style:normal;font-size:4.8cqw;line-height:1.15;white-space:nowrap}
+.t-galeri .b-pm strong{font-family:"Pinyon Script",cursive;font-weight:400;font-size:5.4cqw;line-height:1.1;white-space:nowrap}
+.t-galeri .b-pi img{width:13cqw}
+.t-galeri .b-sat.sol .b-pm{grid-column:1;grid-row:1;padding-right:5cqw;text-align:right;align-items:center}
+.t-galeri .b-sat.sol .b-pi{grid-column:2;grid-row:1;padding-left:5cqw;display:flex;justify-content:flex-start}
+.t-galeri .b-sat.sag .b-pm{grid-column:2;grid-row:1;padding-left:5cqw;text-align:left;align-items:center;justify-self:start}
+.t-galeri .b-sat.sag .b-pi{grid-column:1;grid-row:1;padding-right:5cqw;display:flex;justify-content:flex-end}
+.t-galeri .knot{font-family:var(--fd);font-size:3.8cqw;letter-spacing:.14em;line-height:1.9;color:var(--fg)}
+.t-galeri .ibtn{border-color:var(--fg);color:var(--fg);font-family:var(--fd)}
+.t-galeri .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-galeri select option{color:#2a080e}
+.t-galeri .iban-kutu{border-color:var(--line2)}
+.t-galeri .b-sat.sol .b-pm{justify-self:end}
+/* ---- Yağlı Boya (premium) ---- */
+.t-galeri{--bg:#3a3519;--bg2:#423c1d;--fg:#f6efe4;--soft:rgba(246,239,228,.78);--acc:#f6efe4;--gold:#d6b36a;--line2:rgba(246,239,228,.25);--fn:"Pinyon Script",cursive;--fd:"Jost",sans-serif;--ft:"Cormorant Garamond",serif;background:#3a3519}
+.t-galeri img{display:block;max-width:100%;height:auto}
+.t-galeri section{position:relative}
+.t-galeri .g-zemin{background-size:cover;background-position:center;isolation:isolate}
+.t-galeri .g-gul{background-image:linear-gradient(rgba(25,15,8,.28),rgba(25,15,8,.38)),url(/tasarim/galeri/guller.webp)}
+.t-galeri .g-yesil{background-image:url(/tasarim/galeri/yesil.webp);background-size:cover;background-position:center top;background-color:#4a4520}
+.t-galeri .g-orman{background-image:linear-gradient(rgba(40,42,25,.55),rgba(40,42,25,.6)),url(/tasarim/galeri/orman.webp)}
+.t-galeri .g-eller{background-image:linear-gradient(rgba(20,18,15,.25),rgba(20,18,15,.45)),url(/tasarim/galeri/eller.webp);background-position:center 30%}
+.t-galeri h3{font-family:var(--fn);text-transform:none;letter-spacing:0;font-weight:400;font-size:12cqw;line-height:1.15;color:var(--fg);margin:0 0 6cqw;text-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.45)}
+.t-galeri .hero{min-height:auto;gap:0;padding:12cqw 5cqw 14cqw;justify-content:flex-start}
+.t-galeri .g-davet{font-family:var(--ft);font-size:5cqw;line-height:1.35;margin:0 0 4cqw;max-width:86cqw;text-wrap:balance;text-shadow:0 .3cqw 1cqw rgba(0,0,0,.6)}
+.t-galeri .g-adlar{font-family:"Pinyon Script",cursive;font-weight:400;font-size:15cqw;line-height:1.1;margin:0;text-transform:none;letter-spacing:0;text-shadow:0 .5cqw 1.4cqw rgba(0,0,0,.55);white-space:nowrap}
+.t-galeri .g-adlar i{font-family:"Cormorant Garamond",serif;font-style:normal;font-size:.75em}
+.t-galeri .altad{font-family:var(--fn);font-size:8cqw}
+.t-galeri .g-plak{display:block;width:34cqw;margin:5cqw auto 1cqw;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.5));border-radius:50%}
+.t-galeri .g-plak img{transition:transform .6s}
+.t-galeri .g-plak.caliyor img{animation:plakDon 6s linear infinite}
+@keyframes plakDon{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.t-galeri .g-plak.caliyor img{animation:none}}
+.t-galeri .g-dinle{display:block;font-family:"Cinzel",serif;font-size:2.8cqw;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
+.t-galeri .g-duvar{position:relative;width:96cqw;max-width:none;left:50%;transform:translateX(-50%);aspect-ratio:100/102;margin-top:8cqw}
+.t-galeri .g-cer{position:absolute;filter:drop-shadow(0 1.6cqw 2.2cqw rgba(0,0,0,.55))}
+.t-galeri .g-cer img{width:100%}
+.t-galeri .g-save{left:50%;top:0;width:44%}
+.t-galeri .g-ayak{left:6%;top:11%;width:36%}
+.t-galeri .g-oval{left:49%;top:42%;width:47%}
+.t-galeri .g-kare{left:22%;top:66%;width:31%}
+.t-galeri .g-yazi{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f6efe4;line-height:1.05;padding:2%}
+.t-galeri .g-yazi b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:7.4cqw}
+.t-galeri .g-yazi span{font-family:"Pinyon Script",cursive;font-size:5.4cqw}
+.t-galeri .g-kare .g-yazi b,.t-galeri .g-kare .g-yazi span{font-size:6cqw}
+.t-galeri .fam{margin-top:4cqw;font-size:4.2cqw;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.6)}
+.t-galeri .note{padding:14cqw 9cqw}
+.t-galeri .note p{font-family:var(--ft);font-style:italic;font-size:5.4cqw}
+.t-galeri .g-detay{padding:16cqw 7cqw}
+.t-galeri .g-detay .cd{margin-bottom:6cqw}
+.t-galeri .g-detay .g-alt{margin-top:12cqw}
+.t-galeri .b-dt{margin-bottom:5cqw}
+.t-galeri .b-dt img{width:10cqw}
+.t-galeri .b-dt b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:6.2cqw}
+.t-galeri .g-mekan{position:relative;width:62cqw;margin:0 auto 3cqw}
+.t-galeri .g-mekan .g-yazi b{font-size:9cqw;line-height:1.1;overflow-wrap:anywhere}
+.t-galeri .g-adres{display:block;font-size:3.8cqw;color:var(--soft);font-style:italic;margin-bottom:4cqw}
+.t-galeri .b-link{font-size:5.4cqw}
+.t-galeri .b-program{padding:16cqw 6cqw}
+.t-galeri .b-pm em,.t-galeri .b-pm strong{text-shadow:0 .3cqw .8cqw rgba(0,0,0,.55)}
+.t-galeri .g-alt-blok{padding:6cqw 0}
+.t-galeri .g-alt-blok section,.t-galeri .g-alt-blok .defter{background:transparent!important}
+.t-galeri .g-detay h3:first-child{font-size:9.5cqw}
+.t-galeri .foto-pay p{font-size:3.8cqw;letter-spacing:.1em;text-transform:uppercase;line-height:1.7;margin:0 0 6cqw;max-width:80cqw;margin-inline:auto}
+.t-galeri .g-son{padding:30cqw 6cqw 34cqw}
+.t-galeri .g-son h3{font-size:14cqw;margin:0}
+.t-galeri footer{background:#2a2612;color:var(--soft);font-family:var(--ft);font-size:5cqw}
+.t-galeri .defter h3{font-size:11cqw}
+/* Fotoğraf paylaşım bölümü (tüm tasarımlar) */
+.inv .foto-pay p{max-width:84cqw;margin:0 auto 5cqw;color:var(--soft)}
