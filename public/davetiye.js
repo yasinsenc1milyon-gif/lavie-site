@@ -773,6 +773,8 @@
   const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
   // Galeri kartı kapağı: açılış ekranının görünümü (zarf yerine çerçeveli fotoğraf olan tasarımlar)
   function kapakHtml(d) {
+    if ((d.tasarim || "") === "bordo" && d._kart) { const h = bordoHtml({ ...d, _ornek: true }, "", ozelMi(d.tur || "Düğün"), d.tur || "Düğün"), m = h.match(/<section class="b-serit">[\s\S]*?<\/section>/);
+      if (m) return `<div class="b-kkart"><div class="inv t-bordo koleksiyon">${m[0]}</div></div>`; }
     if ((d.tasarim || "") === "bordo") { const bas = x => (String(x || "").trim()[0] || "").toLocaleUpperCase("tr-TR"); const oz = ozelMi(d.tur || "Düğün");
       return `<div class="b-kapak"><small>Size bir davetiyemiz var</small><div class="b-kzarf"><i class="kp"></i><span class="b-kmuh"><img src="/tasarim/bordo/muhur-bos.webp" alt=""><b>${oz ? esc(bas(d.gelin)) : esc(bas(d.gelin)) + esc(bas(d.damat))}</b></span></div><small>Açmak için dokunun</small></div>`; }
     if ((d.tasarim || "") === "dantel") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
