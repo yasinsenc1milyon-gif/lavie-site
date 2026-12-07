@@ -8,7 +8,7 @@
   "keep_vars": true,
   // Kartla ödeme için Shopier ürün linki (herkese açık). Boşsa kart seçeneği görünmez.
   // Profesyonel Tasarım (2.000 TL) için ayrı Shopier ürünü; boşken bu siparişler havale/WhatsApp ile alınır
-  "vars": { "SHOPIER_URUN_URL": "https://www.shopier.com/LaVieCreative/51738578", "SHOPIER_PRO_URL": "" },
+  "vars": { "SHOPIER_URUN_URL": "https://www.shopier.com/LaVieCreative/51738578", "SHOPIER_PRO_URL": "https://www.shopier.com/LaVieCreative/53939092" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
