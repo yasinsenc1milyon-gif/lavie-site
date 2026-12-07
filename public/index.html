@@ -279,6 +279,11 @@ footer.site .logo.img img{height:56px}
 .foto-sec small{display:block;font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:2px}
 .foto-kare{flex:none;width:58px;height:78px;border-radius:8px;background:#efe9e4 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:1.4rem}
 .foto-kare:empty::before{content:"+"}
+.fotolar-sec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fotolar-sec label{position:relative;aspect-ratio:3/4;border:1px dashed var(--line);border-radius:10px;background:#efe9e4 center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.fotolar-sec label input{position:absolute;opacity:0;width:1px;height:1px}
+.fotolar-sec label.dolu{border-style:solid}
+.fotolar-sec button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2421;color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
 .tpl .yeni{position:absolute;top:6px;right:6px;background:#b08a4f;color:#fff;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
 .tpl{position:relative}
 .stage-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:360px}
@@ -671,6 +676,9 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
           <span class="hint">Tarih kesin değilse tahmini seçin, sonra panelinizden değiştirebilirsiniz. Telefonunuzla ödemenizi eşleştiririz.</span>
           <div class="f foto-f" id="fotoAlan" hidden><span class="label">Fotoğrafınız</span>
             <label class="foto-sec"><input type="file" id="fotoDosya" accept="image/*"><span class="foto-kare" id="fotoKare"></span><span><b id="fotoYazi">Fotoğraf seçin</b><small>Anı Karesi tasarımında davetiyenin açılışında tam ekran görünür. Dikey fotoğraf en güzel durur; sonra panelinizden değiştirebilirsiniz.</small></span></label></div>
+          <div class="f foto-f" id="fotolarAlan" hidden><span class="label">Fotoğraflarınız <small style="font-weight:400;color:var(--muted)">(en çok 4, isteğe bağlı)</small></span>
+            <div class="fotolar-sec" id="fotolarSec"></div>
+            <span class="hint">Davetiyede altın çerçevelerin içinde görünür. Sonra panelinizden değiştirebilirsiniz.</span></div>
           <button type="button" class="onz" id="onzBtn">Davetiyemi önizle</button>
 
           <details class="detay" id="detay">
@@ -863,8 +871,8 @@ function galeriCiz(){
   $("galeri").querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; ciz(true); $("olustur").scrollIntoView(); });
 }
 
-let FOTO = "";
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+let FOTO = "", FOTOLAR = [];
+function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
@@ -932,6 +940,7 @@ function ciz(basa){
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
+  $("fotolarAlan").hidden = !(L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotolu;
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
     mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }]
@@ -1118,6 +1127,19 @@ $("fotoDosya").addEventListener("change", async e => {
   try { FOTO = await L.fotoHazirla(dosya); $("fotoKare").style.backgroundImage = `url('${FOTO}')`; $("fotoKare").textContent = " "; $("fotoYazi").textContent = "Fotoğrafı değiştir"; ciz(); }
   catch (_) { $("fotoYazi").textContent = "Bu dosya açılamadı, başka bir fotoğraf deneyin"; }
 });
+function fotolarCiz(){
+  $("fotolarSec").innerHTML = [0,1,2,3].map(i => FOTOLAR[i]
+    ? `<label class="dolu" style="background-image:url('${FOTOLAR[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır">✕</button></label>`
+    : i === FOTOLAR.length ? `<label aria-label="Fotoğraf ekle"><input type="file" accept="image/*" data-ekle>+</label>` : `<label style="opacity:.45;cursor:default">+</label>`).join("");
+}
+$("fotolarSec").addEventListener("change", async e => {
+  const dosya = e.target.files && e.target.files[0]; if (!dosya || FOTOLAR.length >= 4) return;
+  e.target.closest("label").textContent = "…";
+  try { FOTOLAR.push(await L.fotoHazirla(dosya, 900, 230000)); } catch (_) { alert("Bu dosya açılamadı, başka bir fotoğraf deneyin."); }
+  fotolarCiz(); ciz();
+});
+$("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return; e.preventDefault(); FOTOLAR.splice(Number(b.dataset.sil), 1); fotolarCiz(); ciz(); });
+fotolarCiz();
 $("onzBtn").addEventListener("click", () => { $("stage").classList.add("full"); $("fullBtn").textContent = "Kapat"; });
 $("fullBtn").addEventListener("click", () => { const f = $("stage").classList.toggle("full"); $("fullBtn").textContent = f ? "Kapat" : "Tam ekran"; });
 
