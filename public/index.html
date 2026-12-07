@@ -295,6 +295,8 @@ main>.hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;
 .screen{height:100%;overflow-y:auto;border-radius:26px;container-type:inline-size}
 .stage.full{position:fixed;inset:0;z-index:30;background:rgba(20,18,24,.94);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;align-content:start}
 .stage.full .label{color:#ddd}
+.phone{position:relative}
+.onz-fr{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:inherit;z-index:3;background:#fff}
 .stage.full .phone{height:calc(100vh - 90px);max-width:420px}
 .formcard{background:var(--field);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px}
 #f{display:grid;gap:14px}
@@ -1276,8 +1278,17 @@ $("fotolarSec").addEventListener("change", async e => {
 });
 $("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return; e.preventDefault(); FOTOLAR.splice(Number(b.dataset.sil), 1); fotolarCiz(); ciz(); });
 fotolarCiz();
-$("onzBtn").addEventListener("click", () => { $("stage").classList.add("full"); $("fullBtn").textContent = "Kapat"; });
-$("fullBtn").addEventListener("click", () => { const f = $("stage").classList.toggle("full"); $("fullBtn").textContent = f ? "Kapat" : "Tam ekran"; });
+// Tam ekran önizleme: davetiye, misafirin göreceği gibi açılış ekranıyla (zarf / mektup / çerçeve) başlar
+function tamOnizle(ac) {
+  const st = $("stage"); st.classList.toggle("full", ac); $("fullBtn").textContent = ac ? "Kapat" : "Tam ekran";
+  let fr = st.querySelector("iframe.onz-fr");
+  if (!ac) { if (fr) fr.remove(); return; }
+  try { localStorage.setItem("lavie_onizle", JSON.stringify(veri(true))); } catch (_) { return; }
+  if (!fr) { fr = document.createElement("iframe"); fr.className = "onz-fr"; fr.title = "Davetiye önizlemesi"; fr.setAttribute("allow", "autoplay"); st.querySelector(".phone").appendChild(fr); }
+  fr.src = "/d?c=onizle&r=" + Date.now();
+}
+$("onzBtn").addEventListener("click", () => tamOnizle(true));
+$("fullBtn").addEventListener("click", () => tamOnizle(!$("stage").classList.contains("full")));
 
 // Menü kenarlığı ve kaydırınca beliren bölümler
 const nav = $("nav");

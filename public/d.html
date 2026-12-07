@@ -175,7 +175,12 @@ html,body{margin:0;background:#e9e6e3}
   const esc = window.Lavie.esc;
   if (!slug) return hata("Davetiye linki eksik.");
   let j;
-  try {
+  // Sipariş sayfasındaki "Davetiyemi önizle": bilgiler aynı tarayıcıdan gelir, hiçbir şey kaydedilmez
+  const onizle = slug === "onizle";
+  if (onizle) {
+    try { const c = JSON.parse(localStorage.getItem("lavie_onizle") || "null"); if (c) j = { ok: true, cift: c, mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }] }; } catch (_) {}
+    if (!j) return hata("Önizleme açılamadı. Sipariş sayfasına dönüp tekrar deneyin.");
+  } else try {
     const r = await fetch(API + "/cift?c=" + encodeURIComponent(slug));
     j = await r.json();
   } catch (e) { return hata("Davetiye yüklenemedi. Lütfen sayfayı yenileyin."); }
@@ -199,12 +204,14 @@ html,body{margin:0;background:#e9e6e3}
   document.title = `${window.Lavie.adlar(d)} · ${d.tur || "Davetiye"}`;
 
   window.Lavie.ciz(kok, d, async v => {
+    if (onizle) { await new Promise(r => setTimeout(r, 500)); return; }
     const r2 = await fetch(API + "/yanit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ c: slug, ...v }) });
     const j2 = await r2.json();
     if (!j2.ok) throw new Error(j2.hata || "hata");
   }, {
     mesajlar: j.mesajlar,
     mesajGonder: async v => {
+      if (onizle) return { isim: v.isim, mesaj: v.mesaj, zaman: new Date().toISOString() };
       const r3 = await fetch(API + "/mesaj", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ c: slug, ...v }) });
       const j3 = await r3.json();
       if (!j3.ok) throw new Error(j3.hata || "hata");
