@@ -2,7 +2,16 @@
 (function () {
   const PARCALAR = [
     { id: "piyano", ad: "Düğün Piyanosu", dosya: "muzik/dugun-piyanosu.mp3" },
-    { id: "kirlar", ad: "Yeşil Kırlar", dosya: "muzik/yesil-kirlar.mp3" }
+    { id: "kirlar", ad: "Yeşil Kırlar", dosya: "muzik/yesil-kirlar.mp3" },
+    // Premium arşivi: Pixabay lisanslı kayıtlar (Pixabay CDN üzerinden çalınır)
+    { id: "vals", ad: "Davet Valsi", dosya: "https://cdn.pixabay.com/audio/2025/07/16/audio_1cf135cdaa.mp3", pro: true },
+    { id: "toren", ad: "Tören", dosya: "https://cdn.pixabay.com/audio/2026/08/10/audio_8e1c47fdbd.mp3", pro: true },
+    { id: "klasik", ad: "Modern Klasik", dosya: "https://cdn.pixabay.com/audio/2026/02/16/audio_d7b2fbfb23.mp3", pro: true },
+    { id: "romantik", ad: "Romantik Aşk", dosya: "https://cdn.pixabay.com/audio/2026/01/22/audio_bed571a7ee.mp3", pro: true },
+    { id: "davet", ad: "Düğün Daveti", dosya: "https://cdn.pixabay.com/audio/2024/11/08/audio_bc6e7ec41f.mp3", pro: true },
+    { id: "melodi", ad: "Aşk Melodisi", dosya: "https://cdn.pixabay.com/audio/2026/06/19/audio_ea9ec6ea3a.mp3", pro: true },
+    { id: "aksam", ad: "Zarif Akşam", dosya: "https://cdn.pixabay.com/audio/2024/12/18/audio_f5eb3fab1f.mp3", pro: true },
+    { id: "yildonumu", ad: "Yıldönümü", dosya: "https://cdn.pixabay.com/audio/2024/11/11/audio_1cd05ca83b.mp3", pro: true }
   ];
   const ESKI = { kutu: "piyano" }; // eski kayıtlar için
   const bul = id => PARCALAR.find(p => p.id === (ESKI[id] || id)) || null;
