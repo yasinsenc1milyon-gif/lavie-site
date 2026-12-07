@@ -879,3 +879,95 @@
 .g-kapak .g-kft span{font-family:"Pinyon Script",cursive;font-size:7cqw;color:rgba(246,239,228,.7)}
 .g-kapak .g-kip{font-family:"Cinzel",serif;font-size:4.2cqw;letter-spacing:.06em;text-transform:uppercase;text-decoration:underline;text-underline-offset:1.2cqw;text-shadow:0 .5cqw 1.5cqw rgba(0,0,0,.6)}
 .g-kapak .g-kft{background-size:cover;background-position:center}
+
+.t-dantel .cd b{font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--fg)}
+.t-dantel .takvim{margin-top:8cqw}
+.t-dantel .knot{font-family:var(--fd);font-size:3.8cqw;letter-spacing:.14em;line-height:1.9;color:var(--fg)}
+.t-dantel .ibtn{border-color:var(--fg);color:var(--fg);font-family:var(--fd)}
+.t-dantel .ibtn.solid{background:var(--fg);color:var(--bg)}
+.t-dantel select option{color:#2a080e}
+.t-dantel .iban-kutu{border-color:var(--line2)}
+/* ---- Dantel Mektup (premium) ---- */
+.t-dantel{--bg:#2e0708;--bg2:#3a0b0d;--fg:#fbf7ee;--soft:rgba(251,247,238,.75);--acc:#fbf7ee;--line2:rgba(251,247,238,.25);--fn:"Imperial Script",cursive;--fd:"Jost",sans-serif;--ft:"Italiana",serif;--db:#5a1418;background:#2e0708}
+.t-dantel img{display:block;max-width:100%;height:auto}
+.t-dantel.koleksiyon section::before{display:none}
+.t-dantel .d-bordo{background:#2e0708}
+.t-dantel h3{font-family:"Imperial Script",cursive;text-transform:none;letter-spacing:0;font-weight:400;font-size:14cqw;line-height:1.15;color:var(--fg);margin:0 0 7cqw}
+.t-dantel button.d-mektup,.t-dantel button.d-tepsi{appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;display:block;position:relative;-webkit-tap-highlight-color:transparent}
+/* 1) Save our Date */
+.t-dantel .d-smokin{min-height:178cqw;padding:0;justify-content:center;background:#111 url(/tasarim/dantel/smokin.webp) center/cover}
+.t-dantel .d-sod{position:relative;width:52cqw;filter:drop-shadow(0 1.5cqw 3cqw rgba(0,0,0,.45))}
+.t-dantel .d-sod-ic{position:absolute;inset:20% 16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#5a1418}
+.t-dantel .d-script{font-family:"Imperial Script",cursive;font-size:9.6cqw;line-height:1}
+.t-dantel .d-ad{font-family:"Italiana",serif;font-size:4.4cqw;margin-top:3.5cqw;letter-spacing:.02em;white-space:nowrap}
+.t-dantel .d-tr{font-family:"Italiana",serif;font-size:2.7cqw;letter-spacing:.06em;margin-top:1.4cqw;line-height:1.4}
+/* 2) Dantel çerçevede fotoğraf */
+.t-dantel .d-cerceve{padding:22cqw 7cqw 16cqw}
+.t-dantel .d-kare{position:relative;width:76cqw;margin:0 auto}
+.t-dantel .d-ic{position:absolute;left:20%;top:16.4%;width:60%;height:67%}
+.t-dantel .d-ic img{width:100%;height:100%}
+.t-dantel .d-foto{position:absolute;inset:6% 8%;border-radius:50%;background:#4a2a22 center/cover no-repeat;display:grid;place-items:center}
+.t-dantel .d-foto span{font-family:"Imperial Script",cursive;font-size:6cqw;color:rgba(251,247,238,.75)}
+.t-dantel .d-kabartma{font-family:"Bodoni Moda",serif;font-weight:400;font-size:11cqw;line-height:1.1;margin:14cqw 0 0;color:#2a0506;text-shadow:0 .25cqw .2cqw rgba(255,255,255,.08),0 -.2cqw .3cqw rgba(0,0,0,.6);text-transform:none;letter-spacing:0;white-space:nowrap}
+.t-dantel .d-davet{font-family:"Imperial Script",cursive;font-size:6.6cqw;line-height:1.35;margin:9cqw auto 0;max-width:88cqw}
+.t-dantel .fam{margin-top:5cqw}
+.t-dantel .d-sayac{margin-top:12cqw}
+/* 3) LCV mektubu */
+.t-dantel .d-rsvp{padding:4cqw 0;background:#2e0708 url(/tasarim/dantel/sandalye.webp) center/cover;min-height:100cqw;display:flex;align-items:center;justify-content:center}
+.t-dantel .d-mektup{width:78cqw;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.45))}
+.t-dantel .d-zarf{width:100%}
+.t-dantel .d-rs{position:absolute;left:0;right:0;top:6%;font-family:"Imperial Script",cursive;font-size:15cqw;color:#5a1418;line-height:1}
+.t-dantel .d-muhur{position:absolute;left:50%;top:43%;width:19%;transform:translateX(-50%)}
+.t-dantel .d-tik{position:absolute;left:0;right:0;top:76%;font-family:"Italiana",serif;font-size:3.6cqw;letter-spacing:.06em;text-transform:uppercase;color:#5a1418}
+@media (prefers-reduced-motion:no-preference){.t-dantel .d-mektup:not(.acik) .d-muhur{animation:dNabiz 2.6s ease-in-out infinite}}
+@keyframes dNabiz{50%{transform:translateX(-50%) scale(1.06)}}
+.t-dantel .d-acilir{padding:12cqw 0 4cqw}
+.t-dantel .d-acilir > section{padding-top:4cqw}
+/* 4) Detaylar tepsisi */
+.t-dantel .d-detay-bas{padding:22cqw 0}
+.t-dantel .d-tepsi{width:94cqw;aspect-ratio:100/66;margin:0 auto}
+.t-dantel .d-tp{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(90deg)}
+.t-dantel .d-tul{position:absolute;left:30%;top:6%;width:44%;opacity:.9}
+.t-dantel .d-kart{position:absolute;left:3%;top:12%;width:50%;filter:drop-shadow(0 1cqw 1.6cqw rgba(0,0,0,.4))}
+.t-dantel .d-kart img{width:100%}
+.t-dantel .d-kart > span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#5a1418;transform:rotate(-12deg)}
+.t-dantel .d-kart b{font-family:"Imperial Script",cursive;font-weight:400;font-size:10cqw;line-height:1}
+.t-dantel .d-kart small{font-family:"Italiana",serif;font-size:4cqw}
+.t-dantel .d-pol{position:absolute;width:27%;aspect-ratio:.86;background:#f2f1ee center/cover no-repeat;border:2.2cqw solid #f2f1ee;border-bottom-width:7cqw;box-shadow:0 1cqw 2cqw rgba(0,0,0,.4);background-origin:padding-box;background-clip:padding-box}
+.t-dantel .d-pol.p1{right:6%;top:4%;transform:rotate(8deg)}
+.t-dantel .d-pol.p2{right:20%;top:36%;transform:rotate(-14deg)}
+@media (prefers-reduced-motion:no-preference){.t-dantel .d-tepsi:not(.acik) .d-kart{animation:dSalla 3.2s ease-in-out infinite}}
+@keyframes dSalla{50%{transform:rotate(-2deg) scale(1.02)}}
+.t-dantel .d-bilgi{padding:6cqw 7cqw}
+.t-dantel .d-td{position:relative;width:50cqw;margin:0 auto}
+.t-dantel .d-td-ic{position:absolute;inset:18% 14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6cqw;text-align:center;font-family:"Bodoni Moda",serif;color:#fbf7ee;line-height:1.15}
+.t-dantel .d-td-ic span{font-size:4.8cqw}
+.t-dantel .d-td-ic small{font-size:2.5cqw;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}
+.t-dantel .d-adres{font-size:3.8cqw;color:var(--soft);font-style:italic;margin:6cqw auto 0;max-width:80cqw}
+.t-dantel .d-harita{display:block;font-family:"Italiana",serif;font-size:5cqw;line-height:1.35;color:var(--fg);margin:6cqw auto 0;max-width:80cqw;text-decoration:none}
+.t-dantel .d-prog{padding:12cqw 5cqw 6cqw}
+.t-dantel .d-akis{display:grid;grid-template-columns:repeat(3,1fr);row-gap:9cqw}
+.t-dantel .d-ak{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1cqw;padding:0 2cqw;position:relative;font-family:"Italiana",serif;font-size:3.7cqw;line-height:1.25}
+.t-dantel .d-ak:not(:nth-child(3n+1))::before{content:"";position:absolute;left:0;top:14%;height:50%;width:1px;background:rgba(251,247,238,.35)}
+.t-dantel .d-ak img{width:22cqw;height:20cqw;object-fit:contain;margin-bottom:2cqw}
+.t-dantel .d-ak .d-bos{height:6cqw}
+.t-dantel .d-ak b{font-family:"Jost",sans-serif;font-weight:500;font-size:3.8cqw}
+.t-dantel .d-fp a{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:4cqw;padding:8cqw 5cqw;color:var(--fg);text-decoration:none;text-align:center;font-family:"Italiana",serif;font-size:5cqw;line-height:1.3}
+/* Kapanış */
+.t-dantel .d-son{padding:24cqw 6cqw 18cqw}
+.t-dantel .d-fy{position:relative;width:56cqw;margin:0 auto 10cqw}
+.t-dantel .d-fy i{position:absolute;font-family:"Pinyon Script",cursive;font-style:normal;font-size:9cqw;color:#fff}
+.t-dantel .d-fy .h1{left:27%;top:50%}
+.t-dantel .d-fy .h2{left:55%;top:40%}
+.t-dantel .d-son h3{font-size:15cqw;margin:0}
+.t-dantel .d-kabartma.k2{margin-top:16cqw;font-size:10cqw}
+.t-dantel .d-sulama{width:40cqw;margin:6cqw auto 0}
+.t-dantel footer{color:var(--soft);font-family:"Italiana",serif;font-size:5cqw}
+/* Kart kapağı (ana sayfa) */
+.d-kapak{position:absolute;inset:0;background:#2e0708;color:#fbf7ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;text-align:center}
+.d-kapak small{font-family:"Italiana",serif;font-size:4.4cqw;letter-spacing:.02em;text-transform:uppercase}
+.d-kapak .d-kad{font-family:"Imperial Script",cursive;font-size:13cqw;line-height:1.1;white-space:nowrap}
+.d-ktep{position:relative;width:64cqw;aspect-ratio:1.6}
+.d-ktep .tp{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(90deg)}
+.d-ktep .zf{position:absolute;left:14%;top:13%;width:72%}
+.d-ktep .mh{position:absolute;left:50%;top:38%;width:15%;transform:translateX(-50%)}

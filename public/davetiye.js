@@ -280,6 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
+    { id: "dantel", ad: "Dantel Mektup", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 3, mini: ["#2e0708", "#fbf7ee", "Imperial Script"], hero: () => "" },
     { id: "galeri", ad: "Yağlı Boya", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, mini: ["#3d3a1e", "#f6efe4", "Pinyon Script"], hero: () => "" },
     { id: "bordo", ad: "Bordo Vintage", yeni: true, premium: true, pro: true, fotolu: true, mini: ["#2a080e", "#f3ead9", "Pinyon Script"], hero: () => "" },
     // ---- 2027 koleksiyonu ----
@@ -537,6 +538,80 @@
     </div>`;
   }
 
+
+  // ---- Dantel Mektup: gümüş tepside mühürlü mektup, dantel çerçeveler, tıklayınca açılan LCV ve detaylar (görseller /tasarim/dantel/) ----
+  const DG = "/tasarim/dantel/";
+  const dimg = (ad, sinif, alt) => `<img class="${sinif || ""}" src="${DG}${ad}.webp" alt="${alt || ""}" loading="lazy" decoding="async">`;
+  const dantelIkon = t => { t = String(t).toLocaleLowerCase("tr");
+    return /davul|zurna|gelin evi/.test(t) ? "davul" : /konvoy|araba|yola/.test(t) ? "araba" : /gelin çık|evden|güvercin|nik[aâ]h|tören|söz|yüzük/.test(t) ? "guvercin" : /dans/.test(t) ? "dans" : /pasta|kesim/.test(t) ? "pasta" : /yemek|ikram|menü|akşam|servis/.test(t) ? "tabak" : /after|parti|eğlence|dj|müzik/.test(t) ? "disko" : /kokteyl|karşıla|kutlama|kadeh|içki|çiçe|buket/.test(t) ? "kadeh" : ""; };
+  function dantelHtml(d, ek, oz, tur) {
+    const t0 = hedef(d);
+    const gelinAd = d.gelin || (oz ? "İsim" : "Gelin"), damatAd = d.damat || (oz ? "" : "Damat");
+    const ilkAd = s => String(s || "").trim().split(/\s+/)[0] || "";
+    const adlar = oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} &amp; ${esc(ilkAd(damatAd))}`;
+    const fotolar = (Array.isArray(d.fotolar) ? d.fotolar : []).filter(gecerliFoto);
+    const ornek = d._ornek || d.slug === "ornek";
+    const foto = i => fotolar[i] || (ornek ? `${DG}ornek-${i + 1}.webp` : "");
+    const bg = f => f ? `background-image:url('${esc(f).replace(/'/g, "%27")}')` : "";
+    const tarihUzun = t0 ? uzunTarih(d).toLocaleUpperCase("tr-TR") : "";
+    const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
+    const saat = saatVar ? String(d.saat).trim().replace(".", ":") : "";
+    const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
+    const program = satirlar.map(l => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), st = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = dantelIkon(ad);
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      return `<div class="d-ak">${ik ? dimg("i-" + ik) : `<span class="d-bos"></span>`}${st ? `<b>${esc(st)}</b>` : ""}<span>${esc(bas)}</span></div>`; }).join("");
+    const p2 = foto(1), p3 = foto(2);
+    const harita = d.mekan || d.adres || d.konum;
+    return `<div class="inv t-dantel koleksiyon">
+      <section class="hero d-smokin">
+        <div class="d-sod">${dimg("dantel-oval", "", "")}<div class="d-sod-ic">
+          <div class="d-script">Save our<br>Date</div>
+          <div class="d-ad">${adlar}</div>
+          ${tarihUzun ? `<div class="d-tr">${esc(tarihUzun)}${saat ? `<br>${esc(saat)}` : ""}</div>` : ""}
+        </div></div>
+      </section>
+      <section class="d-bordo d-cerceve">
+        <div class="d-kare">${dimg("dantel-kare", "", "")}<div class="d-ic">${dimg("ic-oval", "", "")}<div class="d-foto" style="${bg(foto(0))}">${foto(0) ? "" : "<span>Fotoğrafınız</span>"}</div></div></div>
+        <h2 class="d-kabartma">${oz ? esc(gelinAd) : `${esc(ilkAd(gelinAd))} &amp; ${esc(ilkAd(damatAd))}`}</h2>
+        <p class="d-davet">${esc(d.not || (oz ? "Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız." : "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız."))}</p>
+        ${d.aile ? `<div class="fam">${esc(d.aile)}</div>` : ""}
+        ${t0 ? `<div class="d-sayac"><div class="cd" data-t="${t0.getTime()}"></div>
+        ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}</div>` : ""}
+      </section>
+      <section class="d-rsvp">
+        <button type="button" class="d-mektup" data-ac="d-lcv" aria-expanded="false" aria-controls="d-lcv">${dimg("zarf", "d-zarf", "")}<span class="d-rs">Rsvp</span>${dimg("muhur", "d-muhur", "")}<span class="d-tik">İçin tıklayınız</span></button>
+      </section>
+      <div class="d-acilir d-bordo" id="d-lcv" hidden>${katilimBlok(d, "Katılım Bildirimi")}</div>
+      <section class="d-bordo d-detay-bas">
+        <button type="button" class="d-tepsi" data-ac="d-detay" aria-expanded="false" aria-controls="d-detay">
+          ${dimg("tepsi", "d-tp", "")}${dimg("tul", "d-tul", "")}
+          <span class="d-kart">${dimg("kart", "", "")}<span><b>Detaylar</b><small>için tıklayınız</small></span></span>
+          ${p2 ? `<span class="d-pol p1" style="${bg(p2)}"></span>` : ""}${p3 ? `<span class="d-pol p2" style="${bg(p3)}"></span>` : ""}
+        </button>
+      </section>
+      <div class="d-acilir d-bordo" id="d-detay" hidden>
+        <section class="d-bilgi">
+          <div class="d-td">${dimg("tarih-dantel", "", "")}<div class="d-td-ic">${tarihUzun ? `<span>${esc(tarihUzun)}</span>` : ""}${saat ? `<span class="s">${esc(saat)}</span>` : ""}${d.mekan ? `<small>${esc(d.mekan.toLocaleUpperCase("tr-TR"))}</small>` : ""}</div></div>
+          ${d.adres ? `<p class="d-adres">${esc(d.adres)}</p>` : ""}
+          ${harita ? `<a class="d-harita" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">${tur === "Düğün" ? "Düğün mekanını" : "Mekânı"} harita üzerinde görmek için lütfen tıklayınız.</a>` : ""}
+        </section>
+        ${program ? `<section class="d-prog"><h3>${esc(tur)} Programı</h3><div class="d-akis">${program}</div></section>` : ""}
+        ${/^https:\/\//i.test(String(d.fotoLink || "")) ? `<section class="d-fp"><a href="${esc(d.fotoLink)}" target="_blank" rel="noopener">${dimg("i-foto", "", "")}<span>Çektiğiniz fotoğrafları bizimle paylaşmak için lütfen tıklayınız.</span></a></section>` : ""}
+      </div>
+      <div class="d-bordo">
+        ${hediyeBlok(d, tur)}
+        ${defterBlok(d, ek, tur)}
+      </div>
+      <section class="d-bordo d-son">
+        <div class="d-fy">${dimg("fiyonk", "", "")}<i class="h1">${esc(ilkAd(gelinAd).slice(0, 1).toLocaleLowerCase("tr-TR"))}</i>${oz ? "" : `<i class="h2">${esc(ilkAd(damatAd).slice(0, 1).toLocaleLowerCase("tr-TR"))}</i>`}</div>
+        <h3>Teşekkür Ederiz</h3>
+        <div class="d-kabartma k2">${oz ? esc(gelinAd) : `${esc(ilkAd(gelinAd))} &amp; ${esc(ilkAd(damatAd))}`}</div>
+        ${dimg("i-sulama", "d-sulama", "")}
+      </section>
+      <footer class="d-bordo">${oz ? esc(gelinAd) : `${esc(gelinAd)} &amp; ${esc(damatAd)}`}${imzaLink(d)}</footer>
+    </div>`;
+  }
+
   function html(d, ek) {
     ek = ek || {};
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
@@ -544,6 +619,7 @@
     const oz = ozelMi(tur);
     if (t.id === "bordo") return bordoHtml(d, ek, oz, tur);
     if (t.id === "galeri") return galeriHtml(d, ek, oz, tur);
+    if (t.id === "dantel") return dantelHtml(d, ek, oz, tur);
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
     const bh = v => t.buyuk ? String(v).toLocaleUpperCase("tr-TR") : v;
     const gelin = esc(bh(d.gelin || (oz ? "İsim" : "Gelin"))), damat = esc(d.damat || (oz ? "" : "Damat"));
@@ -612,6 +688,12 @@
     requestAnimationFrame(() => sigdir(kok));
     if (!kok._sigdir) { kok._sigdir = 1; let t; const tekrar = () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }; addEventListener("resize", tekrar); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", tekrar); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
+    // Tıklayınca açılan bölümler (Dantel Mektup: LCV mektubu, detay tepsisi)
+    kok.querySelectorAll("[data-ac]").forEach(b => b.addEventListener("click", () => {
+      const h = kok.querySelector("#" + b.dataset.ac); if (!h) return;
+      const acik = h.hidden; h.hidden = !acik; b.setAttribute("aria-expanded", String(acik)); b.classList.toggle("acik", acik);
+      if (acik) { requestAnimationFrame(() => sigdir(kok)); setTimeout(() => h.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }
+    }));
     const mf = kok.querySelector("form.mesaj-f");
     if (mf) {
     const mok = mf.querySelector(".rsvp-ok"), mbtn = mf.querySelector("button");
@@ -688,6 +770,8 @@
   const SECILEBILIR = OZEL ? OZEL_SECILEBILIR : DUGUN_SECILEBILIR;
   // Galeri kartı kapağı: açılış ekranının görünümü (zarf yerine çerçeveli fotoğraf olan tasarımlar)
   function kapakHtml(d) {
+    if ((d.tasarim || "") === "dantel") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
+      return `<div class="d-kapak"><small>Size bir mektup var</small><div class="d-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="d-ktep"><img class="tp" src="/tasarim/dantel/tepsi.webp" alt=""><img class="zf" src="/tasarim/dantel/zarf.webp" alt=""><img class="mh" src="/tasarim/dantel/muhur.webp" alt=""></div><small>Açmak için lütfen tıklayın</small></div>`; }
     if ((d.tasarim || "") !== "galeri") return "";
     const ilk = s => String(s || "").trim().split(/\s+/)[0] || "";
     const oz = ozelMi(d.tur || "Düğün");

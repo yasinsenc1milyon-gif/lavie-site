@@ -141,6 +141,20 @@ html,body{margin:0;background:#e9e6e3}
 .zarf.g-acilis.acik .g-tablo{transform:scale(1.08)}
 .zarf.g-acilis.acik .g-ipucu{opacity:0}
 
+/* Dantel Mektup açılışı: gümüş tepside mühürlü mektup */
+.zarf.d-acilis{background:#2e0708}
+.d-acilis .d-ust{font-family:"Italiana",serif;font-size:clamp(1rem,5vw,1.3rem);color:#fbf7ee;text-transform:uppercase;letter-spacing:.02em}
+.d-acilis .g-ad{font-family:"Imperial Script",cursive;text-shadow:none}
+.d-acilis .sahne{width:96%}
+.d-acilis .d-tep{position:relative;width:100%;aspect-ratio:1.6;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.d-acilis .d-tep .tp{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.d-acilis .d-tep .zf{position:absolute;left:14%;top:13%;width:72%;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.d-acilis .d-tep .mh{position:absolute;left:50%;top:38%;width:15%;transform:translateX(-50%);transition:opacity .4s,transform .5s}
+.zarf.d-acilis.acik .mh{opacity:0;transform:translateX(-50%) scale(1.3)}
+.zarf.d-acilis.acik .zf{transform:translateY(-8%) scale(1.06)}
+@media (prefers-reduced-motion:no-preference){.d-acilis:not(.acik) .mh{animation:dMh 2.4s ease-in-out infinite}}
+@keyframes dMh{50%{transform:translateX(-50%) scale(1.07)}}
+
 /* Müzik düğmesi */
 .mz{position:fixed;z-index:30;right:max(14px,calc(50vw - 240px + 14px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:0}
 .mz.inv{min-height:0;height:46px}
@@ -260,8 +274,19 @@ html,body{margin:0;background:#e9e6e3}
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
     </div>`;
   // Yağlı Boya: zarf yerine çerçeveli fotoğraflı açılış tablosu
-  const galeriAcilis = d.tasarim === "galeri";
-  if (galeriAcilis) {
+  const galeriAcilis = d.tasarim === "galeri" || d.tasarim === "dantel";
+  if (d.tasarim === "dantel") {
+    const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
+    zarf.classList.add("g-acilis", "d-acilis");
+    zarf.innerHTML = `<div class="ic">
+      <div class="d-ust">Size bir mektup var</div>
+      <div class="g-ad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
+      <div class="sahne"><div class="d-tep"><img class="tp" src="/tasarim/dantel/tepsi.webp" alt=""><img class="zf" src="/tasarim/dantel/zarf.webp" alt=""><img class="mh" src="/tasarim/dantel/muhur.webp" alt=""></div></div>
+      <div class="d-ust">Açmak için lütfen tıklayın</div>
+      <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
+    </div>`;
+  } else
+  if (galeriAcilis && d.tasarim === "galeri") {
     const f0 = (Array.isArray(d.fotolar) ? d.fotolar : []).find(x => /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(String(x || "")));
     const f0g = f0 || (slug === "ornek" ? "/tasarim/galeri/ornek-cift.webp" : "");
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
