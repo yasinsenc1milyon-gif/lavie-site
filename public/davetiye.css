@@ -749,20 +749,20 @@
 .t-bordo .b-harita iframe{width:100%;height:100%;border:0;display:block}
 .t-bordo .b-link{font-family:"Cormorant Garamond",serif;font-size:7cqw;letter-spacing:.12em;color:var(--fg);text-underline-offset:1.4cqw;text-decoration-thickness:1px}
 /* Program: ortada çizgi, iki yanda yazı ve çizim */
-.t-bordo .b-akis{margin:0 auto;position:relative;width:82cqw}
+.t-bordo .b-akis{margin:0 auto;position:relative;width:84cqw}
 .t-bordo .b-akis::before{content:"";position:absolute;left:50%;top:3cqw;bottom:3cqw;width:1px;background:var(--fg)}
-.t-bordo .b-sat{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:27cqw;position:relative}
-.t-bordo .b-sat::after{content:"";position:absolute;top:50%;width:5cqw;height:1px;background:var(--fg)}
+.t-bordo .b-sat{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:19cqw;position:relative}
+.t-bordo .b-sat::after{content:"";position:absolute;top:50%;width:3.4cqw;height:1px;background:var(--fg)}
 .t-bordo .b-sat.sol::after{right:50%}
 .t-bordo .b-sat.sag::after{left:50%}
 .t-bordo .b-pm{display:flex;flex-direction:column;gap:1cqw}
-.t-bordo .b-pm em{font-family:"Pinyon Script",cursive;font-style:normal;font-size:6.6cqw;line-height:1.1}
-.t-bordo .b-pm strong{font-family:"Pinyon Script",cursive;font-weight:400;font-size:7.6cqw;line-height:1;white-space:nowrap}
-.t-bordo .b-pi img{width:20cqw;margin:0 auto}
-.t-bordo .b-sat.sol .b-pm{grid-column:1;grid-row:1;padding-right:8cqw;text-align:right;align-items:flex-end}
-.t-bordo .b-sat.sol .b-pi{grid-column:2;grid-row:1;padding-left:6cqw}
-.t-bordo .b-sat.sag .b-pm{grid-column:2;grid-row:1;padding-left:8cqw;text-align:left;align-items:flex-start}
-.t-bordo .b-sat.sag .b-pi{grid-column:1;grid-row:1;padding-right:6cqw}
+.t-bordo .b-pm em{font-family:"Pinyon Script",cursive;font-style:normal;font-size:4.8cqw;line-height:1.15;white-space:nowrap}
+.t-bordo .b-pm strong{font-family:"Pinyon Script",cursive;font-weight:400;font-size:5.4cqw;line-height:1.1;white-space:nowrap}
+.t-bordo .b-pi img{width:13cqw}
+.t-bordo .b-sat.sol .b-pm{grid-column:1;grid-row:1;padding-right:5cqw;text-align:right;align-items:center}
+.t-bordo .b-sat.sol .b-pi{grid-column:2;grid-row:1;padding-left:5cqw;display:flex;justify-content:flex-start}
+.t-bordo .b-sat.sag .b-pm{grid-column:2;grid-row:1;padding-left:5cqw;text-align:left;align-items:center;justify-self:start}
+.t-bordo .b-sat.sag .b-pi{grid-column:1;grid-row:1;padding-right:5cqw;display:flex;justify-content:flex-end}
 /* Katılım, hediye, defter */
 .t-bordo .b-kat{padding-top:15cqw}
 .t-bordo .b-kat .b-ayrac{margin:0 4cqw 0}
@@ -774,6 +774,7 @@
 .t-bordo .iban-kutu{border-color:var(--line2)}
 .t-bordo .defter h3{font-size:11cqw}
 .t-bordo .b-detay h3,.t-bordo .b-program h3{font-size:16cqw;margin-bottom:9cqw}
+.t-bordo .b-sat.sol .b-pm{justify-self:end}
 /* Kapanış */
 .t-bordo .b-son{padding:40cqw 8cqw 14cqw}
 .t-bordo .b-son h3{font-size:13cqw;margin-bottom:12cqw}

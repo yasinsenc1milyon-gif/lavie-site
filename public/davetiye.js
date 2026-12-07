@@ -447,7 +447,8 @@
         return `<figure class="b-cer c${i + 1}"><div class="b-foto${f ? "" : " bos"}" style="left:${c[1]}%;top:${c[2]}%;width:${c[3]}%;height:${c[4]}%;${c[5] ? `border-radius:${c[5]};` : ""}${f ? `background-image:url('${esc(f).replace(/'/g, "%27")}')` : ""}">${f ? "" : "<span>Fotoğrafınız</span>"}</div>${bimg(c[0])}</figure>`; }).join("")}</div>` : "";
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = BORDO_IKON[akisIkon(ad)];
-      return `<div class="b-sat ${i % 2 ? "sag" : "sol"}"><div class="b-pm"><em>${esc(ad)}</em>${saat ? `<strong>${esc(saat.replace(":", " : "))}</strong>` : ""}</div><div class="b-pi">${ik ? bimg(ik) : ""}</div></div>`; }).join("");
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      return `<div class="b-sat ${i % 2 ? "sol" : "sag"}"><div class="b-pm"><em>${esc(bas)}</em>${saat ? `<strong>${esc(saat.replace(":", " : "))}</strong>` : ""}</div><div class="b-pi">${ik ? bimg(ik) : ""}</div></div>`; }).join("");
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const yer = ((d.mekan || "") + " " + (d.adres || "")).trim();
     const harita = yer ? `<div class="b-harita"><iframe title="Konum haritası" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(yer)}&amp;output=embed"></iframe></div>` : "";
