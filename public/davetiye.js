@@ -314,7 +314,7 @@
     { id: "bulut", ad: "Bulutların Üstü", ozel: true, yeni: true, mini: ["#eef3f7", "#55657f", "Allura"], hero: () => `${[[-10, 30, 44, 0], [62, 18, 46, 1], [-6, 150, 40, 2], [64, 158, 42, 3]].map(([x, y, w, i]) => `<div class="deco bulut" style="left:${x}cqw;top:${y}cqw;width:${w}cqw;animation-delay:${-i * 3}s">${BULUT}</div>`).join("")}${[[18, 0, 46, "#e7bf7b", 0], [32, 0, 30, "#e5b3bd", 1], [68, 0, 38, "#a9c2dd", 2], [82, 0, 26, "#e7bf7b", 3]].map(([x, y, uz, c, i]) => `<div class="deco asili" style="left:${x}cqw;top:${y}cqw;width:5cqw;animation-delay:${-i * .9}s">${ASILI_YILDIZ(uz, c)}</div>`).join("")}<div class="deco hilal">${HILAL}</div>` },
     { id: "nur", ad: "Nur", ozel: true, buyuk: true, yeni: true, mini: ["#0f3a2e", "#d8b46a", "Cinzel"], hero: () => `<div class="deco geo" style="background-image:${GEOMETRI}"></div><div class="deco kemer">${KEMER}</div><div class="deco cami">${CAMI("#d8b46a")}</div><div class="deco kandil sol">${KANDIL("#d8b46a")}</div><div class="deco kandil sag">${KANDIL("#d8b46a")}</div>` }
   ];
-  const DUGUN_TURLER = ["Düğün", "Nişan", "Kına", "Söz"];
+  const DUGUN_TURLER = ["Düğün", "Nişan", "Söz", "Kına"];
   const OZEL_TURLER = ["Sünnet", "Doğum Günü", "Baby Shower", "Mevlit"];
   const OZEL = typeof window !== "undefined" && !!window.LAVIE_OZEL; // Özel gün sayfası: tür ve tasarım listeleri ayrı
   const TURLER = OZEL ? OZEL_TURLER : DUGUN_TURLER;

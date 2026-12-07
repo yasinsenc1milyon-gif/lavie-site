@@ -546,6 +546,24 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 .standart-bas h2.t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;margin-top:0}
 .standart-bas .lead b{color:var(--ink);font-weight:500}
 #tasarimlar{padding-top:72px!important}
+
+/* Fiyat rakamları: düz (lining) rakam, TL küçük */
+.hero-fiyat dd,.premium-fiyat b,.plan .fiyat{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1}
+.hero-fiyat dd small{font-family:var(--body);font-size:.8rem;letter-spacing:.08em;margin-left:6px;color:var(--ivory-mut)}
+.premium-fiyat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:30px 0 0;padding-top:18px;border-top:1px solid #e0cfb4;max-width:420px}
+.premium-fiyat b{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:2.6rem;line-height:1;color:var(--oxblood);margin:0}
+.premium-fiyat span{font-size:.95rem;font-weight:500;letter-spacing:.1em;color:var(--oxblood)}
+.premium-fiyat small{flex-basis:100%;font-size:.88rem;color:#7a6560}
+.btn.cizgi small{font-size:.8rem;font-weight:400;opacity:.75;margin-left:2px;padding-left:10px;border-left:1px solid rgba(246,239,228,.35)}
+.btn.cizgi{background:rgba(246,239,228,.07);border-color:rgba(198,161,91,.55)}
+.btn.cizgi:hover{border-color:var(--gold-2);background:rgba(246,239,228,.12)}
+/* Standart Tasarım başlığı */
+.standart-bas{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 40px;align-items:end;max-width:none;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.standart-bas h2.t{grid-column:1;margin:0;font-size:clamp(2.2rem,5vw,3.2rem)}
+.standart-bas .lead{grid-column:1;max-width:56ch}
+.standart-bas .std-fiyat{grid-column:2;grid-row:1/span 2;text-align:right;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.6rem;line-height:1;color:var(--ink);font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.standart-bas .std-fiyat span{display:block;font-family:var(--body);font-size:.82rem;color:var(--muted);margin-top:6px}
+@media (max-width:640px){.standart-bas{grid-template-columns:1fr}.standart-bas .std-fiyat{grid-column:1;grid-row:auto;text-align:left;font-size:2.1rem}}
 </style>
 </head>
 <body>
@@ -567,18 +585,18 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
   <div class="in">
     <div class="hero-metin">
       <p class="hero-ust">La Vie Creative Studio · dijital davetiye atölyesi</p>
-      <h1 id="heroBaslik">Dijital nişan davetiyeniz, mühürlü bir zarfla açılsın</h1>
+      <h1 id="heroBaslik">Dijital düğün davetiyeniz, mühürlü bir zarfla açılsın</h1>
       <p class="lead" id="heroLead">Altın çerçeveli fotoğraflarınız, size özel arma ve müzik eşliğinde açılan zarf. Misafirleriniz katılımını tek dokunuşla bildirir, siz her şeyi panelinizden takip edersiniz.</p>
       <div class="cta">
         <a class="btn altin-b" href="#premium">Premium koleksiyonu görün</a>
-        <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar</a>
+        <a class="btn cizgi" href="#tasarimlar">Standart tasarımlar <small>500 TL</small></a>
       </div>
       <dl class="hero-fiyat">
-        <div><dt>Premium Tasarım</dt><dd>2.000 TL</dd></div>
-        <div><dt>Standart Tasarım</dt><dd>500 TL</dd></div>
+        <div><dt>Premium Tasarım</dt><dd>2.000<small>TL</small></dd></div>
+        <div><dt>Standart Tasarım</dt><dd>500<small>TL</small></dd></div>
         <div><dt>Ödeme</dt><dd>Tek sefer, abonelik yok</dd></div>
       </dl>
-      <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
+      <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
     </div>
     <figure class="showcase">
       <div class="cerceve-altin">
@@ -604,7 +622,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
         <li>Harita, ikonlu program, geri sayım</li>
         <li>Premium panel ve öncelikli WhatsApp desteği</li>
       </ul>
-      <p class="premium-fiyat"><b>2.000 TL</b> tek seferlik</p>
+      <p class="premium-fiyat"><b>2.000</b><span>TL</span><small>tek seferlik ödeme</small></p>
     </div>
     <div class="galeri pro-galeri" id="proGaleri"></div>
   </div>
@@ -612,10 +630,10 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 
 <div class="band" aria-label="Davet türleri">
   <div class="in">
-    <a class="tur" href="/dijital-nisan-davetiyesi"><b>Nişan</b><span>Nişanlanıyoruz</span></a>
     <a class="tur" href="/dijital-dugun-davetiyesi"><b>Düğün</b><span>Evleniyoruz</span></a>
-    <a class="tur" href="/dijital-kina-davetiyesi"><b>Kına</b><span>Kına gecemize davetlisiniz</span></a>
+    <a class="tur" href="/dijital-nisan-davetiyesi"><b>Nişan</b><span>Nişanlanıyoruz</span></a>
     <a class="tur" href="/dijital-soz-davetiyesi"><b>Söz</b><span>Söz törenimize davetlisiniz</span></a>
+    <a class="tur" href="/dijital-kina-davetiyesi"><b>Kına</b><span>Kına gecemize davetlisiniz</span></a>
   </div>
 </div>
 
@@ -623,7 +641,8 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
   <div class="in">
     <div class="head standart-bas bel">
       <h2 class="t">Standart Tasarım</h2>
-      <p class="lead">Zarf açılışı, müzik, geri sayım, konum ve katılım formu her tasarımda var. Hepsi <b>500 TL</b>, tek seferlik. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
+      <p class="lead">Zarf açılışı, müzik, geri sayım, konum ve katılım formu her tasarımda hazır. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
+      <div class="std-fiyat">500 TL<span>tek seferlik ödeme</span></div>
     </div>
     <div class="galeri" id="galeri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
@@ -876,7 +895,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
 <script>
 const A = window.LAVIE_AYAR, L = window.Lavie;
 // Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
-const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Nişan";
+const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Düğün";
 const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "" };
 // Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
 const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
