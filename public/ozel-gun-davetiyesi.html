@@ -1034,7 +1034,7 @@ const KILIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function sheet(html){ $("okutu").innerHTML = html; $("osheet").hidden = false; document.body.style.overflow = "hidden"; }
 function sheetKapat(){ $("osheet").hidden = true; document.body.style.overflow = ""; clearInterval(OZAMAN); try { localStorage.removeItem("lavie_odeme"); } catch {} }
 $("osheet").addEventListener("click", e => { if (e.target.id === "osheet" || e.target.closest("[data-kapat]")) sheetKapat(); });
-const fiyat = () => paketBul(S.paket).fiyat;
+const fiyat = () => paketBul(S.paket).fiyat.toLocaleString("tr-TR");
 function odemeSec(){
   const d = O.d, t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   sheet(`<div class="ust"><span class="lb">Son adım</span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
