@@ -996,3 +996,6 @@
 .b-kkart .inv{background:none;min-height:0;width:100%;transform:scale(.86);transform-origin:center}
 .b-kkart .b-serit{padding:0;margin:0}
 .b-kkart .b-galeri.n4{margin-top:4cqw}
+/* Detaylar: büyük harf tarih/mekân için düz rakamlar ve ferah harf aralığı */
+.t-bordo .b-dt b,.t-galeri .b-dt b{font-weight:500;font-size:5.4cqw;letter-spacing:.09em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.t-bordo .b-tn,.t-dantel .d-td-ic,.t-galeri .g-yazi{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
