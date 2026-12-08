@@ -926,7 +926,7 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 const A = window.LAVIE_AYAR, L = window.Lavie;
 // Özel gün sayfası (sünnet, doğum günü, baby shower, mevlit) aynı oluşturucuyu kullanır; türler ve tasarımlar ayrıdır
 const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Düğün";
-const S = { tasarim: OZEL ? "sehzade" : "kadeh", tur: ILK_TUR, paket: A.PAKETLER[0].id, muzik: "piyano", yazi: "", dil: "tr" };
+const S = { tasarim: OZEL ? "sehzade" : "bordo", tur: ILK_TUR, paket: OZEL ? A.PAKETLER[0].id : "pro", muzik: "piyano", yazi: "", dil: "tr" };
 // Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
 const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
 const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
