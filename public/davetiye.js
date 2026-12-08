@@ -400,57 +400,28 @@
   }
 
 
-  // ---- İngilizce dil desteği (Premium): şablon metinleri çevrilir, misafirin/çiftin yazdıkları olduğu gibi kalır ----
-  const SOZ = [
-    ["Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day."],
-    ["Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day."],
-    ["Bu güzel günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our special day"],
-    ["Bu mutlu günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our happy day"],
-    ["Bizim için en güzel hediye, o gün yanımızda olmanız. Yine de hediye göndermek isteyenler için:", "Your presence is the greatest gift of all. If you still wish to send a gift:"],
-    ["Bize güzel bir not bırakın, ömür boyu saklayalım.", "Leave us a sweet note — we'll treasure it forever."],
-    ["Çektiğiniz fotoğrafları bizimle paylaşmak için albümümüze yükleyebilirsiniz.", "Share the photos you take with us by uploading them to our album."],
-    ["Çektiğiniz fotoğrafları bizimle paylaşmak için lütfen tıklayınız.", "Tap here to share the photos you take with us."],
-    ["Düğün mekanını harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map."],
-    ["Mekânı harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map."],
-    ["Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek.", "Thank you! Your message will appear once the couple approves it."],
-    ["Teşekkürler, mesajınız deftere eklendi.", "Thank you, your message has been added."],
-    ["Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz.", "Thank you — we can't wait to celebrate with you!"],
-    ["Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.", "Your reply could not be sent. Please check your connection and try again."],
-    ["Lütfen adınızı ve mesajınızı yazın.", "Please enter your name and message."],
-    ["Mesaj gönderilemedi, tekrar deneyin.", "Message could not be sent, please try again."],
-    ["Bu mutlu güne ortak olan herkese teşekkür ederiz.", "Thank you to everyone who shared this happy day with us."],
-    ["Yanıtınız için teşekkürler.", "Thank you for your reply."],
-    ["Lütfen adınızı yazın.", "Please enter your name."],
-    ["LaVie Davetiye ile hazırlandı", "Made with LaVie Davetiye"],
-    ["Büyük Güne Kalan Süre", "Countdown to the Big Day"], ["Güzel Güne Kalan Süre", "Countdown to Our Day"],
-    ["Google Maps'te Aç", "Open in Google Maps"], ["Müziği aç veya kapat", "Play or pause music"], ["Dinlemek için tıklayın", "Tap to listen"],
-    ["Size bir davetiyemiz var", "You're invited"], ["Size bir mektup var", "You have a letter"],
-    ["Açmak için lütfen tıklayın", "Tap to open"], ["Açmak için tıklayınız", "Tap to open"], ["Açmak için dokunun", "Tap to open"],
-    ["Davetiyeyi aç", "Open the invitation"], ["Davetiye zarfı", "Invitation envelope"], ["Konum haritası", "Location map"],
-    ["Maalesef katılamayacağım", "Sorry, I can't attend"], ["Katılacağım", "I'll attend"], ["Yanıtımı gönder", "Send my reply"],
-    ["Adınız soyadınız", "Your full name"], ["Kişi sayısı", "Number of guests"], ["Mesajınız", "Your message"], ["Mesaj bırak", "Leave a message"],
-    ["IBAN'ı kopyala", "Copy IBAN"], ["Kopyalandı ✓", "Copied ✓"], ["Seçildi, kopyalayın", "Selected — copy it"], ["Gönderiliyor...", "Sending..."],
-    ["Düğün Programı", "Wedding Schedule"], ["Nişan Programı", "Engagement Schedule"], ["Söz Programı", "Promise Ceremony Schedule"], ["Kına Programı", "Henna Night Schedule"],
-    ["Evleniyoruz", "We're getting married"], ["Nişanlanıyoruz", "We're getting engaged"], ["Kına gecesi", "Henna night"], ["Söz töreni", "Promise ceremony"],
-    ["Takvime ekleyin", "Add to calendar"], ["Apple / Diğer", "Apple / Other"], ["Aşağı kaydırın", "Scroll down"], ["Fotoğrafınız", "Your photo"],
-    ["Katılım Bildirimi", "RSVP"], ["Hatıra Defteri", "Guestbook"], ["Teşekkür Ederiz", "Thank You"], ["Fotoğraf yükle", "Upload photos"],
-    ["İçin tıklayınız", "Tap to open"], ["için tıklayınız", "tap to open"], ["Ve o gün geldi", "The day has come"]
-  ];
+  // ---- Yabancı dil desteği (Premium): şablon metinleri çevrilir, misafirin/çiftin yazdıkları olduğu gibi kalır ----
+  // Sıra: en, de, ru, fr, es
+  const DILLER = ["en", "de", "ru", "fr", "es"];
+  const SOZ = [["Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day.", "Wir würden uns sehr freuen, Sie an unserem besonderen Tag bei uns zu haben.", "Мы будем счастливы видеть вас рядом с нами в наш особенный день.", "Nous serions ravis de vous compter parmi nous en ce jour si spécial.", "Nos encantaría contar con vuestra presencia en nuestro día especial."], ["Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "We would be delighted to have you with us on our special day.", "Wir würden uns sehr freuen, Sie an unserem besonderen Tag bei uns zu haben.", "Мы будем счастливы видеть вас рядом с нами в наш особенный день.", "Nous serions ravis de vous compter parmi nous en ce jour si spécial.", "Nos encantaría contar con vuestra presencia en nuestro día especial."], ["Bu güzel günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our special day", "Wir möchten unseren besonderen Tag mit Ihnen feiern", "Мы хотим разделить с вами наш особенный день", "Nous aimerions partager ce jour spécial avec vous", "Queremos compartir nuestro día especial con vosotros"], ["Bu mutlu günümüzde sizleri de aramızda görmek isteriz", "We would love to have you with us on our happy day", "Wir möchten unseren glücklichsten Tag mit Ihnen feiern", "Мы хотим разделить с вами самый счастливый день", "Nous aimerions partager ce jour heureux avec vous", "Queremos compartir nuestro día más feliz con vosotros"], ["Bizim için en güzel hediye, o gün yanımızda olmanız. Yine de hediye göndermek isteyenler için:", "Your presence is the greatest gift of all. If you still wish to send a gift:", "Ihre Anwesenheit ist das schönste Geschenk. Wer uns dennoch etwas schenken möchte:", "Ваше присутствие — лучший подарок для нас. Если вы всё же хотите сделать подарок:", "Votre présence est le plus beau des cadeaux. Si vous souhaitez tout de même nous gâter :", "Vuestra presencia es el mejor regalo. Si aun así deseáis hacernos un regalo:"], ["Bize güzel bir not bırakın, ömür boyu saklayalım.", "Leave us a sweet note — we'll treasure it forever.", "Hinterlassen Sie uns ein paar liebe Worte – wir bewahren sie für immer auf.", "Оставьте нам тёплые слова — мы сохраним их навсегда.", "Laissez-nous un petit mot, nous le garderons précieusement.", "Dejadnos unas bonitas palabras; las guardaremos para siempre."], ["Çektiğiniz fotoğrafları bizimle paylaşmak için albümümüze yükleyebilirsiniz.", "Share the photos you take with us by uploading them to our album.", "Teilen Sie Ihre Fotos mit uns und laden Sie sie in unser Album hoch.", "Поделитесь с нами своими фотографиями — загрузите их в наш альбом.", "Partagez vos photos avec nous en les ajoutant à notre album.", "Compartid vuestras fotos con nosotros subiéndolas a nuestro álbum."], ["Çektiğiniz fotoğrafları bizimle paylaşmak için lütfen tıklayınız.", "Tap here to share the photos you take with us.", "Tippen Sie hier, um Ihre Fotos mit uns zu teilen.", "Нажмите, чтобы поделиться с нами своими фотографиями.", "Touchez ici pour partager vos photos avec nous.", "Toca aquí para compartir tus fotos con nosotros."], ["Düğün mekanını harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map.", "Tippen Sie hier, um den Ort auf der Karte zu sehen.", "Нажмите, чтобы увидеть место на карте.", "Touchez ici pour voir le lieu sur la carte.", "Toca aquí para ver el lugar en el mapa."], ["Mekânı harita üzerinde görmek için lütfen tıklayınız.", "Tap here to see the venue on the map.", "Tippen Sie hier, um den Ort auf der Karte zu sehen.", "Нажмите, чтобы увидеть место на карте.", "Touchez ici pour voir le lieu sur la carte.", "Toca aquí para ver el lugar en el mapa."], ["Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek.", "Thank you! Your message will appear once the couple approves it.", "Danke! Ihre Nachricht erscheint, sobald das Paar sie freigegeben hat.", "Спасибо! Ваше сообщение появится после одобрения пары.", "Merci ! Votre message apparaîtra après validation par les mariés.", "¡Gracias! Tu mensaje aparecerá cuando la pareja lo apruebe."], ["Teşekkürler, mesajınız deftere eklendi.", "Thank you, your message has been added.", "Danke, Ihre Nachricht wurde hinzugefügt.", "Спасибо, ваше сообщение добавлено.", "Merci, votre message a bien été ajouté.", "Gracias, tu mensaje se ha añadido."], ["Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz.", "Thank you — we can't wait to celebrate with you!", "Danke – wir freuen uns schon sehr auf Sie!", "Спасибо! С нетерпением ждём встречи с вами!", "Merci, nous avons hâte de célébrer avec vous !", "¡Gracias! Estamos deseando celebrarlo con vosotros."], ["Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.", "Your reply could not be sent. Please check your connection and try again.", "Ihre Antwort konnte nicht gesendet werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.", "Не удалось отправить ответ. Проверьте подключение к интернету и попробуйте снова.", "Votre réponse n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.", "No se pudo enviar tu respuesta. Comprueba tu conexión e inténtalo de nuevo."], ["Lütfen adınızı ve mesajınızı yazın.", "Please enter your name and message.", "Bitte geben Sie Ihren Namen und Ihre Nachricht ein.", "Пожалуйста, укажите имя и сообщение.", "Veuillez indiquer votre nom et votre message.", "Escribe tu nombre y tu mensaje."], ["Mesaj gönderilemedi, tekrar deneyin.", "Message could not be sent, please try again.", "Nachricht konnte nicht gesendet werden, bitte erneut versuchen.", "Не удалось отправить сообщение, попробуйте ещё раз.", "Le message n'a pas pu être envoyé, veuillez réessayer.", "No se pudo enviar el mensaje, inténtalo de nuevo."], ["Bu mutlu güne ortak olan herkese teşekkür ederiz.", "Thank you to everyone who shared this happy day with us.", "Danke an alle, die diesen glücklichen Tag mit uns geteilt haben.", "Спасибо всем, кто разделил с нами этот счастливый день.", "Merci à tous ceux qui ont partagé ce jour heureux avec nous.", "Gracias a todos los que compartisteis este día tan feliz con nosotros."], ["Yanıtınız için teşekkürler.", "Thank you for your reply.", "Danke für Ihre Antwort.", "Спасибо за ваш ответ.", "Merci pour votre réponse.", "Gracias por tu respuesta."], ["Lütfen adınızı yazın.", "Please enter your name.", "Bitte geben Sie Ihren Namen ein.", "Пожалуйста, укажите ваше имя.", "Veuillez indiquer votre nom.", "Escribe tu nombre."], ["LaVie Davetiye ile hazırlandı", "Made with LaVie Davetiye", "Erstellt mit LaVie Davetiye", "Создано с LaVie Davetiye", "Réalisé avec LaVie Davetiye", "Hecho con LaVie Davetiye"], ["Büyük Güne Kalan Süre", "Countdown to the Big Day", "Countdown zum großen Tag", "До главного дня осталось", "Compte à rebours du grand jour", "Cuenta atrás para el gran día"], ["Güzel Güne Kalan Süre", "Countdown to Our Day", "Countdown zu unserem Tag", "До нашего дня осталось", "Compte à rebours de notre jour", "Cuenta atrás para nuestro día"], ["Google Maps'te Aç", "Open in Google Maps", "In Google Maps öffnen", "Открыть в Google Картах", "Ouvrir dans Google Maps", "Abrir en Google Maps"], ["Müziği aç veya kapat", "Play or pause music", "Musik ein- oder ausschalten", "Включить или выключить музыку", "Lire ou mettre en pause la musique", "Reproducir o pausar la música"], ["Dinlemek için tıklayın", "Tap to listen", "Zum Anhören tippen", "Нажмите, чтобы послушать", "Touchez pour écouter", "Toca para escuchar"], ["Size bir davetiyemiz var", "You're invited", "Sie sind eingeladen", "Вы приглашены", "Vous êtes invités", "Estás invitado"], ["Size bir mektup var", "You have a letter", "Sie haben Post", "Вам письмо", "Vous avez une lettre", "Tienes una carta"], ["Açmak için lütfen tıklayın", "Tap to open", "Zum Öffnen tippen", "Нажмите, чтобы открыть", "Touchez pour ouvrir", "Toca para abrir"], ["Açmak için tıklayınız", "Tap to open", "Zum Öffnen tippen", "Нажмите, чтобы открыть", "Touchez pour ouvrir", "Toca para abrir"], ["Açmak için dokunun", "Tap to open", "Zum Öffnen tippen", "Нажмите, чтобы открыть", "Touchez pour ouvrir", "Toca para abrir"], ["Davetiyeyi aç", "Open the invitation", "Einladung öffnen", "Открыть приглашение", "Ouvrir l'invitation", "Abrir la invitación"], ["Davetiye zarfı", "Invitation envelope", "Einladungsumschlag", "Конверт с приглашением", "Enveloppe d'invitation", "Sobre de invitación"], ["Konum haritası", "Location map", "Lageplan", "Карта места", "Plan d'accès", "Mapa de ubicación"], ["Maalesef katılamayacağım", "Sorry, I can't attend", "Leider kann ich nicht kommen", "К сожалению, не смогу прийти", "Malheureusement, je ne pourrai pas venir", "Lo siento, no podré asistir"], ["Katılacağım", "I'll attend", "Ich komme gerne", "Я приду", "Je serai présent(e)", "Asistiré"], ["Yanıtımı gönder", "Send my reply", "Antwort senden", "Отправить ответ", "Envoyer ma réponse", "Enviar mi respuesta"], ["Adınız soyadınız", "Your full name", "Vor- und Nachname", "Имя и фамилия", "Prénom et nom", "Nombre y apellidos"], ["Kişi sayısı", "Number of guests", "Anzahl der Gäste", "Количество гостей", "Nombre d'invités", "Número de invitados"], ["Mesajınız", "Your message", "Ihre Nachricht", "Ваше сообщение", "Votre message", "Tu mensaje"], ["Mesaj bırak", "Leave a message", "Nachricht hinterlassen", "Оставить сообщение", "Laisser un message", "Dejar un mensaje"], ["IBAN'ı kopyala", "Copy IBAN", "IBAN kopieren", "Скопировать IBAN", "Copier l'IBAN", "Copiar IBAN"], ["Kopyalandı ✓", "Copied ✓", "Kopiert ✓", "Скопировано ✓", "Copié ✓", "Copiado ✓"], ["Seçildi, kopyalayın", "Selected — copy it", "Markiert – bitte kopieren", "Выделено — скопируйте", "Sélectionné, copiez-le", "Seleccionado, cópialo"], ["Gönderiliyor...", "Sending...", "Wird gesendet...", "Отправка...", "Envoi...", "Enviando..."], ["Düğün Programı", "Wedding Schedule", "Ablauf der Hochzeit", "Программа свадьбы", "Programme du mariage", "Programa de la boda"], ["Nişan Programı", "Engagement Schedule", "Ablauf der Verlobung", "Программа помолвки", "Programme des fiançailles", "Programa del compromiso"], ["Söz Programı", "Promise Ceremony Schedule", "Ablauf der Versprechensfeier", "Программа церемонии обещания", "Programme de la cérémonie de promesse", "Programa de la ceremonia de promesa"], ["Kına Programı", "Henna Night Schedule", "Ablauf der Henna-Nacht", "Программа вечера хны", "Programme de la nuit du henné", "Programa de la noche de henna"], ["Evleniyoruz", "We're getting married", "Wir heiraten", "Мы женимся", "Nous nous marions", "Nos casamos"], ["Nişanlanıyoruz", "We're getting engaged", "Wir verloben uns", "Мы обручаемся", "Nous nous fiançons", "Nos comprometemos"], ["Kına gecesi", "Henna night", "Henna-Nacht", "Вечер хны", "Nuit du henné", "Noche de henna"], ["Söz töreni", "Promise ceremony", "Versprechensfeier", "Церемония обещания", "Cérémonie de promesse", "Ceremonia de promesa"], ["Takvime ekleyin", "Add to calendar", "Zum Kalender hinzufügen", "Добавить в календарь", "Ajouter au calendrier", "Añadir al calendario"], ["Apple / Diğer", "Apple / Other", "Apple / Andere", "Apple / Другие", "Apple / Autre", "Apple / Otro"], ["Aşağı kaydırın", "Scroll down", "Nach unten scrollen", "Листайте вниз", "Faites défiler", "Desliza hacia abajo"], ["Fotoğrafınız", "Your photo", "Ihr Foto", "Ваше фото", "Votre photo", "Tu foto"], ["Katılım Bildirimi", "RSVP", "Zu- oder Absage", "Подтверждение участия", "RSVP", "Confirmación de asistencia"], ["Hatıra Defteri", "Guestbook", "Gästebuch", "Гостевая книга", "Livre d'or", "Libro de firmas"], ["Teşekkür Ederiz", "Thank You", "Vielen Dank", "Спасибо", "Merci", "Gracias"], ["Fotoğraf yükle", "Upload photos", "Fotos hochladen", "Загрузить фото", "Ajouter des photos", "Subir fotos"], ["İçin tıklayınız", "Tap to open", "Zum Öffnen tippen", "Нажмите", "Touchez ici", "Toca aquí"], ["için tıklayınız", "tap to open", "zum Öffnen tippen", "нажмите, чтобы открыть", "touchez pour ouvrir", "toca para abrir"], ["Ve o gün geldi", "The day has come", "Der Tag ist gekommen", "Этот день настал", "Le grand jour est arrivé", "Ha llegado el día"]];
   // Kısa kelimeler yalnızca etiket içinde tam eşleşirse çevrilir (kullanıcı metnine dokunmamak için)
-  const SOZ_ETIKET = [["Detaylar", "Details"], ["Program", "Schedule"], ["Hediye", "Gift"], ["Fotoğraf", "Photos"], ["Saat", "Time"], ["Katılım", "RSVP"],
-    ["1 kişi", "1 guest"], ["2 kişi", "2 guests"], ["3 kişi", "3 guests"], ["4 kişi", "4 guests"], ["5+ kişi", "5+ guests"], ["Davetiyemiz", "Our invitation"], ["Gelin", "Bride"], ["Damat", "Groom"]];
-  const SOZ_MAP = new Map(SOZ.concat(SOZ_ETIKET));
-  const enMi = d => !!d && d.dil === "en" && PRO_TASARIM_ID.includes(d.tasarim);
+  const SOZ_ETIKET = [["Detaylar", "Details", "Details", "Подробности", "Détails", "Detalles"], ["Program", "Schedule", "Ablauf", "Программа", "Programme", "Programa"], ["Hediye", "Gift", "Geschenk", "Подарок", "Cadeau", "Regalo"], ["Fotoğraf", "Photos", "Fotos", "Фото", "Photos", "Fotos"], ["Saat", "Time", "Uhrzeit", "Время", "Heure", "Hora"], ["Katılım", "RSVP", "Zusage", "Участие", "RSVP", "Asistencia"], ["1 kişi", "1 guest", "1 Person", "1 гость", "1 personne", "1 persona"], ["2 kişi", "2 guests", "2 Personen", "2 гостя", "2 personnes", "2 personas"], ["3 kişi", "3 guests", "3 Personen", "3 гостя", "3 personnes", "3 personas"], ["4 kişi", "4 guests", "4 Personen", "4 гостя", "4 personnes", "4 personas"], ["5+ kişi", "5+ guests", "5+ Personen", "5+ гостей", "5+ personnes", "5+ personas"], ["Davetiyemiz", "Our invitation", "Unsere Einladung", "Наше приглашение", "Notre invitation", "Nuestra invitación"], ["Gelin", "Bride", "Braut", "Невеста", "Mariée", "Novia"], ["Damat", "Groom", "Bräutigam", "Жених", "Marié", "Novio"]];
+  const SOZ_EK = {"ve": ["and", "und", "и", "et", "y"], "aria": ["Attendance", "Teilnahme", "Участие", "Présence", "Asistencia"], "ad": ["Your name", "Ihr Name", "Ваше имя", "Votre nom", "Tu nombre"], "sayac": [["Days", "Hours", "Minutes", "Seconds"], ["Tage", "Stunden", "Minuten", "Sekunden"], ["Дни", "Часы", "Минуты", "Секунды"], ["Jours", "Heures", "Minutes", "Secondes"], ["Días", "Horas", "Minutos", "Segundos"]], "oner": ["Love this invitation? Create your own digital invitation with", "Gefällt Ihnen diese Einladung? Erstellen Sie Ihre eigene digitale Einladung mit", "Понравилось приглашение? Создайте своё цифровое приглашение с", "Vous aimez cette invitation ? Créez la vôtre avec", "¿Te gusta esta invitación? Crea la tuya con"], "yerel": ["en-GB", "de-DE", "ru-RU", "fr-FR", "es-ES"]};
+  const SOZ_MAP = new Map(SOZ.concat(SOZ_ETIKET).map(r => [r[0], r.slice(1)]));
   const PRO_TASARIM_ID = ["bordo", "galeri", "dantel"];
-  const tx = (s, en) => en ? (SOZ_MAP.get(s) || s) : s;
-  function cevir(h) {
-    for (const [a, b] of SOZ) h = h.split(a).join(b);
-    for (const [a, b] of SOZ_ETIKET) h = h.split(">" + a + "<").join(">" + b + "<");
-    return h.replace(/<span class="b-ve">ve<\/span>/g, '<span class="b-ve">and</span>').replace(/aria-label="Katılım"/g, 'aria-label="Attendance"')
-      .replace(/placeholder="Adınız" aria-label="Adınız"/g, 'placeholder="Your name" aria-label="Your name"').replace(/class="cd" data-t=/g, 'class="cd" data-l="en" data-t=');
+  // Davetiyenin dili: "" (Türkçe) ya da DILLER'den biri; yalnızca Premium tasarımlarda
+  const dilOf = d => !!d && DILLER.includes(d.dil) && PRO_TASARIM_ID.includes(d.tasarim) ? d.dil : "";
+  const enMi = d => !!dilOf(d);
+  const tx = (s, dil) => { const i = DILLER.indexOf(dil); return i < 0 ? s : ((SOZ_MAP.get(s) || [])[i] || s); };
+  function cevir(h, dil) {
+    const i = DILLER.indexOf(dil); if (i < 0) return h;
+    for (const r of SOZ) h = h.split(r[0]).join(r[i + 1]);
+    for (const r of SOZ_ETIKET) h = h.split(">" + r[0] + "<").join(">" + r[i + 1] + "<");
+    return h.replace(/<span class="b-ve">ve<\/span>/g, `<span class="b-ve">${SOZ_EK.ve[i]}</span>`).replace(/aria-label="Katılım"/g, `aria-label="${SOZ_EK.aria[i]}"`)
+      .replace(/placeholder="Adınız" aria-label="Adınız"/g, `placeholder="${SOZ_EK.ad[i]}" aria-label="${SOZ_EK.ad[i]}"`).replace(/class="cd" data-t=/g, `class="cd" data-l="${dil}" data-t=`);
   }
-  let DIL_EN = false; // uzunTarih/gun bu render için hangi dilde yazsın
-  const yerel = () => DIL_EN ? "en-GB" : "tr-TR";
+  let DIL = ""; // uzunTarih/gun bu render için hangi dilde yazsın
+  const yerel = () => { const i = DILLER.indexOf(DIL); return i < 0 ? "tr-TR" : SOZ_EK.yerel[i]; };
 
   // Ortak bölümler (her tasarımda aynı form ve düğmeler; ciz() bunlara bağlanır)
   const katilimBlok = (d, baslik) => `<section><h3>${baslik || "Katılım"}</h3>
@@ -503,7 +474,7 @@
         return `<figure class="b-cer c${i + 1}"><div class="b-foto${f ? "" : " bos"}" style="left:${c[1]}%;top:${c[2]}%;width:${c[3]}%;height:${c[4]}%;${c[5] ? `border-radius:${c[5]};` : ""}${f ? `background-image:url('${esc(f).replace(/'/g, "%27")}')` : ""}">${f ? "" : "<span>Fotoğrafınız</span>"}</div>${bimg(c[0])}</figure>`; }).join("")}</div>` : "";
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = BORDO_IKON[akisIkon(ad)];
-      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase(yerel()) + w.slice(1) : w).join(" ");
       return `<div class="b-sat ${i % 2 ? "sol" : "sag"}"><div class="b-pm"><em>${esc(bas)}</em>${saat ? `<strong>${esc(saat.replace(":", " : "))}</strong>` : ""}</div><div class="b-pi">${ik ? bimg(ik) : ""}</div></div>`; }).join("");
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const yer = ((d.mekan || "") + " " + (d.adres || "")).trim();
@@ -523,9 +494,9 @@
       ${t0 ? `<section class="b-sayac">${bimg("kilit", "b-kilit", "")}<h3>${tur === "Mevlit" ? "Mevlide Kalan Süre" : oz ? "Güzel Güne Kalan Süre" : "Büyük Güne Kalan Süre"}</h3><div class="cd" data-t="${t0.getTime()}"></div>
         ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}</section>` : ""}
       <section class="b-detay">${ayrac}<h3>Detaylar</h3>
-        ${t0 ? `<div class="b-dt">${bimg("takvim")}<b>${esc(uzunTarih(d).toLocaleUpperCase("tr-TR"))}</b><small>${esc(gun(d))}</small></div>` : ""}
+        ${t0 ? `<div class="b-dt">${bimg("takvim")}<b>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b><small>${esc(gun(d))}</small></div>` : ""}
         ${saatVar ? `<div class="b-dt">${bimg("saat")}<b>${esc(String(d.saat).trim().replace(".", ":"))}</b></div>` : ""}
-        ${d.mekan || d.adres ? `<div class="b-dt">${bimg("konum")}<b>${esc((d.mekan || "").toLocaleUpperCase("tr-TR"))}</b>${d.adres ? `<small>${esc(d.adres)}</small>` : ""}</div>${harita}
+        ${d.mekan || d.adres ? `<div class="b-dt">${bimg("konum")}<b>${esc((d.mekan || "").toLocaleUpperCase(yerel()))}</b>${d.adres ? `<small>${esc(d.adres)}</small>` : ""}</div>${harita}
         <a class="b-link" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">Google Maps'te Aç</a>` : ""}</section>
       ${program ? `<section class="b-program">${ayrac}<h3>Program</h3><div class="b-akis">${program}</div></section>` : ""}
       ${fotoBlok(d, "Fotoğraf")}
@@ -550,7 +521,7 @@
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), saat = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = BORDO_IKON[akisIkon(ad)];
-      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase(yerel()) + w.slice(1) : w).join(" ");
       return `<div class="b-sat ${i % 2 ? "sol" : "sag"}"><div class="b-pm"><em>${esc(bas)}</em>${saat ? `<strong>${esc(saat.replace(":", " : "))}</strong>` : ""}</div><div class="b-pi">${ik ? bimg(ik) : ""}</div></div>`; }).join("");
     const muzikVar = d.muzik !== "yok";
     return `<div class="inv t-galeri koleksiyon">
@@ -572,7 +543,7 @@
         ${t0 ? `<h3>${tur === "Mevlit" ? "Mevlide Kalan Süre" : oz ? "Güzel Güne Kalan Süre" : "Büyük Güne Kalan Süre"}</h3><div class="cd" data-t="${t0.getTime()}"></div>
         ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}` : ""}
         <h3 class="g-alt">Detaylar</h3>
-        ${t0 ? `<div class="b-dt">${bimg("takvim")}<b>${esc(uzunTarih(d).toLocaleUpperCase("tr-TR"))}</b><small>${esc(gun(d))}</small></div>` : ""}
+        ${t0 ? `<div class="b-dt">${bimg("takvim")}<b>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b><small>${esc(gun(d))}</small></div>` : ""}
         ${saatVar ? `<div class="b-dt">${bimg("saat")}<b>${esc(String(d.saat).trim().replace(".", ":"))}</b></div>` : ""}
         ${d.mekan || d.adres ? `<div class="b-dt">${bimg("konum")}</div>
         ${d.mekan ? `<div class="g-cer g-mekan">${gimg("dikdortgen")}<div class="g-yazi" style="left:14.3%;top:17.9%;width:71.1%;height:64.4%"><b>${esc(d.mekan)}</b></div></div>` : ""}
@@ -606,12 +577,12 @@
     const ornek = d._ornek || d.slug === "ornek";
     const foto = i => fotolar[i] || (ornek ? `${DG}ornek-${i + 1}.webp` : "");
     const bg = f => f ? `background-image:url('${esc(f).replace(/'/g, "%27")}')` : "";
-    const tarihUzun = t0 ? uzunTarih(d).toLocaleUpperCase("tr-TR") : "";
+    const tarihUzun = t0 ? uzunTarih(d).toLocaleUpperCase(yerel()) : "";
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const saat = saatVar ? String(d.saat).trim().replace(".", ":") : "";
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map(l => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), st = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l, ik = dantelIkon(ad);
-      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase("tr-TR") + w.slice(1) : w).join(" ");
+      const bas = ad.split(/\s+/).map(w => w ? w[0].toLocaleUpperCase(yerel()) + w.slice(1) : w).join(" ");
       return `<div class="d-ak">${ik ? dimg("i-" + ik) : `<span class="d-bos"></span>`}${st ? `<b>${esc(st)}</b>` : ""}<span>${esc(bas)}</span></div>`; }).join("");
     const p2 = foto(1), p3 = foto(2);
     const harita = d.mekan || d.adres || d.konum;
@@ -644,7 +615,7 @@
       </section>
       <div class="d-acilir d-bordo" id="d-detay" hidden>
         <section class="d-bilgi">
-          <div class="d-td">${dimg("tarih-dantel", "", "")}<div class="d-td-ic">${tarihUzun ? `<span>${esc(tarihUzun)}</span>` : ""}${saat ? `<span class="s">${esc(saat)}</span>` : ""}${d.mekan ? `<small>${esc(d.mekan.toLocaleUpperCase("tr-TR"))}</small>` : ""}</div></div>
+          <div class="d-td">${dimg("tarih-dantel", "", "")}<div class="d-td-ic">${tarihUzun ? `<span>${esc(tarihUzun)}</span>` : ""}${saat ? `<span class="s">${esc(saat)}</span>` : ""}${d.mekan ? `<small>${esc(d.mekan.toLocaleUpperCase(yerel()))}</small>` : ""}</div></div>
           ${d.adres ? `<p class="d-adres">${esc(d.adres)}</p>` : ""}
           ${harita ? `<a class="d-harita" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">${tur === "Düğün" ? "Düğün mekanını" : "Mekânı"} harita üzerinde görmek için lütfen tıklayınız.</a>` : ""}
         </section>
@@ -670,10 +641,10 @@
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
     const tur = UST[d.tur] ? d.tur : "Düğün";
     const oz = ozelMi(tur);
-    const en = enMi(d); DIL_EN = en;
+    const dil = dilOf(d); DIL = dil;
     const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : "";
-    DIL_EN = false;
-    if (pro) return en ? cevir(pro) : pro;
+    DIL = "";
+    if (pro) return dil ? cevir(pro, dil) : pro;
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
     const bh = v => t.buyuk ? String(v).toLocaleUpperCase("tr-TR") : v;
     const gelin = esc(bh(d.gelin || (oz ? "İsim" : "Gelin"))), damat = esc(d.damat || (oz ? "" : "Damat"));
@@ -708,15 +679,16 @@
   }
 
   function mesajKart(m) {
-    const z = m.zaman ? new Date(m.zaman).toLocaleDateString(DIL_EN ? "en-GB" : "tr-TR", { day: "numeric", month: "long" }) : "";
+    const z = m.zaman ? new Date(m.zaman).toLocaleDateString(yerel(), { day: "numeric", month: "long" }) : "";
     return `<figure class="mk"><blockquote>${esc(m.mesaj)}</blockquote><figcaption>${esc(m.isim)}${z ? ` · ${esc(z)}` : ""}</figcaption></figure>`;
   }
   function sayac() {
     document.querySelectorAll(".inv .cd[data-t]").forEach(el => {
       const ms = Math.max(0, Number(el.dataset.t) - Date.now());
-      if (ms === 0) { if (!el.dataset.bitti) { el.dataset.bitti = "1"; const h = el.previousElementSibling; const en = el.dataset.l === "en"; if (h) h.textContent = tx("Ve o gün geldi", en); el.outerHTML = `<p class="gecti">${tx("Bu mutlu güne ortak olan herkese teşekkür ederiz.", en)}</p>`; } return; }
+      if (ms === 0) { if (!el.dataset.bitti) { el.dataset.bitti = "1"; const h = el.previousElementSibling; const dl = el.dataset.l || ""; if (h) h.textContent = tx("Ve o gün geldi", dl); el.outerHTML = `<p class="gecti">${tx("Bu mutlu güne ortak olan herkese teşekkür ederiz.", dl)}</p>`; } return; }
       const g = Math.floor(ms / 864e5), s = Math.floor(ms / 36e5) % 24, dk = Math.floor(ms / 6e4) % 60, sn = Math.floor(ms / 1e3) % 60;
-      el.innerHTML = (el.dataset.l === "en" ? [[g, "Days"], [s, "Hours"], [dk, "Minutes"], [sn, "Seconds"]] : [[g, "Gün"], [s, "Saat"], [dk, "Dakika"], [sn, "Saniye"]]).map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><small>${l}</small></div>`).join("");
+      const di = DILLER.indexOf(el.dataset.l || ""), et = di < 0 ? ["Gün", "Saat", "Dakika", "Saniye"] : SOZ_EK.sayac[di];
+      el.innerHTML = [[g, et[0]], [s, et[1]], [dk, et[2]], [sn, et[3]]].map(([n, l]) => `<div><b>${String(n).padStart(2, "0")}</b><small>${l}</small></div>`).join("");
     });
   }
   setInterval(sayac, 1000);
@@ -741,7 +713,8 @@
   function ciz(kok, d, yanitGonder, ek) {
     ek = ek || {};
     kok.innerHTML = html(d, ek);
-    const en = enMi(d), T = x => tx(x, en);
+    const dil = dilOf(d), en = !!dil, T = x => tx(x, dil);
+    if (dil) kok.setAttribute("lang", dil); else kok.removeAttribute("lang");
     requestAnimationFrame(() => sigdir(kok));
     if (!kok._sigdir) { kok._sigdir = 1; let t; const tekrar = () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }; addEventListener("resize", tekrar); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", tekrar); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
@@ -762,7 +735,7 @@
       try {
         const k = ek.mesajGonder ? await ek.mesajGonder({ isim, mesaj }) : { isim, mesaj, zaman: new Date().toISOString() };
         if (k && k.beklemede) { mf.reset(); mok.textContent = T("Teşekkürler! Mesajınız çiftimizin onayından sonra deftere eklenecek."); }
-        else { DIL_EN = en; const kart = mesajKart(k || { isim, mesaj }); DIL_EN = false; kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", kart); mf.reset(); mok.textContent = T("Teşekkürler, mesajınız deftere eklendi."); }
+        else { DIL = dil; const kart = mesajKart(k || { isim, mesaj }); DIL = ""; kok.querySelector(".mesajlar").insertAdjacentHTML("afterbegin", kart); mf.reset(); mok.textContent = T("Teşekkürler, mesajınız deftere eklendi."); }
       } catch { mok.textContent = T("Mesaj gönderilemedi, tekrar deneyin."); }
       finally { mbtn.disabled = false; }
     });
@@ -792,7 +765,7 @@
         f.isim.value = "";
         ok.textContent = durum === "Katılacak" ? T("Teşekkürler, sizi aramızda görmek için sabırsızlanıyoruz.") : T("Yanıtınız için teşekkürler.");
         if (d.slug && d.slug !== "ornek" && !f.querySelector(".lv-oner")) f.insertAdjacentHTML("beforeend",
-          `<a class="lv-oner" href="/?ref=d-${esc(d.slug)}" target="_blank" rel="noopener" style="display:block;margin-top:5cqw;padding:4cqw;border:1px dashed var(--line2);color:var(--soft);font-size:3.4cqw;text-decoration:none;line-height:1.5">${en ? `Love this invitation? Create your own digital invitation with <b style="color:var(--acc)">LaVie Davetiye</b> →` : `Bu davetiyeyi beğendiniz mi? Siz de kendi dijital davetiyenizi <b style="color:var(--acc)">LaVie Davetiye</b> ile oluşturun →`}</a>`);
+          `<a class="lv-oner" href="/?ref=d-${esc(d.slug)}" target="_blank" rel="noopener" style="display:block;margin-top:5cqw;padding:4cqw;border:1px dashed var(--line2);color:var(--soft);font-size:3.4cqw;text-decoration:none;line-height:1.5">${en ? `${SOZ_EK.oner[DILLER.indexOf(dil)]} <b style="color:var(--acc)">LaVie Davetiye</b> →` : `Bu davetiyeyi beğendiniz mi? Siz de kendi dijital davetiyenizi <b style="color:var(--acc)">LaVie Davetiye</b> ile oluşturun →`}</a>`);
       } catch (err) {
         ok.textContent = T("Yanıt gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
       } finally { btn.disabled = false; }
@@ -838,5 +811,5 @@
     const oz = ozelMi(d.tur || "Düğün");
     return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft" style="background-image:url(/tasarim/galeri/ornek-cift.webp)"></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
   }
-  window.Lavie = { kapakHtml, sigdir, cevir, enMi, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  window.Lavie = { kapakHtml, sigdir, cevir, enMi, dilOf, DILLER, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

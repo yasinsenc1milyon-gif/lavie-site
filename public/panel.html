@@ -142,7 +142,7 @@ function sureUyari(c){
 function iskelet(){
   const c = V.cift;
   app.innerHTML = `<div class="brand"><img src="/logo.svg" alt="LaVie Davetiye" style="height:38px;width:auto;display:block"></div>
-    <div class="pro-rozet"><b>✦ Premium Tasarım</b><span>Premium panel · öncelikli destek</span></div>
+    <div class="pro-rozet"><b>✦ Premium Plan</b><span>Premium panel · öncelikli destek</span></div>
     <h1>${esc(window.Lavie.adlar(c))}</h1>
     ${V.ornek ? `<div class="note">Bu örnek bir paneldir; burada değişiklik yapılamaz.</div>` : sureUyari(c)}
     <div class="linkbox">
@@ -294,7 +294,7 @@ function bilgiCiz(p){
         <input name="fotoLink" type="url" maxlength="200" value="${esc(TASLAK.fotoLink)}" placeholder="https://drive.google.com/drive/folders/…">
         <details style="font-size:.8rem;color:var(--muted)"><summary style="cursor:pointer">Google Drive linki nasıl alınır?</summary>
           <ol style="margin:6px 0 0;padding-left:18px;line-height:1.6"><li>Google Drive'da yeni bir klasör oluşturun (örn. “Düğün Fotoğrafları”).</li><li>Klasöre sağ tıklayın / ⋮ menüsünden <b>Paylaş</b>'a dokunun.</li><li>Genel erişimi <b>“Bağlantıya sahip olan herkes”</b> ve rolü <b>“Düzenleyen”</b> yapın; böylece misafirler fotoğraf yükleyebilir.</li><li><b>Bağlantıyı kopyala</b>'ya dokunup buraya yapıştırın, sonra kaydedin.</li></ol></details></div>
-      <div class="f"><span>Davetiye dili</span><div class="seg" data-alan="dil"><button type="button" data-v="tr" aria-pressed="${TASLAK.dil!=="en"}">Türkçe</button><button type="button" data-v="en" aria-pressed="${TASLAK.dil==="en"}">English</button></div>
+      <div class="f"><span>Davetiye dili</span><div class="seg" data-alan="dil">${[["tr", "Türkçe"], ["en", "English"], ["de", "Deutsch"], ["ru", "Русский"], ["fr", "Français"], ["es", "Español"]].map(([k, ad]) => `<button type="button" data-v="${k}" aria-pressed="${(TASLAK.dil || "tr") === k}">${ad}</button>`).join("")}</div>
         <span class="muted" style="font-size:.8rem">Başlık, düğme ve tarihler seçtiğiniz dilde görünür. İsimler ve yazdığınız metinler olduğu gibi kalır.</span></div>` : ""}
       <div class="f"><span>Müzik (dokununca dinlersiniz)</span><div class="seg" data-alan="muzik">${window.LavieMuzik.liste(V.pro).concat([{ id: "yok", ad: "Müzik olmasın" }]).map(m => `<button type="button" data-v="${m.id}" aria-pressed="${(window.LavieMuzik.bul(TASLAK.muzik)||{id:"yok"}).id===m.id}">${m.ad}</button>`).join("")}</div></div>
       <div class="bar"><button class="b main" type="submit" ${V.ornek?"disabled":""}>Kaydet ve yayınla</button><button class="b" type="button" id="geri">Değişiklikleri geri al</button></div>

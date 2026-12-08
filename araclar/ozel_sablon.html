@@ -718,7 +718,7 @@ footer.site .sosyal{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}footer.s
                 <div class="seg hazir" id="knHazir"></div><span class="hint">Katılım formunun üstünde görünür. Hazır cümlelerden birine dokunabilir ya da kendiniz yazabilirsiniz.</span></div>
 
               <div id="dilAlan" hidden><h3 class="fsec">Davetiye dili <span class="pro-et">Premium</span></h3>
-              <div class="f"><div class="seg" id="dilSec"></div><span class="hint">Davetiyenizdeki tüm başlık, düğme ve tarihler seçtiğiniz dilde görünür. İsimler ve sizin yazdığınız metinler olduğu gibi kalır; İngilizce davetiyede notunuzu ve programınızı İngilizce yazabilirsiniz.</span></div></div>
+              <div class="f"><div class="seg" id="dilSec"></div><span class="hint">Davetiyenizdeki tüm başlık, düğme ve tarihler seçtiğiniz dilde görünür. İsimler ve sizin yazdığınız metinler olduğu gibi kalır; notunuzu ve programınızı seçtiğiniz dilde yazabilirsiniz.</span></div></div>
 
               <h3 class="fsec">Müzik</h3>
               <div class="f"><div class="seg" id="muzikSec"></div><span class="hint">Davetiye zarfı açılınca çalar. Dinlemek için parçaya dokunun.</span></div>
@@ -975,14 +975,14 @@ function mesaj(kod, k){
     `Tasarım: ${t.ad}`,`Tür: ${d.tur}`, ...(OZEL ? [`İsim: ${d.gelin}`, d.damat ? `Alt satır: ${d.damat}` : null] : [`Gelin: ${d.gelin}`,`Damat: ${d.damat}`]),
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
-    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`, d.dil==="en"?"Davetiye dili: İngilizce":null,
+    d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`, d.dil&&d.dil!=="tr"?`Davetiye dili: ${({en:"İngilizce",de:"Almanca",ru:"Rusça",fr:"Fransızca",es:"İspanyolca"})[d.dil]}`:null,
     d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
   // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
   if (proTasarim(S.tasarim)) S.paket = "pro"; else if (S.paket === "pro") S.paket = A.PAKETLER[0].id;
   seritCiz(); seg($("types"), L.TURLER.map(t => [t, t]), "tur"); muzikCiz(); paketCiz();
-  if (S.paket !== "pro") S.dil = "tr"; $("dilAlan").hidden = S.paket !== "pro"; seg($("dilSec"), [["tr", "Türkçe"], ["en", "English"]], "dil");
+  if (S.paket !== "pro") S.dil = "tr"; $("dilAlan").hidden = S.paket !== "pro"; seg($("dilSec"), [["tr", "Türkçe"], ["en", "English"], ["de", "Deutsch"], ["ru", "Русский"], ["fr", "Français"], ["es", "Español"]], "dil");
   { const pr = $("program"), ornek = L.ORNEK_PROGRAM[S.tur] || ""; pr.dataset.ornek = ornek; pr.placeholder = ornek; }
   if (OZEL) { const o = L.ORNEK_OZEL[S.tur]; ["gelin","damat","aile","not","mekan"].forEach(k => { $(k).dataset.ornek = o[k] || ""; $(k).placeholder = o[k] ? "Örn. " + o[k] : ""; }); }
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
