@@ -955,7 +955,7 @@ function planCiz(){
     <div class="fiyat">${p.fiyat}<small>TL</small></div>
     <div class="tek">Tek seferlik ödeme</div>
     <ul>${ORTAK.map(x => `<li>${TIK}<span>${x}</span></li>`).join("")}</ul>
-    <button class="btn ${i === son ? "pri" : "sec"}" type="button" data-p="${p.id}">Bu paketle oluştur</button>
+    <button class="btn ${i === son ? "pri" : "sec"}" type="button" data-p="${p.id}">Basic Paketle Oluştur</button>
   </div>`).join("");
   const PRO = ["Premium koleksiyondan dilediğiniz tasarım", "4 fotoğraflık altın çerçeveli galeri", "Baş harflerinizle arma ve mühürlü zarf", "Premium panel: fotoğraf ve tüm bilgileri dilediğiniz zaman düzenleyin", "10 parçalık müzik arşivi", "Yabancı dil desteği (İngilizce, Almanca, Rusça, Fransızca, İspanyolca)", "Misafirlerin fotoğraf yüklediği Google Drive albümü", "Öncelikli WhatsApp desteği", "Basic Plan'daki tüm özellikler"];
   $("plans").insertAdjacentHTML("beforeend", `<div class="plan pro">
@@ -964,7 +964,7 @@ function planCiz(){
     <div class="fiyat">2.000<small>TL</small></div>
     <p class="alt">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı. Konseptinize göre sıfırdan tasarım için teklif alabilirsiniz.</p>
     <ul>${PRO.map(x => `<li>${TIK}<span>${x}</span></li>`).join("")}</ul>
-    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium Tasarımlar</a>` : ""}
+    ${!OZEL && L.PRO_SECILEBILIR.length ? `<a class="btn altin" href="#premium">Premium Paketle Oluştur</a>` : ""}
     <a class="btn ${!OZEL && L.PRO_SECILEBILIR.length ? "sec" : "altin"}" target="_blank" rel="noopener" href="https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent("Merhaba LaVie, kişiye özel Premium Tasarım hakkında bilgi ve teklif almak istiyorum.")}" ${!OZEL && L.PRO_SECILEBILIR.length ? 'style="background:transparent;color:inherit;border:1px solid rgba(255,255,255,.35)"' : ""}>Kişiye özel teklif alın</a>
   </div>`);
   $("plans").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.paket = b.dataset.p; ciz(); $("olustur").scrollIntoView(); });
