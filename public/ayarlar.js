@@ -14,10 +14,10 @@ window.LAVIE_AYAR = {
 
   // Paketler ve fiyatlar
   PAKETLER: [
-    { id: "site", ad: "Basic Plan", aciklama: "Size özel link, zarf açılışı, geri sayım, program, konum ve katılım formu", fiyat: 500 }
+    { id: "site", ad: "Basic Plan", aciklama: "Zarf açılışı, geri sayım, konum ve program, katılım formu, hatıra defteri ve takip paneli", fiyat: 500 }
   ],
   // Profesyonel Tasarım koleksiyonundan seçilen davetiyeler (fotoğraf galerisi, premium çizimler)
-  PRO_PAKET: { id: "pro", ad: "Premium Plan", aciklama: "Premium koleksiyon: altın çerçeveli fotoğraf galerisi, özel çizimler, öncelikli destek", fiyat: 2000 },
+  PRO_PAKET: { id: "pro", ad: "Premium Plan", aciklama: "Fotoğraflı tasarım ve galeri, tasarıma özel açılış, 10 müzik seçeneği, yabancı dil desteği, misafir fotoğraf albümü ve öncelikli destek", fiyat: 2000 },
 
   // Müşterilerin izniyle eklenen gerçek yorumlar (sadece baş harfler)
   MUSTERI_YORUMLARI: [
