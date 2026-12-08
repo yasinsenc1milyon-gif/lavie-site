@@ -334,6 +334,8 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="dugun-programi-olusturucu", ad="Düğün programı oluşturucu", tip="Araç", tarih="8 Aralık 2026",
+      ozet="Düğün, nişan, kına ve söz için saat saat akış: adımları ve süreleri düzenleyin, programı kopyalayıp davetiyenize ekleyin, ekibiniz için yazdırın."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="komik-davetiye-sozleri", ad="Komik davetiye sözleri", tip="Rehber", tarih="7 Aralık 2026",

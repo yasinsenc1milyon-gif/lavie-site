@@ -130,6 +130,16 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .arac [hidden]{display:none!important}
 @media print{.arac .dugmeler,.arac form,.cta-kutu,.makale,.nav,.ust-serit,.destek,footer,.masa-d{display:none!important}}
 @media print{@page{size:A4;margin:10mm}body.baski-var>:not(#baski){display:none!important}body.baski-var{background:#fff!important}body.baski-var #baski{display:flex!important;flex-wrap:wrap;gap:4mm;width:190mm}#baski .etk{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.akis{margin-top:14px;display:grid;gap:8px}
+.ak-s{display:grid;grid-template-columns:58px minmax(0,1fr);gap:6px 10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.ak-saat{font-family:var(--display);font-weight:400;font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.ak-alt,.ak-not{grid-column:2}.ak-saat{grid-row:1}.ak-alt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.arac .ak-s input{background:#fff;padding:8px 10px}.arac .ak-s .ak-not{font-size:16px;padding:7px 10px;color:var(--muted)}
+.ak-sure{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--muted)}.arac .ak-sure input{width:68px}
+.ak-g{display:flex;align-items:center;gap:6px;font-size:.85rem;cursor:pointer}.arac .ak-g input{width:20px;height:20px;padding:0;margin:0;accent-color:var(--accent)}
+.ak-s .ak-d{grid-column:1;grid-row:2/4;flex-direction:column;align-items:center;gap:4px;align-self:start}.ak-d .duz,.ak-d .sil{width:28px;height:28px}.duz:disabled{opacity:.35;cursor:default}
+@media(max-width:400px){.ak-s{grid-template-columns:48px minmax(0,1fr);padding:10px}.ak-saat{font-size:1.15rem}}
+#baski .pr-sayfa{width:100%;}#baski table{width:100%;border-collapse:collapse;font-size:11pt}#baski th,#baski td{border:.3mm solid #bbb;padding:2mm 3mm;text-align:left;vertical-align:top}#baski h2{margin:0 0 2mm}
 """
 
 def kabuk(slug, title, desc, h1, giris, govde, script, ld_ekstra=(), cta_tur="Düğün"):
@@ -1665,6 +1675,125 @@ $("sifirla").onclick = () => { if (confirm("Liste hazır başlangıç listesine 
 formCiz(); ciz();
 """
 
+# ---------------- Düğün programı (akış) oluşturucu ----------------
+DP_AKISLAR = {
+ "Düğün": ("19:00", [("Misafirlerin karşılanması", 30, 1), ("Gelin ve damadın girişi", 10, 1), ("İlk dans", 10, 1), ("Nikâh töreni", 20, 1), ("Tebrik ve aile fotoğrafları", 20, 0),
+                    ("Akşam yemeği", 60, 1), ("Pasta kesimi", 15, 1), ("Takı töreni", 45, 1), ("Eğlence", 75, 1), ("Uğurlama", 15, 0)]),
+ "Nişan": ("18:00", [("Misafirlerin karşılanması", 30, 1), ("Çiftin girişi", 10, 1), ("Ailelerin tanışması ve ikram", 30, 0), ("Yüzük takma ve kurdele kesimi", 15, 1),
+                    ("Nişan pastası", 15, 1), ("Takı töreni", 30, 1), ("Yemek", 45, 1), ("Eğlence", 60, 1), ("Uğurlama", 15, 0)]),
+ "Kına": ("19:30", [("Misafirlerin karşılanması", 30, 1), ("Gelinin girişi", 10, 1), ("Eğlence ve halaylar", 60, 1), ("Kına yakma", 30, 1),
+                   ("Takı töreni", 30, 1), ("İkram", 30, 1), ("Eğlence", 60, 1), ("Uğurlama", 15, 0)]),
+ "Söz": ("15:00", [("Misafirlerin karşılanması", 20, 1), ("Tanışma ve sohbet", 30, 0), ("Söz yüzüğü takma ve kurdele kesimi", 15, 1), ("Dua", 10, 0),
+                  ("Çikolata ve şerbet ikramı", 20, 1), ("Aile fotoğrafları", 20, 1), ("Uğurlama", 15, 0)]),
+}
+DP_SSS = [("Düğün programı nasıl hazırlanır?", "Önce salonla başlangıç ve bitiş saatini netleştirin. Ardından karşılama, giriş, ilk dans, nikâh, yemek, pasta, takı ve eğlence gibi bölümleri sıraya koyun ve her birine bir süre verin. Bu araç sizin için hazır bir akışla başlar; adımların adını, sırasını ve süresini değiştirdikçe saatler kendiliğinden yeniden hesaplanır."),
+          ("Araçtaki süreler kesin mi?", "Hayır, araçtaki süreler yalnızca başlangıç için konmuş örnek değerlerdir. Takı töreninin ne kadar süreceği misafir sayınıza, yemeğin süresi menüye ve servis düzenine göre değişir. Kesin süreleri salonunuz, DJ'iniz ve fotoğrafçınızla konuşup kendi akışınıza göre düzenleyin."),
+          ("Davetiyede programın tamamı yazmalı mı?", "Gerekmez. Misafirleri ilgilendiren ana saatleri (karşılama, nikâh, yemek, eğlence gibi) yazmak yeterlidir. Gelin hazırlığı, aile fotoğrafları ya da uğurlama gibi iç adımları yalnızca ekip için tutabilirsiniz. Araçta her adımın yanındaki 'Davetiyede' kutusuyla bunu seçersiniz."),
+          ("Programı dijital davetiyeme nasıl eklerim?", "'Programı kopyala ve davetiyeye geç' düğmesine dokunun. Program 'saat ve adım' satırları hâlinde kopyalanır; davetiye formundaki 'Program' alanına yapıştırmanız yeterlidir. Dijital davetiyenizde misafirler akışı saatleriyle birlikte görür; saatler değişirse panelinizden güncelleyebilirsiniz."),
+          ("Takı töreni ne zaman yapılır?", "Düğünlerde takı töreni genellikle yemekten ve pasta kesiminden sonra, eğlence bölümünden önce ya da araya yerleştirilir; böylece misafirler yemekten kalkmadan sıra beklemez. Nişanda çoğunlukla yüzük takıldıktan sonra yapılır. Bu sıra bir gelenek değil tercih meselesidir, ailelerinizle birlikte karar verin."),
+          ("Girdiğim program kaydediliyor mu?", "Programınız yalnızca bu cihazda, tarayıcınızda saklanır; bize hiçbir bilgi gönderilmez. Başka bir cihaza taşımak için metni kopyalayıp kendinize gönderebilir ya da yazdırabilirsiniz.")]
+DP_GOVDE = """
+<div class="arac">
+  <div class="izgara">
+    <div class="alan"><span>Davet türü</span><div class="seg" id="turSec"></div></div>
+    <div class="iki">
+      <label class="alan"><span>Başlangıç saati</span><input id="bas" type="time"></label>
+      <div class="alan"><span>Hazır akış</span><button class="btn sec kucuk" type="button" id="sifirla" style="min-height:46px">Örnek akışı yükle</button></div>
+    </div>
+  </div>
+  <div class="ozet" id="ozet" aria-live="polite"></div>
+  <div class="akis" id="akis"></div>
+  <form class="ara" id="ekleForm" autocomplete="off">
+    <input id="yeniAd" placeholder="Yeni adım (ör. Gelin arabası, Havai fişek)" maxlength="60" aria-label="Yeni adım">
+    <input id="yeniSure" type="number" min="0" max="600" step="5" value="15" aria-label="Süre (dakika)" style="flex:0 0 84px">
+    <button class="btn pri kucuk" type="submit">Ekle</button>
+  </form>
+  <p class="not">Saatler, başlangıç saatine adımların süreleri eklenerek kendiliğinden hesaplanır. Okları kullanarak sırayı değiştirin. Süreler örnektir; salonunuz ve ekibinizle konuşup düzenleyin.</p>
+  <div class="mesajlar" style="grid-template-columns:1fr">
+    <div class="mesaj"><small>Davetiyede görünecek program</small><p id="cikti"></p>
+      <div class="etiket-d"><button type="button" id="kopyala">Kopyala</button><a id="wa" target="_blank" rel="noopener">WhatsApp'ta paylaş</a><button type="button" id="yazdir">Ekip için yazdır</button></div></div>
+  </div>
+  <p class="not" id="bilgi" aria-live="polite"></p>
+</div>
+<div id="baski"></div>
+<div class="cta-kutu"><b>Programınız davetiyenizde dursun</b><p>Dijital davetiyenizde misafirleriniz akışı saatleriyle görür, konuma tek dokunuşla gider, katılımını bildirir. Kopyaladığınız programı davetiye formundaki 'Program' alanına yapıştırmanız yeterli; saatler değişirse panelinizden güncellersiniz.</p><a class="btn pri" id="ctaLink" href="/?tur=Düğün#olustur">Programı kopyala ve davetiyeye geç</a></div>
+<section class="makale">
+<h2>Düğün programı hazırlarken dikkat edilecekler</h2>
+<ol>
+<li><b>Salonun saatlerini öğrenin.</b> Başlangıç ve kapanış saati, yemek servisinin ne zaman başlayacağı ve müziğin ne zamana kadar sürebileceği salona göre değişir.</li>
+<li><b>Misafiri bekletmeyin.</b> Karşılama ile ilk büyük an (giriş ya da nikâh) arasında uzun boşluk bırakmamak, salonun havasını canlı tutar.</li>
+<li><b>Takı töreni için gerçekçi süre ayırın.</b> Süre büyük ölçüde misafir sayınıza bağlıdır; kalabalık düğünlerde takıyı masalara gelerek ya da IBAN ile almayı düşünenler için <a href="/dugunde-taki-yerine-iban">düğünde takı yerine IBAN</a> yazımıza göz atın. Takıları kayda geçirmek için <a href="/taki-listesi">takı listesi</a> aracımızı kullanabilirsiniz.</li>
+<li><b>Ekibe tam akışı verin.</b> DJ'e, fotoğrafçıya ve salon yetkilisine notlu tam programı yazdırıp verin; misafire ise yalnızca ana saatleri gösterin.</li>
+<li><b>Programı davetiyeye ekleyin.</b> Saatleri bilen misafir zamanında gelir. Programı ne zaman paylaşacağınızı <a href="/davetiye-ne-zaman-gonderilir">davetiye ne zaman gönderilir</a> rehberimizde anlattık.</li>
+</ol>
+<p>Hazırlığın geri kalanı için <a href="/dugun-hazirlik-listesi">düğün hazırlık listesi</a>, <a href="/masa-plani">düğün masa planı</a> ve <a href="/dugun-geri-sayim">düğün geri sayım</a> sayfalarımıza bakabilirsiniz. Kına gecesi için ayrıntılı öneriler <a href="/kina-gecesi-nasil-yapilir">kına gecesi nasıl yapılır</a> yazımızda.</p>
+<h2>Sıkça sorulanlar</h2>
+""" + sss_html(DP_SSS) + "</section>"
+DP_JS = "const AKISLAR = " + json.dumps({k: {"bas": b, "l": [{"ad": a, "dk": d, "g": g, "not": ""} for a, d, g in l]} for k, (b, l) in DP_AKISLAR.items()}, ensure_ascii=False) + ";\n" + r"""
+const SAAT_RE = /^\d{2}:\d{2}$/;
+const kopya = o => JSON.parse(JSON.stringify(o));
+let D = oku("lavie_dugunprogrami", {});
+let tur = "Düğün";
+{ const q = new URLSearchParams(location.search); if (AKISLAR[q.get("tur")]) tur = q.get("tur"); else if (AKISLAR[D._tur]) tur = D._tur; }
+function aktif(){ if (!D[tur] || !Array.isArray(D[tur].l)) D[tur] = kopya(AKISLAR[tur]); return D[tur]; }
+const kaydet = () => { D._tur = tur; yaz("lavie_dugunprogrami", D); };
+const dk2 = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
+const saatDk = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const sureYaz = m => { const h = Math.floor(m / 60), d = m % 60; return [h ? h + " sa" : "", d || !h ? d + " dk" : ""].filter(Boolean).join(" "); };
+function hesapla(){ const A = aktif(); let t = saatDk(SAAT_RE.test(A.bas) ? A.bas : "19:00"); return A.l.map(x => { const s = t; t += Math.max(0, +x.dk || 0); return s; }).concat([t]); }
+function seg(el, ogeler, secili, fn){ el.innerHTML = ogeler.map(([k,v]) => `<button type="button" data-k="${k}" aria-pressed="${k===secili}">${v}</button>`).join(""); el.querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.k)); }
+function metin(){ const A = aktif(), S = hesapla(); return A.l.map((x, i) => x.g && x.ad.trim() ? dk2(S[i]) + " " + x.ad.trim() : null).filter(Boolean).join("\n"); }
+function bilgi(m){ $("bilgi").textContent = m; clearTimeout(bilgi.t); bilgi.t = setTimeout(() => $("bilgi").textContent = "", 3000); }
+async function panoya(m){
+  try { await navigator.clipboard.writeText(m); return true; }
+  catch { const t = document.createElement("textarea"); t.value = m; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand("copy"); } catch {} t.remove(); return ok; }
+}
+function ozetCiz(){
+  const A = aktif(), S = hesapla(), top = S[S.length - 1] - S[0];
+  $("ozet").innerHTML = `<div><b>${dk2(S[0])}</b><span>Başlangıç</span></div><div><b>${dk2(S[S.length - 1])}</b><span>Bitiş${S[S.length - 1] >= 1440 ? " (ertesi gün)" : ""}</span></div><div><b style="font-size:1.45rem">${sureYaz(top)}</b><span>Toplam süre</span></div><div><b>${A.l.length}</b><span>Adım</span></div>`;
+  const m = metin(); $("cikti").textContent = m || "Davetiyede gösterilecek adım seçilmedi.";
+  $("wa").href = "https://wa.me/?text=" + encodeURIComponent(tur + " programımız\n\n" + m);
+  const ad = $("akis").querySelectorAll(".ak-saat"); ad.forEach((el, i) => el.textContent = dk2(S[i]));
+}
+function ciz(){
+  kaydet();
+  seg($("turSec"), Object.keys(AKISLAR).map(k => [k, k]), tur, k => { tur = k; $("bas").value = aktif().bas; ciz(); });
+  const A = aktif();
+  $("akis").innerHTML = A.l.length ? A.l.map((x, i) => `<div class="ak-s">
+    <b class="ak-saat"></b>
+    <input class="ak-ad" data-i="${i}" data-k="ad" value="${esc(x.ad)}" maxlength="60" aria-label="Adım adı">
+    <div class="ak-alt">
+      <label class="ak-sure"><input type="number" min="0" max="600" step="5" data-i="${i}" data-k="dk" value="${+x.dk || 0}" aria-label="Süre (dakika)"><span>dk</span></label>
+      <label class="ak-g"><input type="checkbox" data-i="${i}" data-k="g" ${x.g ? "checked" : ""}><span>Davetiyede</span></label>
+    </div>
+    <span class="tk-d ak-d"><button type="button" class="duz" data-y="-1" data-i="${i}" aria-label="Yukarı taşı" ${i ? "" : "disabled"}>↑</button><button type="button" class="duz" data-y="1" data-i="${i}" aria-label="Aşağı taşı" ${i < A.l.length - 1 ? "" : "disabled"}>↓</button><button type="button" class="sil" data-sil="${i}" aria-label="Sil">×</button></span>
+    <input class="ak-not" data-i="${i}" data-k="not" value="${esc(x.not || "")}" maxlength="120" placeholder="Not: DJ, fotoğrafçı, salon için (isteğe bağlı)" aria-label="Not">
+  </div>`).join("") : `<div class="bos" style="border:1px solid var(--line);border-radius:14px">Henüz adım yok. Aşağıdan ekleyin ya da örnek akışı yükleyin.</div>`;
+  $("akis").querySelectorAll("input[data-k]").forEach(el => el.addEventListener(el.type === "checkbox" ? "change" : "input", () => {
+    const x = A.l[+el.dataset.i], k = el.dataset.k;
+    x[k] = k === "g" ? el.checked : k === "dk" ? Math.min(600, Math.max(0, parseInt(el.value, 10) || 0)) : el.value;
+    kaydet(); ozetCiz(); }));
+  $("akis").querySelectorAll("button[data-y]").forEach(b => b.onclick = () => { const i = +b.dataset.i, j = i + +b.dataset.y; if (j < 0 || j >= A.l.length) return; [A.l[i], A.l[j]] = [A.l[j], A.l[i]]; ciz(); });
+  $("akis").querySelectorAll("button[data-sil]").forEach(b => b.onclick = () => { A.l.splice(+b.dataset.sil, 1); ciz(); });
+  const p = new URLSearchParams({ tur }); $("ctaLink").href = "/?" + p.toString() + "#olustur";
+  ozetCiz();
+}
+$("bas").value = aktif().bas;
+$("bas").addEventListener("input", () => { if (SAAT_RE.test($("bas").value)) { aktif().bas = $("bas").value; kaydet(); ozetCiz(); } });
+$("ekleForm").onsubmit = ev => { ev.preventDefault(); const ad = $("yeniAd").value.trim(); if (!ad) { $("yeniAd").focus(); return; }
+  aktif().l.push({ ad, dk: Math.min(600, Math.max(0, parseInt($("yeniSure").value, 10) || 0)), g: true, not: "" }); $("yeniAd").value = ""; ciz(); bilgi("Adım eklendi; sırasını oklarla değiştirebilirsiniz."); };
+$("sifirla").onclick = () => { if (confirm(tur + " için örnek akış yüklensin mi? Bu türdeki değişiklikleriniz silinir.")) { D[tur] = kopya(AKISLAR[tur]); $("bas").value = D[tur].bas; ciz(); bilgi("Örnek akış yüklendi."); } };
+$("kopyala").onclick = async () => { const ok = await panoya(metin()); bilgi(ok ? "Program kopyalandı." : "Kopyalanamadı; metni seçip kopyalayabilirsiniz."); };
+$("ctaLink").addEventListener("click", async ev => { ev.preventDefault(); const href = $("ctaLink").href; const ok = await panoya(metin()); bilgi(ok ? "Program kopyalandı; davetiye formundaki 'Program' alanına yapıştırın." : ""); setTimeout(() => location.href = href, ok ? 900 : 0); });
+$("yazdir").onclick = () => {
+  const A = aktif(), S = hesapla();
+  $("baski").innerHTML = `<div class="pr-sayfa"><h2>${esc(tur)} programı</h2><p>${dk2(S[0])} – ${dk2(S[S.length - 1])} · ${sureYaz(S[S.length - 1] - S[0])}</p><table><thead><tr><th>Saat</th><th>Adım</th><th>Süre</th><th>Not</th></tr></thead><tbody>${A.l.map((x, i) => `<tr><td>${dk2(S[i])}</td><td>${esc(x.ad)}${x.g ? "" : " <small>(iç akış)</small>"}</td><td>${+x.dk || 0} dk</td><td>${esc(x.not || "")}</td></tr>`).join("")}</tbody></table></div>`;
+  document.body.classList.add("baski-var"); window.print(); setTimeout(() => document.body.classList.remove("baski-var"), 500);
+};
+window.addEventListener("afterprint", () => document.body.classList.remove("baski-var"));
+ciz();
+"""
+
 ARACLAR = [
  dict(slug="davetli-listesi", ad="Davetli listesi", title="Ücretsiz Düğün Davetli Listesi Hazırlama Aracı (Excel'e Aktar) | LaVie",
       desc="Düğün, nişan ve kına davetli listenizi ücretsiz hazırlayın: gelin ve damat tarafı, gruplar, kişi sayısı, toplamlar ve Excel'e aktarma. Üyelik gerekmez.",
@@ -1714,6 +1843,10 @@ ARACLAR = [
       desc="Ücretsiz çeyiz listesi: mutfak, yatak odası, banyo, salon, beyaz eşya ve bohça için hazır liste. Aldıklarınızı işaretleyin, kimin alacağını yazın, Excel'e aktarın.",
       h1=("Çeyiz", "listesi"), giris="Oda oda hazır çeyiz listesiyle başlayın: aldıklarınızı işaretleyin, ihtiyacınız olmayanları silin, eksikleri ekleyin. Kimin alacağını not edin, alınacakları WhatsApp'ta paylaşın, listeyi Excel'e aktarın. Ücretsiz, üyelik gerekmez; listeniz cihazınızda kalır.",
       govde=CY_GOVDE, js=CY_JS, sss=CY_SSS),
+ dict(slug="dugun-programi-olusturucu", ad="Düğün programı oluşturucu", title="Düğün Programı Oluşturucu: Saat Saat Düğün Akışı, Davetiyeye Ekle | LaVie",
+      desc="Ücretsiz düğün programı oluşturucu: düğün, nişan, kına ve söz için hazır akışla başlayın, adımları ve süreleri düzenleyin; saatler kendiliğinden hesaplansın. Kopyalayın, yazdırın, davetiyenize ekleyin.",
+      h1=("Düğün programı", "oluşturucu"), giris="Başlangıç saatini seçin; karşılama, giriş, nikâh, yemek, pasta, takı ve eğlence adımlarının saatleri kendiliğinden hesaplansın. Adımları ve süreleri düzenleyin, misafire gösterilecek programı kopyalayın, ekibiniz için notlu tam akışı yazdırın. Ücretsiz, üyelik gerekmez.",
+      govde=DP_GOVDE, js=DP_JS, sss=DP_SSS),
 ]
 
 def araclar_ana():
@@ -1722,11 +1855,11 @@ def araclar_ana():
     return f"""<!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ücretsiz Düğün Araçları: Davetli Listesi, Bütçe Hesaplama | LaVie</title>
-<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
+<meta name="description" content="Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün programı, düğün geri sayım, 2027 düğün takvimi. Üyelik gerekmez.">
 <link rel="canonical" href="{url}"><meta name="theme-color" content="#f6f3f1">
 <meta property="og:type" content="website"><meta property="og:title" content="Ücretsiz düğün araçları · LaVie"><meta property="og:url" content="{url}"><meta property="og:image" content="{og_gorsel('araclar')}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Jost:wght@400;500&display=swap"></noscript>
-{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
+{hub_ld("araclar", "Ücretsiz düğün araçları", "Düğün hazırlığı için ücretsiz araçlar: davetli listesi, masa planı, takı listesi, çeyiz listesi, düğün bütçesi hesaplama, davetiye sözü ve düğün hashtag oluşturucu, tarihi kaydedin mesajı, nikah şekeri notu, teşekkür mesajı, düğün programı, düğün geri sayım, 2027 düğün takvimi.", [(a["slug"], a["ad"]) for a in ARACLAR])}
 <style>{CSS}{YENI_CSS}</style></head><body>
 <a class="ust-serit" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener"><div class="in">{IG}<span>Instagram'da biz: <b>@la.viecreative</b></span></div></a>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
