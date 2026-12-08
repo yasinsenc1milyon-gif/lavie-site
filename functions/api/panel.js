@@ -32,10 +32,8 @@ export const onRequest = uc(async ({ request, db }) => {
     const izinli = Object.fromEntries(CIFT_DUZENLER.filter(x => x in d.alanlar).map(x => [x, d.alanlar[x]]));
     const yeni = temizle({ ...c, ...izinli });
     if (!isimTamam(yeni) || !yeni.tarih) return json({ ok: false, hata: "eksik" }, 400);
-    // Standart (500 TL) davetiye Profesyonel koleksiyon tasarımına geçemez
-    if (!proMu(c) && PRO_TASARIMLAR.includes(yeni.tasarim)) return json({ ok: false, hata: "pro" }, 403);
-    // Profesyonel davetiye yalnızca satın alınan tasarımla düzenlenir; başka modele geçilemez (değişiklik yönetimden yapılır)
-    if (proMu(c) && yeni.tasarim !== c.tasarim) return json({ ok: false, hata: "tasarim" }, 403);
+    // Basic ve Premium davetiyeler yalnızca seçilen tasarımla düzenlenir; başka modele geçilemez (değişiklik yönetimden yapılır)
+    if (yeni.tasarim !== c.tasarim) return json({ ok: false, hata: "tasarim" }, 403);
     if (proMu(c)) c.paket = "pro";
     for (const x of CIFT_DUZENLER) c[x] = yeni[x];
     await ciftKaydet(db, c);
