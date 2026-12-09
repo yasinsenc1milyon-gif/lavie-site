@@ -313,6 +313,10 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
             <div class="seg" id="trSeg"><button type="button" data-g="1">Bugün</button><button type="button" data-g="7" aria-pressed="true">7 gün</button><button type="button" data-g="30">30 gün</button></div></div>
           <div class="gov" id="trIc"><div class="msg">Yükleniyor...</div></div>
         </div>
+        <div class="kart" id="cekilisKart">
+          <div class="bas"><h2>Yılbaşı çekilişi</h2><div class="ayar-ac"><a class="b ghost" href="/cekilis" target="_blank" rel="noopener">Sayfayı aç</a><button class="b" type="button" id="ckCsv">Excel'e indir</button><button class="b main" type="button" id="ckKura">Kura çek</button></div></div>
+          <div class="gov" id="ckIc"><div class="msg">Yükleniyor...</div></div>
+        </div>
       </section>
 
       <!-- Siparişler -->
@@ -429,7 +433,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-git]"); 
 async function yukle(){
   const j = await api("GET");
   LISTE = j.ciftler; YORUMLAR = j.yorumlar || []; ciz();
-  trafikYukle();
+  trafikYukle(); cekilisYukle();
 }
 
 /* Genel bakış */
@@ -671,6 +675,32 @@ $("list").addEventListener("submit", async e=>{
 });
 
 /* Ayarlar */
+
+/* Yılbaşı çekilişi */
+let CK = [];
+const ckTel = t => "0"+t.slice(0,3)+" "+t.slice(3,6)+" "+t.slice(6,8)+" "+t.slice(8);
+const ckSatir = (k, et) => `<div class="satir"><span class="mono">${esc(et||"")}</span><div class="ad"><b>${esc(k.ad)}</b><span>@${esc(k.instagram)} · ${esc(k.tur)} · ${esc(new Date(k.tarih).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}))} · ${esc(ckTel(k.telefon))}${k.izin?" · mesaj izni var":""}</span></div><a class="b" href="https://instagram.com/${encodeURIComponent(k.instagram)}" target="_blank" rel="noopener">Instagram</a></div>`;
+async function cekilisYukle(){
+  try{
+    CK = (await api("POST",{islem:"cekilis"})).sonuc || [];
+    const tur = {}; CK.forEach(k=>tur[k.tur]=(tur[k.tur]||0)+1);
+    $("ckIc").innerHTML = `<div class="msg" style="margin:0 0 8px">${sayi(CK.length)} katılımcı${CK.length?" · "+Object.entries(tur).map(([a,n])=>a+" "+n).join(" · "):""} · son katılım 31 Aralık 23:59</div><div id="ckKazanan"></div>` + CK.slice(0,8).map(k=>ckSatir(k,"")).join("");
+  }catch(e){ $("ckIc").innerHTML = `<div class="msg err">Yüklenemedi: ${esc(e.message)}</div>`; }
+}
+$("ckCsv").addEventListener("click", ()=>{
+  const sat = [["Ad Soyad","Telefon","Instagram","Tür","Tarih","Mesaj izni","Katılım"]].concat(CK.map(k=>[k.ad,"0"+k.telefon,"@"+k.instagram,k.tur,k.tarih,k.izin?"Evet":"Hayır",new Date(k.zaman).toLocaleString("tr-TR")]));
+  const csv = "\ufeff"+sat.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = "lavie-cekilis-katilimcilar.csv"; a.click();
+});
+$("ckKura").addEventListener("click", async ()=>{
+  if(!CK.length) return;
+  try{
+    const r = (await api("POST",{islem:"cekilis-kura"})).sonuc;
+    $("ckKazanan").innerHTML = `<div class="msg" style="margin:6px 0">Kura ${esc(new Date(r.zaman).toLocaleString("tr-TR"))} · ${sayi(r.toplam)} katılımcı arasından. Kazananların takip ve etiket şartını Instagram'dan kontrol edin; uymayan olursa sıradaki yedeğe geçin.</div>`
+      + r.kazananlar.map((k,i)=>ckSatir(k, i ? (i+1)+". %20" : "1. Premium")).join("")
+      + r.yedekler.map((k,i)=>ckSatir(k, "Yedek "+(i+1))).join("");
+  }catch(e){ alert(e.message); }
+});
 function sonucYaz(id, metin, tur){ const el=$(id); el.hidden=false; el.className="sonuc"+(tur?" "+tur:""); el.textContent=metin; }
 $("spTest").onclick=async()=>{
   const d=$("spDurum"); $("spSonuc").hidden=true; d.hidden=false; d.innerHTML=`<div class="dsat"><span class="msg">Test ediliyor...</span></div>`;

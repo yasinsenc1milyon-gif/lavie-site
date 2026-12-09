@@ -12,6 +12,7 @@ import * as istatistik from "./functions/api/istatistik.js";
 import * as odeme from "./functions/api/odeme.js";
 import * as odemeBildirim from "./functions/api/odeme-bildirim.js";
 import * as ziyaret from "./functions/api/ziyaret.js";
+import * as cekilis from "./functions/api/cekilis.js";
 import { gunAnahtari } from "./functions/api/ziyaret.js";
 import { veritabani } from "./lib/ortak.js";
 import { davetiyeSayfasi } from "./lib/onizleme.js";
@@ -20,7 +21,7 @@ import { sureTemizligi } from "./lib/temizlik.js";
 
 const ROTALAR = {
   "/api/cift": cift, "/api/yanit": yanit, "/api/mesaj": mesaj, "/api/panel": panel,
-  "/api/siparis": siparis, "/api/yonetim": yonetim, "/api/yorumlar": yorumlar, "/api/durum": durum, "/api/istatistik": istatistik, "/api/odeme": odeme, "/api/odeme/bildirim": odemeBildirim, "/api/ziyaret": ziyaret,
+  "/api/siparis": siparis, "/api/yonetim": yonetim, "/api/yorumlar": yorumlar, "/api/durum": durum, "/api/istatistik": istatistik, "/api/odeme": odeme, "/api/odeme/bildirim": odemeBildirim, "/api/ziyaret": ziyaret, "/api/cekilis": cekilis,
   "/d": { onRequestGet: davetiyeSayfasi }, "/d.html": { onRequestGet: davetiyeSayfasi }
 };
 

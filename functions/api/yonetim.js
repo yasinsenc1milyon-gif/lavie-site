@@ -30,6 +30,17 @@ export const onRequest = uc(async ({ request, env, db }) => {
     const t = await db.prepare("SELECT 1 AS v FROM ayarlar WHERE anahtar = 'webhook_token'").first();
     return json({ ok: true, sonuc: { ...(await shopierTest(env)), urun: env.SHOPIER_URUN_URL || null, urunId: urunId(env), kartAcik: odemeAcik(env), bildirimBagli: !!t } });
   }
+  if (d && d.islem === "cekilis") {
+    const { results } = await db.prepare("SELECT * FROM cekilis ORDER BY zaman DESC").all();
+    return json({ ok: true, sonuc: results || [] });
+  }
+  if (d && d.islem === "cekilis-kura") {
+    // Kura: tüm katılımcılar arasından şifreleme düzeyinde rastgele, tekrarsız 5 kişi (1. Premium, 2-5 %20 indirim) + 2 yedek
+    const { results } = await db.prepare("SELECT * FROM cekilis").all();
+    const l = [...(results || [])];
+    for (let i = l.length - 1; i > 0; i--) { const r = new Uint32Array(1); crypto.getRandomValues(r); const j = r[0] % (i + 1); [l[i], l[j]] = [l[j], l[i]]; }
+    return json({ ok: true, sonuc: { toplam: l.length, kazananlar: l.slice(0, 5), yedekler: l.slice(5, 7), zaman: new Date().toISOString() } });
+  }
   if (d && d.islem === "trafik") return json({ ok: true, sonuc: await trafikOzeti(db, d.gun) });
   if (d && d.islem === "indexnow") return json({ ok: true, sonuc: await indexNowGonder(env, new URL(request.url).origin) });
   if (d && d.islem === "shopier-bagla") return json({ ok: true, sonuc: await bildirimBagla(env, db, new URL(request.url).origin) });
