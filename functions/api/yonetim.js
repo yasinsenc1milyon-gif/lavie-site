@@ -34,6 +34,10 @@ export const onRequest = uc(async ({ request, env, db }) => {
     const { results } = await db.prepare("SELECT * FROM cekilis ORDER BY zaman DESC").all();
     return json({ ok: true, sonuc: results || [] });
   }
+  if (d && d.islem === "cekilis-sil") {
+    await db.prepare("DELETE FROM cekilis WHERE telefon = ?").bind(String(d.telefon || "")).run();
+    return json({ ok: true });
+  }
   if (d && d.islem === "cekilis-kura") {
     // Kura: tüm katılımcılar arasından şifreleme düzeyinde rastgele, tekrarsız 5 kişi (1. Premium, 2-5 %20 indirim) + 2 yedek
     const { results } = await db.prepare("SELECT * FROM cekilis").all();

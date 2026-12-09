@@ -679,14 +679,19 @@ $("list").addEventListener("submit", async e=>{
 /* Yılbaşı çekilişi */
 let CK = [];
 const ckTel = t => "0"+t.slice(0,3)+" "+t.slice(3,6)+" "+t.slice(6,8)+" "+t.slice(8);
-const ckSatir = (k, et) => `<div class="satir"><span class="mono">${esc(et||"")}</span><div class="ad"><b>${esc(k.ad)}</b><span>@${esc(k.instagram)} · ${esc(k.tur)} · ${esc(new Date(k.tarih).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}))} · ${esc(ckTel(k.telefon))}${k.izin?" · mesaj izni var":""}</span></div><a class="b" href="https://instagram.com/${encodeURIComponent(k.instagram)}" target="_blank" rel="noopener">Instagram</a></div>`;
+const ckSatir = (k, et) => `<div class="satir"><span class="mono">${esc(et||"")}</span><div class="ad"><b>${esc(k.ad)}</b><span>@${esc(k.instagram)} · ${esc(k.tur)} · ${esc(new Date(k.tarih).toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric"}))} · ${esc(ckTel(k.telefon))}${k.izin?" · mesaj izni var":""}</span></div><a class="b" href="https://instagram.com/${encodeURIComponent(k.instagram)}" target="_blank" rel="noopener">Instagram</a>${et?"":`<button class="b ghost" type="button" data-cksil="${esc(k.telefon)}" data-ckad="${esc(k.ad)}">Sil</button>`}</div>`;
 async function cekilisYukle(){
   try{
     CK = (await api("POST",{islem:"cekilis"})).sonuc || [];
     const tur = {}; CK.forEach(k=>tur[k.tur]=(tur[k.tur]||0)+1);
-    $("ckIc").innerHTML = `<div class="msg" style="margin:0 0 8px">${sayi(CK.length)} katılımcı${CK.length?" · "+Object.entries(tur).map(([a,n])=>a+" "+n).join(" · "):""} · son katılım 31 Aralık 23:59</div><div id="ckKazanan"></div>` + CK.slice(0,8).map(k=>ckSatir(k,"")).join("");
+    $("ckIc").innerHTML = `<div class="msg" style="margin:0 0 8px">${sayi(CK.length)} katılımcı${CK.length?" · "+Object.entries(tur).map(([a,n])=>a+" "+n).join(" · "):""} · son katılım 31 Aralık 23:59</div><div id="ckKazanan"></div>` + CK.map(k=>ckSatir(k,"")).join("");
   }catch(e){ $("ckIc").innerHTML = `<div class="msg err">Yüklenemedi: ${esc(e.message)}</div>`; }
 }
+$("ckIc").addEventListener("click", async e=>{
+  const b=e.target.closest("[data-cksil]"); if(!b) return;
+  if(!confirm(b.dataset.ckad+" çekilişten silinsin mi? Bu geri alınamaz.")) return;
+  try{ await api("POST",{islem:"cekilis-sil",telefon:b.dataset.cksil}); cekilisYukle(); }catch(err){ alert(err.message); }
+});
 $("ckCsv").addEventListener("click", ()=>{
   const sat = [["Ad Soyad","Telefon","Instagram","Tür","Tarih","Mesaj izni","Katılım"]].concat(CK.map(k=>[k.ad,"0"+k.telefon,"@"+k.instagram,k.tur,k.tarih,k.izin?"Evet":"Hayır",new Date(k.zaman).toLocaleString("tr-TR")]));
   const csv = "\ufeff"+sat.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n");
