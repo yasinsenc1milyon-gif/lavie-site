@@ -1,0 +1,38 @@
+# ad postId revision ytPub tkPub zaman(TR)
+tanitim e0878485-2be2-4cb5-908c-77baccc79e8f 9694c117-acf1b019 f1ee4e20-f422-4c6b-a214-72737772a599 0fe1cacb-51fb-4401-95fe-e2e76961d167 09.12 15:30
+bordo-dugun 8a389c74-feb6-4622-8685-fa5f80a00dab 220f5c10-a2c12812 2cb8bcc2-2333-422f-bf7d-e8795eb57cf5 368f7a05-761f-42a0-ae3e-ce3f4ffb947b 09.12 21:30
+dantel-dugun 10b35106-f5b5-4983-9364-5503b45383ad 3b367d82-3effcc0e b70a62b4-87c2-4a49-a3ba-f1c657289743 422176b7-f916-4243-b7e8-1d9158640749 10.12 15:30
+galeri-dugun a2858b9e-3a01-433e-ac41-93b597df5315 0c39184a-e9cfb66d 06c22fb6-89c0-4b25-b93a-1751ee980acb 36e64f0b-5c59-40f9-9817-cd5a0cdd75d5 10.12 21:30
+dil 87e5a5ee-2692-449f-be25-b1e27618a84b 0dae5450-6b2249f1 c6d968f4-2a01-48f1-baa8-d60bc99389b1 d689af49-9b20-4fe8-90eb-c4a7def32b5a 11.12 15:30
+bordo-nisan 19df4b3e-d415-43a1-be8a-92421f564af6 df53e37b-e679b04e 2895b600-5778-4243-be2e-ab1b6cd8796d d2bd175b-8064-4bb1-9c7a-d18d873979cd 11.12 21:30
+dantel-nisan 3cf9066b-78ba-4a96-9867-5ca026ffd225 933e5a1d-f346534f b20e54ad-195f-4ed1-9e49-21228b55d9cb 7e7e0402-26b0-4cbc-9d6b-264c41ab949c 12.12 12:30
+galeri-nisan e03c4728-6d62-451b-a1c0-8d684e7c9561 0f6401ff-b98d09e4 adc40b7a-4558-4ceb-8dd3-5fab50d53158 01fb0367-2d60-40b4-811c-222cba0b8b85 12.12 19:30
+bordo-kina f8f94a92-eaf4-49ee-ad09-432a327f6fc6 845d4cc9-fa3ae20f bbc7a280-a0e7-4814-a4e4-5210fd7a23fb 6f9d276c-e953-4129-ab08-78464119d8f5 13.12 12:30
+dantel-kina a3cf2a81-b53f-4c29-af38-c2e0d1fff77f 000914be-9eb15032 0ad25ce6-f5c6-4197-82d5-a1f36e404a2d 443cff2c-9cfe-4260-aee3-91a346a3cfde 13.12 19:30
+galeri-kina 4b01b21a-ac27-44db-b3e7-53d507809d44 7f2ed428-b5c1701b 0912cfba-5a92-42de-a702-2c6446fed9d2 32a0d629-fbb8-492c-b7da-c91dc0458979 14.12 12:30
+bordo-soz d4f30842-5ffc-4854-b958-8e0f67e53cad 3b303006-f1e79c55 b29b8bae-30f4-4ea3-8b38-af4521516540 3f7eb72b-b547-4ab4-aec8-f4b2464fd9a4 14.12 19:30
+dantel-soz 1ef07a58-b046-4652-bd19-09cad0236375 67c7719d-ea93ad74 2644d68f-98e0-4b00-9426-6b8ef8a883a9 3ce5f281-5914-4e77-921b-040d0be36d31 15.12 12:30
+galeri-soz 2cc00a60-188f-4528-a789-62b012fa64da 068803cb-bda8ec70 6a04fa5f-6494-446d-862d-75a4ab5fa087 20cd4425-ab5e-4a1f-b29c-af6c0b069150 15.12 19:30
+# YouTube: vidIQ ücretsiz planda günde 3 yükleme (sıfırlama 11:00 TR). TikTok hepsi hemen zamanlanabilir.
+# 9 Ara 01:20: Yasin onayladı (SEO etiketleri eklendi). 14 TikTok hedefi zamanlandı (scheduled).
+# YouTube planı (günde 3): 9 Ara: tanitim, bordo-dugun, dantel-dugun | 10 Ara: galeri-dugun, dil, bordo-nisan | 11 Ara: dantel-nisan, galeri-nisan, bordo-kina | 12 Ara: dantel-kina, galeri-kina, bordo-soz | 13 Ara: dantel-soz, galeri-soz
+# DİKKAT: draft_get YouTube scheduledFor null gösterebiliyor. Yayından önce draft_update ile YouTube publishAt+privacyStatus public tekrar ver, dönen revision ile publicationIds=[ytPub] yayınla, sonra status'ta scheduledFor kontrol et.
+# 9 Ara 11:08 YouTube yüklendi: tanitim raTqzbrwvpA (15:30), bordo-dugun 2xHYcSy8xmc (21:30), dantel-dugun Ig5cjFf1z4A (10 Ara 15:30)
+
+## 2026-12-09 v2 kanca videoları takıldı (YENİ publicationId'ler — eski ytPub/tkPub geçersiz; YouTube'u yayınlamadan önce draft_get ile güncel id/revision al)
+ad | postId | tkPub(scheduled) | ytPub(draft)
+galeri-dugun | a2858b9e-3a01-433e-ac41-93b597df5315 | e4e8c5e1-49c3-4585-80e5-3f2744ce5ac6 | 06c22fb6-89c0-4b25-b93a-1751ee980acb
+dil | 87e5a5ee-2692-449f-be25-b1e27618a84b | 137f1097-8bb5-4e5d-a307-1d54746c437b | c6d968f4-2a01-48f1-baa8-d60bc99389b1
+bordo-nisan | 19df4b3e-d415-43a1-be8a-92421f564af6 | 0a4bbf17-1e0a-487e-be81-318950e773c7 | 2895b600-5778-4243-be2e-ab1b6cd8796d
+dantel-nisan | 3cf9066b-78ba-4a96-9867-5ca026ffd225 | 006a1dcc-6696-43d4-997d-6d2436753f5a | b20e54ad-195f-4ed1-9e49-21228b55d9cb
+galeri-nisan | e03c4728-6d62-451b-a1c0-8d684e7c9561 | 9c1a36ff-04a8-4578-a693-84427657ec8e | adc40b7a-4558-4ceb-8dd3-5fab50d53158
+bordo-kina | f8f94a92-eaf4-49ee-ad09-432a327f6fc6 | d3a46414-5e19-4c76-94c4-1005f8f9e724 | bbc7a280-a0e7-4814-a4e4-5210fd7a23fb
+dantel-kina | a3cf2a81-b53f-4c29-af38-c2e0d1fff77f | 86de1145-0f8b-446f-aded-2d3b082d1ef6 | 0ad25ce6-f5c6-4197-82d5-a1f36e404a2d
+galeri-kina | 4b01b21a-ac27-44db-b3e7-53d507809d44 | 77e9d38e-4872-441e-9939-75b78eed4d99 | 0912cfba-5a92-42de-a702-2c6446fed9d2
+bordo-soz | d4f30842-5ffc-4854-b958-8e0f67e53cad | d2ee8953-575e-415c-8a62-853dc95046ba | b29b8bae-30f4-4ea3-8b38-af4521516540
+dantel-soz | 1ef07a58-b046-4652-bd19-09cad0236375 | 167f32af-e4ad-40b7-a133-7fd0959a4995 | 2644d68f-98e0-4b00-9426-6b8ef8a883a9
+galeri-soz | 2cc00a60-188f-4528-a789-62b012fa64da | 1a3041e5-1d6b-48cf-9808-49bf1cf697bc | 6a04fa5f-6494-446d-862d-75a4ab5fa087
+
+## 2026-12-09 REKLAM videosu (kadın sunuculu, Bordo) — postId 9e00516c-517e-4e72-94d9-4fe3b17ad3bf
+TikTok 3b47392c-be75-496a-8ca5-361b7d03b7b8 hemen gönderildi (20:03).
+YouTube 8bb0fd22-ac4a-455b-8ca4-fdd408337f33 TASLAK: günlük 3 limit doldu. 10.12 11:05 hatırlatmasında İLK BU yayınlanacak (publicationIds=[8bb0...], public, publishAt yok), o gün seri videolarından 2 tanesi gider, kalan bir gün kayar.
