@@ -29,8 +29,8 @@ SSS = [
  ("Dijital davetiye örneklerini kendi isimlerimle görebilir miyim?", "Evet. Her örnekte \"Bu tasarımla oluştur\" düğmesine basıp isimlerinizi, tarihinizi ve mekânınızı yazdığınızda davetiyeniz canlı önizlemede anında görünür. Önizleme ücretsizdir; ödemeyi beğendikten sonra yaparsınız."),
  ("Tasarımlar nişan, düğün, kına ve söz için ayrı mı?", "Hayır. Buradaki tasarımların hepsi her davet türüyle kullanılabilir; seçtiğiniz türe göre başlık (Nişanlanıyoruz, Evleniyoruz, Kına gecemize davetlisiniz gibi) kendiliğinden değişir. Yukarıdaki türü değiştirerek örnekleri o türe göre açabilirsiniz."),
  ("Dijital davetiye nasıl gönderilir?", "Davetiyeniz bir link olarak hazırlanır. Bu linki WhatsApp, SMS ya da sosyal medyadan dilediğiniz kadar kişiye gönderebilirsiniz; misafirlerin uygulama indirmesi gerekmez."),
- ("Bir dijital davetiye kaç TL?", "LaVie'de davetiye sitesi 500 TL'dir ve tek seferlik ödenir; zarf açılışı, müzik, geri sayım, konum, program, katılım (LCV) formu, hatıra defteri ve size özel panel dahildir. Tamamen size özel bir tasarım isterseniz Profesyonel Tasarım paketi 2.000 TL'den başlar."),
- ("Tasarımı ya da bilgileri sonradan değiştirebilir miyim?", "Evet. Size özel panelden tasarımı, yazı stilini, müziği, saat ve mekân bilgilerini dilediğiniz zaman değiştirebilirsiniz; davetiyenizin linki değişmez."),
+ ("Bir dijital davetiye kaç TL?", "LaVie'de davetiye sitesi 500 TL'dir ve tek seferlik ödenir; zarf açılışı, müzik, geri sayım, konum, program, katılım (LCV) formu, hatıra defteri ve size özel panel dahildir. Fotoğraflı ve özel açılışlı el çizimi tasarımlar isterseniz Premium Plan 2.000 TL'dir."),
+ ("Bilgileri sonradan değiştirebilir miyim?", "Evet. Size özel panelden müziği, saat, mekân, program ve davet notunu dilediğiniz zaman değiştirebilirsiniz; davetiyenizin linki değişmez. Seçtiğiniz tasarım sabit kalır."),
 ]
 
 def sayfa():

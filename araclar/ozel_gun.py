@@ -14,7 +14,7 @@ SSS = [
     ("Misafirler katılımını nasıl bildiriyor?", "Davetiyedeki katılım formundan, gelip gelmeyeceğini ve kaç kişi olacağını iki dokunuşla bildirir. Tüm yanıtları size özel panelinizden takip eder, listeyi Excel'e aktarabilirsiniz."),
     ("Davetiyeye IBAN ekleyebilir miyim?", "Evet. Panelinizden isteğe bağlı olarak hesap sahibi adını ve IBAN'ı eklediğinizde davetiyenizde “IBAN'ı kopyala” düğmeli bir hediye bölümü görünür. Boş bırakırsanız bu bölüm hiç görünmez."),
     ("Misafirlerin uygulama indirmesi gerekir mi?", "Hayır. Davetiye bir link olarak WhatsApp, SMS ya da sosyal medyadan paylaşılır ve telefonun tarayıcısında açılır. Misafirler tek dokunuşla etkinliği takvimlerine de ekleyebilir."),
-    ("Fiyatı ne kadar?", "Davetiye sitesi 500 TL, tek seferlik ödeme; abonelik yoktur. Kişiye özel tasarım isterseniz Profesyonel Tasarım paketimiz 2.000 TL'den başlar."),
+    ("Fiyatı ne kadar?", "Davetiye sitesi 500 TL, tek seferlik ödeme; abonelik yoktur. Kişiye özel tasarım isterseniz WhatsApp'tan teklif alabilirsiniz."),
 ]
 
 def degistir(s, eski, yeni, adet=1):
