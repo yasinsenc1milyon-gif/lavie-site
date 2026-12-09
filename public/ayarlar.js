@@ -28,8 +28,35 @@ window.LAVIE_AYAR = {
   ],
 
   // Instagram kullanıcı adın (@ olmadan)
-  INSTAGRAM: "la.viecreative"
+  INSTAGRAM: "la.viecreative",
+
+  // Google Ads dönüşüm takibi: hesap açılınca doldur (boşken hiçbir şey yüklenmez)
+  // ID: "AW-123456789"; etiketler Google Ads > Hedefler > Dönüşümler'deki "send_to" sonundaki kod
+  GOOGLE_ADS: { ID: "", SIPARIS: "", ODEME: "", WHATSAPP: "" }
 };
+
+// Google Ads: gtag'ı yalnızca ID varsa yükler; lavieDonusum("ODEME", 2000, "kod") ile dönüşüm gönderir
+(function () {
+  const G = (window.LAVIE_AYAR || {}).GOOGLE_ADS || {};
+  window.lavieDonusum = function () {};
+  if (!/^AW-\d+$/.test(G.ID || "")) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", G.ID);
+  const s = document.createElement("script"); s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + G.ID; document.head.appendChild(s);
+  window.lavieDonusum = function (tip, deger, kod) {
+    const etiket = G[tip]; if (!etiket) return;
+    const o = { send_to: G.ID + "/" + etiket };
+    if (deger) { o.value = deger; o.currency = "TRY"; }
+    if (kod) o.transaction_id = String(kod);
+    gtag("event", "conversion", o);
+  };
+  document.addEventListener("click", function (e) {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me/' + (window.LAVIE_AYAR.WHATSAPP || "x") + '"]');
+    if (a) window.lavieDonusum("WHATSAPP");
+  }, true);
+})();
 
 // Ortaklık kodu: ?ref=fotoahmet ile gelen ziyaretçi 60 gün boyunca bu ortağa sayılır
 (function () {

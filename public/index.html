@@ -1109,6 +1109,7 @@ $("order").addEventListener("click", async () => {
     j = await r.json();
   } catch (_) {}
   const kod = j && j.ok ? j.slug : null;
+  if (kod) window.lavieDonusum && lavieDonusum("SIPARIS", S.paket === "pro" ? A.PRO_PAKET.fiyat : A.PAKETLER[0].fiyat, kod);
   $("wa").href = `https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent(mesaj(kod, j && j.k))}`;
   $("order").hidden = true; $("wa").hidden = false;
   $("note").textContent = kod ? "Davetiyeniz hazırlandı. Siparişi tamamlamak için WhatsApp'tan gönderin; ödemeden sonra linkiniz açılır." : "Siparişinizi WhatsApp'tan gönderin.";
@@ -1187,6 +1188,7 @@ function odemeBekle(){
   OZAMAN = setInterval(kontrol, 5000); kontrol();
 }
 function odemeTamam(l){
+  try { window.lavieDonusum && lavieDonusum("ODEME", S.paket === "pro" ? A.PRO_PAKET.fiyat : A.PAKETLER[0].fiyat, O && O.c); } catch (_) {}
   const kisa = u => u.replace(/^https?:\/\//, "");
   const paylas = `https://wa.me/?text=${encodeURIComponent("Davetiyemiz: " + l.davetiye)}`;
   sheet(`<div class="ust"><span></span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
