@@ -17,6 +17,7 @@ Kullanıcı: Yasin. Her zaman Türkçe yaz. Site: https://laviedavetiye.com (dij
 
 ## Devam eden işler (Aralık 2026)
 - **Yılbaşı çekilişi**: `/cekilis` (form → `cekilis` tablosu, `functions/api/cekilis.js`). Son katılım 31.12.2026 23:59, sonuç 2 Ocak'ta Instagram'da paylaşılacak ("canlı" deme). 1. kişi Premium davetiye, 2-5. kişiler %20 indirim (elle uygulanır). Yönetimde liste, Excel, sil, "Kura çek" (5 asil + 2 yedek). Post/hikaye üreteçleri `notlar/medya/cekilis_post2.py`, `hikaye.py`.
-- **Premium video serisi**: TikTok'ta hepsi zamanlı. YouTube günde 3 yükleme sınırı → her gün 11:00 (TR) sonrası sıradaki taslakları yayınla. Post/publication id'leri `notlar/medya/taslaklar.txt`; önce `vidiq_social_post_draft_get` ile güncel id/revision al, publishAt + privacyStatus public ayarla, sonra yalnız YouTube publicationId'yi yayınla. Kadın sunuculu reklam videosu (postId 9e00516c-517e-4e72-94d9-4fe3b17ad3bf) YouTube'da ilk sırada bekliyor.
+- **Premium video serisi**: DURDURULDU (9 Ara). Yayınlanmamış 11 video TikTok ve YouTube'da taslak olarak bekliyor (id'ler `notlar/medya/taslaklar.txt`; yeniden başlatılırsa önce `vidiq_social_post_draft_get` ile güncel publicationId/revision al). Kadın sunuculu reklam videosu TikTok'ta yayınlandı, YouTube taslağı postId 9e00516c-517e-4e72-94d9-4fe3b17ad3bf.
+- **Zamanlanmış görevler**: rehber yazısı 2 günde bir (09:47), akşam site kontrolü her gün (19:41). Öğlen güçlendirme ve ücretsiz araç görevleri kapalı.
 - **Google Ads**: ertelendi (bütçe). Plan "LaVie Google Ads Kampanya Planı" belgesinde; dönüşüm kodu `public/ayarlar.js` GOOGLE_ADS (boşken pasif). Hesap 812-901-6831 yarım kaldı (ödeme ekranı).
 - Geçici GitHub dalı `medya-gecici` (video yüklemek için) silinmedi; kullanıcı silebilir.
