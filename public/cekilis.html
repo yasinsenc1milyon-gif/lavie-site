@@ -87,7 +87,7 @@ footer{background:var(--derin);color:#bfa9a0;font-size:.85rem;padding:28px 0}foo
     <div class="odul bir"><div class="s">1. kişi</div><b>Premium Dijital Davetiye</b><span>Fotoğraflı tasarım, özel açılış, 10 müzik, yabancı dil ve misafir albümü. 2.000 TL değerinde.</span></div>
     <div class="odul"><div class="s">2, 3, 4 ve 5. kişiler</div><b>%20 indirim</b><span>Basic ya da Premium davetiyede geçerli.</span></div>
   </div>
-  <div class="tarih"><span>Son katılım <b>31 Aralık, 23:59</b></span><span>Kura <b>2 Ocak</b>, Instagram'da canlı</span></div>
+  <div class="tarih"><span>Son katılım <b>31 Aralık, 23:59</b></span><span>Kura sonucu <b>2 Ocak</b>'ta paylaşılacak</span></div>
   <a class="btn" href="#katil">Hemen katıl</a>
 </div></section>
 
@@ -129,7 +129,7 @@ footer{background:var(--derin);color:#bfa9a0;font-size:.85rem;padding:28px 0}foo
   <div class="tamam" id="tamam" hidden>
     <div class="tik"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div>
     <h3 id="tamBas">Katılımın alındı</h3>
-    <p id="tamMet">Takip ve etiket şartını da tamamladıysan kuradasın. Sonuçları 2 Ocak'ta Instagram'da canlı açıklayacağız.</p>
+    <p id="tamMet">Takip ve etiket şartını da tamamladıysan kuradasın. Kura sonucu 2 Ocak'ta Instagram sayfamızda paylaşılacak.</p>
     <a class="btn" href="/?ref=cekilis#premium">Davetiyeni isimlerinle önizle</a>
     <a class="ikinci" href="https://instagram.com/la.viecreative" target="_blank" rel="noopener">Instagram'da gönderiye git</a>
   </div>
@@ -142,7 +142,7 @@ footer{background:var(--derin);color:#bfa9a0;font-size:.85rem;padding:28px 0}foo
       <li>Çekilişi LaVie Creative Studio (laviedavetiye.com) düzenler. Katılım ücretsizdir, satın alma şartı yoktur.</li>
       <li>18 yaşından büyük, Türkiye'de yaşayan ve 2027 yılı içinde düğünü, nişanı ya da sözü olan kişiler katılabilir.</li>
       <li>Kuraya girmek için @la.viecreative hesabını takip etmek, çekiliş gönderisine en az 2 arkadaşı etiketleyerek yorum yapmak ve bu formu doldurmak gerekir. Her telefon numarası bir kez katılabilir.</li>
-      <li>Son katılım 31 Aralık 2026 saat 23:59'dur. Kura 2 Ocak 2027'de tüm geçerli katılımcılar arasından rastgele çekilir ve Instagram'da canlı yayınlanır. 5 asil ve 2 yedek belirlenir.</li>
+      <li>Son katılım 31 Aralık 2026 saat 23:59'dur. Kura tüm geçerli katılımcılar arasından rastgele çekilir; sonuç 2 Ocak 2027'de Instagram sayfamızda paylaşılır. 5 asil ve 2 yedek belirlenir.</li>
       <li>1. kişi bir adet Premium Dijital Davetiye kazanır. 2, 3, 4 ve 5. kişiler Basic ya da Premium davetiyede tek seferlik %20 indirim kazanır. İndirimler 31 Aralık 2027'ye kadar geçerlidir.</li>
       <li>Ödüller devredilemez, nakde ya da başka bir ürüne çevrilemez.</li>
       <li>Kazananlara Instagram mesajı ve formdaki telefon numarasından ulaşılır. 3 gün içinde dönüş yapmayan ya da şartları sağlamayan kazananın yerine sıradaki yedek geçer.</li>
@@ -176,7 +176,7 @@ $("f").addEventListener("submit", async e => {
     const r = await fetch("/api/cekilis", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
     const j = await r.json();
     if (!j.ok) throw new Error(j.hata === "kapandi" ? "Çekiliş katılımı sona erdi." : "Bilgileri kontrol edip tekrar dene.");
-    if (j.zaten) { $("tamBas").textContent = "Zaten katıldın"; $("tamMet").textContent = "Bu numarayla katılımın daha önce alınmış, kuradasın. Sonuçlar 2 Ocak'ta Instagram'da."; }
+    if (j.zaten) { $("tamBas").textContent = "Zaten katıldın"; $("tamMet").textContent = "Bu numarayla katılımın daha önce alınmış, kuradasın. Kura sonucu 2 Ocak'ta Instagram sayfamızda paylaşılacak."; }
     $("f").hidden = true; $("tamam").hidden = false; $("tamam").scrollIntoView({ block: "center", behavior: "smooth" });
   } catch (err) {
     h.textContent = err.message || "Bağlantı sorunu, tekrar dene."; h.hidden = false;
