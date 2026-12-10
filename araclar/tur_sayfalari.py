@@ -342,14 +342,14 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 
 # "Yeni eklenenler" bölümü (/rehber ve /araclar en üstünde). İlk sıradaki sezona uygun içeriktir.
 YENILER = [
+ dict(slug="cekilis", ad="Yılbaşı çekilişi", tip="Kampanya", tarih="9 Aralık 2026", sezon="Yılbaşı",
+      ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
  dict(slug="dugun-programi-olusturucu", ad="Düğün programı oluşturucu", tip="Araç", tarih="8 Aralık 2026",
       ozet="Düğün, nişan, kına ve söz için saat saat akış: adımları ve süreleri düzenleyin, programı kopyalayıp davetiyenize ekleyin, ekibiniz için yazdırın."),
  dict(slug="komik-davetiye-sozleri", ad="Komik davetiye sözleri", tip="Rehber", tarih="7 Aralık 2026",
       ozet="Düğün, nişan, kına ve söz için esprili ama saygılı 33 davetiye sözü ve eğlenceli LCV notları; kopyalayıp davetiyenize ekleyin."),
- dict(slug="kisa-davetiye-sozleri", ad="Kısa davetiye sözleri", tip="Rehber", tarih="6 Aralık 2026",
-      ozet="Düğün, nişan, kına ve söz için tek satırlık 40 kısa davetiye sözü; kopyalayıp dijital davetiyenize ekleyin."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
