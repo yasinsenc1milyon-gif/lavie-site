@@ -19,6 +19,7 @@ SAYFALAR = [
   rehberler=[("dugun-davetiyesi-sozleri","Düğün davetiyesi sözleri","Resmi, samimi, kısa ve dini örneklerle kopyalayıp kullanabileceğiniz davet metinleri."),
              ("kisa-davetiye-sozleri","Kısa davetiye sözleri","Düğün, nişan, kına ve söz için tek satırlık, sade 40 örnek; kopyalayıp davetiyenize ekleyin."),
              ("komik-davetiye-sozleri","Komik davetiye sözleri","Esprili ama saygılı 33 örnek ve eğlenceli LCV notları; samimi bir düğün davetiyesi için."),
+             ("dini-davetiye-sozleri","Dini davetiye sözleri","Ayet ve hadis mealli, dualı 26 örnek; sure ve ayet numaralarıyla, kopyalayıp davetiyenize ekleyin."),
              ("nikah-davetiyesi-sozleri","Nikah davetiyesi sözleri","Yalnızca nikah, nikah + kokteyl ya da nikah + yemek için klasik, modern ve romantik davet metinleri."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","İsimlerinizi ve tarihinizi yazın, size özel düğün davetiyesi sözü hazırlansın."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Bilgileri hazırlamaktan WhatsApp'ta paylaşıma ve LCV takibine kadar adım adım anlatım."),
@@ -346,10 +347,10 @@ YENILER = [
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
+ dict(slug="dini-davetiye-sozleri", ad="Dini davetiye sözleri", tip="Rehber", tarih="11 Aralık 2026",
+      ozet="Ayet ve hadis mealli, dualı 26 düğün, nişan, söz ve kına davetiyesi sözü; kaynaklarıyla birlikte kopyalayıp kullanın."),
  dict(slug="dugun-programi-olusturucu", ad="Düğün programı oluşturucu", tip="Araç", tarih="8 Aralık 2026",
       ozet="Düğün, nişan, kına ve söz için saat saat akış: adımları ve süreleri düzenleyin, programı kopyalayıp davetiyenize ekleyin, ekibiniz için yazdırın."),
- dict(slug="komik-davetiye-sozleri", ad="Komik davetiye sözleri", tip="Rehber", tarih="7 Aralık 2026",
-      ozet="Düğün, nişan, kına ve söz için esprili ama saygılı 33 davetiye sözü ve eğlenceli LCV notları; kopyalayıp davetiyenize ekleyin."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
