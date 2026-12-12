@@ -181,6 +181,29 @@ html,body{margin:0;background:#e9e6e3}
 .mz.a-gram.caliyor .nt+.nt{animation-delay:1.2s;left:22px}
 @keyframes aNota{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-18px,-40px) rotate(-15deg)}}
 @media (prefers-reduced-motion:reduce){.mz.a-gram img,.mz.a-gram .nt,.zarf.a-acilis .a-ip i{animation:none!important}}
+
+/* Kuğulu Zarf: çayır zemininde mühürlü bordo zarf; açılınca mühür kalkar, kuğu astarlı zarf açılır */
+.zarf.k-acilis{background:#3a4030 url(/tasarim/kugu/arka.jpg) center/cover;transition:opacity .9s ease}
+.zarf.k-acilis::after{display:none}
+.zarf.k-acilis .ic{gap:18px;max-width:100%;width:min(100%,480px);position:relative}
+.k-acilis .k-oad{max-width:100%;padding:0 4%;font-family:"Pinyon Script",cursive;font-size:clamp(2.6rem,14vw,4.2rem);line-height:1.1;color:#fbf5ea;text-shadow:0 3px 10px rgba(0,0,0,.55);white-space:nowrap}
+.k-acilis .sahne{width:84%;perspective:none}
+.k-acilis .k-oz{position:relative;aspect-ratio:1100/782}
+.k-acilis .k-oz img{position:absolute;display:block;filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));transition:opacity .8s ease,transform .9s cubic-bezier(.3,.7,.3,1)}
+.k-acilis .k-oz .zf{inset:0;width:100%}
+.k-acilis .k-oz .za{left:12%;width:76%;bottom:-6%;opacity:0;transform:translateY(12%) scale(.92)}
+.k-acilis .k-oz .mh{left:50%;top:56%;width:26%;transform:translate(-50%,-40%)}
+.k-acilis .kc{position:absolute;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));transition:transform 1.2s ease}
+.k-acilis .kc1{left:-5%;top:14%;width:24%;z-index:2}
+.k-acilis .kc2{right:-1%;bottom:-14%;width:18%}
+.k-acilis .k-ip{font-family:"Cinzel",serif;font-size:clamp(.8rem,4.2vw,1.05rem);letter-spacing:.06em;text-transform:uppercase;color:#fbf5ea;text-decoration:underline;text-underline-offset:5px;text-shadow:0 2px 6px rgba(0,0,0,.6);transition:opacity .4s}
+@media (prefers-reduced-motion:no-preference){.k-acilis .k-ip{animation:zNabiz 2.4s ease-in-out infinite}}
+.zarf.k-acilis.acik .k-ip{opacity:0}
+.zarf.k-acilis.acik .k-oz .mh{transform:translate(-50%,-90%) scale(1.25);opacity:0;transition-duration:.6s}
+.zarf.k-acilis.acik .k-oz .zf{opacity:0;transform:translateY(6%) scale(.96);transition-delay:.25s}
+.zarf.k-acilis.acik .k-oz .za{opacity:1;transform:none;transition-delay:.35s}
+.zarf.k-acilis.acik .kc1{transform:translate(-6%,-6%) rotate(-4deg)}
+.zarf.k-acilis.acik .kc2{transform:translate(6%,6%) rotate(4deg)}
 </style>
 </head>
 <body>
@@ -314,6 +337,17 @@ html,body{margin:0;background:#e9e6e3}
       <div class="a-ip"><i></i><span>Açmak için dokunun</span></div>
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>`;
   } else
+  if (d.tasarim === "kugu") {
+    const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
+    zarf.classList.add("k-acilis");
+    zarf.innerHTML = `<div class="ic">
+      <img class="kc kc1" src="/tasarim/kugu/cicek-1.webp" alt=""><img class="kc kc2" src="/tasarim/kugu/cicek-2.webp" alt="">
+      <div class="g-ad k-oad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
+      <div class="sahne"><div class="k-oz"><img class="za" src="/tasarim/kugu/zarf-acik.webp" alt=""><img class="zf" src="/tasarim/kugu/zarf.webp" alt=""><img class="mh" src="/tasarim/kugu/muhur.webp" alt=""></div></div>
+      <div class="k-ip">Açmak için tıklayın</div>
+      <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
+    </div>`;
+  } else
   if (d.tasarim === "dantel") {
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("g-acilis", "d-acilis");
@@ -381,6 +415,12 @@ html,body{margin:0;background:#e9e6e3}
       v.addEventListener("ended", kapat); v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime > v.duration - .35) kapat(); });
       const q = v.play(); if (q && q.catch) q.catch(kapat);
       setTimeout(kapat, 9000);
+      return;
+    }
+    if (d.tasarim === "kugu") {
+      zarf.classList.add("acik");
+      setTimeout(() => zarf.classList.add("bitti"), az ? 0 : 1700);
+      setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 300 : 2600);
       return;
     }
     if (galeriAcilis) {
