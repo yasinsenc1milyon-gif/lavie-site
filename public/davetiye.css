@@ -1086,6 +1086,7 @@
 .t-avize footer .lv-imza{margin-top:0}
 /* Galeri kartı kapağı */
 .a-kapak{position:absolute;inset:0;padding:0 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-block:14cqw 12cqw;background:#173d37 url(/tasarim/avize/kapak.jpg) center/cover;color:#f1d7b0;text-align:center}
+.a-kapak.b-akapak{background:#4a1620 url(/tasarim/bordo/kapak.jpg) center/cover;color:#f3dcb4}
 .a-kapak .a-kad{max-width:100%;font-family:"Pinyon Script",cursive;font-size:14cqw;line-height:1.1;white-space:nowrap;text-shadow:0 .6cqw 3cqw rgba(0,0,0,.45)}
 .a-kapak small{font-family:"Cormorant Garamond",serif;font-size:4.4cqw;letter-spacing:.04em;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.5)}
 

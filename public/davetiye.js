@@ -949,8 +949,8 @@
   function kapakHtml(d) {
     if ((d.tasarim || "") === "bordo" && d._kart) { const h = bordoHtml({ ...d, _ornek: true }, "", ozelMi(d.tur || "Düğün"), d.tur || "Düğün"), m = h.match(/<section class="b-serit">[\s\S]*?<\/section>/);
       if (m) return `<div class="b-kkart"><div class="inv t-bordo koleksiyon">${m[0]}</div></div>`; }
-    if ((d.tasarim || "") === "bordo") { const bas = x => (String(x || "").trim()[0] || "").toLocaleUpperCase("tr-TR"); const oz = ozelMi(d.tur || "Düğün");
-      return `<div class="b-kapak"><small>Size bir davetiyemiz var</small><div class="b-kzarf"><i class="kp"></i><span class="b-kmuh"><img src="/tasarim/bordo/muhur-bos.webp" alt=""><b>${oz ? esc(bas(d.gelin)) : esc(bas(d.gelin)) + esc(bas(d.damat))}</b></span></div></div>`; }
+    if ((d.tasarim || "") === "bordo") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
+      return `<div class="a-kapak b-akapak"><div class="a-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><small>Açmak için dokunun</small></div>`; }
     if ((d.tasarim || "") === "kugu") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
       return `<div class="k-kapak"><div class="k-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="k-kzarf"><img class="zf" src="/tasarim/kugu/zarf.webp" alt=""><img class="mh" src="/tasarim/kugu/muhur.webp" alt=""></div><small>Açmak için tıklayın</small></div>`; }
     if ((d.tasarim || "") === "avize") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
