@@ -281,6 +281,7 @@ function bilgiCiz(p){
       ${inp("aile","Aile isimleri","text",'placeholder="Örn. Yılmaz ve Demir aileleri"')}${ta("not","Davet notu",3,"Örn. Hayatımızın en güzel gününde sizleri de aramızda görmekten mutluluk duyarız.")}
       ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}
       ${ta("program","Program (her satıra bir tane)",4,"Örn.\n" + (L.ORNEK_PROGRAM[TASLAK.tur] || "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği"))}
+      ${TASLAK.tasarim === "avize" ? inp("kiyafet","Dress code (kıyafet notu)","text",'maxlength="200" placeholder="Örn. Gece Şıklığı · Black Tie"') : ""}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
       <div class="f hediye-f"><span>Hediye / IBAN (isteğe bağlı)</span>

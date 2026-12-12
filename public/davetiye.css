@@ -999,3 +999,91 @@
 /* Detaylar: büyük harf tarih/mekân için düz rakamlar ve ferah harf aralığı */
 .t-bordo .b-dt b,.t-galeri .b-dt b{font-weight:500;font-size:5.4cqw;letter-spacing:.09em;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .t-bordo .b-tn,.t-dantel .d-td-ic,.t-galeri .g-yazi{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+
+/* ---- Zümrüt Avize (Premium): video sahne, zümrüt zemin, oval kâğıt, pencere, dress code ---- */
+.t-avize{--bg:#1c4741;--bg2:rgba(10,30,27,.28);--fg:#f6efe3;--soft:#e3d4bd;--acc:#d6a56e;--line2:rgba(214,165,110,.5);--fn:"Pinyon Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;--ink:#3b2f24;--cu:#8b5a2e;background:#1c4741;font-size:4.4cqw}
+.t-avize img{display:block;max-width:100%;height:auto}
+.t-avize.koleksiyon section::before{display:none}
+.t-avize section+section{border-top:0}
+.t-avize .a-yesil{background:#1c4741}
+.t-avize h3{font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:12cqw;line-height:1.1;color:var(--acc);margin:0 0 4cqw}
+/* 1) Sahne */
+.t-avize .a-sahne{min-height:0;aspect-ratio:9/16;padding:0;display:block;background:#e9dcc6 url(/tasarim/avize/sahne.jpg) center/cover}
+.t-avize .a-sahne .a-bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-avize .a-sahne .a-ad{position:absolute;left:18%;right:18%;top:46.5%;text-align:center;color:#7b4a22}
+.t-avize .a-ust{font-style:italic;font-size:5.2cqw;letter-spacing:.06em;color:#7a5634}
+.t-avize .a-isim{font-family:"Pinyon Script",cursive;font-weight:400;font-size:15cqw;line-height:1.05;margin:.5cqw 0 0;color:#7b4a22;white-space:nowrap}
+.t-avize .a-isim span{display:block;font-size:.55em;line-height:1;margin:-.5cqw 0}
+.t-avize .a-tarih{margin-top:3cqw;font-size:5.2cqw;font-weight:600;letter-spacing:.12em;color:#6d4a2a}
+.t-avize .a-gun{font-size:4.4cqw;letter-spacing:.08em;color:#7a5634}
+.t-avize .a-sahne .a-asagi{position:absolute;left:50%;bottom:1.5%;width:10cqw;height:10cqw;margin-left:-5cqw;border-radius:50%;background:rgba(20,54,49,.7);display:grid;place-items:center}
+.t-avize .a-asagi::after{content:"";width:2.6cqw;height:2.6cqw;border:solid #f6efe3;border-width:0 2px 2px 0;transform:translateY(-.6cqw) rotate(45deg)}
+@media (prefers-reduced-motion:no-preference){.t-avize .a-asagi{animation:aBob 2s ease-in-out infinite}}
+@keyframes aBob{50%{transform:translateY(1.6cqw)}}
+/* 2) Geri sayım */
+.t-avize section.a-sayac{padding:14cqw 6cqw 2cqw;background:linear-gradient(#143631,#1c4741 40%)}
+.t-avize .a-not{font-style:italic;color:var(--soft);margin:0 auto 6cqw;max-width:84cqw;line-height:1.45}
+.t-avize .fam{margin:-3cqw 0 6cqw}
+.t-avize .cd{max-width:86cqw;margin:0 auto}
+.t-avize .cd div{border-radius:2.6cqw;border-color:var(--line2)}
+.t-avize .cd b{font-weight:600;font-size:8.6cqw;color:var(--acc)}
+.t-avize .cd small{letter-spacing:.04em;text-transform:none;font-size:3.4cqw;color:var(--soft)}
+.t-avize .takvim .ibtn{color:var(--acc);border-color:var(--line2)}
+.t-avize .a-isik{overflow:hidden;padding-top:5cqw}
+.t-avize .a-isik img{width:112%;max-width:none;margin:0 -6%;transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){.t-avize .a-isik img{animation:aSway 6s ease-in-out infinite}}
+@keyframes aSway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
+/* 3) Detaylar: oval kâğıt */
+.t-avize section.a-detay{padding:4cqw 5cqw 12cqw}
+.t-avize .a-oval{position:relative;width:min(100%,94cqw);margin:0 auto;filter:drop-shadow(0 2.5cqw 5cqw rgba(0,0,0,.35))}
+.t-avize .a-oval img{width:100%}
+.t-avize .a-oval-ic{position:absolute;left:20%;right:21%;top:19%;bottom:20%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);gap:.6cqw}
+.t-avize .a-oval-ic small{font-size:3.2cqw;letter-spacing:.2em;font-weight:600;color:var(--cu)}
+.t-avize .a-mekan{font-family:"Pinyon Script",cursive;font-weight:400;font-size:7.6cqw;line-height:1.1;color:#6b3f1c;overflow-wrap:anywhere}
+.t-avize .a-adres{font-size:3.6cqw;line-height:1.4}
+.t-avize .a-orn{display:block;width:30%;height:1px;margin:3.5cqw 0;background:linear-gradient(90deg,transparent,var(--cu),transparent);position:relative}
+.t-avize .a-orn::after{content:"";position:absolute;left:50%;top:50%;width:2cqw;height:2cqw;background:var(--cu);transform:translate(-50%,-50%) rotate(45deg)}
+.t-avize .a-saat{font-size:9cqw;font-weight:500;line-height:1;color:#6b3f1c}
+.t-avize .a-btn{display:inline-block;margin-top:6cqw;padding:3.4cqw 7cqw;border-radius:99px;background:var(--acc);color:#1a3631;text-decoration:none;font-size:4.4cqw;font-weight:600;letter-spacing:.04em}
+/* 4) Program: pencere */
+.t-avize section.a-prog{padding:6cqw 6cqw 12cqw}
+.t-avize .a-pencere{position:relative;width:70cqw;margin:0 auto}
+.t-avize .a-pencere img{width:100%}
+.t-avize .a-pencere h3{position:absolute;left:33.4%;right:35.3%;top:41%;bottom:8%;display:flex;align-items:center;justify-content:center;margin:0;font-size:6.4cqw;line-height:1.15}
+.t-avize ol.a-akis{list-style:none;margin:6cqw auto 0;padding:0;max-width:86cqw;text-align:center}
+.t-avize ol.a-akis li{display:flex;flex-direction:column;align-items:center;padding:3.4cqw 0}
+.t-avize ol.a-akis li::after{display:none}
+.t-avize ol.a-akis li::before{display:none}
+.t-avize ol.a-akis li+li::before{display:block;content:"";position:static;width:2.4cqw;height:2.4cqw;margin-bottom:5cqw;background:var(--acc);opacity:1;transform:rotate(45deg)}
+.t-avize ol.a-akis time{font-size:6.6cqw;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1.2}
+.t-avize ol.a-akis b{display:block;letter-spacing:0;font-family:var(--fd);color:var(--fg);font-size:5.4cqw;font-weight:600;line-height:1.3}
+/* 5) Dress code */
+.t-avize section.a-dress{padding:4cqw 5cqw 12cqw}
+.t-avize .a-dans{width:100%;margin:0 auto 2cqw}
+.t-avize .a-kart,.t-avize .a-kagitlar>section.x,.t-avize .a-kagitlar>section:not(.x){position:relative;margin:0 auto;padding:8cqw 6cqw 7cqw;max-width:90cqw;background:#fbf7ef radial-gradient(circle at 30% 20%,#fffdf8,#f3ebdc 90%);color:var(--ink);border-radius:.8cqw;box-shadow:0 3cqw 7cqw rgba(0,0,0,.35)}
+.t-avize .a-kart::before,.t-avize .a-kagitlar>section::before{content:"";display:block;position:absolute;inset:2.4cqw;border:1px solid #c39a63;outline:1px solid rgba(195,154,99,.55);outline-offset:-1.4cqw;pointer-events:none}
+.t-avize .a-kart h3,.t-avize .a-kagitlar>section h3{color:var(--cu)}
+.t-avize .a-kod{margin:0 0 5cqw;font-size:5.4cqw;font-weight:600;letter-spacing:.04em;color:#4a3626}
+.t-avize .a-renk{display:flex;flex-wrap:wrap;justify-content:center;gap:3cqw;font-size:3.4cqw;color:#5b4632}
+.t-avize .a-renk span{display:flex;flex-direction:column;align-items:center;gap:1.5cqw}
+.t-avize .a-renk i{width:9cqw;height:9cqw;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #c39a63}
+.t-avize section.a-fp{padding:0 8cqw 12cqw}
+.t-avize .a-fp p{color:var(--soft);font-style:italic;margin:4cqw auto 0;max-width:80cqw}
+/* 6) Katılım, hediye, hatıra defteri: kâğıt kartlar */
+.t-avize .a-kagitlar{padding:0 5cqw 6cqw;display:grid;gap:10cqw}
+.t-avize .a-kagitlar>section{--fg:#3b2f24;--soft:#6b5844;--acc:#1c4741;--bg:#fbf7ef;--bg2:#f3ebdc;--line2:rgba(139,90,46,.3)}
+.t-avize .a-kagitlar>section{width:100%;overflow:visible}
+.t-avize .a-kagitlar>section > *{position:relative}
+.t-avize .a-kagitlar p,.t-avize .a-kagitlar .knot{color:#5b4632}
+.t-avize .a-kagitlar input,.t-avize .a-kagitlar select,.t-avize .a-kagitlar textarea{background:#fffdf9;border:1px solid #d4bc98;color:var(--ink);border-radius:1.6cqw}
+.t-avize .a-kagitlar .ibtn{border-color:#1c4741;color:#1c4741;border-radius:99px}
+.t-avize .a-kagitlar .ibtn.solid{background:#1c4741;color:#f6efe3}
+.t-avize .a-kagitlar .rsvp-ok,.t-avize .a-kagitlar .mk,.t-avize .a-kagitlar figcaption,.t-avize .a-kagitlar blockquote{color:var(--ink)}
+.t-avize .a-kagitlar .iban-no{color:var(--ink)}
+.t-avize section.a-son{padding:14cqw 6cqw 4cqw}
+.t-avize .a-imza{font-family:"Pinyon Script",cursive;font-size:10cqw;color:var(--fg)}
+.t-avize footer{color:var(--acc)}
+/* Galeri kartı kapağı */
+.a-kapak{position:absolute;inset:0;padding:0 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-block:14cqw 12cqw;background:#173d37 url(/tasarim/avize/kapak.jpg) center/cover;color:#f1d7b0;text-align:center}
+.a-kapak .a-kad{max-width:100%;font-family:"Pinyon Script",cursive;font-size:14cqw;line-height:1.1;white-space:nowrap;text-shadow:0 .6cqw 3cqw rgba(0,0,0,.45)}
+.a-kapak small{font-family:"Cormorant Garamond",serif;font-size:4.4cqw;letter-spacing:.04em;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.5)}

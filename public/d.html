@@ -160,6 +160,27 @@ html,body{margin:0;background:#e9e6e3}
 .mz{position:fixed;z-index:30;right:max(14px,calc(50vw - 240px + 14px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:var(--bg);color:var(--acc);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);padding:0}
 .mz.inv{min-height:0;height:46px}
 .mz svg{width:20px;height:20px}
+
+/* Zümrüt Avize: video açılış ve gramofon müzik düğmesi */
+.zarf.a-acilis{background:#173d37;cursor:pointer}
+.zarf.a-acilis::after{display:none}
+.zarf.a-acilis .sahne{position:absolute;inset:0;display:flex;justify-content:center}
+.zarf.a-acilis .a-kv{height:100%;width:100%;max-width:min(100%,90dvh);object-fit:cover}
+.zarf.a-acilis .a-kad{position:absolute;left:4%;right:4%;top:9%;text-align:center;font-family:"Pinyon Script",cursive;font-size:clamp(3rem,15vw,4.6rem);line-height:1.05;color:#f1d7b0;text-shadow:0 2px 12px rgba(0,0,0,.45);white-space:nowrap;pointer-events:none}
+.zarf.a-acilis .a-ip{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#f3dfc2;font:500 1.15rem "Cormorant Garamond",serif;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.45);transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.zarf.a-acilis .a-ip i{width:54px;height:54px;border:1.5px solid rgba(243,223,194,.8);border-radius:50%;animation:aNabiz 1.8s ease-out infinite}
+@keyframes aNabiz{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.zarf.a-acilis.acik .a-ip{opacity:0}
+.zarf.a-acilis .ac{position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer}
+.mz.a-gram{width:74px;height:94px;border:0;border-radius:0;background:none;box-shadow:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));overflow:visible}
+.mz.a-gram img{width:100%;height:100%;object-fit:contain;transform-origin:50% 100%}
+.mz.a-gram.caliyor img{animation:aGroove 1.6s ease-in-out infinite}
+@keyframes aGroove{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.03)}}
+.mz.a-gram .nt{position:absolute;top:6px;left:8px;font-size:18px;color:#d6a56e;opacity:0;pointer-events:none}
+.mz.a-gram.caliyor .nt{animation:aNota 2.4s ease-out infinite}
+.mz.a-gram.caliyor .nt+.nt{animation-delay:1.2s;left:22px}
+@keyframes aNota{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-18px,-40px) rotate(-15deg)}}
+@media (prefers-reduced-motion:reduce){.mz.a-gram img,.mz.a-gram .nt,.zarf.a-acilis .a-ip i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -284,6 +305,15 @@ html,body{margin:0;background:#e9e6e3}
     </div>`;
   // Yağlı Boya: zarf yerine çerçeveli fotoğraflı açılış tablosu
   const galeriAcilis = d.tasarim === "galeri" || d.tasarim === "dantel";
+  const avizeAcilis = d.tasarim === "avize";
+  if (avizeAcilis) {
+    const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
+    zarf.classList.add("a-acilis");
+    zarf.innerHTML = `<div class="sahne"><video class="a-kv" src="/tasarim/avize/kapak.mp4" poster="/tasarim/avize/kapak.jpg" muted playsinline preload="auto"></video></div>
+      <div class="g-ad a-kad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
+      <div class="a-ip"><i></i><span>Açmak için dokunun</span></div>
+      <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>`;
+  } else
   if (d.tasarim === "dantel") {
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("g-acilis", "d-acilis");
@@ -324,11 +354,13 @@ html,body{margin:0;background:#e9e6e3}
     document.querySelectorAll("[data-plak]").forEach(p => p.classList.toggle("caliyor", acik));
     mz.querySelector(".cizgi").style.display = acik ? "none" : "";
     mz.setAttribute("aria-label", acik ? "Müziği kapat" : "Müziği aç");
+    mz.classList.toggle("caliyor", acik);
   };
   if (muzikVar) {
     mz = document.createElement("button");
     mz.type = "button"; mz.className = `mz ${tema}`; mz.hidden = true;
     mz.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="cizgi" d="M3 3l18 18"/></svg>`;
+    if (d.tasarim === "avize") { mz.classList.add("a-gram"); mz.innerHTML = `<img src="/tasarim/avize/gramofon.webp" alt=""><span class="nt">&#9834;</span><span class="nt">&#9835;</span><svg class="cizgi" style="display:none" viewBox="0 0 1 1"></svg>`; }
     mz.onclick = () => { M.calisiyor() ? M.durdur() : M.baslat(d.muzik); guncelle(); };
     // Yağlı Boya'daki plak: müziği açar/kapatır ve çalarken döner
     document.addEventListener("click", e => { if (e.target.closest("[data-plak]")) mz.onclick(); });
@@ -341,6 +373,16 @@ html,body{margin:0;background:#e9e6e3}
     if (acildi) return; acildi = true;
     if (muzikVar) { M.baslat(d.muzik); mz.hidden = false; guncelle(); }
     const az = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (avizeAcilis) {
+      const v = zarf.querySelector(".a-kv"); let bitti = false;
+      const kapat = () => { if (bitti) return; bitti = true; zarf.classList.add("bitti"); const bv = document.querySelector(".a-bgv"); if (bv) { const q = bv.play(); if (q && q.catch) q.catch(() => {}); } setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, 1000); };
+      zarf.classList.add("acik");
+      if (az || !v) { kapat(); return; }
+      v.addEventListener("ended", kapat); v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime > v.duration - .35) kapat(); });
+      const q = v.play(); if (q && q.catch) q.catch(kapat);
+      setTimeout(kapat, 9000);
+      return;
+    }
     if (galeriAcilis) {
       zarf.classList.add("acik");
       setTimeout(() => zarf.classList.add("bitti"), az ? 0 : 650);
