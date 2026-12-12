@@ -731,7 +731,7 @@
       <div class="k-zemin" aria-hidden="true"></div>
       <section class="hero k-giris">
         <div class="k-zarf">${kimg("zarf-acik", "k-za", "")}
-          ${muzikVar ? `<button type="button" class="k-plak" data-plak aria-label="Müziği aç veya kapat"><img src="${KG}plak.webp" alt=""></button>` : ""}
+          ${muzikVar ? `<button type="button" class="k-plak" data-plak aria-label="Müziği aç veya kapat"><img src="${KG}plak2.webp" alt=""></button>` : ""}
           ${kimg("muhur", "k-mh", "")}
         </div>
         <div class="k-ikili">

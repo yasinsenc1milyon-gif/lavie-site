@@ -2,3 +2,9 @@
   Cache-Control: public, max-age=2592000, immutable
 /og/*
   Cache-Control: public, max-age=604800
+/davetiye.css
+  Cache-Control: no-cache
+/davetiye.js
+  Cache-Control: no-cache
+/tasarim/*
+  Cache-Control: no-cache
