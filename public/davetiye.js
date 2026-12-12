@@ -731,7 +731,7 @@
       <div class="k-zemin" aria-hidden="true"></div>
       <section class="hero k-giris">
         <div class="k-zarf">${kimg("zarf-acik", "k-za", "")}
-          ${muzikVar ? `<button type="button" class="k-plak" data-plak aria-label="Müziği aç veya kapat"><img src="/tasarim/galeri/plak.webp" alt=""><span>Dinlemek için tıklayın</span></button>` : ""}
+          ${muzikVar ? `<button type="button" class="k-plak" data-plak aria-label="Müziği aç veya kapat"><img src="${KG}plak.webp" alt=""></button>` : ""}
           ${kimg("muhur", "k-mh", "")}
         </div>
         <div class="k-ikili">
@@ -755,7 +755,7 @@
       <section class="k-dugmeler">
         ${kimg("cicek-2", "k-c2", "")}
         <button type="button" class="k-etiket k-rsvp" data-ac="k-lcv" aria-expanded="false" aria-controls="k-lcv">${kimg("etiket", "", "")}<span><b>Rsvp</b><small>İçin tıklayınız</small></span></button>
-        <button type="button" class="k-cer" data-ac="k-detay" aria-expanded="false" aria-controls="k-detay">${kimg("cerceve", "", "")}<span><small>İçin tıklayınız</small><b>Detaylar</b></span></button>
+        <button type="button" class="k-cer" data-ac="k-detay" aria-expanded="false" aria-controls="k-detay">${kimg("cerceve", "", "")}<span><b>Detaylar</b><small>İçin tıklayınız</small></span></button>
       </section>
       <div class="k-acilir" id="k-lcv" hidden><div class="k-kagit">${katilimBlok(d, "Katılım Formu")}</div></div>
       <div class="k-acilir" id="k-detay" hidden><div class="k-kagit">

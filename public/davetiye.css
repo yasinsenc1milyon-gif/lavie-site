@@ -1105,11 +1105,10 @@
 .t-kugu .k-zarf{position:relative;width:74cqw;margin:0 auto}
 .t-kugu .k-za{width:100%;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.4))}
 .t-kugu .k-mh{position:absolute;left:-7cqw;top:44%;width:18cqw;filter:drop-shadow(0 1cqw 1.4cqw rgba(0,0,0,.45));transform:rotate(-8deg)}
-.t-kugu .k-plak{position:absolute;right:-6cqw;top:24%;width:25cqw;padding:0;border:0;background:none;cursor:pointer;z-index:1;display:flex;flex-direction:column-reverse;align-items:center;gap:1.4cqw}
+.t-kugu .k-plak{position:absolute;left:47%;bottom:-6cqw;width:36cqw;padding:0;border:0;background:none;cursor:pointer;z-index:1;border-radius:50%}
 .t-kugu .k-plak img{width:100%;border-radius:50%;filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.55))}
-.t-kugu .k-plak.caliyor img{animation:plakDon 4s linear infinite}
-.t-kugu .k-plak span{font-family:"Cinzel",serif;font-size:2.1cqw;letter-spacing:.1em;text-transform:uppercase;color:#fbf5ea;text-shadow:0 .3cqw .8cqw rgba(0,0,0,.7);white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.t-kugu .k-plak.caliyor img{animation:none}}
+.t-kugu .k-plak img{transition:filter .4s}
+.t-kugu .k-plak.caliyor img{filter:drop-shadow(0 1.5cqw 2cqw rgba(0,0,0,.55)) drop-shadow(0 0 2.4cqw rgba(243,220,192,.55))}
 .t-kugu .k-ikili{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-start;margin-top:-16cqw}
 .t-kugu .k-ayna{position:relative;width:54cqw;flex:none;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.4))}
 .t-kugu .k-ayna-ic{position:absolute;left:21%;right:22%;top:17%;bottom:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
@@ -1144,7 +1143,8 @@
 .t-kugu .k-rsvp{width:42cqw;transform:rotate(-5deg);z-index:1}
 .t-kugu .k-rsvp>span{padding:8% 12%}
 .t-kugu .k-cer{width:52cqw;margin-left:-3cqw;transform:rotate(3deg)}
-.t-kugu .k-cer>span{top:34%;bottom:22%;left:14%;right:14%;inset:34% 14% 22%}
+.t-kugu .k-cer>span{inset:31% 18% 29% 20%;gap:.6cqw}
+.t-kugu .k-cer b{line-height:1}
 .t-kugu .k-cer small{color:#f4ead6}
 .t-kugu .k-etiket.acik,.t-kugu .k-cer.acik{filter:drop-shadow(0 0 2cqw rgba(243,220,192,.6))}
 @media (prefers-reduced-motion:no-preference){.t-kugu .k-rsvp,.t-kugu .k-cer{transition:transform .3s}.t-kugu .k-rsvp:active{transform:rotate(-5deg) scale(.96)}.t-kugu .k-cer:active{transform:rotate(3deg) scale(.96)}}
