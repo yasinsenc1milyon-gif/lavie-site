@@ -37,9 +37,9 @@
       c: "Premium Plan'da davetiye dilini panelden seçersiniz: İngilizce, Almanca, Rusça, Fransızca ve İspanyolca. Açılış, başlıklar, tarih ve katılım formu o dilde görünür." },
     { id: "foto", s: "Misafir fotoğraflarını nasıl toplarım?", k: ["fotograf", "foto", "album", "drive", "resim"],
       c: "Premium Plan'da panelinize Google Drive klasörünüzün linkini eklersiniz; davetiyede \"Fotoğraf yükle\" düğmesi çıkar ve misafirler fotoğrafları doğrudan sizin klasörünüze yükler. Fotoğraflı tasarımlarda kendi fotoğraflarınızı da ekleyebilirsiniz." },
-    { id: "turler", s: "Nişan, kına, sünnet için de var mı?", k: ["nisan", "kina", "soz", "sunnet", "dogum gunu", "baby", "mevlit", "nikah"],
-      c: "Evet. Düğün, nişan, söz ve kına davetiyelerinin yanında sünnet, doğum günü, baby shower ve mevlit davetiyeleri de hazırlıyoruz.",
-      b: [["Diğer kutlamalar", "/ozel-gun-davetiyesi"]] },
+    { id: "turler", s: "Nişan, kına, söz için de var mı?", k: ["nisan", "kina", "soz", "nikah"],
+      c: "Evet. Düğün, nişan, söz ve kına davetiyeleri hazırlıyoruz; her tasarımı bu dört davet türü için kullanabilirsiniz.",
+      b: [["Tasarımlara bak", bag("#premium")]] },
     { id: "yayin", s: "Davetiye ne kadar yayında kalır?", k: ["yayinda kal", "ne kadar sure", "silin", "kapanir", "gizlilik", "kvkk"],
       c: "Davetiyeniz etkinlikten 30 gün sonrasına kadar yayında kalır. Gizliliğiniz için bilgileriniz etkinlikten 45 gün sonra kalıcı olarak silinir; listenizi öncesinde Excel'e indirebilirsiniz." },
     { id: "ozel", s: "Bana özel tasarım yapılır mı?", k: ["ozel tasarim", "kisiye ozel", "konsept", "kendi tasarim", "sifirdan", "logo"],
@@ -71,14 +71,16 @@
 
   // Görünüm
   const css = `
-.lv-balon{position:fixed;right:6px;bottom:0;z-index:26;width:72px;height:136px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .3s ease}
+.lv-balon{position:fixed;right:6px;bottom:0;z-index:26;width:72px;height:104px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .3s ease}
 .lv-balon img{width:72px;height:auto;display:block;transform-origin:50% 100%;animation:lvSal 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(42,8,14,.16))}
-.lv-balon .lv-ip{position:absolute;right:calc(100% - 6px);top:22px;display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;color:#5a1a26;font:500 12.5px/1 "Jost",system-ui,sans-serif;padding:8px 12px 8px 10px;border-radius:999px 999px 4px 999px;border:1px solid #eadbd5;box-shadow:0 10px 24px -12px rgba(42,8,14,.45);transition:transform .3s,opacity .3s}
-.lv-balon .lv-ip svg{width:15px;height:15px;flex:none}
-.lv-balon .lv-ip b{font-weight:600}
-.lv-balon .lv-ip .lv-uzun{display:inline-block;vertical-align:bottom;white-space:pre;max-width:0;overflow:hidden;transition:max-width .4s ease}
-.lv-balon.ipucu .lv-ip .lv-uzun{max-width:220px}
-.lv-balon:hover .lv-ip{transform:translateX(-3px)}
+.lv-baloncuk{position:fixed;right:80px;bottom:62px;z-index:27;width:min(230px,calc(100vw - 110px));background:#fff;border:1px solid #eadbd5;border-radius:16px 16px 4px 16px;box-shadow:0 18px 36px -18px rgba(42,8,14,.45);padding:12px 30px 12px 14px;font:400 13px/1.45 "Jost",system-ui,sans-serif;color:#3a2a2e;cursor:pointer;opacity:0;transform:translateY(8px) scale(.97);transform-origin:100% 100%;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s,bottom .3s}
+.lv-baloncuk.gor{opacity:1;transform:none;visibility:visible}
+.lv-baloncuk b{color:#5a1a26;font-weight:600}
+.lv-baloncuk button{position:absolute;top:6px;right:6px;width:22px;height:22px;border:0;border-radius:50%;background:#f6eeea;color:#7a6d6f;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center}
+body.bar-acik .lv-baloncuk{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+@media (max-width:520px){body.bar-acik .lv-baloncuk{bottom:calc(166px + env(safe-area-inset-bottom,0px))}}
+body.cta-acik:not(.bar-acik) .lv-baloncuk{bottom:98px}
+body.lv-acik .lv-baloncuk{display:none}
 .lv-balon:focus-visible{outline:2px solid #c6a15b;outline-offset:2px;border-radius:12px}
 body.bar-acik .lv-balon{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){body.bar-acik .lv-balon{bottom:calc(108px + env(safe-area-inset-bottom,0px))}}
@@ -126,7 +128,7 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
 
   const balon = document.createElement("button");
   balon.type = "button"; balon.className = "lv-balon"; balon.setAttribute("aria-label", "Vie ile konuşun, sorularınızı yanıtlasın");
-  balon.innerHTML = '<span class="lv-ip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span><span class="lv-uzun">Merhaba, ben <b>Vie</b>. </span>Soru sor</span></span><img src="/balon.svg" alt="" width="72" height="134">';
+  balon.innerHTML = '<img src="/balon.svg" alt="" width="72" height="102">';
   const pano = document.createElement("div");
   pano.className = "lv-pano"; pano.setAttribute("role", "dialog"); pano.setAttribute("aria-label", "Vie, LaVie asistanı"); pano.setAttribute("aria-hidden", "true");
   pano.innerHTML = `
@@ -138,7 +140,10 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
       <a class="lv-waalt" href="${wa()}" target="_blank" rel="noopener">${WA_SVG}Bir tasarımcıyla WhatsApp'tan konuşun</a>
       <div class="lv-not">Kart ya da kimlik bilgilerinizi buraya yazmayın</div>
     </div>`;
-  document.body.appendChild(balon); document.body.appendChild(pano);
+  const baloncuk = document.createElement("div");
+  baloncuk.className = "lv-baloncuk"; baloncuk.setAttribute("role", "button"); baloncuk.tabIndex = 0;
+  baloncuk.innerHTML = 'Merhaba, ben <b>Vie</b>! Davetiyeni hazırlarken takıldığın bir yer olursa yardımcı olurum.<button type="button" aria-label="Kapat">&times;</button>';
+  document.body.appendChild(balon); document.body.appendChild(baloncuk); document.body.appendChild(pano);
   const akis = pano.querySelector(".lv-akis"), cip = pano.querySelector(".lv-cip"), inp = pano.querySelector("input");
 
   const butonlar = (b, w) => {
@@ -184,6 +189,11 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
   pano.querySelector(".lv-form").addEventListener("submit", e => { e.preventDefault(); const q = inp.value.trim(); if (!q || mesgul) return; inp.value = ""; cevapla(q, bul(q)); });
   akis.addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a) kapat(); });
 
-  // Açılışta balonun yanında "Merhaba, ben Vie. Soru sor" yazısı belirir, sonra kısa "Soru sor" hali kalır
-  setTimeout(() => { if (!pano.classList.contains("acik")) { balon.classList.add("ipucu"); setTimeout(() => balon.classList.remove("ipucu"), 7000); } }, 3500);
+  // Karşılama baloncuğu: kapatılana ya da sohbet açılana kadar balonun yanında durur (oturum başına bir kez)
+  const baloncukKapat = () => { baloncuk.classList.remove("gor"); try { sessionStorage.setItem("lv_baloncuk", "1"); } catch (_) {} };
+  baloncuk.addEventListener("click", e => { if (e.target.closest("button")) { e.stopPropagation(); baloncukKapat(); return; } baloncukKapat(); ac(); });
+  baloncuk.addEventListener("keydown", e => { if (e.key === "Enter") { baloncukKapat(); ac(); } });
+  balon.addEventListener("click", baloncukKapat);
+  let goruldu = false; try { goruldu = !!sessionStorage.getItem("lv_baloncuk"); } catch (_) {}
+  if (!goruldu) setTimeout(() => { if (!pano.classList.contains("acik")) baloncuk.classList.add("gor"); }, 3000);
 })();
