@@ -1082,7 +1082,8 @@
 .t-avize .a-kagitlar .iban-no{color:var(--ink)}
 .t-avize section.a-son{padding:14cqw 6cqw 4cqw}
 .t-avize .a-imza{font-family:"Pinyon Script",cursive;font-size:10cqw;color:var(--fg)}
-.t-avize footer{color:var(--acc)}
+.t-avize footer{color:var(--acc);padding-top:2cqw}
+.t-avize footer .lv-imza{margin-top:0}
 /* Galeri kartı kapağı */
 .a-kapak{position:absolute;inset:0;padding:0 4cqw;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-block:14cqw 12cqw;background:#173d37 url(/tasarim/avize/kapak.jpg) center/cover;color:#f1d7b0;text-align:center}
 .a-kapak .a-kad{max-width:100%;font-family:"Pinyon Script",cursive;font-size:14cqw;line-height:1.1;white-space:nowrap;text-shadow:0 .6cqw 3cqw rgba(0,0,0,.45)}

@@ -693,7 +693,7 @@
         ${defterBlok(d, ek, tur)}
       </div>
       <section class="a-yesil a-son"><h3>Teşekkür Ederiz</h3><div class="a-imza">${oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} &amp; ${esc(ilkAd(damatAd))}`}</div></section>
-      <footer class="a-yesil">${oz ? esc(gelinAd) : `${esc(gelinAd)} &amp; ${esc(damatAd)}`}${imzaLink(d)}</footer>
+      <footer class="a-yesil">${imzaLink(d)}</footer>
     </div>`;
   }
 
