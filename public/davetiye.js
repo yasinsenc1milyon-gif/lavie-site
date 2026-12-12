@@ -849,7 +849,9 @@
       el.style.fontSize = "";
       const ust = el.parentElement, cs = getComputedStyle(ust);
       // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
-      const sinir = ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      let sinir = ust.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      // Mutlak konumlu yazılarda (açılış ekranındaki isimler) kendi kutusu sınırdır
+      if (getComputedStyle(el).position === "absolute" && el.clientWidth > 0) sinir = Math.min(sinir, el.clientWidth);
       // Satır içi/flex öğelerde kendi genişliği de ölçülür
       const tasma = () => el.scrollWidth > sinir;
       if (!(sinir > 0) || !tasma()) return;

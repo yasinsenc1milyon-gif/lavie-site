@@ -378,7 +378,7 @@ html,body{margin:0;background:#e9e6e3}
   document.body.appendChild(zarf);
   document.body.style.overflow = "hidden";
   // Açılış ekranındaki isimler ekrana sığsın
-  const zSig = () => window.Lavie.sigdir(zarf); requestAnimationFrame(zSig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(zSig);
+  const zSig = () => window.Lavie.sigdir(zarf); requestAnimationFrame(zSig); if (document.fonts && document.fonts.ready) document.fonts.ready.then(zSig); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", zSig); addEventListener("resize", zSig); setTimeout(zSig, 800); setTimeout(zSig, 2500);
 
   // Müzik düğmesi
   const M = window.LavieMuzik;
