@@ -204,6 +204,21 @@ html,body{margin:0;background:#e9e6e3}
 .zarf.k-acilis.acik .k-oz .za{opacity:1;transform:none;transition-delay:.35s}
 .zarf.k-acilis.acik .kc1{transform:translate(-6%,-6%) rotate(-4deg)}
 .zarf.k-acilis.acik .kc2{transform:translate(6%,6%) rotate(4deg)}
+
+/* Bordo Vintage: video açılış */
+.b-vacilis{background:#2a080e;color:#f3ead9}
+.b-vacilis .ic{position:absolute;inset:0;display:block}
+.b-vsahne{position:absolute;inset:0;width:100%;height:100%}
+.b-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#2a080e}
+.b-vacilis .b-vust,.b-vacilis .b-vipucu{position:absolute;left:0;right:0;text-align:center;z-index:2;
+  font-family:"Jost",sans-serif;letter-spacing:.26em;text-transform:uppercase;font-size:3.6vw;color:rgba(243,234,217,.82);
+  text-shadow:0 1px 10px rgba(0,0,0,.55);transition:opacity .4s}
+.b-vacilis .b-vust{top:6%}
+.b-vacilis .b-vipucu{bottom:7%;animation:bvyan 2.2s ease-in-out infinite}
+@keyframes bvyan{0%,100%{opacity:.45}50%{opacity:1}}
+.b-vacilis.oynatiliyor .b-vust,.b-vacilis.oynatiliyor .b-vipucu{opacity:0}
+.b-vacilis.bitti{opacity:0;transition:opacity .6s ease}
+@media(min-width:620px){.b-vacilis .b-vust,.b-vacilis .b-vipucu{font-size:20px}.b-vid{object-fit:contain}}
 </style>
 </head>
 <body>
@@ -329,6 +344,7 @@ html,body{margin:0;background:#e9e6e3}
   // Yağlı Boya: zarf yerine çerçeveli fotoğraflı açılış tablosu
   const galeriAcilis = d.tasarim === "galeri" || d.tasarim === "dantel";
   const avizeAcilis = d.tasarim === "avize";
+  const videoAcilis = d.tasarim === "bordo";
   if (avizeAcilis) {
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("a-acilis");
@@ -368,6 +384,15 @@ html,body{margin:0;background:#e9e6e3}
       <div class="g-ad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
       <div class="sahne"><div class="g-tablo"><div class="g-ft" style="${f0g ? `background-image:url('${String(f0g).replace(/'/g, "%27")}')` : ""}">${f0g ? "" : "<span>Fotoğrafınız</span>"}</div><img src="/tasarim/galeri/buyuk.webp" alt=""></div></div>
       <div class="g-ipucu">Açmak için tıklayınız</div>
+      <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
+    </div>`;
+  }
+  else if (videoAcilis) {
+    zarf.classList.add("b-vacilis");
+    zarf.innerHTML = `<div class="ic">
+      <div class="b-vust">Size bir davetiyemiz var</div>
+      <div class="sahne b-vsahne"><video class="b-vid" src="/tasarim/bordo/acilis.mp4" poster="/tasarim/bordo/acilis-poster.webp" muted playsinline preload="auto"></video></div>
+      <div class="b-vipucu">Açmak için dokunun</div>
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
     </div>`;
   }
@@ -421,6 +446,17 @@ html,body{margin:0;background:#e9e6e3}
       zarf.classList.add("acik");
       setTimeout(() => zarf.classList.add("bitti"), az ? 0 : 1700);
       setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 300 : 2600);
+      return;
+    }
+    if (videoAcilis) {
+      const v = zarf.querySelector(".b-vid");
+      zarf.classList.add("oynatiliyor");
+      const bitir = () => { zarf.classList.add("bitti"); setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, 700); };
+      if (az || !v) { bitir(); return; }
+      let bitti = false; const birKez = () => { if (bitti) return; bitti = true; bitir(); };
+      try { v.currentTime = 0; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {}
+      v.addEventListener("ended", birKez, { once: true });
+      setTimeout(birKez, ((v.duration && isFinite(v.duration) ? v.duration : 5.2) * 1000) + 600);
       return;
     }
     if (galeriAcilis) {
