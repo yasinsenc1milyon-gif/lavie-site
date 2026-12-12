@@ -73,8 +73,12 @@
   const css = `
 .lv-balon{position:fixed;right:6px;bottom:0;z-index:26;width:72px;height:136px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .3s ease}
 .lv-balon img{width:72px;height:auto;display:block;transform-origin:50% 100%;animation:lvSal 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(42,8,14,.16))}
-.lv-balon .lv-ip{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:#5a1a26;font:500 12px/1 "Jost",system-ui,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(42,8,14,.5);opacity:0;transition:opacity .3s}
-.lv-balon.ipucu .lv-ip{opacity:1}
+.lv-balon .lv-ip{position:absolute;right:calc(100% - 6px);top:22px;display:flex;align-items:center;gap:6px;white-space:nowrap;background:#fff;color:#5a1a26;font:500 12.5px/1 "Jost",system-ui,sans-serif;padding:8px 12px 8px 10px;border-radius:999px 999px 4px 999px;border:1px solid #eadbd5;box-shadow:0 10px 24px -12px rgba(42,8,14,.45);transition:transform .3s,opacity .3s}
+.lv-balon .lv-ip svg{width:15px;height:15px;flex:none}
+.lv-balon .lv-ip b{font-weight:600}
+.lv-balon .lv-ip .lv-uzun{display:inline-block;vertical-align:bottom;white-space:pre;max-width:0;overflow:hidden;transition:max-width .4s ease}
+.lv-balon.ipucu .lv-ip .lv-uzun{max-width:220px}
+.lv-balon:hover .lv-ip{transform:translateX(-3px)}
 .lv-balon:focus-visible{outline:2px solid #c6a15b;outline-offset:2px;border-radius:12px}
 body.bar-acik .lv-balon{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){body.bar-acik .lv-balon{bottom:calc(108px + env(safe-area-inset-bottom,0px))}}
@@ -121,12 +125,12 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
   const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
 
   const balon = document.createElement("button");
-  balon.type = "button"; balon.className = "lv-balon"; balon.setAttribute("aria-label", "LaVie asistanı ile konuşun");
-  balon.innerHTML = '<span class="lv-ip">Size nasıl yardımcı olabilirim?</span><img src="/balon.svg" alt="" width="72" height="134">';
+  balon.type = "button"; balon.className = "lv-balon"; balon.setAttribute("aria-label", "Vie ile konuşun, sorularınızı yanıtlasın");
+  balon.innerHTML = '<span class="lv-ip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 01-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg><span><span class="lv-uzun">Merhaba, ben <b>Vie</b>. </span>Soru sor</span></span><img src="/balon.svg" alt="" width="72" height="134">';
   const pano = document.createElement("div");
-  pano.className = "lv-pano"; pano.setAttribute("role", "dialog"); pano.setAttribute("aria-label", "LaVie asistanı"); pano.setAttribute("aria-hidden", "true");
+  pano.className = "lv-pano"; pano.setAttribute("role", "dialog"); pano.setAttribute("aria-label", "Vie, LaVie asistanı"); pano.setAttribute("aria-hidden", "true");
   pano.innerHTML = `
-    <div class="lv-ust"><img src="/balon.svg" alt=""><div><b>LaVie Asistan</b><small><i></i>Çevrimiçi</small></div><button type="button" class="lv-kapat" aria-label="Kapat">&times;</button></div>
+    <div class="lv-ust"><img src="/balon.svg" alt=""><div><b>Vie</b><small><i></i>LaVie asistanı · Çevrimiçi</small></div><button type="button" class="lv-kapat" aria-label="Kapat">&times;</button></div>
     <div class="lv-akis" aria-live="polite"></div>
     <div class="lv-cip"></div>
     <div class="lv-alt">
@@ -169,7 +173,7 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
   let basladi = false;
   const ac = () => {
     pano.classList.add("acik"); pano.setAttribute("aria-hidden", "false"); document.body.classList.add("lv-acik"); balon.classList.remove("ipucu");
-    if (!basladi) { basladi = true; mesgul = true; setTimeout(() => yazarakEkle("Merhaba, ben LaVie Asistan. Davetiyenizle ilgili aklınıza takılan her şeyi sorabilirsiniz: fiyatlar, tasarımlar, sipariş ya da paylaşım.", () => { mesgul = false; cipCiz(); }), 300); }
+    if (!basladi) { basladi = true; mesgul = true; setTimeout(() => yazarakEkle("Merhaba, ben Vie. Davetiyenizle ilgili aklınıza takılan her şeyi sorabilirsiniz: fiyatlar, tasarımlar, sipariş ya da paylaşım.", () => { mesgul = false; cipCiz(); }), 300); }
     setTimeout(() => { if (matchMedia("(min-width:521px)").matches) inp.focus(); }, 250);
   };
   const kapat = () => { pano.classList.remove("acik"); pano.setAttribute("aria-hidden", "true"); document.body.classList.remove("lv-acik"); balon.focus({ preventScroll: true }); };
@@ -180,6 +184,6 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
   pano.querySelector(".lv-form").addEventListener("submit", e => { e.preventDefault(); const q = inp.value.trim(); if (!q || mesgul) return; inp.value = ""; cevapla(q, bul(q)); });
   akis.addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a) kapat(); });
 
-  // Kısa ipucu: sayfaya girdikten bir süre sonra bir kez
-  try { if (!sessionStorage.getItem("lv_ipucu")) setTimeout(() => { if (!pano.classList.contains("acik")) { balon.classList.add("ipucu"); sessionStorage.setItem("lv_ipucu", "1"); setTimeout(() => balon.classList.remove("ipucu"), 6000); } }, 9000); } catch (_) {}
+  // Açılışta balonun yanında "Merhaba, ben Vie. Soru sor" yazısı belirir, sonra kısa "Soru sor" hali kalır
+  setTimeout(() => { if (!pano.classList.contains("acik")) { balon.classList.add("ipucu"); setTimeout(() => balon.classList.remove("ipucu"), 7000); } }, 3500);
 })();
