@@ -619,6 +619,103 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 .kh > span{padding-top:14px;padding-bottom:12px;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.25rem;letter-spacing:.02em}
 .kh .ks{color:var(--ink,#211f27)}
 @media (max-width:560px){.kr{grid-template-columns:minmax(0,1fr) 64px 80px}.kr > span{padding:10px 8px;font-size:.84rem}.kr .kl{padding-left:14px}.kh > span{font-size:1.08rem}}
+
+/* ==== Yeni görünüm (Aralık 2026): ortalanmış lüks vitrin, italik serif başlıklar, sabit sipariş butonu ==== */
+:root{--it:"Playfair Display",Georgia,serif;--ivory-btn:#faf6f1}
+.ust-serit{display:none}
+/* Menü: hamburger · ortada logo · sağda Instagram/oluştur */
+.nav{background:rgba(250,246,241,.92)}
+.nav .in{display:grid;grid-template-columns:1fr auto 1fr;height:66px}
+.nav .logo.img{justify-self:center}
+.nav .logo.img img{height:42px}
+.nav .sag{justify-self:end}
+.nav nav{display:none}
+.burger{justify-self:start;width:42px;height:42px;display:grid;place-items:center;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;margin-left:-8px}
+.burger svg{width:26px;height:26px}
+@media (max-width:720px){.nav .sag .btn{display:none}.nav .igb{display:grid!important;border:0;background:none;color:var(--accent)}.nav .igb svg{width:23px;height:23px}}
+.menu{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu.acik{opacity:1;visibility:visible}
+.menu .ust{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:66px;padding:0 20px;border-bottom:1px solid var(--line)}
+.menu .ust img{height:42px;width:auto}
+.menu .kapat{justify-self:start;width:42px;height:42px;margin-left:-8px;border:0;background:none;color:var(--accent);font-size:2rem;line-height:1;cursor:pointer}
+.menu nav{flex:1;overflow:auto;padding:10px 24px 24px;max-width:640px;width:100%;margin:0 auto}
+.menu nav a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--it);font-size:1.95rem;line-height:1.15;color:var(--ink)}
+.menu nav a i{font-style:italic}
+.menu nav a small{font-family:var(--body);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:4px 10px;margin-left:10px;vertical-align:middle}
+.menu nav a::after{content:"→";font-family:var(--body);font-size:1.1rem;color:var(--muted)}
+.menu nav .kucuk{font-family:var(--body);font-size:1.05rem;color:var(--accent);border:0;padding:16px 0 4px}
+.menu nav .kucuk::after{content:none}
+.menu .alt{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.menu .alt .btn{width:100%;max-width:600px;margin:0 auto;display:flex;padding:17px;font-size:1rem;letter-spacing:.06em}
+body.menu-acik{overflow:hidden}
+
+/* Açılış: ortalı, yaprak efektli bordo vitrin */
+.hero.lux{background:radial-gradient(80% 60% at 50% 0%,#7a2a38 0%,transparent 70%),#6b1f2c;padding-block:44px 56px;text-align:center}
+.hero.lux .in{grid-template-columns:minmax(0,1fr)!important;gap:40px;justify-items:center;max-width:860px}
+.hero-metin{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}
+.hero.lux .tur-sec{flex-wrap:wrap;gap:8px}
+.puan{display:inline-flex;align-items:center;gap:10px;color:var(--ivory);text-decoration:none;font-size:1rem;margin-bottom:26px}
+.puan span{color:#e2c48d;letter-spacing:.12em;font-size:1.15rem}
+.puan:hover{text-decoration:underline;text-underline-offset:4px}
+.hero-ust{font-size:.78rem!important;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,239,228,.8)!important;margin:0 0 22px!important}
+.hero.lux h1{font-family:var(--it)!important;font-style:italic;font-weight:400!important;font-size:clamp(2.7rem,9vw,4.8rem)!important;line-height:1.06!important;letter-spacing:-.01em!important;max-width:16ch!important;margin:0 auto 24px!important;text-wrap:balance}
+.hero.lux .lead{margin:0 auto;font-size:1.12rem;line-height:1.7;max-width:40ch;color:rgba(246,239,228,.88)}
+.hero.lux .cta{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;max-width:520px;margin:34px auto 0}
+.btn.fildisi{width:100%;background:var(--ivory-btn);color:var(--oxblood);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.92rem;padding:20px 28px;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.btn.fildisi:hover{background:#fff}
+.alt-cizgi{color:var(--ivory);font-weight:500;font-size:1.05rem;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.alt-cizgi:hover{color:#fff}
+.hero-fiyat{margin:40px auto 0!important;width:100%;text-align:center}
+.hero-fiyat div{border-top-color:rgba(246,239,228,.22)!important}
+.hero.lux .tur-sec{justify-content:center}
+.hero.lux .showcase{max-width:290px;margin:0 auto}
+.cerceve-altin{border:0;box-shadow:none;padding:0}
+.yaprak{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.hero.lux .in{position:relative;z-index:1}
+.yaprak i{position:absolute;top:-6%;width:var(--b,9px);height:var(--b,9px);background:rgba(246,239,228,var(--o,.35));border-radius:60% 40% 55% 45%;animation:yagis var(--t,14s) linear var(--g,0s) infinite;filter:blur(.3px)}
+.yaprak i:nth-child(3n){border-radius:2px;width:4px;height:4px;--o:.45}
+@keyframes yagis{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--x,30px),110vh,0) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){.yaprak{display:none}}
+.hero.lux .g-yorum{display:none}
+
+/* Bölüm başlıkları: çizgili etiket + italik serif */
+h2.t,.premium h2.t,.standart-bas h2.t{font-family:var(--it)!important;font-style:italic;font-weight:400!important;letter-spacing:-.01em}
+h2.t em{font-family:var(--it);font-style:italic;color:var(--accent);font-size:1em}
+.etiket{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1.5px solid var(--accent);padding-top:16px;margin-bottom:30px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.etiket b{color:var(--accent);font-weight:600}
+.etiket span{text-align:right}
+.ciplar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 4px;padding:0;list-style:none}
+.ciplar li{display:inline-flex;align-items:center;gap:8px;border:1px solid #e8dcd2;background:#fbf8f5;border-radius:999px;padding:9px 16px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+.ciplar li::before{content:"✓";color:var(--gold);font-weight:600;letter-spacing:0}
+.standart-bas .std-fiyat{font-family:var(--body)!important;font-size:1.25rem!important;font-weight:600}
+.standart-bas .std-fiyat span{font-weight:400}
+.hero.lux .in{padding-inline:24px}
+@media (max-width:720px){footer.site .in{grid-template-columns:minmax(0,1fr)!important;gap:0!important}footer.site .in>div:first-child{margin-bottom:26px}footer.site small{margin-top:26px;display:block}}
+.eyebrow:not(.inv .eyebrow){color:var(--accent)}
+.tk .ad b,.plan h3{font-family:var(--it)!important;font-style:italic}
+
+/* Sabit sipariş butonu */
+.sabit-cta{position:fixed;left:0;right:0;bottom:0;z-index:23;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(250,246,241,.98) 70%,rgba(250,246,241,0));transform:translateY(120%);transition:transform .3s ease}
+.sabit-cta.gor{transform:none}
+.sabit-cta .in{display:flex;align-items:center;gap:12px;padding:0 74px 0 0;max-width:720px}
+.sabit-cta a{flex:1;display:flex;justify-content:center;background:var(--accent);color:#fff;text-decoration:none;border-radius:999px;padding:18px 20px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;font-size:.88rem;box-shadow:0 16px 30px -16px rgba(90,26,38,.9)}
+.sabit-cta a:hover{background:var(--accent-2)}
+body.bar-acik .sabit-cta{transform:translateY(120%)}
+body.cta-acik:not(.bar-acik) .destek{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.sabit-cta{display:none}}
+
+/* Alt bilgi: açık pudra zemin, akordeon gruplar */
+footer.site{background:#f1e8e3!important;color:var(--ink)!important}
+footer.site p,footer.site small{color:#8a7b78!important}
+footer.site h4,footer.site summary{color:var(--accent)!important}
+footer.site a{color:var(--ink)!important}
+footer.site .sosyal a{background:#fbf8f5!important;border:1px solid #e6d9d2!important;color:var(--ink)!important}
+footer.site details summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;padding:18px 0}
+footer.site details summary::-webkit-details-marker{display:none}
+footer.site details summary::after{content:"";width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+footer.site details[open] summary::after{transform:rotate(225deg)}
+@media (max-width:720px){footer.site details{border-top:1px solid #e0d2ca}footer.site details:last-of-type{border-bottom:1px solid #e0d2ca}footer.site ul{padding-bottom:12px}}
+@media (min-width:721px){footer.site details summary{cursor:default;pointer-events:none;padding-top:0}footer.site details summary::after{display:none}}
 </style>
 </head>
 <body>
@@ -629,22 +726,38 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 
 <header class="nav" id="nav">
   <div class="in">
+    <button class="burger" id="burger" type="button" aria-label="Menüyü aç" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="logo img" href="#" aria-label="LaVie Davetiye"><img src="logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a>
     <nav aria-label="Sayfa"><a href="#premium" class="nav-pro">Premium</a><a href="#tasarimlar">Basic</a><a href="#karsilastir">Karşılaştır</a><a href="#paketler">Paketler</a><a href="#sss">Sorular</a></nav>
     <div class="sag"><a class="igb" id="igNav" target="_blank" rel="noopener" aria-label="Instagram: @la.viecreative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="btn pri" href="#olustur">Davetiyemi oluştur</a></div>
   </div>
 </header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="ust"><button class="kapat" id="menuKapat" type="button" aria-label="Menüyü kapat">&times;</button><img src="logo.svg" alt="La Vie Creative Studio" width="630" height="165"></div>
+  <nav aria-label="Menü">
+    <a href="#premium"><span><i>Premium</i> tasarımlar<small>Yeni</small></span></a>
+    <a href="#tasarimlar"><span>Basic tasarımlar</span></a>
+    <a href="#karsilastir"><span>Basic mi, Premium mu?</span></a>
+    <a href="#paketler"><span>Paketler ve fiyatlar</span></a>
+    <a href="#sss"><span>Sıkça sorulanlar</span></a>
+    <a class="kucuk" href="/rehber">Rehber ve ücretsiz araçlar</a>
+    <a class="kucuk" id="menuWa" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+  </nav>
+  <div class="alt"><a class="btn pri" href="#olustur">Davetiyemi oluştur</a></div>
+</div>
 
 <main>
 <section class="hero lux">
+  <div class="yaprak" aria-hidden="true"><i style="left:4%;--b:8px;--t:16s;--g:-2s;--x:40px;--o:0.3"></i><i style="left:12%;--b:5px;--t:12s;--g:-7s;--x:-20px;--o:0.4"></i><i style="left:21%;--b:10px;--t:18s;--g:-11s;--x:30px;--o:0.25"></i><i style="left:30%;--b:6px;--t:14s;--g:-4s;--x:-35px;--o:0.35"></i><i style="left:38%;--b:4px;--t:11s;--g:-9s;--x:25px;--o:0.5"></i><i style="left:47%;--b:9px;--t:17s;--g:-1s;--x:-15px;--o:0.3"></i><i style="left:55%;--b:5px;--t:13s;--g:-6s;--x:35px;--o:0.4"></i><i style="left:63%;--b:11px;--t:19s;--g:-13s;--x:-30px;--o:0.22"></i><i style="left:71%;--b:6px;--t:12s;--g:-3s;--x:20px;--o:0.4"></i><i style="left:79%;--b:4px;--t:15s;--g:-10s;--x:-25px;--o:0.5"></i><i style="left:86%;--b:8px;--t:16s;--g:-5s;--x:30px;--o:0.3"></i><i style="left:94%;--b:5px;--t:13s;--g:-8s;--x:-20px;--o:0.4"></i><i style="left:8%;--b:4px;--t:10s;--g:-12s;--x:15px;--o:0.45"></i><i style="left:34%;--b:7px;--t:15s;--g:-14s;--x:-10px;--o:0.3"></i><i style="left:59%;--b:4px;--t:11s;--g:-2s;--x:25px;--o:0.45"></i><i style="left:90%;--b:7px;--t:18s;--g:-15s;--x:-35px;--o:0.28"></i></div>
   <div class="in">
     <div class="hero-metin">
-      <p class="hero-ust">La Vie Creative Studio · dijital davetiye atölyesi</p>
+      <a class="puan" href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span>Google yorumlarımız</a>
+      <p class="hero-ust">Dijital davetiye atölyesi</p>
       <h1 id="heroBaslik">Dijital düğün davetiyeniz, mühürlü bir zarfla açılsın</h1>
       <p class="lead" id="heroLead">Basic, Premium ve kişiye özel tasarımlarla düğün, nişan, söz ve kına davetiyenizi dakikalar içinde hazırlayın. Misafirleriniz katılımını tek dokunuşla bildirir, siz her şeyi panelinizden takip edersiniz; takıldığınız her an WhatsApp'tan yanınızdayız.</p>
       <div class="cta">
-        <a class="btn altin-b" href="#premium">Premium Tasarımlar</a>
-        <a class="btn cizgi" href="#tasarimlar">Basic Tasarımlar</a>
+        <a class="btn fildisi" href="#premium">Premium Tasarımları Keşfet&nbsp;→</a>
+        <a class="alt-cizgi" href="#tasarimlar">Basic tasarımlar</a>
       </div>
       <dl class="hero-fiyat">
         <div><dt>Premium Plan</dt><dd>2.000<small>TL</small></dd></div>
@@ -668,11 +781,13 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 <section class="blk premium" id="premium">
   <span id="profesyonel" aria-hidden="true"></span>
   <div class="in">
+    <div class="etiket bel"><b>Premium Koleksiyon</b><span>Yeni sezon</span></div>
     <div class="head standart-bas bel">
       <h2 class="t">Premium Tasarım</h2>
       <p class="lead">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı; bilgilerinizi girin, size özel davetiyeniz dakikalar içinde hazır olsun.</p>
       <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
     </div>
+    <ul class="ciplar bel"><li>Tasarıma özel açılış</li><li>10 müzik seçeneği</li><li>Yabancı dil desteği</li><li>Misafir fotoğraf albümü</li></ul>
     <div class="galeri pro-galeri" id="proGaleri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
@@ -680,11 +795,13 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 
 <section class="blk" id="tasarimlar" style="padding-top:0">
   <div class="in">
+    <div class="etiket bel"><b>Basic Koleksiyon</b><span>Hazır tasarımlar</span></div>
     <div class="head standart-bas bel">
       <h2 class="t">Basic Tasarım</h2>
       <p class="lead">Zarf açılışı, müzik, geri sayım, konum ve katılım formu her tasarımda hazır. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
       <div class="std-fiyat">500 TL<span>tek seferlik ödeme</span></div>
     </div>
+    <ul class="ciplar bel"><li>Zarf açılışı ve müzik</li><li>Katılım formu</li><li>Size özel panel</li><li>Sınırsız misafir</li></ul>
     <div class="galeri" id="galeri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
@@ -857,7 +974,7 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 <footer class="site">
   <div class="in">
     <div>
-      <a class="logo img" href="#" aria-label="LaVie Davetiye"><img src="logo-acik.svg" alt="La Vie Creative Studio" width="630" height="165" loading="lazy"></a>
+      <a class="logo img" href="#" aria-label="LaVie Davetiye"><img src="logo.svg" alt="La Vie Creative Studio" width="630" height="165" loading="lazy"></a>
       <p>Düğün, nişan, kına, söz, sünnet, doğum günü, baby shower ve mevlit için zarfı açılan, müzikli dijital davetiye siteleri.</p>
       <div class="sosyal">
         <a id="ftIg" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
@@ -867,8 +984,8 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
         <a href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener" aria-label="Google yorumlarımız">★ Google</a>
       </div>
     </div>
-    <div>
-      <h4>Davetiyeler</h4>
+    <details class="fgrup" open>
+      <summary>Davetiyeler</summary>
       <ul>
         <li><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a></li>
         <li><a href="/dijital-dugun-davetiyesi">Düğün davetiyesi</a></li>
@@ -880,9 +997,9 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
         <li><a href="/mevlit-davetiyesi">Mevlit davetiyesi</a></li>
         <li><a href="/dijital-davetiye-ornekleri">Davetiye örnekleri</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Blog</h4>
+    </details>
+    <details class="fgrup" open>
+      <summary>Blog</summary>
       <ul>
         <li><a href="/dugun-davetiyesi-sozleri">Düğün davetiyesi sözleri</a></li>
         <li><a href="/nisan-davetiyesi-sozleri">Nişan davetiyesi sözleri</a></li>
@@ -895,9 +1012,9 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
         <li><a href="/rehber#araclar">Ücretsiz araçlar</a></li>
         <li><a href="#sss">Sıkça sorulanlar</a></li>
       </ul>
-    </div>
-    <div>
-      <h4>Yardım</h4>
+    </details>
+    <details class="fgrup" open>
+      <summary>Yardım</summary>
       <ul>
         <li><a id="ftWa" target="_blank" rel="noopener">WhatsApp destek</a></li>
         <li><a href="/iletisim">İletişim</a></li>
@@ -905,12 +1022,13 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
         <li><a href="/satis-ve-iade-kosullari">Satış ve iade</a></li>
         <li><a href="/gizlilik">Gizlilik ve KVKK</a></li>
       </ul>
-    </div>
+    </details>
     <small>© <span id="yil"></span> LaVie Davetiye · Müzikler: Leberch, Pixabay</small>
   </div>
 </footer>
 
 <a class="destek" id="destek" target="_blank" rel="noopener" aria-label="WhatsApp destek hattı"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 000-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>Destek</span></a>
+<div class="sabit-cta" id="sabitCta"><div class="in"><a href="#olustur">Davetiyemi oluştur</a></div></div>
 <div class="obar" id="obar"><div class="obar-in">
   <div class="sum" id="sum"></div>
   <button class="obtn" id="order" type="button">Devam et</button>
@@ -1307,6 +1425,19 @@ if ("IntersectionObserver" in window) {
   const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("gor"); bo.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".bel").forEach(el => bo.observe(el));
 } else document.querySelectorAll(".bel").forEach(el => el.classList.add("gor"));
+
+// Menü
+const menu = $("menu"), burger = $("burger");
+const menuAc = ac => { menu.classList.toggle("acik", ac); menu.setAttribute("aria-hidden", !ac); burger.setAttribute("aria-expanded", ac); document.body.classList.toggle("menu-acik", ac); };
+burger.onclick = () => menuAc(true); $("menuKapat").onclick = () => menuAc(false);
+menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuAc(false)));
+addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
+$("menuWa").href = DESTEK;
+// Alt bilgi grupları: telefonda kapalı başlar
+if (matchMedia("(max-width:720px)").matches) document.querySelectorAll(".fgrup").forEach(d => d.open = false);
+// Sabit "Davetiyemi oluştur": açılış geçilince görünür
+const sabit = $("sabitCta"), heroEl = document.querySelector(".hero");
+if ("IntersectionObserver" in window && heroEl) new IntersectionObserver(es => es.forEach(e => { const g = !e.isIntersecting; sabit.classList.toggle("gor", g); document.body.classList.toggle("cta-acik", g); })).observe(heroEl);
 
 // Sipariş çubuğu yalnızca oluşturucu ve sonrasında görünür
 const obar = $("obar");
