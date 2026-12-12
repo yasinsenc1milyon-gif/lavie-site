@@ -639,12 +639,19 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 .menu .ust img{height:42px;width:auto}
 .menu .kapat{justify-self:start;width:42px;height:42px;margin-left:-8px;border:0;background:none;color:var(--accent);font-size:2rem;line-height:1;cursor:pointer}
 .menu nav{flex:1;overflow:auto;padding:10px 24px 24px;max-width:640px;width:100%;margin:0 auto}
-.menu nav a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--it);font-size:1.95rem;line-height:1.15;color:var(--ink)}
-.menu nav a i{font-style:italic}
-.menu nav a small{font-family:var(--body);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:4px 10px;margin-left:10px;vertical-align:middle}
-.menu nav a::after{content:"→";font-family:var(--body);font-size:1.1rem;color:var(--muted)}
-.menu nav .kucuk{font-family:var(--body);font-size:1.05rem;color:var(--accent);border:0;padding:16px 0 4px}
-.menu nav .kucuk::after{content:none}
+.menu nav{padding:6px 24px 24px}
+.mg{border-bottom:1px solid var(--line)}
+.mg summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:19px 0;font-family:var(--it);font-size:1.45rem;line-height:1.2;color:var(--ink)}
+.mg summary::-webkit-details-marker{display:none}
+.mg summary i{font-style:italic}
+.mg summary small{font-family:var(--body);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px}
+.mg summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.mg[open] summary::after{transform:rotate(225deg)}
+.mg div{display:grid;padding:0 0 14px}
+.mg div a{padding:9px 0 9px 2px;text-decoration:none;font-size:1rem;color:var(--muted)}
+.mg div a:hover{color:var(--accent)}
+.menu nav .kucuk{display:block;padding:22px 0 4px;text-decoration:none;font-size:1.02rem;color:var(--accent)}
+.menu nav .kucuk span{color:var(--muted);font-size:.85rem}
 .menu .alt{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .menu .alt .btn{width:100%;max-width:600px;margin:0 auto;display:flex;padding:17px;font-size:1rem;letter-spacing:.06em}
 body.menu-acik{overflow:hidden}
@@ -735,13 +742,11 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 <div class="menu" id="menu" aria-hidden="true">
   <div class="ust"><button class="kapat" id="menuKapat" type="button" aria-label="Menüyü kapat">&times;</button><img src="logo.svg" alt="La Vie Creative Studio" width="630" height="165"></div>
   <nav aria-label="Menü">
-    <a href="#premium"><span><i>Premium</i> tasarımlar<small>Yeni</small></span></a>
-    <a href="#tasarimlar"><span>Basic tasarımlar</span></a>
-    <a href="#karsilastir"><span>Basic mi, Premium mu?</span></a>
-    <a href="#paketler"><span>Paketler ve fiyatlar</span></a>
-    <a href="#sss"><span>Sıkça sorulanlar</span></a>
-    <a class="kucuk" href="/rehber">Rehber ve ücretsiz araçlar</a>
-    <a class="kucuk" id="menuWa" target="_blank" rel="noopener">WhatsApp'tan yazın</a>
+    <details class="mg"><summary>Davetiyeler</summary><div><a href="#premium">Premium tasarımlar</a><a href="#tasarimlar">Basic tasarımlar</a><a href="/dijital-davetiye-ornekleri">Davetiye örnekleri</a><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a><a href="/dijital-kina-davetiyesi">Kına davetiyesi</a><a href="/dijital-soz-davetiyesi">Söz davetiyesi</a><a href="/ozel-gun-davetiyesi">Sünnet, doğum günü ve diğerleri</a></div></details>
+    <details class="mg"><summary>Paketler &amp; fiyatlar</summary><div><a href="#premium">Premium Plan · 2.000 TL</a><a href="#paketler">Basic Plan · 500 TL</a><a href="#karsilastir">Basic mi, Premium mu?</a><a href="/dijital-davetiye-fiyatlari">Dijital davetiye fiyatları</a></div></details>
+    <details class="mg"><summary><i>Planner</i> <small>Yeni</small></summary><div><a href="/planner">LaVie Planner</a><a href="/davetli-listesi">Davetli listesi</a><a href="/dugun-butcesi-hesaplama">Düğün bütçesi hesaplama</a><a href="/masa-plani">Masa planı</a><a href="/rehber#araclar">Tüm ücretsiz araçlar</a></div></details>
+    <details class="mg"><summary>Yardım</summary><div><a href="#sss">Sıkça sorulanlar</a><a href="/dijital-davetiye-nasil-yapilir">Dijital davetiye nasıl yapılır?</a><a href="/iletisim">İletişim</a><a href="/satis-ve-iade-kosullari">Satış ve iade koşulları</a></div></details>
+    <a class="kucuk" id="menuWa" target="_blank" rel="noopener">Müşteri paneli <span>· linkinizi WhatsApp'tan iletelim</span></a>
   </nav>
   <div class="alt"><a class="btn pri" href="#olustur">Davetiyemi oluştur</a></div>
 </div>
@@ -1009,6 +1014,7 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
         <li><a href="/dijital-davetiye-nasil-yapilir">Dijital davetiye nasıl yapılır?</a></li>
         <li><a href="/lcv-nedir">LCV nedir?</a></li>
         <li><a href="/rehber#yazilar">Tüm yazılar</a></li>
+        <li><a href="/planner">LaVie Planner</a></li>
         <li><a href="/rehber#araclar">Ücretsiz araçlar</a></li>
         <li><a href="#sss">Sıkça sorulanlar</a></li>
       </ul>
@@ -1432,7 +1438,8 @@ const menuAc = ac => { menu.classList.toggle("acik", ac); menu.setAttribute("ari
 burger.onclick = () => menuAc(true); $("menuKapat").onclick = () => menuAc(false);
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuAc(false)));
 addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
-$("menuWa").href = DESTEK;
+$("menuWa").href = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, davetiye panelimin linkini tekrar alabilir miyim?");
+menu.querySelectorAll(".mg").forEach(d => d.addEventListener("toggle", () => { if (d.open) menu.querySelectorAll(".mg").forEach(o => { if (o !== d) o.open = false; }); }));
 // Alt bilgi grupları: telefonda kapalı başlar
 if (matchMedia("(max-width:720px)").matches) document.querySelectorAll(".fgrup").forEach(d => d.open = false);
 // Sabit "Davetiyemi oluştur": açılış geçilince görünür

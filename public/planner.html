@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/favicon-180.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LaVie Planner: Ücretsiz Düğün Planlayıcı | LaVie</title>
+<meta name="description" content="Ücretsiz düğün planlayıcı: geri sayım, aylara göre yapılacaklar, bütçe takibi, misafir listesi ve tedarikçiler tek sayfada. Üyelik gerekmez, bilgileriniz cihazınızda saklanır.">
+<link rel="canonical" href="https://laviedavetiye.com/planner">
+<meta name="theme-color" content="#6b1f2c">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="LaVie Davetiye">
+<meta property="og:title" content="LaVie Planner: Ücretsiz Düğün Planlayıcı"><meta property="og:description" content="Geri sayım, yapılacaklar, bütçe, misafir listesi ve tedarikçiler tek sayfada. Üyelik gerekmez."><meta property="og:url" content="https://laviedavetiye.com/planner">
+<meta property="og:image" content="https://laviedavetiye.com/og/lavie.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500;600&display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LaVie Planner","url":"https://laviedavetiye.com/planner","applicationCategory":"LifestyleApplication","operatingSystem":"Web","inLanguage":"tr-TR","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":"Ücretsiz düğün planlayıcı: geri sayım, yapılacaklar, bütçe, misafir listesi ve tedarikçi takibi.","publisher":{"@type":"Organization","name":"LaVie Davetiye","url":"https://laviedavetiye.com/"}}</script>
+<style>
+:root{--bg:#faf6f1;--kart:#fff;--ink:#231d20;--mut:#7a6d6f;--line:#ece2da;--acc:#5a1a26;--acc2:#45121c;--wine:#6b1f2c;--gold:#b08a4a;--ok:#2f6b4a;--warn:#a2462e;--it:"Playfair Display",Georgia,serif;--body:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}img{display:block}
+.in{max-width:1080px;margin:0 auto;padding-inline:20px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button,input,select{font:inherit}
+input,select{font-size:16px;width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 13px;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+label span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:999px;padding:12px 22px;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:44px}
+.btn.pri{background:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc2)}
+.btn.sec{background:#fff;border-color:var(--line);color:var(--ink)}.btn.sec:hover{border-color:var(--acc)}
+.btn.kucuk{padding:8px 14px;min-height:38px;font-size:.88rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(250,246,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.nav img{height:40px;width:auto}
+.nav .btn{padding:9px 18px;font-size:.86rem;min-height:40px}
+</style>
+<header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
+
+<style>
+.ust{background:radial-gradient(80% 70% at 50% 0%,#7a2a38,transparent 70%),var(--wine);color:#f6efe4;padding:44px 0 34px}
+.ust .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+.ust small.rozet{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(246,239,228,.35);border-radius:999px;padding:5px 12px;color:rgba(246,239,228,.85)}
+.ust h1{font-family:var(--it);font-style:italic;font-weight:400;font-size:clamp(2.3rem,6vw,3.4rem);line-height:1.05;margin:16px 0 14px}
+.ust p{margin:0;color:rgba(246,239,228,.85);max-width:42ch;font-size:1.05rem}
+.ust .gizli{margin-top:18px;font-size:.85rem;color:rgba(246,239,228,.7);display:flex;gap:8px;align-items:center}
+.kur{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 30px 60px -36px rgba(0,0,0,.7)}
+.kur h2{grid-column:1/-1;margin:0;font-family:var(--it);font-weight:400;font-size:1.35rem}
+.kur .tam{grid-column:1/-1}
+@media (max-width:820px){.ust .ic{grid-template-columns:minmax(0,1fr);gap:26px}.ust{padding-top:32px}}
+@media (max-width:420px){.kur{grid-template-columns:1fr;padding:18px}}
+</style>
+<section class="ust">
+  <div class="in ic">
+    <div>
+      <small class="rozet">LaVie Planner · Ücretsiz</small>
+      <h1>Düğün planınız, tek sayfada.</h1>
+      <p>Geri sayım, aylara göre yapılacaklar, bütçe, misafir listesi ve tedarikçiler. Üyelik yok; sayfayı her açtığınızda kaldığınız yerden devam edersiniz.</p>
+      <div class="gizli"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bilgileriniz yalnızca bu cihazda, tarayıcınızda saklanır.</div>
+    </div>
+    <form class="kur" id="kur" autocomplete="off">
+      <h2>Düğün bilgileriniz</h2>
+      <label><span>Gelin</span><input id="kA" maxlength="30" placeholder="Örn. Elif"></label>
+      <label><span>Damat</span><input id="kB" maxlength="30" placeholder="Örn. Burak"></label>
+      <label class="tam"><span>Düğün tarihi</span><input id="kT" type="date"></label>
+      <label><span>Toplam bütçe (TL)</span><input id="kBu" type="number" min="0" step="1000" inputmode="numeric" placeholder="Örn. 400000"></label>
+      <label><span>Tahmini davetli</span><input id="kD" type="number" min="0" step="10" inputmode="numeric" placeholder="Örn. 250"></label>
+    </form>
+  </div>
+</section>
+
+<style>
+.ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-1px;padding-top:22px}
+.ozet div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.ozet b{display:block;font-family:var(--it);font-weight:400;font-size:2rem;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;color:var(--acc)}
+.ozet span{font-size:.82rem;color:var(--mut)}
+.ozet .cubuk{height:5px;border-radius:9px;background:#f1e8e2;margin-top:10px;overflow:hidden}.ozet .cubuk i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.selam{margin:26px 0 0;font-family:var(--it);font-style:italic;font-size:1.25rem;color:var(--acc)}
+@media (max-width:760px){.ozet{grid-template-columns:1fr 1fr}.ozet b{font-size:1.7rem}}
+</style>
+<div class="in">
+  <p class="selam" id="selam" hidden></p>
+  <div class="ozet" aria-live="polite">
+    <div><b id="oGun">–</b><span id="oGunY">Düğün tarihini girin</span></div>
+    <div><b id="oYuz">0%</b><span>Hazırlık tamamlandı</span><div class="cubuk"><i id="oCub"></i></div></div>
+    <div><b id="oBut">–</b><span id="oButY">Kalan bütçe</span></div>
+    <div><b id="oMis">0</b><span id="oMisY">Gelecek kişi</span></div>
+  </div>
+</div>
+
+<style>
+.sekmeler{position:sticky;top:62px;z-index:10;background:var(--bg);padding:18px 0 12px;margin-top:10px}
+.sekmeler .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.sekmeler .in::-webkit-scrollbar{display:none}
+.sekmeler button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--ink)}
+.sekmeler button[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.sekmeler button em{font-style:normal;opacity:.7;margin-left:4px;letter-spacing:0}
+.panel{padding:10px 0 50px}
+.panel h2{font-family:var(--it);font-style:italic;font-weight:400;font-size:clamp(1.7rem,4vw,2.2rem);margin:6px 0 4px}
+.panel .alt{color:var(--mut);margin:0 0 20px;font-size:.95rem}
+.kart{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 18px}
+.grup{margin-bottom:16px}
+.grup summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 0}
+.grup summary::-webkit-details-marker{display:none}
+.grup summary h3{margin:0;font-family:var(--it);font-weight:400;font-size:1.2rem;flex:1}
+.grup summary .say{font-size:.8rem;color:var(--mut);white-space:nowrap}
+.grup summary .gec{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:#f8e6e0;color:var(--warn);border-radius:999px;padding:3px 9px}
+.grup summary .tamam{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;background:#e5f0e9;color:var(--ok);border-radius:999px;padding:3px 9px}
+.grup summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+.grup[open] summary::after{transform:rotate(225deg)}
+.gorev{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.gorev input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin:0}
+.gorev label{flex:1;cursor:pointer}
+.gorev.bitti label{color:var(--mut);text-decoration:line-through;text-decoration-color:#cbb9b0}
+.gorev a.git{font-size:.8rem;color:var(--acc);white-space:nowrap}
+.gorev button.sil{border:0;background:none;color:var(--mut);font-size:1.2rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.gorev button.sil:hover{background:#f6eeea;color:var(--warn)}
+.ekle{display:flex;gap:8px;padding:12px 0 14px;border-top:1px solid var(--line)}
+.ekle input{flex:1}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:16px}
+.form.b{grid-template-columns:2fr 1fr 1fr auto}
+.form.t{grid-template-columns:1.2fr 1.5fr 1.2fr 1fr auto}
+@media (max-width:760px){.form,.form.b,.form.t{grid-template-columns:1fr 1fr}.form .uzun{grid-column:1/-1}.form .btn{grid-column:1/-1}}
+.tablo{width:100%;border-collapse:collapse;font-size:.95rem}
+.tablo th{text-align:left;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:500;padding:12px 8px;border-bottom:1px solid var(--line)}
+.tablo td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tablo tr:last-child td{border-bottom:0}
+.tablo td.s{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablo input{padding:8px 10px;border-radius:10px;text-align:right;max-width:140px;margin-left:auto;display:block}
+.tablo select{padding:8px 10px;border-radius:10px}
+.tablo tfoot td{font-weight:600;border-top:1.5px solid var(--acc);border-bottom:0}
+.tablo button.sil{border:0;background:none;color:var(--mut);font-size:1.2rem;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.tablo button.sil:hover{background:#f6eeea;color:var(--warn)}
+.bos{color:var(--mut);text-align:center;padding:26px 0;margin:0}
+.ozetler{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ozetler span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:.85rem}
+.ozetler b{color:var(--acc)}
+.araclar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.durum{font-size:.75rem;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.durum.g{background:#e5f0e9;color:var(--ok)}.durum.h{background:#f8e6e0;color:var(--warn)}.durum.b{background:#f3eee9;color:var(--mut)}
+@media (max-width:600px){
+  .tablo.yigin thead{display:none}
+  .tablo.yigin tr{display:grid;grid-template-columns:minmax(0,1fr) auto 36px;gap:6px 10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .tablo.yigin tbody tr:last-child{border-bottom:0}
+  .tablo.yigin td{border:0;padding:0}
+  .tablo.yigin td.s{text-align:left}
+  .tablo.yigin td[data-l]::before{content:attr(data-l);display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+  .tablo.yigin input{max-width:none;text-align:left}
+  #bListe tr,#bTop tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
+  #bListe td:nth-child(1){grid-column:1/3;font-weight:500}#bListe td:nth-child(4){grid-column:3;grid-row:1}
+  #bTop tr{border:0}#bTop td:nth-child(1){grid-column:1/-1}
+  #mListe td:nth-child(1){grid-area:1/1}#mListe td:nth-child(4){grid-area:1/2}#mListe td:nth-child(5){grid-area:1/3}
+  #mListe td:nth-child(2),#mListe td:nth-child(3){grid-row:2;font-size:.85rem;color:var(--mut)}#mListe td:nth-child(2){grid-column:1}#mListe td:nth-child(3){grid-column:2}
+  #tListe td:nth-child(2){grid-area:1/1}#tListe td:nth-child(4){grid-area:1/2}#tListe td:nth-child(5){grid-area:1/3}
+  #tListe td:nth-child(1),#tListe td:nth-child(3){grid-row:2;font-size:.85rem;color:var(--mut)}#tListe td:nth-child(1){grid-column:1}#tListe td:nth-child(3){grid-column:2/4}
+  .bos{grid-column:1/-1}
+  .grup summary{flex-wrap:wrap;row-gap:4px}.grup summary h3{flex:1 1 100%;order:0}.grup summary .say{order:1}.grup summary .gec,.grup summary .tamam{order:2}.grup summary::after{position:absolute;right:22px;margin-top:-26px}
+  .grup{position:relative}
+}
+</style>
+<nav class="sekmeler" aria-label="Planner bölümleri"><div class="in" role="tablist">
+  <button role="tab" data-s="gorev" aria-selected="true">Yapılacaklar</button>
+  <button role="tab" data-s="butce" aria-selected="false">Bütçe</button>
+  <button role="tab" data-s="misafir" aria-selected="false">Misafirler<em id="sMis"></em></button>
+  <button role="tab" data-s="tedarik" aria-selected="false">Tedarikçiler</button>
+</div></nav>
+
+<main class="in">
+  <section class="panel" id="p-gorev" role="tabpanel">
+    <h2>Yapılacaklar</h2>
+    <p class="alt">Düğün tarihinize göre sıralanmış hazırlık listesi. Zamanı geçen adımlar işaretlenir; kendi maddelerinizi de ekleyebilirsiniz.</p>
+    <div id="gorevler"></div>
+  </section>
+
+  <section class="panel" id="p-butce" role="tabpanel" hidden>
+    <h2>Bütçe</h2>
+    <p class="alt">Her kalem için planladığınız ve ödediğiniz tutarı girin; toplamlar kendiliğinden hesaplanır.</p>
+    <div class="ozetler" id="bOzet"></div>
+    <form class="form b" id="bForm" autocomplete="off">
+      <label class="uzun"><span>Yeni kalem</span><input id="bAd" maxlength="40" placeholder="Örn. Gelin arabası" required></label>
+      <label><span>Planlanan</span><input id="bPlan" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <label><span>Ödenen</span><input id="bOd" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+      <button class="btn pri" type="submit">Ekle</button>
+    </form>
+    <div class="kart"><table class="tablo yigin"><thead><tr><th>Kalem</th><th style="text-align:right">Planlanan</th><th style="text-align:right">Ödenen</th><th></th></tr></thead><tbody id="bListe"></tbody><tfoot id="bTop"></tfoot></table></div>
+  </section>
+
+  <section class="panel" id="p-misafir" role="tabpanel" hidden>
+    <h2>Misafirler</h2>
+    <p class="alt">Davetli listenizi tutun, kimin geleceğini işaretleyin. Listeyi Excel'de açılan bir dosya olarak indirebilirsiniz.</p>
+    <div class="ozetler" id="mOzet"></div>
+    <form class="form" id="mForm" autocomplete="off">
+      <label class="uzun"><span>Ad soyad / aile</span><input id="mAd" maxlength="50" placeholder="Örn. Yılmaz ailesi" required></label>
+      <label><span>Taraf</span><select id="mTaraf"><option>Gelin</option><option>Damat</option><option>Ortak</option></select></label>
+      <label><span>Kişi</span><input id="mKisi" type="number" min="1" max="20" value="1" inputmode="numeric"></label>
+      <button class="btn pri" type="submit">Ekle</button>
+    </form>
+    <div class="kart"><table class="tablo yigin"><thead><tr><th>Misafir</th><th>Taraf</th><th style="text-align:right">Kişi</th><th>Durum</th><th></th></tr></thead><tbody id="mListe"></tbody></table></div>
+    <div class="araclar"><button class="btn sec kucuk" type="button" id="mCsv">Listeyi indir (Excel)</button><a class="btn sec kucuk" href="/#olustur">Katılımları davetiyeyle toplayın →</a></div>
+  </section>
+
+  <section class="panel" id="p-tedarik" role="tabpanel" hidden>
+    <h2>Tedarikçiler</h2>
+    <p class="alt">Mekân, fotoğrafçı, kuaför… Görüştüğünüz firmaları, telefonlarını ve durumlarını bir arada tutun.</p>
+    <form class="form t" id="tForm" autocomplete="off">
+      <label><span>Hizmet</span><select id="tTur"><option>Mekân</option><option>Fotoğraf / video</option><option>Gelinlik / damatlık</option><option>Kuaför / makyaj</option><option>Müzik / DJ</option><option>Çiçek / süsleme</option><option>Pasta</option><option>Nikah şekeri</option><option>Araç</option><option>Diğer</option></select></label>
+      <label class="uzun"><span>Firma / kişi</span><input id="tAd" maxlength="50" placeholder="Firma adı" required></label>
+      <label><span>Telefon</span><input id="tTel" maxlength="20" inputmode="tel" placeholder="05XX…"></label>
+      <label><span>Durum</span><select id="tDur"><option>Görüşülüyor</option><option>Teklif alındı</option><option>Anlaşıldı</option><option>Vazgeçildi</option></select></label>
+      <button class="btn pri" type="submit">Ekle</button>
+    </form>
+    <div class="kart"><table class="tablo yigin"><thead><tr><th>Hizmet</th><th>Firma</th><th>Telefon</th><th>Durum</th><th></th></tr></thead><tbody id="tListe"></tbody></table></div>
+  </section>
+</main>
+
+<style>
+.yedek{border-top:1px solid var(--line);padding:26px 0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font-size:.9rem;color:var(--mut)}
+.yedek div{display:flex;flex-wrap:wrap;gap:8px}
+.cta{background:var(--wine);color:#f6efe4;text-align:center;padding:56px 0 64px}
+.cta h2{font-family:var(--it);font-style:italic;font-weight:400;font-size:clamp(1.9rem,5vw,2.6rem);margin:0 0 10px}
+.cta p{margin:0 auto 24px;max-width:46ch;color:rgba(246,239,228,.85)}
+.cta .btn{background:#faf6f1;color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;padding:16px 30px}
+footer{background:#f1e8e3;padding:28px 0 40px;font-size:.85rem;color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer img{height:40px;width:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:50}
+</style>
+<div class="in yedek">
+  <span>Başka bir cihazda devam etmek için yedeğinizi indirip orada yükleyin.</span>
+  <div><button class="btn sec kucuk" type="button" id="yIndir">Yedeği indir</button><label class="btn sec kucuk" style="cursor:pointer">Yedek yükle<input type="file" id="yYukle" accept="application/json,.json" hidden></label><button class="btn sec kucuk" type="button" id="ySifirla">Sıfırla</button></div>
+</div>
+<section class="cta">
+  <div class="in">
+    <h2>Davetiyeniz hazır mı?</h2>
+    <p>Zarfı açılan, müzikli dijital davetiyenizi oluşturun; katılım yanıtları kendi panelinize gelsin.</p>
+    <a class="btn" href="/#olustur">Davetiyemi oluştur&nbsp;→</a>
+  </div>
+</section>
+<footer><div class="in"><a href="/" aria-label="LaVie Davetiye"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165" loading="lazy"></a><span>© <span id="yil">2026</span> LaVie Davetiye · <a href="/rehber#araclar">Ücretsiz araçlar</a> · <a href="/gizlilik">Gizlilik</a></span></div></footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const ANAHTAR = "lavie_planner_v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tl = n => (Math.round(+n || 0)).toLocaleString("tr-TR") + " TL";
+const yeniId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+// Aylara göre hazırlık adımları; "ay": düğünden kaç ay önce bitmiş olmalı
+const GRUPLAR = [
+  { id: "g12", ad: "12 – 9 ay kala", ay: 9, isler: [["butce","Toplam bütçeyi ve kimin neyi karşılayacağını konuşun"],["tarih","Düğün tarihini ve mevsimini netleştirin"],["liste","Davetli listesinin ilk taslağını çıkarın",null,"misafir"],["mekan","Mekânları gezin ve rezervasyon yapın"],["nikah","Nikah tarihi ve salonu için belediyeye danışın"]] },
+  { id: "g9", ad: "9 – 6 ay kala", ay: 6, isler: [["foto","Fotoğrafçı ve video ekibini seçin",null,"tedarik"],["gelinlik","Gelinlik ve damatlık araştırmasına başlayın"],["muzik","Müzik, DJ ya da orkestrayı ayırtın"],["kina","Kına, nişan ve söz tarihlerini belirleyin"],["balayi","Balayı rotasını ve bütçesini planlayın"]] },
+  { id: "g6", ad: "6 – 3 ay kala", ay: 3, isler: [["davetiye","Davetiye tasarımınızı seçin","/#premium"],["seker","Nikah şekeri ve hediyelikleri sipariş edin"],["pasta","Pasta tadımı yapın ve siparişi verin"],["cicek","Çiçek ve süsleme konseptini belirleyin"],["kuafor","Kuaför ve makyaj provası için randevu alın"]] },
+  { id: "g3", ad: "3 – 1 ay kala", ay: 1, isler: [["gonder","Davetiyeleri gönderin","/#olustur"],["prova","Gelinlik ve damatlık provalarını tamamlayın"],["program","Düğün günü programını yazın","/dugun-programi-olusturucu"],["alyans","Alyansları alın, ölçüleri kontrol edin"],["arac","Gelin arabası ve misafir ulaşımını ayarlayın"]] },
+  { id: "g1", ad: "Son ay", ay: 0.25, isler: [["lcv","Katılım yanıtlarını toplayın, eksikleri arayın",null,"misafir"],["masa","Masa planını çıkarın","/masa-plani"],["teyit","Tüm tedarikçilerle saatleri teyit edin",null,"tedarik"],["odeme","Kalan ödemelerin takvimini çıkarın",null,"butce"],["taki","Takı ve hediye listesini hazırlayın","/taki-listesi"]] },
+  { id: "g0", ad: "Son hafta", ay: 0, isler: [["sayi","Mekâna kesin kişi sayısını bildirin"],["canta","Düğün günü çantasını hazırlayın"],["acil","Acil durum telefon listesini bir yakınınıza verin"],["dinlen","Son gün erken yatın, tadını çıkarın"]] }
+];
+const BUTCE_VARSAYILAN = ["Mekân ve yemek","Gelinlik ve damatlık","Fotoğraf ve video","Müzik","Çiçek ve süsleme","Davetiye","Kuaför ve makyaj","Alyans ve takı","Balayı","Diğer"];
+
+let V;
+try { V = JSON.parse(localStorage.getItem(ANAHTAR) || "null"); } catch (_) { V = null; }
+const bosVeri = () => ({ cift: { a: "", b: "", tarih: "", butce: "", davetli: "" }, bitti: {}, ozel: [], butce: BUTCE_VARSAYILAN.map(k => ({ id: yeniId(), kalem: k, plan: 0, odenen: 0 })), misafir: [], tedarik: [] });
+if (!V || typeof V !== "object") V = bosVeri();
+for (const [k, v] of Object.entries(bosVeri())) if (V[k] === undefined) V[k] = v;
+const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(V)); } catch (_) {} };
+const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(t._z); t._z = setTimeout(() => t.hidden = true, 2200); };
+
+// Tarih yardımcıları (yerel saat)
+const yerelTarih = s => { if (!/^\d{4}-\d{2}-\d{2}$/.test(s || "")) return null; const [y, a, g] = s.split("-").map(Number); return new Date(y, a - 1, g); };
+const bugun = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+const gunFark = d => Math.round((d - bugun()) / 864e5);
+const sonTarih = ay => { const t = yerelTarih(V.cift.tarih); if (!t) return null; return new Date(t.getTime() - ay * 30.44 * 864e5); };
+
+// Kurulum formu
+const KUR = { kA: "a", kB: "b", kT: "tarih", kBu: "butce", kD: "davetli" };
+for (const [id, k] of Object.entries(KUR)) { $(id).value = V.cift[k] || ""; $(id).addEventListener("input", () => { V.cift[k] = $(id).value.trim(); kaydet(); ozet(); if (k === "tarih") gorevCiz(); }); }
+$("kur").addEventListener("submit", e => e.preventDefault());
+
+function tumGorevler() {
+  const liste = [];
+  GRUPLAR.forEach(g => { g.isler.forEach(([id, ad, link, sekme]) => liste.push({ id: g.id + "-" + id, ad, link, sekme, grup: g.id })); V.ozel.filter(o => o.grup === g.id).forEach(o => liste.push({ id: o.id, ad: o.ad, grup: g.id, ozel: true })); });
+  return liste;
+}
+
+function ozet() {
+  const c = V.cift, t = yerelTarih(c.tarih);
+  const isim = [c.a, c.b].filter(Boolean);
+  $("selam").hidden = !isim.length; $("selam").textContent = isim.join(" & ") + (t ? " · " + t.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" }) : "");
+  if (t) { const g = gunFark(t); $("oGun").textContent = g >= 0 ? g.toLocaleString("tr-TR") : "♥"; $("oGunY").textContent = g > 0 ? "gün kaldı" : g === 0 ? "Bugün büyük gün!" : "Düğününüz geçti, mutluluklar"; }
+  else { $("oGun").textContent = "–"; $("oGunY").textContent = "Düğün tarihini girin"; }
+  const gl = tumGorevler(), b = gl.filter(x => V.bitti[x.id]).length, y = gl.length ? Math.round(b / gl.length * 100) : 0;
+  $("oYuz").textContent = "%" + y; $("oCub").style.width = y + "%";
+  const plan = V.butce.reduce((s, x) => s + (+x.plan || 0), 0), od = V.butce.reduce((s, x) => s + (+x.odenen || 0), 0), top = +c.butce || 0;
+  if (top) { $("oBut").textContent = tl(top - plan); $("oButY").textContent = top - plan >= 0 ? "Planlanmamış bütçe" : "Bütçe aşımı"; $("oBut").style.color = top - plan < 0 ? "var(--warn)" : ""; }
+  else { $("oBut").textContent = tl(od); $("oButY").textContent = "Ödenen toplam"; $("oBut").style.color = ""; }
+  const gel = V.misafir.filter(m => m.durum === "Geliyor").reduce((s, m) => s + (+m.kisi || 0), 0), dav = V.misafir.reduce((s, m) => s + (+m.kisi || 0), 0);
+  $("oMis").textContent = gel.toLocaleString("tr-TR"); $("oMisY").textContent = dav ? `gelecek kişi · ${dav.toLocaleString("tr-TR")} davetli` : (c.davetli ? `gelecek kişi · ${(+c.davetli).toLocaleString("tr-TR")} hedef` : "Gelecek kişi");
+  $("sMis").textContent = V.misafir.length ? "(" + V.misafir.length + ")" : "";
+}
+
+// Yapılacaklar
+function gorevCiz() {
+  const gl = tumGorevler(), simdi = bugun();
+  let ilkAcik = null;
+  const html = GRUPLAR.map(g => {
+    const isler = gl.filter(x => x.grup === g.id), b = isler.filter(x => V.bitti[x.id]).length;
+    const st = sonTarih(g.ay), gecti = st && st < simdi && b < isler.length;
+    if (!ilkAcik && b < isler.length) ilkAcik = g.id;
+    const rozet = b === isler.length ? '<span class="tamam">Tamam</span>' : gecti ? '<span class="gec">Gecikti</span>' : "";
+    const tarihY = st ? " · " + st.toLocaleDateString("tr-TR", { day: "numeric", month: "short" }) + "'a kadar" : "";
+    return `<details class="grup kart" data-g="${g.id}"><summary><h3>${esc(g.ad)}</h3>${rozet}<span class="say">${b}/${isler.length}${tarihY}</span></summary>` +
+      isler.map(x => `<div class="gorev${V.bitti[x.id] ? " bitti" : ""}"><input type="checkbox" id="c-${esc(x.id)}" data-id="${esc(x.id)}"${V.bitti[x.id] ? " checked" : ""}><label for="c-${esc(x.id)}">${esc(x.ad)}</label>` +
+        (x.link ? `<a class="git" href="${esc(x.link)}">Git →</a>` : x.sekme ? `<a class="git" href="#" data-sekme="${x.sekme}">Aç →</a>` : "") +
+        (x.ozel ? `<button class="sil" type="button" data-sil="${esc(x.id)}" aria-label="Sil">×</button>` : "") + `</div>`).join("") +
+      `<form class="ekle" data-g="${g.id}"><input maxlength="80" placeholder="Bu döneme madde ekleyin" aria-label="Yeni madde"><button class="btn sec kucuk" type="submit">Ekle</button></form></details>`;
+  }).join("");
+  const acik = [...document.querySelectorAll("#gorevler details[open]")].map(d => d.dataset.g);
+  $("gorevler").innerHTML = html;
+  document.querySelectorAll("#gorevler details").forEach(d => { if (acik.length ? acik.includes(d.dataset.g) : d.dataset.g === (ilkAcik || "g12")) d.open = true; });
+}
+$("gorevler").addEventListener("change", e => { const id = e.target.dataset.id; if (!id) return; if (e.target.checked) V.bitti[id] = 1; else delete V.bitti[id]; kaydet(); gorevCiz(); ozet(); });
+$("gorevler").addEventListener("click", e => {
+  const s = e.target.dataset.sil; if (s) { V.ozel = V.ozel.filter(o => o.id !== s); delete V.bitti[s]; kaydet(); gorevCiz(); ozet(); }
+  const sk = e.target.dataset.sekme; if (sk) { e.preventDefault(); sekme(sk); }
+});
+$("gorevler").addEventListener("submit", e => { e.preventDefault(); const inp = e.target.querySelector("input"), ad = inp.value.trim(); if (!ad) return; V.ozel.push({ id: "o-" + yeniId(), ad, grup: e.target.dataset.g }); kaydet(); gorevCiz(); ozet(); });
+
+// Bütçe
+function butceCiz() {
+  const plan = V.butce.reduce((s, x) => s + (+x.plan || 0), 0), od = V.butce.reduce((s, x) => s + (+x.odenen || 0), 0), top = +V.cift.butce || 0;
+  $("bOzet").innerHTML = (top ? `<span>Toplam bütçe <b>${tl(top)}</b></span>` : "") + `<span>Planlanan <b>${tl(plan)}</b></span><span>Ödenen <b>${tl(od)}</b></span><span>Kalan ödeme <b>${tl(plan - od)}</b></span>`;
+  $("bListe").innerHTML = V.butce.length ? V.butce.map(x => `<tr><td>${esc(x.kalem)}</td><td class="s" data-l="Planlanan"><input type="number" min="0" inputmode="numeric" data-b="${esc(x.id)}" data-k="plan" value="${+x.plan || ""}" placeholder="0" aria-label="${esc(x.kalem)} planlanan"></td><td class="s" data-l="Ödenen"><input type="number" min="0" inputmode="numeric" data-b="${esc(x.id)}" data-k="odenen" value="${+x.odenen || ""}" placeholder="0" aria-label="${esc(x.kalem)} ödenen"></td><td><button class="sil" type="button" data-bsil="${esc(x.id)}" aria-label="Sil">×</button></td></tr>`).join("") : `<tr><td colspan="4" style="grid-column:1/-1"><p class="bos">Henüz kalem yok.</p></td></tr>`;
+  $("bTop").innerHTML = V.butce.length ? `<tr><td>Toplam</td><td class="s">${tl(plan)}</td><td class="s">${tl(od)}</td><td></td></tr>` : "";
+}
+$("bListe").addEventListener("change", e => { const id = e.target.dataset.b; if (!id) return; const x = V.butce.find(y => y.id === id); if (x) { x[e.target.dataset.k] = Math.max(0, +e.target.value || 0); kaydet(); butceCiz(); ozet(); } });
+$("bListe").addEventListener("click", e => { const id = e.target.dataset.bsil; if (id) { V.butce = V.butce.filter(x => x.id !== id); kaydet(); butceCiz(); ozet(); } });
+$("bForm").addEventListener("submit", e => { e.preventDefault(); const ad = $("bAd").value.trim(); if (!ad) return; V.butce.push({ id: yeniId(), kalem: ad, plan: Math.max(0, +$("bPlan").value || 0), odenen: Math.max(0, +$("bOd").value || 0) }); e.target.reset(); kaydet(); butceCiz(); ozet(); $("bAd").focus(); });
+
+// Misafirler
+const DURUMLAR = ["Bekliyor", "Geliyor", "Gelmiyor"];
+function misafirCiz() {
+  const top = (f = () => true) => V.misafir.filter(f).reduce((s, m) => s + (+m.kisi || 0), 0);
+  $("mOzet").innerHTML = `<span>Davetli <b>${top()}</b> kişi</span><span>Geliyor <b>${top(m => m.durum === "Geliyor")}</b></span><span>Gelmiyor <b>${top(m => m.durum === "Gelmiyor")}</b></span><span>Yanıt bekleniyor <b>${top(m => m.durum === "Bekliyor")}</b></span><span>Gelin tarafı <b>${top(m => m.taraf === "Gelin")}</b> · Damat tarafı <b>${top(m => m.taraf === "Damat")}</b></span>`;
+  $("mListe").innerHTML = V.misafir.length ? V.misafir.map(m => `<tr><td><b style="font-weight:500">${esc(m.ad)}</b></td><td>${esc(m.taraf)}</td><td class="s">${+m.kisi || 1} kişi</td><td><select data-m="${esc(m.id)}" aria-label="${esc(m.ad)} durumu">${DURUMLAR.map(d => `<option${d === m.durum ? " selected" : ""}>${d}</option>`).join("")}</select></td><td><button class="sil" type="button" data-msil="${esc(m.id)}" aria-label="Sil">×</button></td></tr>`).join("") : `<tr><td colspan="5" style="grid-column:1/-1"><p class="bos">İlk misafirinizi yukarıdan ekleyin.</p></td></tr>`;
+}
+$("mListe").addEventListener("change", e => { const id = e.target.dataset.m; const m = V.misafir.find(x => x.id === id); if (m) { m.durum = e.target.value; kaydet(); misafirCiz(); ozet(); } });
+$("mListe").addEventListener("click", e => { const id = e.target.dataset.msil; if (id) { V.misafir = V.misafir.filter(x => x.id !== id); kaydet(); misafirCiz(); ozet(); } });
+$("mForm").addEventListener("submit", e => { e.preventDefault(); const ad = $("mAd").value.trim(); if (!ad) return; V.misafir.push({ id: yeniId(), ad, taraf: $("mTaraf").value, kisi: Math.min(20, Math.max(1, +$("mKisi").value || 1)), durum: "Bekliyor" }); $("mAd").value = ""; $("mKisi").value = 1; kaydet(); misafirCiz(); ozet(); $("mAd").focus(); });
+const indir = (ad, icerik, tur) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([icerik], { type: tur })); a.download = ad; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+$("mCsv").onclick = () => {
+  if (!V.misafir.length) return toast("Listede henüz misafir yok");
+  const h = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const satirlar = [["Misafir", "Taraf", "Kişi", "Durum"], ...V.misafir.map(m => [m.ad, m.taraf, m.kisi, m.durum])].map(r => r.map(h).join(";"));
+  indir("davetli-listesi.csv", "﻿" + satirlar.join("\r\n"), "text/csv;charset=utf-8");
+};
+
+// Tedarikçiler
+function tedarikCiz() {
+  const cls = d => d === "Anlaşıldı" ? "g" : d === "Vazgeçildi" ? "h" : "b";
+  $("tListe").innerHTML = V.tedarik.length ? V.tedarik.map(t => `<tr><td>${esc(t.tur)}</td><td><b style="font-weight:500">${esc(t.ad)}</b></td><td>${t.tel ? `<a href="tel:${esc(t.tel.replace(/[^\d+]/g, ""))}">${esc(t.tel)}</a>` : "–"}</td><td><span class="durum ${cls(t.durum)}">${esc(t.durum)}</span></td><td><button class="sil" type="button" data-tsil="${esc(t.id)}" aria-label="Sil">×</button></td></tr>`).join("") : `<tr><td colspan="5" style="grid-column:1/-1"><p class="bos">Görüştüğünüz ilk firmayı ekleyin.</p></td></tr>`;
+}
+$("tListe").addEventListener("click", e => { const id = e.target.dataset.tsil; if (id) { V.tedarik = V.tedarik.filter(x => x.id !== id); kaydet(); tedarikCiz(); } });
+$("tForm").addEventListener("submit", e => { e.preventDefault(); const ad = $("tAd").value.trim(); if (!ad) return; V.tedarik.push({ id: yeniId(), tur: $("tTur").value, ad, tel: $("tTel").value.trim(), durum: $("tDur").value }); $("tAd").value = ""; $("tTel").value = ""; kaydet(); tedarikCiz(); $("tAd").focus(); });
+
+// Sekmeler
+function sekme(s) {
+  document.querySelectorAll(".sekmeler button").forEach(b => b.setAttribute("aria-selected", b.dataset.s === s));
+  document.querySelectorAll(".panel").forEach(p => p.hidden = p.id !== "p-" + s);
+  if (history.replaceState) history.replaceState(null, "", "#" + s);
+  const y = document.querySelector(".sekmeler").getBoundingClientRect().top + scrollY - 62;
+  if (scrollY > y) scrollTo({ top: y });
+}
+document.querySelectorAll(".sekmeler button").forEach(b => b.onclick = () => sekme(b.dataset.s));
+const ilkSekme = location.hash.slice(1); if (["gorev", "butce", "misafir", "tedarik"].includes(ilkSekme)) sekme(ilkSekme);
+
+// Yedek
+$("yIndir").onclick = () => indir("lavie-planner-yedek.json", JSON.stringify(V, null, 1), "application/json");
+$("yYukle").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!j || typeof j !== "object" || !j.cift) throw 0; V = Object.assign(bosVeri(), j); kaydet(); hepsi(); for (const [id, k] of Object.entries(KUR)) $(id).value = V.cift[k] || ""; toast("Yedek yüklendi"); }
+  catch (_) { toast("Bu dosya bir Planner yedeği değil"); }
+  e.target.value = "";
+};
+$("ySifirla").onclick = () => {
+  const b = $("ySifirla");
+  if (!b.dataset.onay) { b.dataset.onay = 1; b.textContent = "Emin misiniz? Tekrar dokunun"; setTimeout(() => { delete b.dataset.onay; b.textContent = "Sıfırla"; }, 4000); return; }
+  V = bosVeri(); kaydet(); for (const id of Object.keys(KUR)) $(id).value = ""; hepsi(); delete b.dataset.onay; b.textContent = "Sıfırla"; toast("Planner sıfırlandı");
+};
+
+function hepsi() { ozet(); gorevCiz(); butceCiz(); misafirCiz(); tedarikCiz(); }
+$("yil").textContent = new Date().getFullYear();
+hepsi();
+}
+</script>
+</body>
+</html>
