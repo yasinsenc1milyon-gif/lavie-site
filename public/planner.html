@@ -38,8 +38,10 @@ label span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:up
 .nav{position:sticky;top:0;z-index:20;background:rgba(250,246,241,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
 .nav img{height:40px;width:auto}
+.ornek-serit{background:var(--acc);color:#fff;text-align:center;font-size:.88rem;padding:10px 16px}.ornek-serit a{color:#fff;font-weight:600;white-space:nowrap}
 .nav .btn{padding:9px 18px;font-size:.86rem;min-height:40px}
 </style>
+<div class="ornek-serit" id="ornekSerit" hidden>Örnek planı görüntülüyorsunuz; değişiklikler kaydedilmez. <a href="/planner">Kendi planımı başlat →</a></div>
 <header class="nav"><div class="in"><a href="/" aria-label="LaVie Davetiye ana sayfa"><img src="/logo.svg" alt="La Vie Creative Studio" width="630" height="165"></a><a class="btn pri" href="/#olustur">Davetiyemi oluştur</a></div></header>
 
 <style>
@@ -76,7 +78,7 @@ label span{display:block;font-size:.72rem;letter-spacing:.16em;text-transform:up
 
 <style>
 .ozet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-1px;padding-top:22px}
-.ozet div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.ozet>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
 .ozet b{display:block;font-family:var(--it);font-weight:400;font-size:2rem;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;color:var(--acc)}
 .ozet span{font-size:.82rem;color:var(--mut)}
 .ozet .cubuk{height:5px;border-radius:9px;background:#f1e8e2;margin-top:10px;overflow:hidden}.ozet .cubuk i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
@@ -263,12 +265,23 @@ const GRUPLAR = [
 ];
 const BUTCE_VARSAYILAN = ["Mekân ve yemek","Gelinlik ve damatlık","Fotoğraf ve video","Müzik","Çiçek ve süsleme","Davetiye","Kuaför ve makyaj","Alyans ve takı","Balayı","Diğer"];
 
+const ORNEK = new URLSearchParams(location.search).get("ornek") === "1";
 let V;
-try { V = JSON.parse(localStorage.getItem(ANAHTAR) || "null"); } catch (_) { V = null; }
+try { V = ORNEK ? null : JSON.parse(localStorage.getItem(ANAHTAR) || "null"); } catch (_) { V = null; }
 const bosVeri = () => ({ cift: { a: "", b: "", tarih: "", butce: "", davetli: "" }, bitti: {}, ozel: [], butce: BUTCE_VARSAYILAN.map(k => ({ id: yeniId(), kalem: k, plan: 0, odenen: 0 })), misafir: [], tedarik: [] });
 if (!V || typeof V !== "object") V = bosVeri();
 for (const [k, v] of Object.entries(bosVeri())) if (V[k] === undefined) V[k] = v;
-const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(V)); } catch (_) {} };
+if (ORNEK) {
+  const t = new Date(); t.setMonth(t.getMonth() + 7); const iso = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  V.cift = { a: "Elif", b: "Burak", tarih: iso, butce: "450000", davetli: "250" };
+  ["g12-butce","g12-tarih","g12-liste","g12-mekan","g9-foto","g9-gelinlik"].forEach(k => V.bitti[k] = 1);
+  const tut = { "Mekân ve yemek": [210000, 60000], "Gelinlik ve damatlık": [55000, 20000], "Fotoğraf ve video": [40000, 10000], "Müzik": [25000, 0], "Davetiye": [2000, 2000] };
+  V.butce.forEach(x => { if (tut[x.kalem]) [x.plan, x.odenen] = tut[x.kalem]; });
+  V.misafir = [["Yılmaz ailesi","Gelin",4,"Geliyor"],["Demir ailesi","Damat",5,"Geliyor"],["Ayşe Kaya","Gelin",2,"Bekliyor"],["Mehmet Arslan","Damat",3,"Geliyor"],["Zeynep Aydın","Ortak",1,"Gelmiyor"],["Can Öztürk","Damat",2,"Bekliyor"]].map(([ad, taraf, kisi, durum]) => ({ id: yeniId(), ad, taraf, kisi, durum }));
+  V.tedarik = [["Mekân","Örnek Kır Bahçesi","","Anlaşıldı"],["Fotoğraf / video","Örnek Fotoğrafçılık","","Anlaşıldı"],["Müzik / DJ","Örnek DJ","","Teklif alındı"]].map(([tur, ad, tel, durum]) => ({ id: yeniId(), tur, ad, tel, durum }));
+  document.getElementById("ornekSerit").hidden = false;
+}
+const kaydet = () => { if (ORNEK) return; try { localStorage.setItem(ANAHTAR, JSON.stringify(V)); } catch (_) {} };
 const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(t._z); t._z = setTimeout(() => t.hidden = true, 2200); };
 
 // Tarih yardımcıları (yerel saat)

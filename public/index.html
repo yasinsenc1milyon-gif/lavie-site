@@ -647,11 +647,15 @@ a.kap:focus-visible{outline:2px solid #c9a46a;outline-offset:3px}
 .mg summary small{font-family:var(--body);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px}
 .mg summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:1.6px solid var(--ink);border-bottom:1.6px solid var(--ink);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
 .mg[open] summary::after{transform:rotate(225deg)}
-.mg div{display:grid;padding:0 0 14px}
-.mg div a{padding:9px 0 9px 2px;text-decoration:none;font-size:1rem;color:var(--muted)}
+.mg[open] summary{color:var(--accent)}
+.mg[open] summary::after{border-color:var(--accent)}
+.mg div{display:grid;padding:0 0 18px}
+.mg div p{margin:14px 0 4px;font-size:.88rem;color:#8a7b78}
+.mg div p:first-child{margin-top:0}
+.mg div a{display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none;font-size:1.08rem;color:var(--ink)}
 .mg div a:hover{color:var(--accent)}
-.menu nav .kucuk{display:block;padding:22px 0 4px;text-decoration:none;font-size:1.02rem;color:var(--accent)}
-.menu nav .kucuk span{color:var(--muted);font-size:.85rem}
+.mg div a small{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:999px;padding:3px 9px}
+.menu nav .kucuk{display:block;padding:24px 0 4px;text-decoration:none;font-size:1.08rem;color:var(--accent)}
 .menu .alt{padding:14px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .menu .alt .btn{width:100%;max-width:600px;margin:0 auto;display:flex;padding:17px;font-size:1rem;letter-spacing:.06em}
 body.menu-acik{overflow:hidden}
@@ -742,11 +746,11 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 <div class="menu" id="menu" aria-hidden="true">
   <div class="ust"><button class="kapat" id="menuKapat" type="button" aria-label="Menüyü kapat">&times;</button><img src="logo.svg" alt="La Vie Creative Studio" width="630" height="165"></div>
   <nav aria-label="Menü">
-    <details class="mg"><summary>Davetiyeler</summary><div><a href="#premium">Premium tasarımlar</a><a href="#tasarimlar">Basic tasarımlar</a><a href="/dijital-davetiye-ornekleri">Davetiye örnekleri</a><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a><a href="/dijital-kina-davetiyesi">Kına davetiyesi</a><a href="/dijital-soz-davetiyesi">Söz davetiyesi</a><a href="/ozel-gun-davetiyesi">Sünnet, doğum günü ve diğerleri</a></div></details>
-    <details class="mg"><summary>Paketler &amp; fiyatlar</summary><div><a href="#premium">Premium Plan · 2.000 TL</a><a href="#paketler">Basic Plan · 500 TL</a><a href="#karsilastir">Basic mi, Premium mu?</a><a href="/dijital-davetiye-fiyatlari">Dijital davetiye fiyatları</a></div></details>
-    <details class="mg"><summary><i>Planner</i> <small>Yeni</small></summary><div><a href="/planner">LaVie Planner</a><a href="/davetli-listesi">Davetli listesi</a><a href="/dugun-butcesi-hesaplama">Düğün bütçesi hesaplama</a><a href="/masa-plani">Masa planı</a><a href="/rehber#araclar">Tüm ücretsiz araçlar</a></div></details>
-    <details class="mg"><summary>Yardım</summary><div><a href="#sss">Sıkça sorulanlar</a><a href="/dijital-davetiye-nasil-yapilir">Dijital davetiye nasıl yapılır?</a><a href="/iletisim">İletişim</a><a href="/satis-ve-iade-kosullari">Satış ve iade koşulları</a></div></details>
-    <a class="kucuk" id="menuWa" target="_blank" rel="noopener">Müşteri paneli <span>· linkinizi WhatsApp'tan iletelim</span></a>
+    <details class="mg"><summary>Davetiyeler</summary><div><p>Düğününüz için</p><a href="#premium">Premium tasarımlar <small>Yeni</small></a><a href="#tasarimlar">Basic tasarımlar</a><a href="/dijital-nisan-davetiyesi">Nişan davetiyesi</a><a href="/dijital-kina-davetiyesi">Kına davetiyesi</a><a href="/dijital-soz-davetiyesi">Söz davetiyesi</a><p>Diğer kutlamalar</p><a href="/sunnet-davetiyesi">Sünnet</a><a href="/dogum-gunu-davetiyesi">Doğum günü</a><a href="/baby-shower-davetiyesi">Baby shower</a><a href="/mevlit-davetiyesi">Mevlit</a></div></details>
+    <details class="mg"><summary>Paketler &amp; fiyatlar</summary><div><p>Paketlerimiz</p><a href="#paketler">Basic · 500 TL</a><a href="#premium">Premium · 2.000 TL</a><a href="#" id="menuOzel">Kişiye özel tasarım</a><a href="#karsilastir">Paketleri karşılaştırın</a></div></details>
+    <details class="mg"><summary><i>Planner</i> <small>Yeni</small></summary><div><p>Düğününüz için ücretsiz planlayıcı</p><a href="/planner">Planner'ı keşfedin</a><a href="/planner?ornek=1">Örnek planı görün</a><a href="/planner#gorev">Planıma devam et</a></div></details>
+    <details class="mg"><summary>Yardım</summary><div><p>Yardım</p><a href="/dijital-davetiye-nasil-yapilir">Nasıl çalışır?</a><a href="#sss">Sıkça sorulanlar</a><a href="/rehber">Davetiye rehberi</a><p>LaVie</p><a href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener">Yorumlar</a><a href="/hakkimizda">Hikâyemiz</a><a href="/rehber#yazilar">Blog</a></div></details>
+    <a class="kucuk" id="menuWa" target="_blank" rel="noopener">Müşteri paneli</a>
   </nav>
   <div class="alt"><a class="btn pri" href="#olustur">Davetiyemi oluştur</a></div>
 </div>
@@ -1439,6 +1443,7 @@ burger.onclick = () => menuAc(true); $("menuKapat").onclick = () => menuAc(false
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menuAc(false)));
 addEventListener("keydown", e => { if (e.key === "Escape") menuAc(false); });
 $("menuWa").href = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, davetiye panelimin linkini tekrar alabilir miyim?");
+$("menuOzel").href = "https://wa.me/" + A.WHATSAPP + "?text=" + encodeURIComponent("Merhaba LaVie, düğünümün konseptine özel tasarım için teklif almak istiyorum."); $("menuOzel").target = "_blank";
 menu.querySelectorAll(".mg").forEach(d => d.addEventListener("toggle", () => { if (d.open) menu.querySelectorAll(".mg").forEach(o => { if (o !== d) o.open = false; }); }));
 // Alt bilgi grupları: telefonda kapalı başlar
 if (matchMedia("(max-width:720px)").matches) document.querySelectorAll(".fgrup").forEach(d => d.open = false);
