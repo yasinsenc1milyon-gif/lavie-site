@@ -1149,7 +1149,7 @@
 .t-kugu .k-cer small{color:#f4ead6}
 .t-kugu .k-etiket.acik,.t-kugu .k-cer.acik{filter:drop-shadow(0 0 2cqw rgba(243,220,192,.6))}
 @media (prefers-reduced-motion:no-preference){.t-kugu .k-rsvp,.t-kugu .k-cer{transition:transform .3s}.t-kugu .k-rsvp:active{transform:rotate(-5deg) scale(.96)}.t-kugu .k-cer:active{transform:rotate(3deg) scale(.96)}}
-.t-kugu .k-c2{position:absolute;left:1cqw;top:-10cqw;width:15cqw;pointer-events:none;z-index:2;transform:rotate(-8deg)}
+.t-kugu .k-c2{position:absolute;left:-1cqw;top:50%;width:15cqw;pointer-events:none;z-index:2;transform:translateY(-55%) rotate(-8deg)}
 /* Açılan kâğıtlar ve hediye/defter */
 .t-kugu .k-acilir{padding:0 5cqw 8cqw}
 .t-kugu .k-kagit,.t-kugu .k-kagitlar>section{--fg:#3b2a22;--soft:#6b5844;--acc:#6b1d27;--bg:#fbf6ee;--bg2:#f3ebdc;--line2:rgba(107,29,39,.25);position:relative;background:#fbf6ee radial-gradient(circle at 30% 20%,#fffdf8,#f2e9da 90%);color:var(--fg);border-radius:1cqw;box-shadow:0 3cqw 7cqw rgba(0,0,0,.4)}
@@ -1186,11 +1186,12 @@
 .t-kugu .k-fe>span{padding:10% 13%}
 .t-kugu .k-fe b{font-size:8cqw}
 .t-kugu .k-fe small{font-size:1.9cqw;line-height:1.4}
-.t-kugu .k-c1{position:absolute;right:-3cqw;bottom:2cqw;width:20cqw;pointer-events:none;z-index:4}
+.t-kugu .k-fe .k-c1{position:absolute;left:auto;right:-17cqw;top:50%;width:19cqw;height:auto;pointer-events:none;z-index:4;transform:translateY(-50%)}
 /* 5) Teşekkür */
 .t-kugu section.k-son{padding:10cqw 6cqw 2cqw}
 .t-kugu .k-son .k-etiket{width:64cqw;margin:0 auto;cursor:default}
-.t-kugu .k-son .k-etiket b{font-size:10cqw}
+.t-kugu .k-son .k-etiket>span{padding:0 15%}
+.t-kugu .k-son .k-etiket b{font-size:9cqw;white-space:nowrap}
 .t-kugu .k-imza{margin-top:6cqw;font-family:"Pinyon Script",cursive;font-size:11cqw;color:var(--fg);text-shadow:0 .4cqw 1.6cqw rgba(0,0,0,.6)}
 .t-kugu footer{color:var(--fg);text-shadow:0 .3cqw 1cqw rgba(0,0,0,.6)}
 .t-kugu footer .lv-imza{margin-top:4cqw}

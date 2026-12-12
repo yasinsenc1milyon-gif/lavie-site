@@ -768,11 +768,9 @@
         ${program ? `<section class="k-prog"><h3>Program</h3><div class="k-akis">${program}</div></section>` : ""}
       </div></div>
       ${p1 || p2 || fotoLink ? `<section class="k-foto">
-        ${kimg("cep", "k-cep", "")}
         ${p1 ? `<div class="k-polar">${p1}</div>` : ""}
-        ${fotoLink ? `<a class="k-etiket k-fe" href="${esc(fotoLink)}" target="_blank" rel="noopener">${kimg("etiket", "", "")}<span><small>Çektiğiniz</small><b>Fotoğrafları</b><small>bizimle paylaşmak için tıklayınız</small></span></a>` : `<div class="k-etiket k-fe">${kimg("etiket", "", "")}<span><b>Anılarımız</b></span></div>`}
+        ${fotoLink ? `<a class="k-etiket k-fe" href="${esc(fotoLink)}" target="_blank" rel="noopener">${kimg("etiket", "", "")}<span><small>Çektiğiniz</small><b>Fotoğrafları</b><small>bizimle paylaşmak için tıklayınız</small></span>${kimg("cicek-1", "k-c1", "")}</a>` : `<div class="k-etiket k-fe">${kimg("etiket", "", "")}<span><b>Anılarımız</b></span>${kimg("cicek-1", "k-c1", "")}</div>`}
         ${p2 ? `<div class="k-polar">${p2}</div>` : ""}
-        ${kimg("cicek-1", "k-c1", "")}
       </section>` : ""}
       <div class="k-kagitlar">
         ${hediyeBlok(d, tur)}
@@ -845,7 +843,7 @@
   // Tek kelimelik uzun başlıklar (NİŞANLANIYORUZ gibi) dar ekranda taşmasın: sığana kadar küçült
   function sigdir(kok) {
     // Uzun isim ve yazılar bulundukları alana sığana kadar küçülür (premium tasarımların çerçeveleri ve açılış ekranları dahil)
-    kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b, .t-avize .a-isim, .a-kapak .a-kad, .t-kugu .k-ad, .t-kugu .k-tarih-ic small, .k-kapak .k-kad").forEach(el => {
+    kok.querySelectorAll(".inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b, .t-avize .a-isim, .a-kapak .a-kad, .t-kugu .k-ad, .t-kugu .k-son .k-etiket b, .t-kugu .k-tarih-ic small, .k-kapak .k-kad").forEach(el => {
       el.style.fontSize = "";
       const ust = el.parentElement, cs = getComputedStyle(ust);
       // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
