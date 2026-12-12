@@ -71,8 +71,8 @@
 
   // Görünüm
   const css = `
-.lv-balon{position:fixed;right:10px;bottom:0;z-index:26;width:62px;height:150px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .3s ease}
-.lv-balon img{width:62px;height:auto;display:block;transform-origin:50% 100%;animation:lvSal 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(42,8,14,.16))}
+.lv-balon{position:fixed;right:6px;bottom:0;z-index:26;width:72px;height:136px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:bottom .3s ease}
+.lv-balon img{width:72px;height:auto;display:block;transform-origin:50% 100%;animation:lvSal 4.5s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(42,8,14,.16))}
 .lv-balon .lv-ip{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;background:#fff;color:#5a1a26;font:500 12px/1 "Jost",system-ui,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(42,8,14,.5);opacity:0;transition:opacity .3s}
 .lv-balon.ipucu .lv-ip{opacity:1}
 .lv-balon:focus-visible{outline:2px solid #c6a15b;outline-offset:2px;border-radius:12px}
@@ -102,7 +102,8 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
 .lv-yaz i{width:6px;height:6px;border-radius:50%;background:#b8a9a5;animation:lvNok 1s infinite}
 .lv-yaz i:nth-child(2){animation-delay:.15s}.lv-yaz i:nth-child(3){animation-delay:.3s}
 @keyframes lvNok{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
-.lv-cip{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 10px}
+.lv-cip{display:flex;flex-wrap:nowrap;gap:6px;padding:6px 14px 10px;overflow-x:auto;scrollbar-width:none;flex:none}.lv-cip::-webkit-scrollbar{display:none}
+.lv-cip button{flex:none;white-space:nowrap}
 .lv-cip button{font:inherit;font-size:.8rem;color:#231d20;background:#fff;border:1px solid #e3d3cc;border-radius:999px;padding:8px 12px;cursor:pointer;min-height:36px}
 .lv-cip button:hover{border-color:#5a1a26;color:#5a1a26}
 .lv-alt{border-top:1px solid #ece2da;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
@@ -121,7 +122,7 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
 
   const balon = document.createElement("button");
   balon.type = "button"; balon.className = "lv-balon"; balon.setAttribute("aria-label", "LaVie asistanı ile konuşun");
-  balon.innerHTML = '<span class="lv-ip">Size nasıl yardımcı olabilirim?</span><img src="/balon.svg" alt="" width="62" height="138">';
+  balon.innerHTML = '<span class="lv-ip">Size nasıl yardımcı olabilirim?</span><img src="/balon.svg" alt="" width="72" height="134">';
   const pano = document.createElement("div");
   pano.className = "lv-pano"; pano.setAttribute("role", "dialog"); pano.setAttribute("aria-label", "LaVie asistanı"); pano.setAttribute("aria-hidden", "true");
   pano.innerHTML = `
@@ -144,16 +145,18 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
   const ekle = (html, kim) => { const d = document.createElement("div"); d.className = "lv-m " + kim; d.innerHTML = html; akis.appendChild(d); akis.scrollTop = akis.scrollHeight; return d; };
   const cipCiz = (haric) => { cip.innerHTML = ONERI.concat(["turler", "katilim", "degis"]).filter(id => id !== haric).slice(0, 4).map(id => { const x = SSS.find(y => y.id === id); return `<button type="button" data-id="${id}">${esc(x.s)}</button>`; }).join(""); };
   let mesgul = false;
+  // Cevap uzunsa başından göster, kısaysa en alta kaydır
+  const goster = d => requestAnimationFrame(() => { const ust = d.offsetTop - akis.offsetTop - 10; akis.scrollTop = d.offsetHeight > akis.clientHeight - 20 ? ust : akis.scrollHeight; });
   const yazarakEkle = (html, son) => {
     const d = ekle("", "lv-biz"), tmp = document.createElement("div"); tmp.innerHTML = html;
     const metin = tmp.textContent; let i = 0;
     const adim = () => {
       i = Math.min(metin.length, i + 2 + Math.floor(Math.random() * 3));
-      d.textContent = metin.slice(0, i); akis.scrollTop = akis.scrollHeight;
+      d.textContent = metin.slice(0, i); akis.scrollTop = d.offsetHeight > akis.clientHeight - 20 ? d.offsetTop - akis.offsetTop - 10 : akis.scrollHeight;
       if (i < metin.length) setTimeout(adim, 14 + Math.random() * 18);
-      else { d.innerHTML = html; akis.scrollTop = akis.scrollHeight; son && son(); }
+      else { d.innerHTML = html; son && son(); goster(d); }
     };
-    if (matchMedia("(prefers-reduced-motion:reduce)").matches) { d.innerHTML = html; son && son(); } else adim();
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches) { d.innerHTML = html; son && son(); goster(d); } else adim();
   };
   const cevapla = (soru, x) => {
     if (mesgul) return; mesgul = true;
