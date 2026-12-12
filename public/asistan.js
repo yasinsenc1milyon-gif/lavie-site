@@ -53,8 +53,33 @@
       b: [["Planner'ı aç", "/planner"]] }
   ];
   SSS.push(
-    { id: "selam", s: "Merhaba", k: ["merhaba", "selam", "slm", "iyi aksamlar", "iyi gunler", "gunaydin", "hey"], c: "Merhaba, hoş geldiniz! Davetiyenizle ilgili ne merak ediyorsanız sorabilirsiniz; fiyatlardan tasarımlara, siparişten paylaşıma kadar yardımcı olayım." },
-    { id: "tesekkur", s: "Teşekkürler", k: ["tesekkur", "sagol", "sag ol", "eyvallah", "cok iyi", "super"], c: "Rica ederim, ne demek! Aklınıza takılan başka bir şey olursa buradayım. Şimdiden mutluluklar dilerim." }
+    { id: "selam", s: "Merhaba", k: ["merhaba", "selam", "slm", "selamlar", "iyi aksamlar", "iyi gunler", "gunaydin", "hey", "sa", "selamun aleykum", "hello", "hi"],
+      c: ["Merhaba, hoş geldin! Ben Vie. Davetiyenle ilgili ne merak ediyorsan sorabilirsin; fiyatlardan tasarımlara kadar yardımcı olayım.",
+          "Selam! Seni gördüğüme sevindim. Davetiye hazırlığında sana nasıl yardımcı olabilirim?"] },
+    { id: "naber", s: "Naber?", k: ["naber", "nbr", "nasilsin", "nasil gidiyor", "ne haber", "napiyorsun", "ne yapiyorsun", "iyi misin", "keyifler"],
+      c: ["İyiyim, teşekkür ederim! Bugün birkaç çiftin davetiyesine eşlik ettim, kalbim pır pır. Senin için ne yapabilirim? Düğün mü, nişan mı yaklaşıyor?",
+          "Harikayım, sorduğun için çok tatlısın! Burada zarflar açılıyor, müzikler çalıyor. Senin davetiye hazırlığın nasıl gidiyor?",
+          "Çok iyiyim! Balonum dolu, keyfim yerinde. Sen nasılsın? Davetiyenle ilgili yardımcı olabileceğim bir şey var mı?"] },
+    { id: "iyiyim", s: "İyiyim", k: ["iyiyim", "ben de iyiyim", "fena degil", "idare eder", "super", "harika"],
+      c: ["Buna çok sevindim! Davetiyen için bir şey sormak istersen buradayım.", "Ne güzel! Hazır keyfin yerindeyken davetiyene bir göz atalım mı? Aşağıdan bir konu seçebilirsin."] },
+    { id: "kim", s: "Sen kimsin?", k: ["kimsin", "sen kim", "adin ne", "ismin ne", "vie kim", "nesin"],
+      c: "Ben Vie, LaVie'nin kalp balonu asistanıyım. Davetiye hazırlarken aklına takılanlara yardımcı oluyorum; bilemediğim konularda seni tasarımcılarımıza yönlendiriyorum." },
+    { id: "bot", s: "Bot musun?", k: ["bot musun", "robot", "yapay zeka", "insan misin", "gercek misin", "canli destek", "gercek kisi", "temsilci", "yetkili"],
+      c: "Ben bir asistanım, insan değilim; ama tasarımcılarımız gerçek ve çok tatlılar! Onlarla doğrudan konuşmak istersen WhatsApp'tan hemen yazabilirsin.",
+      w: "Merhaba LaVie, bir tasarımcıyla görüşmek istiyorum." },
+    { id: "tesekkur", s: "Teşekkürler", k: ["tesekkur", "tesekkurler", "sagol", "sag ol", "sagolun", "eyvallah", "cok iyi", "tsk", "tsm"],
+      c: ["Rica ederim, ne demek! Aklına başka bir şey takılırsa buradayım. Şimdiden mutluluklar!", "Asıl ben teşekkür ederim! Davetiyenin çok güzel olacağına eminim."] },
+    { id: "evlen", s: "Evleniyoruz!", k: ["evleniyoruz", "evleniyorum", "nisanlandik", "nisanlaniyoruz", "nisanlaniyorum", "soz kesildi", "evet dedim", "teklif ettim", "teklif etti"],
+      c: "Ayy, çok mutlu oldum! Tebrikler, ömür boyu mutluluklar dilerim. Bu güzel haberi en zarif şekilde duyurmak için buradayım; istersen tasarımlara birlikte bakalım.",
+      b: [["Tasarımlara bak", bag("#premium")]] },
+    { id: "sevgi", s: "Seni seviyorum", k: ["seni seviyorum", "seviyorum", "cok tatlisin", "tatlisin", "cok sevimli", "sevimlisin", "canimsin"],
+      c: ["Ayy, kalbim daha da kırmızı oldu! Ben de seni! Davetiyenle ilgili yardımcı olabileceğim bir şey varsa söyle.", "Çok naziksin, balonum havalandı! Sana nasıl yardımcı olabilirim?"] },
+    { id: "gule", s: "Görüşürüz", k: ["gorusuruz", "hosca kal", "bay bay", "bye", "iyi geceler", "kendine iyi bak", "sonra yazarim"],
+      c: "Görüşmek üzere! Ne zaman istersen buradayım. Şimdiden mutluluklar." },
+    { id: "gul", s: "Haha", k: ["haha", "hahaha", "sdfsdf", "lol", "komik"],
+      c: "Hihi, ben de güldüm! Davetiyenle ilgili sormak istediğin bir şey olursa buradayım." },
+    { id: "tamam", s: "Tamam", k: ["tamam", "tamamdir", "ok", "okey", "anladim", "peki", "olur"],
+      c: "Harika! Başka bir sorun olursa çekinme, buradayım." }
   );
   const ONERI = ["fiyat", "fark", "siparis", "onizle", "sure", "ozel"];
   const sade = s => String(s || "").toLocaleLowerCase("tr").replace(/[çğıöşüâîû]/g, c => ({ ç: "c", ğ: "g", ı: "i", ö: "o", ş: "s", ü: "u", â: "a", î: "i", û: "u" }[c])).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
@@ -171,8 +196,11 @@ body.lv-acik .lv-balon{opacity:0;pointer-events:none}
     if (mesgul) return; mesgul = true;
     ekle(esc(soru), "lv-sen"); cip.innerHTML = "";
     const yaz = ekle('<span class="lv-yaz"><i></i><i></i><i></i></span>', "lv-biz"); yaz.style.padding = "0";
-    const html = x ? x.c + butonlar(x.b, x.w)
-      : "Bu konuda size en doğru bilgiyi ekibimiz verebilir. Sorunuzu WhatsApp mesajına ekledim; tek dokunuşla gönderin, tasarımcımız size dönsün." + butonlar([], "Merhaba LaVie, bir sorum var: " + soru);
+    const sec = c => Array.isArray(c) ? c[Math.floor(Math.random() * c.length)] : c;
+    const kisa = sade(soru).split(" ").filter(Boolean).length <= 2;
+    const html = x ? sec(x.c) + butonlar(x.b, x.w)
+      : kisa ? "Hmm, bunu tam anlayamadım ama yardım etmeyi çok isterim! Fiyatlar, tasarımlar ya da sipariş hakkında sorabilir ya da aşağıdan bir konu seçebilirsin."
+      : "Bu konuda sana en doğru bilgiyi tasarımcılarımız verebilir. Sorunu WhatsApp mesajına ekledim; tek dokunuşla gönder, hemen dönsünler." + butonlar([], "Merhaba LaVie, bir sorum var: " + soru);
     setTimeout(() => { yaz.remove(); yazarakEkle(html, () => { mesgul = false; cipCiz(x && x.id); }); }, 700 + Math.random() * 600);
   };
   let basladi = false;
