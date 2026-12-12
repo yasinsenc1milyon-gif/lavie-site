@@ -455,7 +455,7 @@
   // ---- Bordo Vintage: Canva tasarımından uyarlanan premium şablon (görseller /tasarim/bordo/) ----
   const BG = "/tasarim/bordo/";
   const BORDO_IKON = { kadeh: "kokteyl", yuzuk: "yuzuk", tabak: "tabak", pasta: "pasta" };
-  const CERCEVELER = [["cerceve-dikdortgen", 15.5, 12.9, 69, 74.1], ["cerceve-oval", 16.4, 19.8, 67.3, 61.4, "50%"], ["cerceve-kare", 17.7, 14.8, 64.1, 70], ["cerceve-yuvarlak", 13.4, 12, 73.6, 76.9, "50%"]];
+  const CERCEVELER = [["cerceve-dikdortgen", 15.5, 12.9, 69, 74.1], ["cerceve-oval", 16.4, 19.8, 67.3, 61.4, "50%"], ["cerceve-kare", 17.7, 14.8, 64.1, 70], ["cerceve-yuvarlak", 13.4, 12, 73.6, 76.9, "50%"], ["Şampanya", "Champagne", "Champagner", "Шампань", "Champagne", "Champán"], ["Lacivert", "Navy", "Marineblau", "Тёмно-синий", "Bleu marine", "Azul marino"], ["Siyah", "Black", "Schwarz", "Чёрный", "Noir", "Negro"], ["Lila", "Lilac", "Flieder", "Сиреневый", "Lilas", "Lila"], ["Adaçayı", "Sage", "Salbeigrün", "Шалфей", "Vert sauge", "Verde salvia"], ["Buz Mavisi", "Ice Blue", "Eisblau", "Ледяной голубой", "Bleu glacier", "Azul hielo"], ["Kahve", "Brown", "Braun", "Коричневый", "Marron", "Marrón"], ["Gümüş", "Silver", "Silber", "Серебро", "Argent", "Plata"]]
   const gecerliFoto = f => /^(https:\/\/|data:image\/(jpeg|png|webp);base64,)/.test(String(f || ""));
   const bimg = (ad, sinif, alt) => `<img class="${sinif || ""}" src="${BG}${ad}.webp" alt="${alt || ""}" loading="lazy" decoding="async">`;
   function bordoAd(isim) {
@@ -639,7 +639,14 @@
 
   // ---- Zümrüt Avize: video açılış (mühürlü zümrüt zarf), avizeli perde sahnesi, oval kâğıtta detaylar, pencerede program, dress code (görseller /tasarim/avize/) ----
   const AV = "/tasarim/avize/";
-  const AV_RENK = [["#1f4d45", "Zümrüt"], ["#6b2233", "Bordo"], ["#b5562f", "Kiremit"], ["#c9a24a", "Altın"], ["#e7a9b4", "Pembe"]];
+  // Dress code renkleri: panelde çift seçer (en çok 6); boşsa varsayılan beşli, "yok" ise gösterilmez
+  const AV_RENKLER = [["zumrut", "#1f4d45", "Zümrüt"], ["bordo", "#6b2233", "Bordo"], ["kiremit", "#b5562f", "Kiremit"], ["altin", "#c9a24a", "Altın"], ["pembe", "#e7a9b4", "Pembe"],
+    ["sampanya", "#e8d6b8", "Şampanya"], ["lacivert", "#1f2c4d", "Lacivert"], ["siyah", "#1b1b1b", "Siyah"], ["lila", "#b7a1c9", "Lila"], ["adacayi", "#9aab8f", "Adaçayı"],
+    ["mavi", "#8fb3d1", "Buz Mavisi"], ["kahve", "#6b4a35", "Kahve"], ["gumus", "#b9bbbe", "Gümüş"]];
+  const AV_VARSAYILAN = ["zumrut", "bordo", "kiremit", "altin", "pembe"];
+  const avRenkler = d => { const v = String(d.renkler || "").trim(); if (v === "yok") return [];
+    const ids = v ? v.split(",").map(x => x.trim()).filter(x => AV_RENKLER.some(r => r[0] === x)).slice(0, 6) : [];
+    return (ids.length ? ids : AV_VARSAYILAN).map(id => AV_RENKLER.find(r => r[0] === id)); };
   function avizeHtml(d, ek, oz, tur) {
     const t0 = hedef(d);
     const ilkAd = s => String(s || "").trim().split(/\s+/)[0] || "";
@@ -685,7 +692,7 @@
       </section>
       ${akis ? `<section class="a-yesil a-prog"><div class="a-pencere"><img src="${AV}pencere.webp" alt="" loading="lazy" decoding="async"><h3>Program Akışı</h3></div><ol class="a-akis">${akis}</ol></section>` : ""}
       ${kiyafet ? `<section class="a-yesil a-dress"><img class="a-dans" src="${AV}dans.webp" alt="" loading="lazy" decoding="async">
-        <div class="a-kart"><h3>Dress Code</h3><p class="a-kod">${esc(kiyafet)}</p><div class="a-renk">${AV_RENK.map(([c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div></div></section>` : ""}
+        <div class="a-kart"><h3>Dress Code</h3><p class="a-kod">${esc(kiyafet)}</p>${avRenkler(d).length ? `<div class="a-renk">${avRenkler(d).map(([, c, n]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>` : ""}</div></section>` : ""}
       ${/^https:\/\//i.test(String(d.fotoLink || "")) ? `<section class="a-yesil a-fp"><a class="a-btn" href="${esc(d.fotoLink)}" target="_blank" rel="noopener">Fotoğraf yükle</a><p>Çektiğiniz fotoğrafları bizimle paylaşmak için albümümüze yükleyebilirsiniz.</p></section>` : ""}
       <div class="a-yesil a-kagitlar">
         ${katilimBlok(d, "Katılım Formu")}
@@ -874,5 +881,5 @@
     const oz = ozelMi(d.tur || "Düğün");
     return `<div class="g-kapak"><div class="g-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><div class="g-ktablo"><div class="g-kft" style="background-image:url(/tasarim/galeri/ornek-cift.webp)"></div><img src="/tasarim/galeri/buyuk.webp" alt=""></div><div class="g-kip">Açmak için tıklayınız</div></div>`;
   }
-  window.Lavie = { kapakHtml, sigdir, cevir, enMi, dilOf, DILLER, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  window.Lavie = { AV_RENKLER, AV_VARSAYILAN, kapakHtml, sigdir, cevir, enMi, dilOf, DILLER, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

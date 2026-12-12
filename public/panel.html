@@ -282,6 +282,7 @@ function bilgiCiz(p){
       ${inp("mekan","Mekân","text",'placeholder="Örn. Dragos Kır Bahçesi"')}${inp("adres","Adres","text",'placeholder="Örn. Orhantepe Mah., Kartal / İstanbul"')}${inp("konum","Konum linki (Google Maps)","url",'placeholder="Örn. https://maps.app.goo.gl/…"')}
       ${ta("program","Program (her satıra bir tane)",4,"Örn.\n" + (L.ORNEK_PROGRAM[TASLAK.tur] || "19:30 Karşılama\n20:00 Nikâh töreni\n20:30 Akşam yemeği"))}
       ${TASLAK.tasarim === "avize" ? inp("kiyafet","Dress code (kıyafet notu)","text",'maxlength="200" placeholder="Örn. Gece Şıklığı · Black Tie"') : ""}
+      ${TASLAK.tasarim === "avize" ? `<div class="f"><span>Dress code renkleri (en çok 6)</span><span class="muted" style="font-size:.8rem;margin-top:-2px">Misafirlerinize önerdiğiniz renkleri dokunarak seçin ya da çıkarın. Bölümü kaldırmak için “Renk gösterme”yi seçin.</span><div class="seg" id="renkSec"></div></div>` : ""}
       <label class="f"><span>Katılım notu (formun üstünde görünür)</span><input name="katilimNotu" maxlength="240" value="${esc(TASLAK.katilimNotu)}" placeholder="Örn. Çocuklarımıza iyi uykular dileriz."></label>
       <div class="seg" id="knHazir" style="margin-top:-4px">${L.KATILIM_NOTLARI.map(t => `<button type="button" style="font-size:.78rem;padding:5px 10px">${esc(t)}</button>`).join("")}</div>
       <div class="f hediye-f"><span>Hediye / IBAN (isteğe bağlı)</span>
@@ -307,6 +308,18 @@ function bilgiCiz(p){
   onizle();
   const f = $("bf");
   f.addEventListener("input", e => { if (e.target.name) { TASLAK[e.target.name] = e.target.name === "iban" ? L.ibanTemiz(e.target.value) : e.target.value; if (e.target.name === "iban") $("ibanDurum").textContent = ibanUyari(); onizle(); } });
+  const rs = $("renkSec");
+  if (rs) {
+    const secili = () => { const v = String(TASLAK.renkler || "").trim(); return v === "yok" ? [] : v ? v.split(",").filter(Boolean) : L.AV_VARSAYILAN.slice(); };
+    const rCiz = () => { const sc = secili(), yok = String(TASLAK.renkler || "") === "yok";
+      rs.innerHTML = L.AV_RENKLER.map(([id, c, ad]) => `<button type="button" data-r="${id}" aria-pressed="${sc.includes(id)}"><i style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c};box-shadow:0 0 0 1px rgba(0,0,0,.2);vertical-align:-2px;margin-right:6px"></i>${esc(ad)}</button>`).join("")
+        + `<button type="button" data-r="yok" aria-pressed="${yok}">Renk gösterme</button>`; };
+    rCiz();
+    rs.addEventListener("click", e => { const b = e.target.closest("button[data-r]"); if (!b) return; const id = b.dataset.r;
+      if (id === "yok") TASLAK.renkler = String(TASLAK.renkler || "") === "yok" ? "" : "yok";
+      else { let sc = secili(); sc = sc.includes(id) ? sc.filter(x => x !== id) : sc.concat(id); if (sc.length > 6) { toast("En çok 6 renk seçebilirsiniz"); return; } TASLAK.renkler = sc.join(","); }
+      rCiz(); onizle(); });
+  }
   f.querySelectorAll(".seg[data-alan]").forEach(sg => sg.addEventListener("click", e => {
     const b = e.target.closest("[data-v]"); if (!b) return;
     TASLAK[sg.dataset.alan] = b.dataset.v;
