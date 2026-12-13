@@ -18,6 +18,7 @@ import { veritabani } from "./lib/ortak.js";
 import { davetiyeSayfasi } from "./lib/onizleme.js";
 import { indexNowGonder } from "./lib/indexnow.js";
 import { sureTemizligi } from "./lib/temizlik.js";
+import { bekleyenleriKontrolEt } from "./lib/odeme.js";
 
 const ROTALAR = {
   "/api/cift": cift, "/api/yanit": yanit, "/api/mesaj": mesaj, "/api/panel": panel,
@@ -102,6 +103,11 @@ export default {
   },
   // Haftalık: arama motorlarına güncel sayfaları bildir
   async scheduled(event, env, ctx) {
+    // 10 dakikada bir: kartla ödenmiş ama henüz yayına alınmamış siparişleri Shopier'de ara
+    if (event.cron === "*/10 * * * *") {
+      ctx.waitUntil(veritabani(env).then(db => bekleyenleriKontrolEt(env, db)).then(n => { if (n) console.log("odeme kontrol", n); }).catch(e => console.error("odeme kontrol", e && e.message)));
+      return;
+    }
     // 400 günden eski ziyaret sayılarını temizle
     ctx.waitUntil(veritabani(env).then(db => db.prepare("DELETE FROM ziyaretler WHERE gun < ?").bind(gunAnahtari(Date.now() - 400 * 864e5)).run()).catch(e => console.error("temizlik", e && e.message)));
     // Her gün: süresi dolan davetiyeleri kapat, verileri sil

@@ -713,6 +713,7 @@ h2.t em{font-family:var(--it);font-style:italic;color:var(--accent);font-size:1e
 .sabit-cta a:hover{background:var(--accent-2)}
 body.bar-acik .sabit-cta{transform:translateY(120%)}
 body.cta-acik:not(.bar-acik) .destek{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#donusBant{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:40;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#2a0e14;color:#fff;border:0;border-radius:999px;padding:11px 18px;font:500 .88rem/1.2 "Jost",system-ui,sans-serif;box-shadow:0 10px 26px -10px rgba(0,0,0,.5);cursor:pointer}
 @media (min-width:900px){.sabit-cta{display:none}}
 
 /* Alt bilgi: açık pudra zemin, akordeon gruplar */
@@ -1229,10 +1230,11 @@ $("order").addEventListener("click", async () => {
   $("order").disabled = true; $("order").textContent = "Hazırlanıyor...";
   let j = null;
   try {
-    const r = await fetch(A.API_URL + "/siparis", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, paket: S.paket, ref: window.LAVIE_REF || "" }) });
+    const r = await fetch(A.API_URL + "/siparis", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, paket: S.paket, ref: window.LAVIE_REF || "", onceki: ONCEKI }) });
     j = await r.json();
   } catch (_) {}
   const kod = j && j.ok ? j.slug : null;
+  if (kod) ONCEKI = { c: kod, k: j.k };
   if (kod) window.lavieDonusum && lavieDonusum("SIPARIS", S.paket === "pro" ? A.PRO_PAKET.fiyat : A.PAKETLER[0].fiyat, kod);
   $("wa").href = `https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent(mesaj(kod, j && j.k))}`;
   $("order").hidden = true; $("wa").hidden = false;
@@ -1240,13 +1242,21 @@ $("order").addEventListener("click", async () => {
   $("note").hidden = false;
   if (kod && j.kart) {
     O = { c: kod, k: j.k, url: j.kart, d, yontem: "kart" };
-    try { localStorage.setItem("lavie_odeme", JSON.stringify({ t: Date.now(), c: O.c, k: O.k, url: O.url, d: { gelin: d.gelin, damat: d.damat, tur: d.tur, tarih: d.tarih, telefon: d.telefon } })); } catch {}
+    kayitYaz({ t: Date.now(), c: O.c, k: O.k, url: O.url, d: { gelin: d.gelin, damat: d.damat, tur: d.tur, tarih: d.tarih, telefon: d.telefon } });
     odemeSec();
   }
 });
 
 // ---- Kartla ödeme (Shopier) ----
 let O = null, OZAMAN = null;
+// Sipariş kaydı bu tarayıcıda saklanır: ödeme ekranı kapansa da müşteri siparişine/linklerine geri döner
+// (ödenmemişse 7 gün, ödenmişse 60 gün). Pencereyi kapatmak kaydı silmez.
+const KAYIT = "lavie_odeme";
+function kayitOku(){ try { return JSON.parse(localStorage.getItem(KAYIT) || "null"); } catch { return null; } }
+function kayitYaz(k){ try { localStorage.setItem(KAYIT, JSON.stringify(k)); } catch {} }
+function kayitSil(){ try { localStorage.removeItem(KAYIT); } catch {} }
+function kayitAktif(){ if (!O || !O.c || !O.k) return; const k = kayitOku(); if (!k || k.c === O.c || k.aktif) kayitYaz({ ...(k && k.c === O.c ? k : {}), c: O.c, k: O.k, aktif: true, t: Date.now() }); if (ONCEKI && ONCEKI.c === O.c) ONCEKI = null; }
+let ONCEKI = (() => { const k = kayitOku(); return k && k.c && k.k && !k.aktif ? { c: k.c, k: k.k } : null; })();
 // Shopier'in ürün sayfasını ve sepet adımını atlayıp doğrudan ödeme formunu açar
 function shopierAc(url){
   const m = String(url).match(/shopier\.com\/([^\/?#]+)\/(\d+)/);
@@ -1258,7 +1268,7 @@ function shopierAc(url){
 }
 const KILIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>`;
 function sheet(html){ $("okutu").innerHTML = html; $("osheet").hidden = false; document.body.style.overflow = "hidden"; }
-function sheetKapat(){ $("osheet").hidden = true; document.body.style.overflow = ""; clearInterval(OZAMAN); try { localStorage.removeItem("lavie_odeme"); } catch {} }
+function sheetKapat(){ $("osheet").hidden = true; document.body.style.overflow = ""; clearInterval(OZAMAN); donusBandi(); }
 $("osheet").addEventListener("click", e => { if (e.target.id === "osheet" || e.target.closest("[data-kapat]")) sheetKapat(); });
 const fiyat = () => paketBul(S.paket).fiyat.toLocaleString("tr-TR");
 function odemeSec(){
@@ -1305,8 +1315,8 @@ function odemeBekle(){
     try {
       const r = await fetch(`${A.API_URL}/odeme?c=${encodeURIComponent(O.c)}&k=${encodeURIComponent(O.k)}`);
       const j = await r.json();
-      if (j.ok && j.durum === "aktif" && j.linkler) { clearInterval(OZAMAN); try { localStorage.removeItem("lavie_odeme"); } catch {} odemeTamam(j.linkler); }
-      else if (!j.ok && j.hata === "bulunamadi") sheetKapat();
+      if (j.ok && j.durum === "aktif" && j.linkler) { clearInterval(OZAMAN); kayitAktif(); odemeTamam(j.linkler); }
+      else if (!j.ok && j.hata === "bulunamadi") { kayitSil(); ONCEKI = null; sheetKapat(); }
     } catch (_) {}
   };
   OZAMAN = setInterval(kontrol, 5000); kontrol();
@@ -1370,19 +1380,31 @@ function takipAc(){
   const kontrol = async () => {
     try {
       const j = await (await fetch(`${A.API_URL}/odeme?c=${encodeURIComponent(O.c)}&k=${encodeURIComponent(O.k)}`)).json();
-      if (j.ok && j.durum === "aktif" && j.linkler) { clearInterval(OZAMAN); odemeTamam(j.linkler); }
+      if (j.ok && j.durum === "aktif" && j.linkler) { clearInterval(OZAMAN); kayitAktif(); odemeTamam(j.linkler); }
       else if (j.ok) { const n = $("takipNot"); if (n) n.textContent = "Ödemeniz henüz onaylanmadı. Onaylandığı anda davetiye ve panel linkleriniz burada görünecek."; }
-      else { clearInterval(OZAMAN); const n = $("takipNot"); if (n) n.textContent = "Sipariş bulunamadı. Linki eksiksiz açtığınızdan emin olun ya da WhatsApp'tan bize yazın."; }
+      else { clearInterval(OZAMAN); if (j.hata === "bulunamadi") { const k = kayitOku(); if (k && k.c === O.c) kayitSil(); } const n = $("takipNot"); if (n) n.textContent = "Sipariş bulunamadı. Linki eksiksiz açtığınızdan emin olun ya da WhatsApp'tan bize yazın."; }
     } catch (_) {}
   };
   OZAMAN = setInterval(kontrol, 8000); kontrol();
 }
 try { const q = new URLSearchParams(location.search);
   if (q.get("siparis") && q.get("k")) { O = { c: q.get("siparis"), k: q.get("k"), url: "", d: {}, yontem: "kart" }; takipAc(); } } catch {}
-// Sayfa yenilenirse yarım kalan kart ödemesine devam et
-try { const k = JSON.parse(localStorage.getItem("lavie_odeme") || "null");
-  if (k && k.c && k.k && k.url && k.t && Date.now() - k.t < 2 * 3600e3) { O = { ...k, yontem: "kart" }; odemeBekle(); }
-  else localStorage.removeItem("lavie_odeme"); } catch {}
+// Siparişinize dönün bandı (ödeme ekranı kapatıldıysa ya da müşteri siteye sonra döndüyse)
+function donusBandi(){
+  const k = kayitOku(), eski = $("donusBant"); if (eski) eski.remove();
+  if (!k || !k.c || !k.k || ($("osheet") && !$("osheet").hidden)) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "donusBant";
+  b.textContent = k.aktif ? "Davetiye ve panel linkleriniz →" : "Siparişinize dönün →";
+  b.onclick = () => { b.remove(); O = { c: k.c, k: k.k, url: k.url || "", d: k.d || {}, yontem: "kart" }; if (!k.aktif && k.url) odemeBekle(); else takipAc(); };
+  document.body.appendChild(b);
+}
+// Sayfa açılışı: 2 saat içindeki ödemeye kaldığı yerden devam; daha eskiyse yalnızca bant gösterilir
+try { const k = kayitOku();
+  if (!(k && k.c && k.k && k.t) || Date.now() - k.t > (k.aktif ? 60 : 7) * 864e5) kayitSil();
+  else if (!(new URLSearchParams(location.search).get("siparis"))) {
+    if (!k.aktif && k.url && Date.now() - k.t < 2 * 3600e3) { O = { ...k, yontem: "kart" }; odemeBekle(); }
+    else donusBandi();
+  } } catch {}
 ALANLAR.forEach(k => $(k).addEventListener("input", () => ciz()));
 ["tarih","saat"].forEach(k => { const e = $(k), f = () => e.classList.toggle("bos", !e.value); ["input","change","blur"].forEach(ev => e.addEventListener(ev, f)); f(); });
 $("f").addEventListener("submit", e => e.preventDefault());
