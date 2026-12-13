@@ -1215,7 +1215,7 @@
 .t-bahce section{padding:9cqw 16.5cqw 12cqw;overflow:visible}
 .t-bahce section+section{border-top:0}
 .t-bahce.koleksiyon section::before{display:none}
-.t-bahce h3{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:13.5cqw;line-height:1.15;color:var(--fg);margin:0 0 5.6cqw}
+.t-bahce h3{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:10cqw;line-height:1.2;color:var(--fg);margin:0 0 5cqw}
 .t-bahce p{color:var(--fg)}
 .t-bahce .hero.h-giris{min-height:0;display:block;padding:30cqw 16.5cqw 12cqw}
 .t-bahce .h-ad{margin:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:19.5cqw;line-height:1.15;color:var(--fg);overflow-wrap:anywhere}
