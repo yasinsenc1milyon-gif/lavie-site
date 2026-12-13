@@ -14,16 +14,17 @@ export const onRequest = uc(async ({ request, db }) => {
   if (!k || k !== c.anahtar) return json({ ok: false, hata: "anahtar" }, 403);
 
   if (request.method === "GET") {
-    const [yanitlar, mesajlar, yorum] = await Promise.all([
+    const [yanitlar, mesajlar, yorum, acilma] = await Promise.all([
       ornekMi(c.slug) ? [] : yanitlariGetir(db, c.slug),
       ornekMi(c.slug) ? [] : mesajlariGetir(db, c.slug),
-      db.prepare("SELECT puan, yorum, onay FROM yorumlar WHERE slug = ?").bind(c.slug).first()
+      db.prepare("SELECT puan, yorum, onay FROM yorumlar WHERE slug = ?").bind(c.slug).first(),
+      db.prepare("SELECT adet FROM acilmalar WHERE slug = ?").bind(c.slug).first().catch(() => null)
     ]);
     const { anahtar, telefon, olusturma, durum, ...acik } = c;
     return json({
       ok: true, cift: acik, yanitlar, mesajlar,
       yorum: yorum ? { puan: yorum.puan, yorum: yorum.yorum, onay: !!yorum.onay } : null,
-      ornek: ornekMi(c.slug), pro: proMu(c)
+      ornek: ornekMi(c.slug), pro: proMu(c), acilma: acilma ? acilma.adet : 0
     });
   }
 
@@ -46,6 +47,11 @@ export const onRequest = uc(async ({ request, db }) => {
   }
   if (d.islem === "mesaj-sil" && gecerliId(d.id)) {
     await db.prepare("DELETE FROM mesajlar WHERE slug = ? AND id = ?").bind(c.slug, Number(d.id)).run();
+    return json({ ok: true });
+  }
+  // Çift, aynı misafirin tekrar eden ya da hatalı yanıtını silebilir
+  if (d.islem === "yanit-sil" && gecerliId(d.id)) {
+    await db.prepare("DELETE FROM yanitlar WHERE slug = ? AND id = ?").bind(c.slug, Number(d.id)).run();
     return json({ ok: true });
   }
   if (d.islem === "yorum") {
