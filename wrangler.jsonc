@@ -13,8 +13,15 @@
     "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "none",
-    // Her istek önce koda gelir: eski adreslerden laviedavetiye.com'a 301 yönlendirme için
-    "run_worker_first": true
+    // Sayfalar ve /api önce koda gelir (eski adreslerden 301 yönlendirme, davetiye, ana sayfa yorumları).
+    // Görseller, müzik, CSS/JS doğrudan sunulur: bunlar ücretsiz kotadan (100 bin istek/gün) düşmez.
+    "run_worker_first": [
+      "/*",
+      "!/tasarim/*", "!/muzik/*", "!/og/*", "!/ornek/*", "!/pin/*", "!/urun/*",
+      "!/davetiye.css", "!/davetiye.js", "!/ayarlar.js", "!/muzik.js", "!/asistan.js",
+      "!/balon.svg", "!/logo.svg", "!/logo-acik.svg", "!/manifest.webmanifest",
+      "!/favicon.svg", "!/favicon.ico", "!/favicon-48.png", "!/favicon-180.png", "!/favicon-512.png"
+    ]
   },
   "d1_databases": [
     { "binding": "DB", "database_name": "lavie", "database_id": "acf23174-0488-4cda-86fa-ba5a77231265" }
