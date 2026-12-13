@@ -182,6 +182,17 @@ html,body{margin:0;background:#e9e6e3}
 @keyframes aNota{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(-18px,-40px) rotate(-15deg)}}
 @media (prefers-reduced-motion:reduce){.mz.a-gram img,.mz.a-gram .nt,.zarf.a-acilis .a-ip i{animation:none!important}}
 
+/* Sütunlu Bahçe: çayır zemininde mühürlü zarf; tıklanınca açılış ekranı yavaşça kaybolur */
+.zarf.h-acilis{background:#55603f url(/tasarim/bahce/arka.jpg) center/cover;transition:opacity 1s ease}
+.zarf.h-acilis::after{content:"";display:block;position:absolute;inset:0;background:rgba(30,32,26,.28);opacity:1;mix-blend-mode:normal;pointer-events:none}
+.zarf.h-acilis .ic{gap:16px;max-width:100%;width:min(100%,480px);position:relative;color:#fffdf7;transition:transform 1s ease}
+.zarf.h-acilis.acik .ic{transform:scale(1.06)}
+.h-acilis .h-ust{margin:0 0 -4px;font:600 clamp(.8rem,3.6vw,.95rem) "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.h-acilis .h-oad{max-width:100%;padding:0 4%;font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,14.5vw,4.4rem);line-height:1.1;text-shadow:0 2px 10px rgba(0,0,0,.35);white-space:nowrap}
+.h-acilis .sahne{width:86%;perspective:none}
+.h-acilis .sahne img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+.h-acilis .h-ip{font-family:"Great Vibes",cursive;font-size:clamp(1.9rem,9vw,2.4rem);text-shadow:0 2px 10px rgba(0,0,0,.4);transition:opacity .4s}
+.zarf.h-acilis.acik .h-ip{opacity:0}
 /* Kuğulu Zarf: çayır zemininde mühürlü bordo zarf; açılınca mühür kalkar, kuğu astarlı zarf açılır */
 .zarf.k-acilis{background:#3a4030 url(/tasarim/kugu/arka.jpg) center/cover;transition:opacity 1.8s ease}
 .zarf.k-acilis .ic{transition:transform 2s ease}
@@ -339,6 +350,17 @@ html,body{margin:0;background:#e9e6e3}
       <div class="a-ip"><i></i><span>Açmak için dokunun</span></div>
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>`;
   } else
+  if (d.tasarim === "bahce") {
+    const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
+    zarf.classList.add("h-acilis");
+    zarf.innerHTML = `<div class="ic">
+      <div class="h-ust">Bir davetiyeniz var</div>
+      <div class="g-ad h-oad">${window.Lavie.ozelMi(d.tur) ? esc(ad1(d.gelin)) : `${esc(ad1(d.gelin))} &amp; ${esc(ad1(d.damat))}`}</div>
+      <div class="sahne"><img src="/tasarim/bahce/zarf.webp" alt=""></div>
+      <div class="h-ip">Açmak için tıklayınız</div>
+      <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
+    </div>`;
+  } else
   if (d.tasarim === "kugu") {
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("k-acilis");
@@ -417,6 +439,12 @@ html,body{margin:0;background:#e9e6e3}
       v.addEventListener("ended", kapat); v.addEventListener("timeupdate", () => { if (v.duration && v.currentTime > v.duration - .35) kapat(); });
       const q = v.play(); if (q && q.catch) q.catch(kapat);
       setTimeout(kapat, 9000);
+      return;
+    }
+    if (d.tasarim === "bahce") {
+      // Zarf yavaşça kaybolur, altından sütunlu davetiye görünür
+      zarf.classList.add("acik", "bitti"); scrollTo(0, 0);
+      setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 300 : 1100);
       return;
     }
     if (d.tasarim === "kugu") {
