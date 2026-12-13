@@ -1205,23 +1205,23 @@
 .k-kapak small{font-family:"Cinzel",serif;font-size:3.4cqw;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:1cqw;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.6)}
 
 /* ---- Sütunlu Bahçe (Premium): krem zemin, iki yanda sütun ve sarmaşık çiçek çerçevesi, üstte sarkan çiçekler, sonda bahçe ve arma ---- */
-.t-bahce{--bg:#f6f2e4;--bg2:#fbf8ef;--fg:#2b2623;--soft:#6b5f57;--acc:#8a3f57;--line2:#cfc4ae;--fn:"Great Vibes",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;background:#f6f2e4;color:#2b2623;position:relative;overflow:hidden}
+.t-bahce{--bg:#f4f3e5;--bg2:#fbf9f0;--fg:#2b2623;--soft:#6b5f57;--acc:#8a3f57;--line2:#cfc4ae;--fn:"Great Vibes",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;background:#f4f3e5;color:#2b2623;position:relative;overflow:hidden}
 .t-bahce img{display:block;max-width:none;height:auto}
-.t-bahce .h-yan{position:absolute;top:0;bottom:0;width:22.4cqw;background-repeat:repeat-y;background-size:100% auto;pointer-events:none;z-index:0}
-.t-bahce .h-yan.sol{left:0;background-image:url(/tasarim/bahce/yan-sol.webp)}
-.t-bahce .h-yan.sag{right:0;background-image:url(/tasarim/bahce/yan-sag.webp)}
+.t-bahce .h-yan{position:absolute;top:0;bottom:0;width:19.68cqw;background-repeat:no-repeat,repeat-y;background-size:100% auto,100% auto;background-position:0 0,0 149.02cqw;pointer-events:none;z-index:0}
+.t-bahce .h-yan.sol{left:0;background-image:url(/tasarim/bahce/yan-sol-bas.webp),url(/tasarim/bahce/yan-sol.webp)}
+.t-bahce .h-yan.sag{right:0;background-image:url(/tasarim/bahce/yan-sag-bas.webp),url(/tasarim/bahce/yan-sag.webp)}
 .t-bahce .h-ust{position:absolute;top:0;left:0;width:100%;z-index:1;pointer-events:none}
 .t-bahce>section,.t-bahce>footer{position:relative;z-index:2}
-.t-bahce section{padding:9cqw 20.5cqw 12cqw;overflow:visible}
+.t-bahce section{padding:9cqw 16.5cqw 12cqw;overflow:visible}
 .t-bahce section+section{border-top:0}
 .t-bahce.koleksiyon section::before{display:none}
 .t-bahce h3{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:13.5cqw;line-height:1.15;color:var(--fg);margin:0 0 5.6cqw}
 .t-bahce p{color:var(--fg)}
-.t-bahce .hero.h-giris{min-height:0;display:block;padding:35cqw 20.5cqw 12cqw}
+.t-bahce .hero.h-giris{min-height:0;display:block;padding:30cqw 16.5cqw 12cqw}
 .t-bahce .h-ad{margin:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:19.5cqw;line-height:1.15;color:var(--fg);overflow-wrap:anywhere}
 .t-bahce .h-ve{font-style:italic;font-size:7.9cqw;margin:1cqw 0}
 .t-bahce .h-alt{font-size:5cqw;margin-top:2cqw}
-.t-bahce .h-davet{margin:7cqw 0 0;font-size:3.7cqw;font-weight:500;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
+.t-bahce .h-davet{margin:7cqw 0 0;font-size:3.4cqw;font-weight:600;letter-spacing:.12em;line-height:1.7;text-transform:uppercase}
 .t-bahce .h-aile{margin-top:7cqw;font-size:4cqw;letter-spacing:.04em;line-height:1.5;white-space:pre-line}
 .t-bahce .h-uzun{font-size:4cqw;letter-spacing:.12em;text-transform:uppercase;margin:0 0 5.6cqw}
 .t-bahce .cd{gap:1.8cqw}
@@ -1248,13 +1248,13 @@
 .t-bahce .h-kiyafet{margin-top:6cqw;font-style:italic;color:var(--soft)}
 .t-bahce input,.t-bahce select,.t-bahce textarea{background:#fbf8ef;border:1px solid #cfc4ae;border-radius:1.9cqw;color:#2b2623}
 .t-bahce .rsvp-ok,.t-bahce .iban-no{color:#2b2623}
-.t-bahce section.h-son{padding:9cqw 20.5cqw 0}
-.t-bahce .h-bahce{position:relative;z-index:1;width:124cqw;margin:-40cqw 0 0 calc(-20.5cqw - 12cqw)}
+.t-bahce section.h-son{padding:9cqw 16.5cqw 0}
+.t-bahce .h-bahce{position:relative;z-index:1;width:124cqw;margin:-40cqw 0 0 calc(-16.5cqw - 12cqw)}
 .t-bahce .h-bh{width:100%}
 .t-bahce .h-arma{position:relative;z-index:2;width:42cqw;margin:2cqw auto 0}
 .t-bahce .h-arma img{width:100%}
 .t-bahce .h-arma span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:3%;font-family:"Great Vibes",cursive;font-size:8.4cqw;color:#2b2623}
-.t-bahce footer{background:#f6f2e4;color:var(--soft);padding:2cqw 6cqw 6cqw}
+.t-bahce footer{background:#f4f3e5;color:var(--soft);padding:2cqw 6cqw 6cqw}
 .h-kapak{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:0 6cqw;background:#55603f url(/tasarim/bahce/arka.jpg) center/cover;color:#fffdf7;text-align:center}
 .h-kapak::before{content:"";position:absolute;inset:0;background:rgba(30,32,26,.28)}
 .h-kapak>*{position:relative}
@@ -1267,7 +1267,7 @@
 .t-bahce .cd,.t-bahce form,.t-bahce .iban-kutu,.t-bahce .takvim{width:auto;margin-left:0;margin-right:0}
 .t-bahce .takvim{display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw}
 .t-bahce .takvim span{flex-basis:100%}
-.inv.t-bahce section{padding-left:20.5cqw;padding-right:20.5cqw}
-.inv.t-bahce .hero.h-giris{padding-top:35cqw}
+.inv.t-bahce section{padding-left:16.5cqw;padding-right:16.5cqw}
+.inv.t-bahce .hero.h-giris{padding-top:30cqw}
 .t-bahce .ibtn{padding:0 3.6cqw;letter-spacing:.04em;font-size:3.7cqw}
 .t-bahce .iban-no{font-size:3.2cqw;letter-spacing:0;overflow-wrap:anywhere}
