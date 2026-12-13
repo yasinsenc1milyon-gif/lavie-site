@@ -225,7 +225,8 @@ html,body{margin:0;background:#e9e6e3}
 (async () => {
   const kok = document.getElementById("kok");
   const API = window.LAVIE_AYAR.API_URL;
-  const slug = new URLSearchParams(location.search).get("c") || "";
+  // /d?c=esra-yasin ya da kısa adres laviedavetiye.com/esra-yasin
+  const slug = new URLSearchParams(location.search).get("c") || ((/^\/(?!d(?:\.html)?$)([a-z0-9][a-z0-9-]{1,59})$/.exec(location.pathname) || [])[1]) || "";
   const hata = m => { kok.innerHTML = `<div class="durum">${m}</div>`; };
   const esc = window.Lavie.esc;
   if (!slug) return hata("Davetiye linki eksik.");

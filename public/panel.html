@@ -215,7 +215,7 @@ async function islem(body){
   if (!j.ok) throw new Error(j.hata || "hata");
   return j;
 }
-const davetLink = () => location.origin + "/d?c=" + encodeURIComponent(slug);
+const davetLink = () => location.origin + (V && V.kisaLink ? "/" + encodeURIComponent(slug) : "/d?c=" + encodeURIComponent(slug));
 const PAYLAS_ANAHTAR = "lavie-paylasildi-" + slug;
 const paylasildi = () => { try { localStorage.setItem(PAYLAS_ANAHTAR, "1"); } catch {} };
 async function kopyala(t, mesaj){ try { await navigator.clipboard.writeText(t); toast(mesaj || "Link kopyalandı"); } catch { window.prompt("Linki kopyalayın:", t); } }

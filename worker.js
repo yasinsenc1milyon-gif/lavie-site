@@ -85,7 +85,16 @@ export default {
     if (yol === "/blog") return Response.redirect(new URL("/rehber", request.url).toString(), 301);
     if ((yol === "/" || yol === "/index.html") && request.method === "GET") return anaSayfa(request, env);
     const mod = ROTALAR[yol];
-    if (!mod) return env.ASSETS.fetch(request);
+    if (!mod) {
+      const r = await env.ASSETS.fetch(request);
+      // Kısa davetiye adresi: laviedavetiye.com/esra-yasin (sayfa/dosya yoksa ve böyle bir çift varsa)
+      const k = yol.slice(1);
+      if (r.status === 404 && (request.method === "GET" || request.method === "HEAD") && /^[a-z0-9][a-z0-9-]{1,59}$/.test(k)) {
+        const d = await davetiyeSayfasi({ request, env }, k);
+        if (d) return d;
+      }
+      return r;
+    }
     const yontem = request.method.charAt(0) + request.method.slice(1).toLowerCase();
     const h = mod["onRequest" + yontem] || mod.onRequest;
     if (!h) return new Response(JSON.stringify({ ok: false, hata: "yontem" }), { status: 405, headers: { "content-type": "application/json; charset=utf-8" } });

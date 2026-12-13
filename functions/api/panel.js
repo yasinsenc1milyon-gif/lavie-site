@@ -3,7 +3,7 @@ import { CIFT_DUZENLER, OZEL_TURLER, PRO_TASARIMLAR, proMu, ciftGetir, isimTamam
 
 const gecerliId = id => /^\d{1,12}$/.test(String(id || ""));
 
-export const onRequest = uc(async ({ request, db }) => {
+export const onRequest = uc(async ({ request, env, db }) => {
   const p = new URL(request.url).searchParams;
   let d = null;
   if (request.method === "POST") { d = await govde(request); if (!d) return json({ ok: false, hata: "veri" }, 400); }
@@ -21,8 +21,11 @@ export const onRequest = uc(async ({ request, db }) => {
       db.prepare("SELECT adet FROM acilmalar WHERE slug = ?").bind(c.slug).first().catch(() => null)
     ]);
     const { anahtar, telefon, olusturma, durum, ...acik } = c;
+    // Kısa adres (laviedavetiye.com/esra-yasin) yalnızca aynı adda bir sayfa yoksa kullanılır
+    let kisaLink = false;
+    try { kisaLink = !!(env && env.ASSETS) && (await env.ASSETS.fetch(new Request(new URL("/" + c.slug, request.url)))).status === 404; } catch {}
     return json({
-      ok: true, cift: acik, yanitlar, mesajlar,
+      ok: true, cift: acik, yanitlar, mesajlar, kisaLink,
       yorum: yorum ? { puan: yorum.puan, yorum: yorum.yorum, onay: !!yorum.onay } : null,
       ornek: ornekMi(c.slug), pro: proMu(c), acilma: acilma ? acilma.adet : 0
     });
