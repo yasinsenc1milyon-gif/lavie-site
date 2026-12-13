@@ -367,6 +367,21 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
           </div>
         </div>
         <div class="kart">
+          <div class="bas"><h2><svg class="i"><use href="#i-kart"/></svg>Telefon bildirimleri</h2><div class="ayar-ac"><button class="b main" id="bdDene" type="button">Deneme bildirimi gönder</button></div></div>
+          <div class="gov">
+            <p class="msg" style="margin:0">Yeni sipariş ve kartla ödeme geldiğinde telefonunuza bildirim düşer. Bir kez kurulur:</p>
+            <ol class="msg" style="margin:10px 0 0;padding-left:20px;line-height:1.7">
+              <li>Telefonunuza <b>ntfy</b> uygulamasını indirin (<a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a>).</li>
+              <li>Uygulamada <b>+</b>'ya basın, aşağıdaki kanal adını yapıştırıp <b>Abone ol</b>'a (Subscribe) basın. Sunucu ayarına dokunmayın.</li>
+              <li><b>Deneme bildirimi gönder</b>'e basın; telefonunuza bildirim gelmeli.</li>
+            </ol>
+            <div style="margin-top:14px"><div class="msg" style="margin:0 0 6px;font-size:.82rem">Kanal adı</div>
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><code id="bdKonu" style="flex:1 1 220px;min-width:0;word-break:break-all;user-select:all;background:#f3f0f5;border-radius:10px;padding:10px 12px;font-size:.92rem">...</code><button class="b" id="bdKopya" type="button">Kopyala</button></div></div>
+            <p class="msg" style="margin:8px 0 0;font-size:.82rem">Kanal adı şifre gibidir; kimseyle paylaşmayın.</p>
+            <pre class="sonuc" id="bdSonuc" hidden></pre>
+          </div>
+        </div>
+        <div class="kart">
           <div class="bas"><h2><svg class="i"><use href="#i-goz"/></svg>Kendi ziyaretlerim</h2><button class="b" id="saymaBtn" type="button">Değiştir</button></div>
           <div class="gov">
             <p class="msg" style="margin:0" id="saymaMetin"></p>
@@ -392,7 +407,7 @@ const TUR = ["Düğün","Nişan","Kına","Söz","Sünnet","Doğum Günü","Baby 
 const OZEL_TUR = ["Sünnet","Doğum Günü","Baby Shower","Mevlit"];
 const adlar = c => OZEL_TUR.includes(c.tur) ? String(c.gelin||"") : `${c.gelin||""} & ${c.damat||""}`;
 const DURUM = {bekliyor:"Ödeme bekliyor",aktif:"Yayında",kapali:"Kapalı"};
-const GORUNUM = {genel:["Genel bakış",""],siparis:["Siparişler","Davetiyeleri yayınlayın, düzenleyin ve çiftlere gönderin."],yorum:["Yorumlar","Çiftlerin bıraktığı yorumları onaylayın; onaylananlar sitede görünür."],ayar:["Ayarlar","Ödeme ve arama motoru bağlantıları."]};
+const GORUNUM = {genel:["Genel bakış",""],siparis:["Siparişler","Davetiyeleri yayınlayın, düzenleyin ve çiftlere gönderin."],yorum:["Yorumlar","Çiftlerin bıraktığı yorumları onaylayın; onaylananlar sitede görünür."],ayar:["Ayarlar","Ödeme, telefon bildirimi ve arama motoru bağlantıları."]};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ik = (ad, cls="i") => `<svg class="${cls}"><use href="#i-${ad}"/></svg>`;
@@ -426,6 +441,7 @@ function goster(v){
   $("altBaslik").textContent = v==="genel" ? new Date().toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}) : GORUNUM[v][1];
   try{ history.replaceState(null,"","#"+v); }catch{}
   window.scrollTo(0,0);
+  if(v==="ayar" && !BD_KONU && SIFRE) bdYukle();
 }
 $("nav").addEventListener("click", e=>{ const b=e.target.closest("button[data-v]"); if(b) goster(b.dataset.v); });
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-git]"); if(!b) return; if(b.dataset.f) FILTRE=b.dataset.f; goster(b.dataset.git); ciz(); });
@@ -724,6 +740,13 @@ $("spBagla").onclick=async()=>{ const b=$("spBagla"); b.disabled=true; sonucYaz(
     else sonucYaz("spSonuc","✗ Bağlanamadı: "+(r.durum||"")+" "+(r.hata||"")+(r.mevcut&&r.mevcut.length?"\nShopier'deki mevcut bildirimler:\n  "+r.mevcut.join("\n  "):""),"no");
   } catch(e){ sonucYaz("spSonuc","Bağlanamadı: "+e.message,"no"); }
   b.disabled=false; };
+// Telefon bildirimleri (ntfy)
+var BD_KONU = "";
+async function bdYukle(){ try{ BD_KONU=(await api("POST",{islem:"bildirim-kanal"})).sonuc.konu||""; $("bdKonu").textContent=BD_KONU||"-"; }catch(e){ $("bdKonu").textContent="alınamadı"; } }
+$("bdKopya").onclick=async()=>{ if(!BD_KONU) await bdYukle(); try{ await navigator.clipboard.writeText(BD_KONU); $("bdKopya").textContent="Kopyalandı"; }catch{ $("bdKopya").textContent="Seçip kopyalayın"; } setTimeout(()=>$("bdKopya").textContent="Kopyala",1800); };
+$("bdDene").onclick=async()=>{ const b=$("bdDene"); b.disabled=true; sonucYaz("bdSonuc","Gönderiliyor...");
+  try{ const r=(await api("POST",{islem:"bildirim-dene"})).sonuc; r.gonderildi?sonucYaz("bdSonuc","✓ Bildirim gönderildi. Telefonunuza gelmediyse kanal adını uygulamada doğru yapıştırdığınızı kontrol edin.","ok"):sonucYaz("bdSonuc","✗ Bildirim gönderilemedi, birazdan tekrar deneyin.","no"); }
+  catch(e){ sonucYaz("bdSonuc","Gönderilemedi: "+e.message,"no"); } b.disabled=false; };
 $("ixGonder").onclick=async()=>{ sonucYaz("ixSonuc","Bildiriliyor...");
   try{ const r=(await api("POST",{islem:"indexnow"})).sonuc; r.ok?sonucYaz("ixSonuc",`✓ ${r.adet} sayfa Bing, Yandex ve diğer arama motorlarına bildirildi.`,"ok"):sonucYaz("ixSonuc",r.durum===429?"Arama motorları kısa süre önce bildirim aldı; birkaç saat sonra tekrar deneyin. (Pazartesi kendiliğinden yapılır.)":`✗ Bildirilemedi: ${r.durum||""} ${r.hata||""}`,r.durum===429?"":"no"); }
   catch(e){ sonucYaz("ixSonuc","Bildirilemedi: "+e.message,"no"); } };

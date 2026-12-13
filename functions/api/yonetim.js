@@ -3,6 +3,7 @@ import { shopierTest } from "../../lib/shopier.js";
 import { trafikOzeti } from "./ziyaret.js";
 import { indexNowGonder } from "../../lib/indexnow.js";
 import { bildirimBagla, odemeAra, odemeAcik, urunId } from "../../lib/odeme.js";
+import { bildir, bildirimKanali } from "../../lib/bildirim.js";
 import { ALANLAR, DURUMLAR, ciftGetir, ciftKaydet, ciftVerisiniSil, govde, json, linkler, temizle, uc, yorumSatiri } from "../../lib/ortak.js";
 
 export const onRequest = uc(async ({ request, env, db }) => {
@@ -29,6 +30,13 @@ export const onRequest = uc(async ({ request, env, db }) => {
   if (d && d.islem === "shopier-test") {
     const t = await db.prepare("SELECT 1 AS v FROM ayarlar WHERE anahtar = 'webhook_token'").first();
     return json({ ok: true, sonuc: { ...(await shopierTest(env)), urun: env.SHOPIER_URUN_URL || null, urunId: urunId(env), kartAcik: odemeAcik(env), bildirimBagli: !!t } });
+  }
+  // Telefon bildirimi (ntfy): kanal adını göster (yoksa oluştur) ve deneme bildirimi gönder
+  if (d && d.islem === "bildirim-kanal") return json({ ok: true, sonuc: { konu: await bildirimKanali(db, true) } });
+  if (d && d.islem === "bildirim-dene") {
+    await bildirimKanali(db, true);
+    const ok = await bildir(env, db, { baslik: "LaVie bildirimleri açık", mesaj: "Yeni sipariş ve ödeme geldiğinde buraya bildirim düşecek.", etiket: "tada", oncelik: 4 });
+    return json({ ok: true, sonuc: { gonderildi: ok } });
   }
   if (d && d.islem === "cekilis") {
     const { results } = await db.prepare("SELECT * FROM cekilis ORDER BY zaman DESC").all();

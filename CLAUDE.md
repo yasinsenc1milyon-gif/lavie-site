@@ -9,6 +9,7 @@ Kullanıcı: Yasin. Her zaman Türkçe yaz. Site: https://laviedavetiye.com (dij
 - index veya üreteç değişince: `python3 araclar/ozel_gun.py; python3 araclar/rehber.py; python3 araclar/tur_sayfalari.py; git checkout -q -- araclar/__pycache__`
 - Yerel test: `python3 notlar/medya/sunucu2.py public` (127.0.0.1:8790) + Playwright. Bu ortamdan laviedavetiye.com'a curl ile erişilemez; WebFetch kullan.
 - Çeviri katmanı `public/davetiye.js` (en, de, ru, fr, es); Premium tasarımlar: bordo, galeri (Yağlı Boya), dantel.
+- Ödeme: `lib/odeme.js` (Shopier eşleştirme; bildirim + 10 dk cron). Telefon bildirimi: `lib/bildirim.js` (ntfy.sh, kanal adı D1 `ayarlar.ntfy_konu`, Yönetim → Ayarlar).
 - Yönetim: `/yonetim` (ADMIN_SIFRE). Sırları asla commit etme. @/www DNS kayıtlarına dokunma.
 
 ## Kurallar

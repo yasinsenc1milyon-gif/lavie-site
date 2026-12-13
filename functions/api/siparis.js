@@ -2,8 +2,9 @@
 import { PRO_TASARIMLAR, anahtarYap, ciftGetir, ciftKaydet, govde, isimTamam, json, slugYap, temizle, uc } from "../../lib/ortak.js";
 
 import { odemeAcik, urunUrl } from "../../lib/odeme.js";
+import { siparisBildir } from "../../lib/bildirim.js";
 
-export const onRequestPost = uc(async ({ request, env, db }) => {
+export const onRequestPost = uc(async ({ request, env, db, waitUntil }) => {
   const d = await govde(request);
   if (!d) return json({ ok: false, hata: "veri" }, 400);
   const a = temizle(d);
@@ -49,7 +50,11 @@ export const onRequestPost = uc(async ({ request, env, db }) => {
     const c = { ...a, slug, anahtar: anahtarYap(), durum: "bekliyor", olusturma: new Date().toISOString(), ...(ref ? { ref } : {}) };
     const r = await db.prepare("INSERT OR IGNORE INTO ciftler (slug, durum, veri, olusturma) VALUES (?, ?, ?, ?)")
       .bind(slug, c.durum, JSON.stringify(c), c.olusturma).run();
-    if (r.meta && r.meta.changes === 1) return json({ ok: true, slug, k: c.anahtar, kart: odemeAcik(env, c) ? urunUrl(env, c) : null, paket: c.paket });
+    if (r.meta && r.meta.changes === 1) {
+      // Yalnızca gerçekten yeni siparişte bildirim (aynı siparişin düzeltilmesinde değil)
+      const b = siparisBildir(env, db, c); if (waitUntil) waitUntil(b); else await b;
+      return json({ ok: true, slug, k: c.anahtar, kart: odemeAcik(env, c) ? urunUrl(env, c) : null, paket: c.paket });
+    }
   }
   return json({ ok: false, hata: "dolu" }, 500);
 });
