@@ -1218,7 +1218,7 @@
 .t-bahce h3{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;letter-spacing:0;font-size:13.5cqw;line-height:1.15;color:var(--fg);margin:0 0 5.6cqw}
 .t-bahce p{color:var(--fg)}
 .t-bahce .hero.h-giris{min-height:0;display:block;padding:35cqw 20.5cqw 12cqw}
-.t-bahce .h-ad{margin:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:19.5cqw;line-height:1.05;color:var(--fg);white-space:nowrap}
+.t-bahce .h-ad{margin:0;font-family:"Great Vibes",cursive;font-weight:400;font-size:19.5cqw;line-height:1.15;color:var(--fg);overflow-wrap:anywhere}
 .t-bahce .h-ve{font-style:italic;font-size:7.9cqw;margin:1cqw 0}
 .t-bahce .h-alt{font-size:5cqw;margin-top:2cqw}
 .t-bahce .h-davet{margin:7cqw 0 0;font-size:3.7cqw;font-weight:500;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
@@ -1249,12 +1249,12 @@
 .t-bahce input,.t-bahce select,.t-bahce textarea{background:#fbf8ef;border:1px solid #cfc4ae;border-radius:1.9cqw;color:#2b2623}
 .t-bahce .rsvp-ok,.t-bahce .iban-no{color:#2b2623}
 .t-bahce section.h-son{padding:9cqw 20.5cqw 0}
-.t-bahce .h-bahce{position:relative;width:124cqw;margin:4cqw 0 0 calc(-20.5cqw - 12cqw)}
+.t-bahce .h-bahce{position:relative;z-index:1;width:124cqw;margin:-40cqw 0 0 calc(-20.5cqw - 12cqw)}
 .t-bahce .h-bh{width:100%}
-.t-bahce .h-arma{position:absolute;left:50%;bottom:8cqw;width:39.5cqw;transform:translateX(-50%)}
+.t-bahce .h-arma{position:relative;z-index:2;width:42cqw;margin:2cqw auto 0}
 .t-bahce .h-arma img{width:100%}
 .t-bahce .h-arma span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:3%;font-family:"Great Vibes",cursive;font-size:8.4cqw;color:#2b2623}
-.t-bahce footer{background:#f6f2e4;color:var(--soft);padding:4cqw 6cqw 8cqw}
+.t-bahce footer{background:#f6f2e4;color:var(--soft);padding:2cqw 6cqw 6cqw}
 .h-kapak{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw;padding:0 6cqw;background:#55603f url(/tasarim/bahce/arka.jpg) center/cover;color:#fffdf7;text-align:center}
 .h-kapak::before{content:"";position:absolute;inset:0;background:rgba(30,32,26,.28)}
 .h-kapak>*{position:relative}

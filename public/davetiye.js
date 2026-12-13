@@ -822,7 +822,8 @@
       ${hediyeBlok(d, tur)}
       ${defterBlok(d, ek, tur)}
       <section class="h-son"><h3>Teşekkür Ederiz</h3>
-        <div class="h-bahce"><img class="h-bh" src="${HB}bahce.webp" alt="" loading="lazy" decoding="async"><div class="h-arma"><img src="${HB}arma.webp" alt="" loading="lazy" decoding="async"><span>${oz ? esc(bas(gelinAd)) : `${esc(bas(gelinAd))}&amp;${esc(bas(damatAd))}`}</span></div></div>
+        <div class="h-arma"><img src="${HB}arma.webp" alt="" loading="lazy" decoding="async"><span>${oz ? esc(bas(gelinAd)) : `${esc(bas(gelinAd))}&amp;${esc(bas(damatAd))}`}</span></div>
+        <div class="h-bahce"><img class="h-bh" src="${HB}bahce.webp" alt="" loading="lazy" decoding="async"></div>
       </section>
       <footer>${imzaLink(d)}</footer>
     </div>`;
@@ -890,7 +891,7 @@
   // Tek kelimelik uzun başlıklar (NİŞANLANIYORUZ gibi) dar ekranda taşmasın: sığana kadar küçült
   function sigdir(kok) {
     // Uzun isim ve yazılar bulundukları alana sığana kadar küçülür (premium tasarımların çerçeveleri ve açılış ekranları dahil)
-    kok.querySelectorAll(".t-bahce .h-ad, .h-kapak .h-kad, .h-acilis .h-oad, .inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b, .t-avize .a-isim, .a-kapak .a-kad, .t-kugu .k-ad, .t-kugu .k-son .k-etiket b, .t-kugu .k-tarih-ic small, .k-kapak .k-kad").forEach(el => {
+    kok.querySelectorAll(".h-kapak .h-kad, .h-acilis .h-oad, .inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b, .t-avize .a-isim, .a-kapak .a-kad, .t-kugu .k-ad, .t-kugu .k-son .k-etiket b, .t-kugu .k-tarih-ic small, .k-kapak .k-kad").forEach(el => {
       el.style.fontSize = "";
       const ust = el.parentElement, cs = getComputedStyle(ust);
       // Hepsi yerleşim pikseli (scrollWidth/clientWidth): sayfa yakınlaştırılsa da doğru ölçer
