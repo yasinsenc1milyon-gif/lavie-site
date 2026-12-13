@@ -75,6 +75,7 @@ SAYFALAR = [
   rehber_baslik="Nişan hazırlığınız için ücretsiz rehber ve araçlar",
   rehberler=[("nisan-davetiyesi-sozleri","Nişan davetiyesi sözleri","Resmi, samimi, kısa ve aile ağzından kopyalayıp kullanabileceğiniz nişan davet metinleri."),
              ("nisan-hazirliklari","Nişan hazırlıkları","Tarih ve mekândan nişan tepsisine, yüzük takma anından son hafta kontrol listesine adım adım nişan planı."),
+             ("soz-ile-nisan-arasindaki-fark","Söz ile nişan arasındaki fark","Kız isteme, söz ve nişanın sırası, kimlerin katıldığı, yüzük ve takı gelenekleri; karşılaştırma tablosuyla."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Nişan türünü seçip isimlerinizi yazın, size özel davet cümleleri hazırlansın."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Tasarım seçiminden WhatsApp'ta paylaşıma kadar adım adım dijital davetiye hazırlama."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Söz, nişan ve düğün davetiyelerini kaç hafta önce göndermeniz gerektiği."),
@@ -144,6 +145,7 @@ SAYFALAR = [
   cta_dugme="Söz davetiyemi oluştur",
   rehber_baslik="Söz töreni hazırlığınız için ücretsiz rehber ve araçlar",
   rehberler=[("soz-davetiyesi-sozleri","Söz davetiyesi sözleri","Kısa, geleneksel, romantik ve aile ağzından 36 söz davetiyesi sözü; söz ile nişan arasındaki fark."),
+             ("soz-ile-nisan-arasindaki-fark","Söz ile nişan arasındaki fark ve kız isteme sırası","Kız isteme, söz ve nişan nedir, hangi sırayla yapılır, birleştirilebilir mi; davetiyede nelere dikkat etmeli."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Söz türünü seçip isimlerinizi yazın, size özel davet cümleleri hazırlansın."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Söz, nişan ve düğün davetiyelerini kaç hafta önce göndermeniz gerektiği."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Bilgileri hazırlamaktan WhatsApp'ta paylaşıma kadar adım adım dijital davetiye hazırlama."),
@@ -347,10 +349,10 @@ YENILER = [
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
  dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
       ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
+ dict(slug="soz-ile-nisan-arasindaki-fark", ad="Söz ile nişan arasındaki fark", tip="Rehber", tarih="13 Aralık 2026",
+      ozet="Kız isteme, söz ve nişan nedir, hangi sırayla yapılır, birleştirilebilir mi? Karşılaştırma tablosu, masraflar ve davetiye ipuçları."),
  dict(slug="dini-davetiye-sozleri", ad="Dini davetiye sözleri", tip="Rehber", tarih="11 Aralık 2026",
       ozet="Ayet ve hadis mealli, dualı 26 düğün, nişan, söz ve kına davetiyesi sözü; kaynaklarıyla birlikte kopyalayıp kullanın."),
- dict(slug="dugun-programi-olusturucu", ad="Düğün programı oluşturucu", tip="Araç", tarih="8 Aralık 2026",
-      ozet="Düğün, nişan, kına ve söz için saat saat akış: adımları ve süreleri düzenleyin, programı kopyalayıp davetiyenize ekleyin, ekibiniz için yazdırın."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}

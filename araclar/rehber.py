@@ -330,7 +330,7 @@ YAZILAR = [
 
  dict(slug="soz-davetiyesi-sozleri", kisa="Söz davetiyesi sözleri", tur="Söz",
   guncel=("2026-11-29", "29 Kasım 2026"),
-  ilgili=[("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("davetli-listesi","Davetli listesi aracı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
+  ilgili=[("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("davetli-listesi","Davetli listesi aracı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu"),("soz-ile-nisan-arasindaki-fark","Söz ile nişan arasındaki fark")],
   cta=("Seçtiğiniz sözle söz davetiyenizi hazırlayın", "Sözü kopyalayın, LaVie'de “Davet notu” alanına yapıştırın; evinizin konumu, tören saati ve katılım formuyla zarfı açılan, müzikli dijital söz davetiyeniz hazır olsun. Kimin geleceğini panelden görür, ikramı ona göre hazırlarsınız. 500 TL, tek seferlik."),
   title="Söz Davetiyesi Sözleri: 36 Kısa, Resmi ve Romantik Örnek | LaVie",
   desc="Söz davetiyesi sözleri: kısa, resmi, romantik, aile ağzından, kız isteme ile aynı gün için 36 örnek, hazır davetiye notları ve davetiyeye yazılacak bilgiler.",
@@ -718,7 +718,7 @@ YAZILAR = [
        ("Kına davetiyesi kınadan ne kadar önce gönderilmeli?", "Genellikle kınadan iki ila dört hafta önce göndermek yeterlidir; şehir dışından gelecek misafirlere daha erken haber vermek iyi olur. Kına ve düğün davetiyesini aynı anda gönderiyorsanız iki tarihi ve adresi karıştırılmayacak şekilde ayrı ayrı belirtin. Ayrıntılı zamanlama için davetiye ne zaman gönderilir rehberimize bakabilirsiniz.")]),
  dict(slug="nisan-hazirliklari", kisa="Nişan hazırlıkları", tur="Nişan",
   guncel=("2026-12-06", "6 Aralık 2026"),
-  ilgili=[("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("taki-listesi","Düğün takı listesi"),("ceyiz-listesi","Çeyiz listesi"),("nisan-davetiyesi-sozleri","Nişan davetiyesi sözleri"),("nikah-sekeri-notu-olusturucu","Nişan çikolatası notu oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("dugun-programi-olusturucu","Nişan programı oluşturucu"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
+  ilgili=[("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("taki-listesi","Düğün takı listesi"),("ceyiz-listesi","Çeyiz listesi"),("nisan-davetiyesi-sozleri","Nişan davetiyesi sözleri"),("soz-ile-nisan-arasindaki-fark","Söz ile nişan arasındaki fark"),("nikah-sekeri-notu-olusturucu","Nişan çikolatası notu oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("dugun-programi-olusturucu","Nişan programı oluşturucu"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
   cta=("Nişan hazırlık listenizden davetiyeyi hemen düşün", "LaVie'de nişan temalı tasarımı seçin; adayların ve ailelerin adlarını, saati ve konumu ekleyin. Zarfı açılan, müzikli dijital nişan davetiyeniz dakikalar içinde hazır olur; katılım formu sayesinde ikramı kesin misafir sayısına göre planlarsınız. Ödemeden önce önizleyin: 500 TL, tek seferlik."),
   title="Nişan Hazırlıkları Listesi: Adım Adım Nişan Programı | LaVie",
   desc="Nişan hazırlıkları listesi: tarih ve mekân, yüzük ve takılar, nişan tepsisi, bohça, davetiye, ikram, nişan günü akışı ve aylara göre hazırlık takvimi.",
