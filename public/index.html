@@ -849,7 +849,6 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
         </a>
         <p class="hf-not"><span>Tek seferlik ödeme</span><i></i><span>Abonelik yok</span><i></i><span>Önce önizleme</span></p>
       </div>
-      <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
     </div>
   </div>
   <a class="g-yorum" href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> Google yorumlarımızı okuyun</a>
@@ -1430,7 +1429,7 @@ function turUygula(tur, gecmis){
   ciz(true);
   if (gecmis) try { history.replaceState(null, "", tur === ILK_TUR ? KOK : KOK + "?tur=" + encodeURIComponent(tur)); } catch {}
 }
-$("turSec").addEventListener("click", e => { const a = e.target.closest("a[data-tur]"); if (!a) return; e.preventDefault(); turUygula(a.dataset.tur, true); });
+$("turSec") && $("turSec").addEventListener("click", e => { const a = e.target.closest("a[data-tur]"); if (!a) return; e.preventDefault(); turUygula(a.dataset.tur, true); });
 turUygula(window._ilkTur || S.tur, false);
 
 // Sipariş takip linki: sayfa kapansa bile müşteri bu linkle davetiyesine ulaşır
