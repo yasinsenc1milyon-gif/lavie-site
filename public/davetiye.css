@@ -1491,3 +1491,9 @@
 .t-ortanca .o-oval span img{width:62%;animation:oKalp2 1.8s ease-in-out infinite}
 @keyframes oKalp2{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.t-ortanca .o-oval span img{animation:none!important}}
+/* Ortanca Arma: armanın içindeki çift görseli (örnek çizim serbest durur; yüklenen görsel iç alanı doldurur) */
+.t-ortanca .o-foto.o-ornek{left:13%;right:13%;top:9%;bottom:5%;clip-path:polygon(0 0,100% 0,100% 78%,50% 100%,0 78%)}
+.t-ortanca .o-foto img{width:100%;height:100%;max-width:none}
+.t-ortanca .o-foto.o-ornek img{object-fit:contain;object-position:50% 100%}
+.t-ortanca .o-foto.o-yuk{left:17%;right:17%;top:13%;bottom:6%;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
+.t-ortanca .o-foto.o-yuk img{object-fit:cover;object-position:50% 20%}

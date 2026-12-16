@@ -280,7 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
-    { id: "ortanca", ad: "Ortanca Arma", yeni: true, premium: true, pro: true, mini: ["#fffcf3", "#7d9160", "Pinyon Script"], hero: () => "" },
+    { id: "ortanca", ad: "Ortanca Arma", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, mini: ["#fffcf3", "#7d9160", "Pinyon Script"], hero: () => "" },
     { id: "yildiz", ad: "Yıldızlı Ayna", yeni: true, premium: true, pro: true, mini: ["#0f3f5e", "#e8c27a", "Pinyon Script"], hero: () => "" },
     { id: "bahce", ad: "Sütunlu Bahçe", yeni: true, premium: true, pro: true, mini: ["#f6f2e4", "#2b2623", "Great Vibes"], hero: () => "" },
     { id: "dantel", ad: "Dantel Mektup", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 3, mini: ["#2e0708", "#fbf7ee", "Imperial Script"], hero: () => "" },
@@ -977,6 +977,9 @@
     const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
     const saat = saatVar ? String(d.saat).trim().replace(".", ":") : "";
     const adlar = oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} <i>&amp;</i> ${esc(ilkAd(damatAd))}`;
+    // Armanın içi: çiftin yüklediği çizim/fotoğraf; örnek davetiyede örnek çift çizimi; ikisi de yoksa baş harfler
+    const yuklenen = (Array.isArray(d.fotolar) ? d.fotolar : []).filter(gecerliFoto)[0] || "";
+    const kalkanOrnek = !yuklenen && (d._ornek || d.slug === "ornek"), kalkanFoto = yuklenen || (kalkanOrnek ? `${OG}ornek-cift.webp` : "");
     const davet = { "Düğün": "Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "Nişan": "Nişan törenimizde sizleri de aramızda görmekten mutluluk duyarız.", "Kına": "Kına gecemizde sizleri de aramızda görmekten mutluluk duyarız.", "Söz": "Söz törenimizde sizleri de aramızda görmekten mutluluk duyarız." }[tur] || "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
     // Takvim: tarihin bulunduğu hafta (Pazartesi–Pazar), o gün kalpli
     let takvim = "";
@@ -996,7 +999,7 @@
     const katilim = katilimBlok(d, "Rsvp").replace(/^<section><h3>Rsvp<\/h3>/, `<section class="o-rsvp"><h3>Rsvp</h3><p class="o-rnot">Lütfen <u>katılım durumunuzu</u> bildirmeyi unutmayınız.</p><div class="o-cicek">`).replace(/<\/form><\/section>$/, "</form></div></section>");
     return `<div class="inv t-ortanca koleksiyon">
       <section class="hero o-giris">
-        <div class="o-kalkan"><div class="o-foto"><div class="o-def">${oz ? `<b>${esc(ilk(gelinAd))}</b>` : `<b>${esc(ilk(gelinAd))}</b><b>${esc(ilk(damatAd))}</b>`}</div></div><img src="${OG}shield.webp" alt="" decoding="async"></div>
+        <div class="o-kalkan">${kalkanFoto ? `<div class="o-foto ${kalkanOrnek ? "o-ornek" : "o-yuk"}"><img src="${esc(kalkanFoto)}" alt="${oz ? esc(gelinAd) : `${esc(gelinAd)} ve ${esc(damatAd)}`}" decoding="async"></div>` : `<div class="o-foto"><div class="o-def">${oz ? `<b>${esc(ilk(gelinAd))}</b>` : `<b>${esc(ilk(gelinAd))}</b><b>${esc(ilk(damatAd))}</b>`}</div></div>`}<img src="${OG}shield.webp" alt="" decoding="async"></div>
         <h1 class="o-ad">${adlar}</h1>
       </section>
       ${takvim || d.not || d.aile ? `<section class="o-takvim">${takvim}
