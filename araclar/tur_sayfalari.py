@@ -109,6 +109,7 @@ SAYFALAR = [
   cta_dugme="Kına davetiyemi oluştur",
   rehber_baslik="Kına gecesi hazırlığınız için ücretsiz rehber ve araçlar",
   rehberler=[("kina-gecesi-nasil-yapilir","Kına gecesi nasıl yapılır?","Tarih, mekân, bindallı, kına tepsisi ve gecenin akışı: kına gecenizi adım adım planlayın."),
+             ("kina-gecesi-hazirlik-listesi","Kına gecesi hazırlık listesi","Haftalara göre kontrol listesi: davetiye, bindallı, kına tepsisi, ikram ve gece akışını adım adım işaretleyin."),
              ("kina-davetiyesi-sozleri","Kına davetiyesi sözleri","Duygusal, geleneksel, kısa ve eğlenceli kına gecesi davet sözleri; davetiye notu örnekleri."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Kına türünü seçip gelinin adını ve tarihi yazın, size özel davet cümleleri hazırlansın."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Kına ve düğün davetiyelerini kaç hafta önce göndermeniz, LCV son tarihini ne zaman koymanız gerektiği."),
@@ -347,8 +348,8 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="cekilis", ad="Yılbaşı çekilişi", tip="Kampanya", tarih="9 Aralık 2026", sezon="Yılbaşı",
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
- dict(slug="nisan-hazirliklari", ad="Nişan hazırlıkları", tip="Rehber", tarih="2 Aralık 2026", sezon="Kış nişan sezonu",
-      ozet="Kış nişanınızı adım adım planlayın: tarih ve mekân, davetiye, nişan tepsisi, yüzük takma ve program akışı."),
+ dict(slug="kina-gecesi-hazirlik-listesi", ad="Kına gecesi hazırlık listesi", tip="Rehber", tarih="15 Aralık 2026",
+      ozet="Haftalara göre kontrol listesi: davetiye, bindallı, kına tepsisi, ikram ve kına gecesi akışı; hiçbir ayrıntıyı atlamayın."),
  dict(slug="soz-ile-nisan-arasindaki-fark", ad="Söz ile nişan arasındaki fark", tip="Rehber", tarih="13 Aralık 2026",
       ozet="Kız isteme, söz ve nişan nedir, hangi sırayla yapılır, birleştirilebilir mi? Karşılaştırma tablosu, masraflar ve davetiye ipuçları."),
  dict(slug="dini-davetiye-sozleri", ad="Dini davetiye sözleri", tip="Rehber", tarih="11 Aralık 2026",
