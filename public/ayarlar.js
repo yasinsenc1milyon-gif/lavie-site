@@ -16,6 +16,8 @@ window.LAVIE_AYAR = {
   PAKETLER: [
     { id: "site", ad: "Basic Plan", aciklama: "Zarf açılışı, geri sayım, konum ve program, katılım formu, hatıra defteri ve takip paneli", fiyat: 500 }
   ],
+  // Premium + İllüstrasyon çizimi: Ortanca Arma'da siparişe eklenir, ödeme 2.400 TL'lik ayrı Shopier ürününden (aktif: link eklenince true)
+  CIZIM: { ad: "İllüstrasyon çizimi ekle", aciklama: "Fotoğrafınızdan el çizimi suluboya çift illüstrasyonu, armanızın ortasına yerleşir · 3–5 iş günü · 1 ücretsiz revizyon", fiyat: 400, tasarimlar: ["ortanca"], aktif: true },
   // Profesyonel Tasarım koleksiyonundan seçilen davetiyeler (fotoğraf galerisi, premium çizimler)
   PRO_PAKET: { id: "pro", ad: "Premium Plan", aciklama: "Fotoğraflı tasarım ve galeri, tasarıma özel açılış, 10 müzik seçeneği, yabancı dil desteği, misafir fotoğraf albümü ve öncelikli destek", fiyat: 2000 },
 

@@ -1,5 +1,5 @@
 // Vitrinden gelen sipariş: çiftin davetiyesini "bekliyor" durumunda oluşturur
-import { PRO_TASARIMLAR, anahtarYap, ciftGetir, ciftKaydet, govde, isimTamam, json, slugYap, temizle, uc } from "../../lib/ortak.js";
+import { CIZIM_TASARIMLAR, PRO_TASARIMLAR, anahtarYap, ciftGetir, ciftKaydet, govde, isimTamam, json, slugYap, temizle, uc } from "../../lib/ortak.js";
 
 import { odemeAcik, urunUrl } from "../../lib/odeme.js";
 import { siparisBildir } from "../../lib/bildirim.js";
@@ -16,6 +16,8 @@ export const onRequestPost = uc(async ({ request, env, db, waitUntil }) => {
   // Paket tasarımdan belirlenir: koleksiyon tasarımı seçildiyse Profesyonel (2.000 TL), değilse standart
   a.paket = PRO_TASARIMLAR.includes(a.tasarim) ? "pro" : "site";
   if (a.paket !== "pro") a.fotolar = [];
+  // İllüstrasyon çizimi eklendiyse sipariş 2.400 TL'lik "Premium + İllüstrasyon" ürününden ödenir
+  a.cizim = d.cizim === true && a.paket === "pro" && CIZIM_TASARIMLAR.includes(a.tasarim);
   const kok = slugYap(a.damat ? `${a.gelin}-${a.damat}` : a.gelin) || "davetiye";
 
   // Aynı tarayıcıdan tekrar "Devam et"e basıldıysa (ödeme ekranı kapatılıp bilgi düzeltildi) yeni sipariş açma:

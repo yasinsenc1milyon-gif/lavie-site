@@ -1517,3 +1517,4 @@
 .t-ortanca .o-teklif small{display:block;font-size:3.2cqw;color:var(--soft);font-style:italic}
 @keyframes oBel{from{opacity:0;transform:translateY(2cqw)}}
 @media (prefers-reduced-motion:reduce){.t-ortanca .o-yildiz svg,.t-ortanca .o-teklif{animation:none!important}}
+.t-ortanca .o-eklendi{display:inline-block;margin-bottom:2cqw;padding:1cqw 3.4cqw;border-radius:99px;background:#7d9160;color:#fffcf3;font-style:normal;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:3.4cqw;letter-spacing:.04em}

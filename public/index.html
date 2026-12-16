@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Sacramento&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Sacramento&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@300;400;500&display=swap"></noscript>
-<link rel="stylesheet" href="davetiye.css?v=20261217e">
+<link rel="stylesheet" href="davetiye.css?v=20261217f">
 <style>
 /* Akış: menü → açılış (metin | canlı telefon) → davet türleri bandı → tasarım galerisi → 4 adım → özellikler → panel vitrini → kâğıt/dijital karşılaştırma → paketler → oluşturucu → yorumlar → SSS → kapanış çağrısı → alt bilgi */
 :root{
@@ -316,6 +316,8 @@ main>.hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;
 .pk label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);cursor:pointer}
 .pk label:has(input:checked){border-color:var(--accent);background:#f3eef5}
 .pk input{width:auto!important;margin-top:5px;accent-color:var(--accent)}
+.pk .pk-cizim{border-style:dashed;border-color:#d9b56a;background:#fffaf0}
+.pk .pk-cizim:has(input:checked){border-style:solid;border-color:#c9973c;background:#fff4dc}
 .pk b{font-weight:500}.pk small{display:block;color:var(--muted);font-size:.84rem}
 .price{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
 .hint{font-size:.8rem;color:var(--muted)}
@@ -1123,7 +1125,7 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 
 <div class="osheet" id="osheet" hidden role="dialog" aria-modal="true" aria-label="Ödeme"><div class="kutu" id="okutu"></div></div>
 <script src="ayarlar.js"></script>
-<script src="davetiye.js?v=20261217e"></script>
+<script src="davetiye.js?v=20261217f"></script>
 <script src="muzik.js"></script>
 <script src="asistan.js" defer></script>
 <script>
@@ -1132,6 +1134,10 @@ const A = window.LAVIE_AYAR, L = window.Lavie;
 const OZEL = !!window.LAVIE_OZEL, KOK = OZEL ? location.pathname : "/", ILK_TUR = OZEL ? L.OZEL_TURLER[0] : "Düğün";
 const S = { tasarim: OZEL ? "sehzade" : "bordo", tur: ILK_TUR, paket: OZEL ? A.PAKETLER[0].id : "pro", muzik: "piyano", yazi: "", dil: "tr" };
 // Paket: Profesyonel koleksiyon tasarımları 2.000 TL (A.PRO_PAKET), diğerleri standart paket
+// İllüstrasyon çizimi (Premium + 400 TL): yalnızca destekleyen Premium tasarımlarda
+const cizimUygun = () => !!(A.CIZIM && A.CIZIM.aktif && S.paket === "pro" && A.CIZIM.tasarimlar.includes(S.tasarim));
+const cizimSecili = () => !!S.cizim && cizimUygun();
+const toplam = () => paketBul(S.paket).fiyat + (cizimSecili() ? A.CIZIM.fiyat : 0);
 const paketBul = id => id === "pro" && A.PRO_PAKET ? A.PRO_PAKET : (A.PAKETLER.find(x => x.id === id) || A.PAKETLER[0]);
 const proTasarim = id => !!(L.TASARIMLAR.find(t => t.id === id) || {}).pro;
 // Tür sayfalarından gelen ön seçimler (?tur=Kına&t=gul)
@@ -1206,7 +1212,7 @@ function proGaleriCiz(){
 }
 
 let FOTO = "", FOTOLAR = [];
-function veri(onizleme){ const d = { tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, dil:S.paket === "pro" ? S.dil : "tr", foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
+function veri(onizleme){ const d = { cizim:cizimSecili(), tasarim:S.tasarim, tur:S.tur, muzik:S.muzik, yazi:S.yazi, dil:S.paket === "pro" ? S.dil : "tr", foto:FOTO, fotolar:FOTOLAR, _ornek:!!onizleme }; ALANLAR.forEach(k => { const v = $(k).value.trim(); d[k] = v || (onizleme ? ($(k).dataset.ornek || "") : ""); }); return d; }
 
 function seritCiz(){
   const st = $("strip"); st.innerHTML = "";
@@ -1260,6 +1266,12 @@ function paketCiz(){
       ciz(true); };
     pk.appendChild(l);
   });
+  if (cizimUygun()) {
+    const l = document.createElement("label"); l.className = "pk-cizim";
+    l.innerHTML = `<input type="checkbox" id="cizimSec" ${S.cizim ? "checked" : ""}><span><b>${L.esc(A.CIZIM.ad)} ✦</b><small>${L.esc(A.CIZIM.aciklama)}</small></span><span class="price">+${A.CIZIM.fiyat.toLocaleString("tr-TR")} TL</span>`;
+    l.querySelector("input").onchange = e => { S.cizim = e.target.checked; ciz(); };
+    pk.appendChild(l);
+  }
 }
 const takipLinki = (c, k) => `${location.origin}${KOK}?siparis=${encodeURIComponent(c)}&k=${encodeURIComponent(k)}`;
 function mesaj(kod, k){
@@ -1271,7 +1283,7 @@ function mesaj(kod, k){
     `Tarih: ${L.uzunTarih(d)}${d.saat ? " " + d.saat : ""}`, d.mekan?`Mekân: ${d.mekan}`:null, d.adres?`Adres: ${d.adres}`:null,
     d.konum?`Konum: ${d.konum}`:null, d.aile?`Aile: ${d.aile}`:null, d.not?`Not: ${d.not}`:null,
     d.program?`Program:\n${d.program}`:null, d.katilimNotu?`Katılım notu: ${d.katilimNotu}`:null, `Müzik: ${(window.LavieMuzik.bul(d.muzik)||{ad:"Yok"}).ad}`, d.dil&&d.dil!=="tr"?`Davetiye dili: ${({en:"İngilizce",de:"Almanca",ru:"Rusça",fr:"Fransızca",es:"İspanyolca"})[d.dil]}`:null,
-    d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
+    d.telefon?`Telefon: ${d.telefon}`:null, `Paket: ${p.ad} (${p.fiyat} TL)`, cizimSecili()?`Ek: İllüstrasyon çizimi (+${A.CIZIM.fiyat} TL) · Toplam ${toplam()} TL`:null, window.LAVIE_REF?`Referans: ${window.LAVIE_REF}`:null].filter(x => x !== null).join("\n");
 }
 function ciz(basa){
   // Tasarım ile paket uyumlu kalsın: koleksiyon tasarımı = Profesyonel paket
@@ -1291,7 +1303,7 @@ function ciz(basa){
   sc.scrollTop = basa ? 0 : y;
   const p = paketBul(S.paket), t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   $("secili").innerHTML = `Seçtiğiniz tasarım: <b>${L.esc(t.ad)}</b> · ${L.esc(p.ad)} <a href="#${S.paket === "pro" ? "premium" : "tasarimlar"}">Değiştir</a>`;
-  $("sum").innerHTML = `${L.esc(t.ad)} · ${L.esc(p.ad)}<br><b>${p.fiyat.toLocaleString("tr-TR")} TL</b>`;
+  $("sum").innerHTML = `${L.esc(t.ad)} · ${L.esc(p.ad)}${cizimSecili() ? " + İllüstrasyon" : ""}<br><b>${toplam().toLocaleString("tr-TR")} TL</b>`;
   siparisSifirla();
 }
 function siparisSifirla(){
@@ -1314,7 +1326,7 @@ $("order").addEventListener("click", async () => {
   } catch (_) {}
   const kod = j && j.ok ? j.slug : null;
   if (kod) ONCEKI = { c: kod, k: j.k };
-  if (kod) window.lavieDonusum && lavieDonusum("SIPARIS", S.paket === "pro" ? A.PRO_PAKET.fiyat : A.PAKETLER[0].fiyat, kod);
+  if (kod) window.lavieDonusum && lavieDonusum("SIPARIS", toplam(), kod);
   $("wa").href = `https://wa.me/${A.WHATSAPP}?text=${encodeURIComponent(mesaj(kod, j && j.k))}`;
   $("order").hidden = true; $("wa").hidden = false;
   $("note").textContent = kod ? "Davetiyeniz hazırlandı. Siparişi tamamlamak için WhatsApp'tan gönderin; ödemeden sonra linkiniz açılır." : "Siparişinizi WhatsApp'tan gönderin.";
@@ -1349,7 +1361,7 @@ const KILIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function sheet(html){ $("okutu").innerHTML = html; $("osheet").hidden = false; document.body.style.overflow = "hidden"; }
 function sheetKapat(){ $("osheet").hidden = true; document.body.style.overflow = ""; clearInterval(OZAMAN); donusBandi(); }
 $("osheet").addEventListener("click", e => { if (e.target.id === "osheet" || e.target.closest("[data-kapat]")) sheetKapat(); });
-const fiyat = () => paketBul(S.paket).fiyat.toLocaleString("tr-TR");
+const fiyat = () => toplam().toLocaleString("tr-TR");
 function odemeSec(){
   const d = O.d, t = L.TASARIMLAR.find(x => x.id === S.tasarim);
   sheet(`<div class="ust"><span class="lb">Son adım</span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
@@ -1401,7 +1413,7 @@ function odemeBekle(){
   OZAMAN = setInterval(kontrol, 5000); kontrol();
 }
 function odemeTamam(l){
-  try { window.lavieDonusum && lavieDonusum("ODEME", S.paket === "pro" ? A.PRO_PAKET.fiyat : A.PAKETLER[0].fiyat, O && O.c); } catch (_) {}
+  try { window.lavieDonusum && lavieDonusum("ODEME", toplam(), O && O.c); } catch (_) {}
   const kisa = u => u.replace(/^https?:\/\//, "");
   const paylas = `https://wa.me/?text=${encodeURIComponent("Davetiyemiz: " + l.davetiye)}`;
   sheet(`<div class="ust"><span></span><button class="kapat" data-kapat aria-label="Kapat">×</button></div>
