@@ -979,7 +979,10 @@
     const adlar = oz ? esc(ilkAd(gelinAd)) : `${esc(ilkAd(gelinAd))} <i>&amp;</i> ${esc(ilkAd(damatAd))}`;
     // Armanın içi: çiftin yüklediği çizim/fotoğraf; örnek davetiyede örnek çift çizimi; ikisi de yoksa baş harfler
     const yuklenen = (Array.isArray(d.fotolar) ? d.fotolar : []).filter(gecerliFoto)[0] || "";
-    const kalkanOrnek = !yuklenen && (d._ornek || d.slug === "ornek"), kalkanFoto = yuklenen || (kalkanOrnek ? `${OG}ornek-cift.webp` : "");
+    // Önizlemede (vitrin, sipariş ekranı, çift paneli) görsel yoksa armanın yanında yıldız çıkar: illüstrasyon çizimi teklifi ve örnek çizim
+    const onz = !yuklenen && (d._ornek || d.slug === "ornek" || d.slug === "onizle" || !!(ek && ek.onizleme));
+    const kalkanOrnek = false, kalkanFoto = yuklenen;
+    const monogram = `<div class="o-def">${oz ? `<b>${esc(ilk(gelinAd))}</b>` : `<b>${esc(ilk(gelinAd))}</b><b>${esc(ilk(damatAd))}</b>`}</div>`;
     const davet = { "Düğün": "Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "Nişan": "Nişan törenimizde sizleri de aramızda görmekten mutluluk duyarız.", "Kına": "Kına gecemizde sizleri de aramızda görmekten mutluluk duyarız.", "Söz": "Söz törenimizde sizleri de aramızda görmekten mutluluk duyarız." }[tur] || "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
     // Takvim: tarihin bulunduğu hafta (Pazartesi–Pazar), o gün kalpli
     let takvim = "";
@@ -999,7 +1002,10 @@
     const katilim = katilimBlok(d, "Rsvp").replace(/^<section><h3>Rsvp<\/h3>/, `<section class="o-rsvp"><h3>Rsvp</h3><p class="o-rnot">Lütfen <u>katılım durumunuzu</u> bildirmeyi unutmayınız.</p><div class="o-cicek">`).replace(/<\/form><\/section>$/, "</form></div></section>");
     return `<div class="inv t-ortanca koleksiyon">
       <section class="hero o-giris">
-        <div class="o-kalkan">${kalkanFoto ? `<div class="o-foto ${kalkanOrnek ? "o-ornek" : "o-yuk"}"><img src="${esc(kalkanFoto)}" alt="${oz ? esc(gelinAd) : `${esc(gelinAd)} ve ${esc(damatAd)}`}" decoding="async"></div>` : `<div class="o-foto"><div class="o-def">${oz ? `<b>${esc(ilk(gelinAd))}</b>` : `<b>${esc(ilk(gelinAd))}</b><b>${esc(ilk(damatAd))}</b>`}</div></div>`}<img src="${OG}shield.webp" alt="" decoding="async"></div>
+        <div class="o-kalkan">${kalkanFoto ? `<div class="o-foto ${kalkanOrnek ? "o-ornek" : "o-yuk"}"><img src="${esc(kalkanFoto)}" alt="${oz ? esc(gelinAd) : `${esc(gelinAd)} ve ${esc(damatAd)}`}" decoding="async"></div>` : `<div class="o-foto o-mono-alan">${monogram}</div>`}
+          ${onz ? `<div class="o-foto o-ornek o-teklif-cizim" aria-hidden="true"><img src="${OG}ornek-cift.webp" alt="" loading="lazy" decoding="async"></div>` : ""}<img src="${OG}shield.webp" alt="" decoding="async">
+          ${onz ? `<button type="button" class="o-yildiz" aria-expanded="false" aria-label="Buraya illüstrasyon çiziminizi eklemek ister misiniz?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.1 6.6.6-5 4.4 1.5 6.5L12 16.7l-5.7 3.4 1.5-6.5-5-4.4 6.6-.6z"/></svg><span>İllüstrasyon ister misiniz?</span></button>` : ""}</div>
+        ${onz ? `<div class="o-teklif" hidden><b>Hikâyeniz, sizin çizginizle</b><p>Fotoğrafınızı, davetiyenizin ruhuna uygun el çizimi suluboya bir illüstrasyona dönüştürelim; aranızdaki o özel an, armanın tam ortasında yer alsın.</p><div class="o-fiyat"><span>İllüstrasyon çizimi</span><strong>400 ₺</strong></div><small>Yukarıda gördüğünüz çizim örnektir; sizinki kendi fotoğrafınızdan hazırlanır.</small></div>` : ""}
         <h1 class="o-ad">${adlar}</h1>
       </section>
       ${takvim || d.not || d.aile ? `<section class="o-takvim">${takvim}
@@ -1110,6 +1116,13 @@
     requestAnimationFrame(() => sigdir(kok));
     if (!kok._sigdir) { kok._sigdir = 1; let t; const tekrar = () => { clearTimeout(t); t = setTimeout(() => sigdir(kok), 150); }; addEventListener("resize", tekrar); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", tekrar); }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => sigdir(kok));
+    // Ortanca Arma önizlemesi: yıldız, armaya örnek illüstrasyonu getirir ve 400 ₺'lik çizim teklifini açar
+    kok.querySelectorAll(".o-yildiz").forEach(b => b.addEventListener("click", () => {
+      const h = b.closest(".o-giris"); if (!h) return; const ac = !h.classList.contains("o-goster");
+      h.classList.toggle("o-goster", ac); b.setAttribute("aria-expanded", String(ac));
+      const t = h.querySelector(".o-teklif"); if (t) t.hidden = !ac;
+      b.querySelector("span").textContent = ac ? "Örneği gizle" : "İllüstrasyon ister misiniz?";
+    }));
     // Tıklayınca açılan bölümler (Dantel Mektup: LCV mektubu, detay tepsisi)
     kok.querySelectorAll("[data-ac]").forEach(b => b.addEventListener("click", () => {
       const h = kok.querySelector("#" + b.dataset.ac); if (!h) return;

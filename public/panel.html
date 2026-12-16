@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Panel için yalnızca 2 yazı tipi; davetiye önizlemesinin yazı tipleri önizleme açılınca yüklenir -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,400&display=swap">
-<link rel="stylesheet" href="davetiye.css?v=20261217d">
+<link rel="stylesheet" href="davetiye.css?v=20261217e">
 <style>
 /* Sade çift paneli: beyaz zemin, kutusuz, ince çizgilerle ayrılmış bölümler, tek vurgu rengi */
 :root{--zemin:#fff;--ink:#222026;--ik:#76717a;--cizgi:#ece8e5;--acik:#f7f5f3;--vurgu:#4b3a5c;--evet:#2f6b45;--hayir:#a2464b;--uyari:#9a6417}
@@ -183,7 +183,7 @@ details.yardim-not ol{margin:8px 0 0;padding-left:18px;line-height:1.6}
 <div class="kap" id="app"><div class="yukleniyor" id="msg">Paneliniz açılıyor…</div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="ayarlar.js"></script>
-<script src="davetiye.js?v=20261217d"></script>
+<script src="davetiye.js?v=20261217e"></script>
 <script src="muzik.js"></script>
 <script>
 const API = window.LAVIE_AYAR.API_URL;
@@ -345,7 +345,7 @@ function onizleAc(veri){
   const k = document.createElement("div"); k.className = "onizle-perde"; k.setAttribute("role", "dialog"); k.setAttribute("aria-label", "Davetiye önizlemesi");
   k.innerHTML = `<header><span>Misafirleriniz böyle görecek</span><button type="button">Kapat</button></header><div class="ekran"><div id="tamOz"></div></div>`;
   document.body.appendChild(k); document.body.style.overflow = "hidden";
-  window.Lavie.ciz($("tamOz"), veri, async () => {}, { mesajlar: V.mesajlar });
+  window.Lavie.ciz($("tamOz"), veri, async () => {}, { mesajlar: V.mesajlar, onizleme: true });
   const kapat = () => { window.LavieMuzik.durdur(); k.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", esck); };
   const esck = e => { if (e.key === "Escape") kapat(); };
   k.querySelector("button").onclick = kapat; document.addEventListener("keydown", esck);
@@ -398,7 +398,7 @@ function davetiyeCiz(p){
   cerceveDoldur(V.cift); yorumBagla();
 }
 const cerceveHtml = () => `<aside class="cerceve" aria-label="Önizleme"><small>Önizleme</small><div class="telefon"><div id="oz"></div></div></aside>`;
-function cerceveDoldur(veri){ const o = $("oz"); if (!o || !matchMedia("(min-width:900px)").matches) return; fontlariYukle(); window.Lavie.ciz(o, veri, async () => {}, { mesajlar: V.mesajlar }); }
+function cerceveDoldur(veri){ const o = $("oz"); if (!o || !matchMedia("(min-width:900px)").matches) return; fontlariYukle(); window.Lavie.ciz(o, veri, async () => {}, { mesajlar: V.mesajlar, onizleme: true }); }
 
 /* ---------- Tek bölüm düzenleme ---------- */
 const kirliMi = () => !!TASLAK && JSON.stringify(TASLAK) !== JSON.stringify(V.cift);

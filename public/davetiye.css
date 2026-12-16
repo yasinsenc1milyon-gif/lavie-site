@@ -1497,3 +1497,23 @@
 .t-ortanca .o-foto.o-ornek img{object-fit:contain;object-position:50% 100%}
 .t-ortanca .o-foto.o-yuk{left:17%;right:17%;top:13%;bottom:6%;clip-path:polygon(0 0,100% 0,100% 80%,50% 100%,0 80%)}
 .t-ortanca .o-foto.o-yuk img{object-fit:cover;object-position:50% 20%}
+/* Ortanca Arma önizleme: illüstrasyon çizimi teklifi (yıldız + örnek çizim + 400 ₺) */
+.t-ortanca .o-teklif-cizim{opacity:0;transition:opacity .6s ease}
+.t-ortanca .o-mono-alan{transition:opacity .5s ease}
+.t-ortanca .o-giris.o-goster .o-teklif-cizim{opacity:1}
+.t-ortanca .o-giris.o-goster .o-mono-alan{opacity:0}
+.t-ortanca .o-yildiz{position:absolute;z-index:3;right:-2cqw;top:30%;display:flex;flex-direction:column;align-items:center;gap:1cqw;width:20cqw;padding:0;border:0;background:none;cursor:pointer;color:var(--o-br);font-family:Caveat,cursive;font-size:3.6cqw;line-height:1.05}
+.t-ortanca .o-yildiz svg{width:11cqw;height:11cqw;fill:var(--o-mus);stroke:#d9a63c;stroke-width:.8;filter:drop-shadow(0 .6cqw 1.4cqw rgba(201,150,50,.45));animation:oYildiz 2.2s ease-in-out infinite}
+.t-ortanca .o-giris.o-goster .o-yildiz svg{animation:none;opacity:.8}
+.t-ortanca .o-yildiz:focus-visible{outline:2px solid var(--o-sage);outline-offset:4px;border-radius:2cqw}
+@keyframes oYildiz{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.14) rotate(12deg)}}
+.t-ortanca .o-teklif{margin:5cqw auto 0;max-width:80cqw;padding:5cqw 6cqw;border:1px solid #ecd9a8;border-radius:3cqw;background:#fffaf0;box-shadow:0 1.5cqw 4cqw rgba(138,85,48,.08);animation:oBel .5s ease}
+.t-ortanca .o-teklif[hidden]{display:none}
+.t-ortanca .o-teklif b{display:block;font-family:"Parisienne",cursive;font-weight:400;font-size:7.4cqw;line-height:1.2;color:var(--o-mus);margin-bottom:2cqw}
+.t-ortanca .o-teklif p{font-size:4.3cqw;line-height:1.45;color:var(--fg)}
+.t-ortanca .o-fiyat{display:flex;justify-content:center;align-items:baseline;gap:3cqw;margin:4cqw 0 2cqw;padding-top:3cqw;border-top:1px dashed #ecd9a8}
+.t-ortanca .o-fiyat span{font-family:Caveat,cursive;font-size:5cqw;color:var(--o-br)}
+.t-ortanca .o-fiyat strong{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:8cqw;color:var(--o-br);font-variant-numeric:lining-nums}
+.t-ortanca .o-teklif small{display:block;font-size:3.2cqw;color:var(--soft);font-style:italic}
+@keyframes oBel{from{opacity:0;transform:translateY(2cqw)}}
+@media (prefers-reduced-motion:reduce){.t-ortanca .o-yildiz svg,.t-ortanca .o-teklif{animation:none!important}}
