@@ -775,10 +775,25 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 .pz-link{text-align:center;font-size:.86rem;padding:12px;border-radius:12px;background:#f3eef1;color:var(--ink);word-break:break-all}
 @media (max-width:900px){.pz-tel{min-height:0}}
 #panel .eyebrow{color:var(--gold-2)}
-@media (max-width:520px){.hero-fiyat div:last-child{display:none}.hero-fiyat::after{content:"Tek seferlik ödeme · abonelik yok";grid-column:1/-1;font-size:.78rem;letter-spacing:.06em;color:rgba(246,239,228,.7);margin-top:2px}.hero.lux .tur-sec{gap:8px 6px}.hero.lux .tur-sec span{flex:0 0 100%;text-align:center;margin:0 0 4px}.hero.lux{padding-bottom:48px}}
+@media (max-width:520px){.hero.lux .tur-sec{gap:8px 6px}.hero.lux .tur-sec span{flex:0 0 100%;text-align:center;margin:0 0 4px}.hero.lux{padding-bottom:48px}}
 
 @media (max-width:900px){#panel .panelv{gap:0}#panel .panelv>.bel:first-child{display:contents}#panel .panelv>.bel:last-child{order:2;margin:28px 0 6px}#panel .pz{order:3}#panel .pz-ek{order:4}#panel .eyebrow,#panel h2.t,#panel .lead{order:1}}
 
+/* Fiyat kartları (hero) */
+.hf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:520px;margin:42px auto 0}
+.hf-k{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 14px 20px;border-radius:20px;border:1px solid rgba(246,239,228,.18);background:rgba(255,255,255,.035);color:var(--ivory);text-decoration:none;transition:border-color .25s,transform .25s,background .25s}
+.hf-k:hover{border-color:rgba(226,196,141,.6);transform:translateY(-2px)}
+.hf-k.pro{border-color:rgba(226,196,141,.55);background:linear-gradient(160deg,rgba(226,196,141,.16),rgba(226,196,141,.03) 60%);box-shadow:0 24px 50px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,236,200,.18)}
+.hf-rozet{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#ecd3a0,#c49a5a);color:#3a0d16;font-weight:600}
+.hf-ad{font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(246,239,228,.72);padding-left:.32em}
+.hf-k.pro .hf-ad{color:#e2c48d}
+.hf-fiyat{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:2.7rem;line-height:1;color:var(--ivory);margin-top:6px;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.hf-k.pro .hf-fiyat{color:#f3dfb5}
+.hf-fiyat small{font-family:var(--body);font-size:.72rem;letter-spacing:.14em;margin-left:6px;color:rgba(246,239,228,.65);vertical-align:.9em}
+.hf-alt{font-size:.78rem;color:rgba(246,239,228,.62);margin-top:6px;padding-top:10px;border-top:1px solid rgba(246,239,228,.14);width:70%;text-align:center}
+.hf-not{grid-column:1/-1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:.74rem;letter-spacing:.08em;color:rgba(246,239,228,.7)}
+.hf-not i{width:4px;height:4px;border-radius:50%;background:#c9a14a;opacity:.8}
+@media (max-width:420px){.hf{gap:10px}.hf-k{padding:24px 8px 16px}.hf-fiyat{font-size:2.3rem}.hf-not{font-size:.68rem;gap:6px 9px}}
 </style>
 </head>
 <body>
@@ -820,11 +835,20 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
         <a class="btn fildisi" href="#premium">Premium Tasarımları Keşfet&nbsp;→</a>
         <a class="alt-cizgi" href="#tasarimlar">Basic tasarımlar</a>
       </div>
-      <dl class="hero-fiyat">
-        <div><dt>Premium Plan</dt><dd>2.000<small>TL</small></dd></div>
-        <div><dt>Basic Plan</dt><dd>500<small>TL</small></dd></div>
-        <div><dt>Ödeme</dt><dd>Tek Seferlik</dd></div>
-      </dl>
+      <div class="hf" aria-label="Fiyatlar">
+        <a class="hf-k pro" href="#premium">
+          <span class="hf-rozet">Önerilen</span>
+          <span class="hf-ad">Premium</span>
+          <span class="hf-fiyat">2.000<small>TL</small></span>
+          <span class="hf-alt">El çizimi tasarımlar</span>
+        </a>
+        <a class="hf-k" href="#tasarimlar">
+          <span class="hf-ad">Basic</span>
+          <span class="hf-fiyat">500<small>TL</small></span>
+          <span class="hf-alt">Hazır tasarımlar</span>
+        </a>
+        <p class="hf-not"><span>Tek seferlik ödeme</span><i></i><span>Abonelik yok</span><i></i><span>Önce önizleme</span></p>
+      </div>
       <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
     </div>
   </div>
@@ -832,6 +856,22 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 </section>
 
 <div class="sayac" id="sayac" hidden><div class="in"><div><b id="sDav">0</b><span>yayındaki davetiye</span></div><div><b id="sYan">0</b><span>katılım yanıtı</span></div><div><b id="sMis">0</b><span>davetli misafir</span></div></div></div>
+
+
+<section class="blk premium" id="premium">
+  <span id="profesyonel" aria-hidden="true"></span>
+  <div class="in">
+    <div class="etiket bel"><b>Premium Koleksiyon</b><span>Yeni sezon</span></div>
+    <div class="head standart-bas bel">
+      <h2 class="t">Premium Tasarım</h2>
+      <p class="lead">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı; bilgilerinizi girin, size özel davetiyeniz dakikalar içinde hazır olsun.</p>
+      <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
+    </div>
+    <ul class="ciplar bel"><li>Tasarıma özel açılış</li><li>10 müzik seçeneği</li><li>Yabancı dil desteği</li><li>Misafir fotoğraf albümü</li></ul>
+    <div class="galeri pro-galeri" id="proGaleri"></div>
+    <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
+  </div>
+</section>
 
 <section class="blk koyu" id="panel">
   <div class="in panelv">
@@ -879,21 +919,6 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
       </div>
       <div class="mock-not">Örnek panel görünümü · isimler temsilidir</div>
     </div>
-  </div>
-</section>
-
-<section class="blk premium" id="premium">
-  <span id="profesyonel" aria-hidden="true"></span>
-  <div class="in">
-    <div class="etiket bel"><b>Premium Koleksiyon</b><span>Yeni sezon</span></div>
-    <div class="head standart-bas bel">
-      <h2 class="t">Premium Tasarım</h2>
-      <p class="lead">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı; bilgilerinizi girin, size özel davetiyeniz dakikalar içinde hazır olsun.</p>
-      <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
-    </div>
-    <ul class="ciplar bel"><li>Tasarıma özel açılış</li><li>10 müzik seçeneği</li><li>Yabancı dil desteği</li><li>Misafir fotoğraf albümü</li></ul>
-    <div class="galeri pro-galeri" id="proGaleri"></div>
-    <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
 </section>
 
