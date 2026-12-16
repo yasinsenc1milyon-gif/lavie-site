@@ -1484,3 +1484,10 @@
 .o-kapak.o-kart .o-kad{font-size:13cqw}
 .o-kapak.o-kart .o-mono{font-size:9cqw}
 .o-kapak.o-kart .o-ip{font-size:4cqw;animation:none}
+.t-ortanca .o-fnot{font-size:5cqw;line-height:1.4;margin:0 auto 5cqw;max-width:76cqw}
+.t-ortanca .o-flink{display:inline-block;font-family:"Parisienne",cursive;font-size:7cqw;color:var(--o-br);text-underline-offset:1.2cqw}
+.t-ortanca .o-oval{position:relative;display:block;width:44cqw;margin:7cqw auto 0}
+.t-ortanca .o-oval span{position:absolute;left:12%;right:12%;top:39.5%;bottom:5.5%;display:grid;place-items:center}
+.t-ortanca .o-oval span img{width:62%;animation:oKalp2 1.8s ease-in-out infinite}
+@keyframes oKalp2{0%,30%,100%{transform:scale(1)}15%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.t-ortanca .o-oval span img{animation:none!important}}

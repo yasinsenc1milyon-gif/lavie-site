@@ -1012,6 +1012,9 @@
         ${yerVar ? `<a class="o-harita" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">${esc(tur === "Düğün" ? "Düğün mekanını harita üzerinde görmek için lütfen tıklayınız." : "Mekânı harita üzerinde görmek için lütfen tıklayınız.")}</a>` : ""}
         ${d.kiyafet ? `<p class="o-kiyafet">${esc(d.kiyafet)}</p>` : ""}</section>` : ""}
       ${katilim}
+      ${/^https:\/\//i.test(String(d.fotoLink || "")) ? `<section class="o-foto-pay"><h3>Fotoğraf</h3><p class="o-fnot">Çektiğiniz fotoğrafları bizimle paylaşmak için lütfen tıklayınız.</p>
+        <a class="o-flink" href="${esc(d.fotoLink)}" target="_blank" rel="noopener">Fotoğraf yükle</a>
+        <a class="o-oval" href="${esc(d.fotoLink)}" target="_blank" rel="noopener" aria-label="Fotoğraf yükle"><img src="${OG}oval.webp" alt="" loading="lazy" decoding="async"><span><img src="${OG}heart.webp" alt="" loading="lazy" decoding="async"></span></a></section>` : ""}
       ${(hediyeBlok(d, tur) + defterBlok(d, ek, tur)).replace(/<section class="(hediye|defter)">/g, '<section class="$1 o-ek">')}
       <section class="o-muzik"><button type="button" class="o-mkart" data-plak aria-label="Müziği aç veya kapat"><img src="${OG}couple.webp" alt="" loading="lazy" decoding="async"></button></section>
       <section class="o-son"><h3>Teşekkür Ederiz</h3></section>
