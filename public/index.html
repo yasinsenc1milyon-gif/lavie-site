@@ -740,6 +740,45 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 
 .destek{display:none!important}
 .hero.lux h1 .z{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.12em}
+/* Panel tanıtımı */
+#panel h2.t{margin-top:6px}
+.pz{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px}
+.pz button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.08);transition:background .25s,border-color .25s}
+.pz button:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.pz button[aria-selected="true"]{background:rgba(255,255,255,.06);border-color:rgba(214,178,120,.45)}
+.pz i{font-style:normal;font-family:var(--display);color:var(--gold-2);font-size:1.05rem;line-height:1.5;min-width:24px}
+.pz b{font-weight:500;display:block}
+.pz span{color:var(--deep-mut);font-size:.9rem;display:block;margin-top:2px}
+.pz button[aria-selected="false"] span{display:none}
+.pz-ek{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pz-ek span{font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.14);color:var(--deep-mut)}
+.pz-tel{background:#fbf9fa;color:var(--ink);border-radius:34px;padding:20px 18px 22px;max-width:380px;margin:0 auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 8px #1b1418,0 0 0 9px rgba(255,255,255,.08);min-height:430px;display:flex;flex-direction:column;gap:14px}
+.pz-ust{display:flex;flex-direction:column;gap:2px;padding:4px 4px 10px;border-bottom:1px solid var(--line)}
+.pz-ust b{font-family:var(--display);font-weight:400;font-size:1.45rem;line-height:1.1}
+.pz-ust span{font-size:.74rem;color:var(--muted)}
+.pz-ekran{display:none;gap:12px;flex-direction:column}
+.pz-ekran.on{display:flex;animation:pzGir .45s ease}
+@keyframes pzGir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pz-ekran.on{animation:none}}
+.pz-iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pz-btn{text-align:center;font-size:.84rem;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.pz-btn.wa{background:#2f7a4b;color:#fff;border-color:#2f7a4b}
+.pz-not{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.86rem}
+.pz-not b{font-weight:500}
+.pz-not p{margin:4px 0 8px;color:var(--muted);line-height:1.45}
+.pz-not em{font-style:normal;font-size:.72rem;padding:3px 9px;border-radius:999px;background:#e5f4ea;color:#2f7a4b}
+.pz-not em.b{background:#f3ece4;color:#8a6a3c}
+.pz-sat{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.pz-sat b{font-weight:500;font-size:.88rem;display:block}
+.pz-sat small{color:var(--muted);font-size:.76rem}
+.pz-sat i{font-style:normal;color:var(--muted);font-size:1.2rem}
+.pz-link{text-align:center;font-size:.86rem;padding:12px;border-radius:12px;background:#f3eef1;color:var(--ink);word-break:break-all}
+@media (max-width:900px){.pz-tel{min-height:0}}
+#panel .eyebrow{color:var(--gold-2)}
+@media (max-width:520px){.hero-fiyat div:last-child{display:none}.hero-fiyat::after{content:"Tek seferlik ödeme · abonelik yok";grid-column:1/-1;font-size:.78rem;letter-spacing:.06em;color:rgba(246,239,228,.7);margin-top:2px}.hero.lux .tur-sec{gap:8px 6px}.hero.lux .tur-sec span{flex:0 0 100%;text-align:center;margin:0 0 4px}.hero.lux{padding-bottom:48px}}
+
+@media (max-width:900px){#panel .panelv{gap:0}#panel .panelv>.bel:first-child{display:contents}#panel .panelv>.bel:last-child{order:2;margin:28px 0 6px}#panel .pz{order:3}#panel .pz-ek{order:4}#panel .eyebrow,#panel h2.t,#panel .lead{order:1}}
+
 </style>
 </head>
 <body>
@@ -788,17 +827,60 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
       </dl>
       <div class="tur-sec" id="turSec" role="group" aria-label="Davet türü"><span>Davetiniz:</span><a href="/?tur=D%C3%BC%C4%9F%C3%BCn" data-tur="Düğün">Düğün</a><a href="/?tur=Ni%C5%9Fan" data-tur="Nişan">Nişan</a><a href="/?tur=S%C3%B6z" data-tur="Söz">Söz</a><a href="/?tur=K%C4%B1na" data-tur="Kına">Kına</a></div>
     </div>
-    <figure class="showcase">
-      <div class="cerceve-altin">
-        <div class="device"><iframe id="demoIframe" src="/d?c=ornek&amp;t=avize" title="Zümrüt Avize örnek davetiye" loading="lazy"></iframe></div>
-      </div>
-      <figcaption>Zümrüt Avize · zarfa dokunun, açılsın</figcaption>
-    </figure>
   </div>
   <a class="g-yorum" href="https://g.page/r/CUJTQlHCrw0UEBM" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> Google yorumlarımızı okuyun</a>
 </section>
 
 <div class="sayac" id="sayac" hidden><div class="in"><div><b id="sDav">0</b><span>yayındaki davetiye</span></div><div><b id="sYan">0</b><span>katılım yanıtı</span></div><div><b id="sMis">0</b><span>davetli misafir</span></div></div></div>
+
+<section class="blk koyu" id="panel">
+  <div class="in panelv">
+    <div class="bel">
+      <div class="eyebrow">Ödemeden sonra · Size özel panel</div>
+      <h2 class="t">Davetiyeniz gönderilince <em>iş bitmiyor</em></h2>
+      <p class="lead">Her çifte kendi paneli verilir. Kim geliyor, kim ne yazdı, davetiye kaç kez açıldı; hepsini telefonunuzdan takip eder, istediğiniz an düzenlersiniz.</p>
+      <ul class="pz" id="pzSek" role="tablist" aria-label="Panel özellikleri">
+        <li><button type="button" role="tab" data-e="0" aria-selected="true"><i>01</i><div><b>Katılım takibi</b><span>Gelecek, gelemeyecek ve toplam kişi sayısı anında panelde; listeyi Excel'e indirin.</span></div></button></li>
+        <li><button type="button" role="tab" data-e="1" aria-selected="false"><i>02</i><div><b>Hatıra defteri</b><span>Misafirlerin iyi dilekleri toplanır; istediğinizi davetiyede gösterir, hepsini indirirsiniz.</span></div></button></li>
+        <li><button type="button" role="tab" data-e="2" aria-selected="false"><i>03</i><div><b>Sınırsız düzenleme</b><span>İsim, tarih, metin, mekân ve program değişince link aynı kalır, davetiye anında güncellenir.</span></div></button></li>
+        <li><button type="button" role="tab" data-e="3" aria-selected="false"><i>04</i><div><b>Tek dokunuşla paylaşım</b><span>WhatsApp'tan gönderin, linki kopyalayın; davetiyenin kaç kez açıldığını görün.</span></div></button></li>
+      </ul>
+      <div class="pz-ek"><span>Hediye / IBAN alanı</span><span>Müzik seçimi</span><span>Geri sayım</span><span>Premium: yabancı dil ve misafir fotoğraf albümü</span></div>
+    </div>
+    <div class="bel">
+      <div class="pz-tel" aria-label="Örnek panel görünümü">
+        <div class="pz-ust"><b>Elif &amp; Burak</b><span>Düğün · 128 gün kaldı</span></div>
+        <div class="pz-ekran on" data-e="0">
+          <div class="sayilar"><div class="y"><b>124</b><span>Geliyor</span></div><div class="h"><b>9</b><span>Gelemiyor</span></div><div><b>286</b><span>Toplam kişi</span></div></div>
+          <div class="cubuk"><i style="width:93%"></i><i style="width:7%"></i></div>
+          <div class="yanitlar"><div><span>Ayşe Kaya · 2 kişi</span><em>Geliyor</em></div><div><span>Mehmet Demir · 4 kişi</span><em>Geliyor</em></div><div><span>Zeynep Arslan</span><em class="h">Gelemiyor</em></div></div>
+          <div class="pz-btn">Listeyi Excel'e indir</div>
+        </div>
+        <div class="pz-ekran" data-e="1">
+          <div class="pz-not"><b>Ayşe Kaya</b><p>Bir ömür boyu mutluluklar dileriz, sizi çok seviyoruz! 🤍</p><em>Davetiyede görünüyor</em></div>
+          <div class="pz-not"><b>Can Yıldız</b><p>Düğünde görüşmek üzere, şimdiden çok heyecanlıyız.</p><em>Davetiyede görünüyor</em></div>
+          <div class="pz-not"><b>Selin Aydın</b><p>Mutluluğunuz daim olsun canlarım.</p><em class="b">Onayla</em></div>
+          <div class="pz-btn">Hatıra defterini indir</div>
+        </div>
+        <div class="pz-ekran" data-e="2">
+          <div class="pz-sat"><span><b>İsimler ve tarih</b><small>Elif &amp; Burak, 24 Mayıs 2027</small></span><i>›</i></div>
+          <div class="pz-sat"><span><b>Davet metni</b><small>Hayatımızın en güzel gününde…</small></span><i>›</i></div>
+          <div class="pz-sat"><span><b>Mekân ve konum</b><small>Haritada açılır, yol tarifi verir</small></span><i>›</i></div>
+          <div class="pz-sat"><span><b>Program</b><small>4 madde</small></span><i>›</i></div>
+          <div class="pz-sat"><span><b>Hediye / IBAN</b><small>Eklendi</small></span><i>›</i></div>
+          <div class="pz-btn">Kaydet · link değişmez</div>
+        </div>
+        <div class="pz-ekran" data-e="3">
+          <div class="sayilar pz-iki"><div><b>412</b><span>kez açıldı</span></div><div class="y"><b>133</b><span>yanıt</span></div></div>
+          <div class="pz-link">laviedavetiye.com/elif-burak</div>
+          <div class="pz-btn wa">WhatsApp'ta paylaş</div>
+          <div class="pz-btn">Linki kopyala</div>
+        </div>
+      </div>
+      <div class="mock-not">Örnek panel görünümü · isimler temsilidir</div>
+    </div>
+  </div>
+</section>
 
 <section class="blk premium" id="premium">
   <span id="profesyonel" aria-hidden="true"></span>
@@ -828,42 +910,6 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
 </section>
-
-<section class="blk koyu">
-  <div class="in panelv">
-    <div class="bel">
-      <div class="eyebrow">Size özel panel</div>
-      <h2 class="t">Kim geliyor, kaç kişi, <em>tek bakışta</em></h2>
-      <p class="lead">Telefon telefon aramaya, liste tutmaya son. Her yanıt anında panelinize düşer.</p>
-      <ul class="liste">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><div><b>Canlı katılım sayısı</b><span>Gelecek, gelmeyecek ve toplam kişi sayısı</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><div><b>Excel'e aktarın</b><span>Masa düzeni ve catering için hazır liste</span></div></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg><div><b>Davetiyenizi düzenleyin</b><span>Değişiklikler link değişmeden anında yayında</span></div></li>
-      </ul>
-    </div>
-    <div class="bel">
-      <div class="mock" aria-label="Örnek panel görünümü">
-        <div class="ust"><b>Elif &amp; Burak</b><span>Panel</span></div>
-        <div class="sayilar">
-          <div class="y"><b>124</b><span>Geliyor</span></div>
-          <div class="h"><b>9</b><span>Gelemiyor</span></div>
-          <div><b>286</b><span>Toplam kişi</span></div>
-        </div>
-        <div class="cubuk"><i style="width:93%"></i><i style="width:7%"></i></div>
-        <div class="yanitlar">
-          <div><span>Ayşe Kaya · 2 kişi</span><em>Geliyor</em></div>
-          <div><span>Mehmet Demir · 4 kişi</span><em>Geliyor</em></div>
-          <div><span>Zeynep Arslan</span><em class="h">Gelemiyor</em></div>
-          <div><span>Can Yıldız · 3 kişi</span><em>Geliyor</em></div>
-        </div>
-        <div class="alt"><span>Son yanıt: 2 dk önce</span><span>Excel'e aktar</span></div>
-      </div>
-      <div class="mock-not">Örnek panel görünümü</div>
-    </div>
-  </div>
-</section>
-
-
 
 <section class="blk" id="paketler">
   <div class="in">
@@ -1354,7 +1400,7 @@ function turUygula(tur, gecmis){
   S.tur = tur; const m = TUR_METIN[tur];
   if (OZEL) $("heroBaslik").textContent = `${m[0]}, mühürlü bir zarfla açılsın`;
   document.querySelectorAll("#turSec a").forEach(a => a.setAttribute("aria-current", String(a.dataset.tur === tur)));
-  const fr = $("demoIframe"), q = new URLSearchParams(fr.getAttribute("src").split("?")[1] || "c=ornek"); q.set("tur", tur); if (OZEL) q.set("t", S.tasarim); const yeni = "/d?" + q.toString(); if (fr.getAttribute("src") !== yeni) fr.src = yeni;
+  const fr = $("demoIframe"); if (fr) { const q = new URLSearchParams(fr.getAttribute("src").split("?")[1] || "c=ornek"); q.set("tur", tur); if (OZEL) q.set("t", S.tasarim); const yeni = "/d?" + q.toString(); if (fr.getAttribute("src") !== yeni) fr.src = yeni; }
   document.querySelectorAll('a[href^="/d?c=ornek"]').forEach(a => { const u = new URLSearchParams(a.getAttribute("href").split("?")[1]); u.set("tur", tur); a.href = "/d?" + u.toString(); });
   ciz(true);
   if (gecmis) try { history.replaceState(null, "", tur === ILK_TUR ? KOK : KOK + "?tur=" + encodeURIComponent(tur)); } catch {}
@@ -1539,6 +1585,19 @@ ciz(true);
 (function(){ const f=document.getElementById("f"); if(f){ const ilk=()=>{ window.lavieOlay&&window.lavieOlay("form"); f.removeEventListener("input",ilk); }; f.addEventListener("input",ilk); } })();
 (function(){ const o=document.getElementById("f"); if(!o||!("IntersectionObserver" in window)) return;
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ window.lavieOlay&&window.lavieOlay("olustur"); io.disconnect(); } }),{rootMargin:"-45% 0px -45% 0px"}); io.observe(o); })();
+</script>
+<script>
+// Panel tanıtımı: sekmeler + otomatik geçiş
+(function(){
+  const s = document.getElementById("pzSek"); if (!s) return;
+  const ek = [...document.querySelectorAll(".pz-ekran")], bt = [...s.querySelectorAll("button")];
+  let i = 0, z = null, dur = false;
+  const goster = n => { i = n; bt.forEach(b => b.setAttribute("aria-selected", String(+b.dataset.e === n))); ek.forEach(e => e.classList.toggle("on", +e.dataset.e === n)); };
+  const baslat = () => { clearInterval(z); if (!dur && !matchMedia("(prefers-reduced-motion: reduce)").matches) z = setInterval(() => goster((i + 1) % bt.length), 4500); };
+  bt.forEach(b => b.onclick = () => { dur = true; clearInterval(z); goster(+b.dataset.e); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? baslat() : clearInterval(z)), { threshold: .3 }).observe(s);
+  else baslat();
+})();
 </script>
 </body>
 </html>
