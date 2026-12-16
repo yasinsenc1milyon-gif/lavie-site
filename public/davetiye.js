@@ -280,6 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
+    { id: "yildiz", ad: "Yıldızlı Ayna", yeni: true, premium: true, pro: true, mini: ["#0f3f5e", "#e8c27a", "Pinyon Script"], hero: () => "" },
     { id: "bahce", ad: "Sütunlu Bahçe", yeni: true, premium: true, pro: true, mini: ["#f6f2e4", "#2b2623", "Great Vibes"], hero: () => "" },
     { id: "dantel", ad: "Dantel Mektup", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 3, mini: ["#2e0708", "#fbf7ee", "Imperial Script"], hero: () => "" },
     { id: "galeri", ad: "Yağlı Boya", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, mini: ["#3d3a1e", "#f6efe4", "Pinyon Script"], hero: () => "" },
@@ -411,7 +412,7 @@
   const SOZ_ETIKET = [["Geri Sayım", "Countdown", "Countdown", "Обратный отсчёт", "Compte à rebours", "Cuenta atrás"], ["Program Akışı", "Schedule", "Ablauf", "Программа", "Programme", "Programa"], ["Katılım Formu", "RSVP", "Zu- oder Absage", "Подтверждение участия", "RSVP", "Confirmación de asistencia"], ["Detaylar", "Details", "Details", "Подробности", "Détails", "Detalles"], ["Program", "Schedule", "Ablauf", "Программа", "Programme", "Programa"], ["Hediye", "Gift", "Geschenk", "Подарок", "Cadeau", "Regalo"], ["Fotoğraf", "Photos", "Fotos", "Фото", "Photos", "Fotos"], ["Saat", "Time", "Uhrzeit", "Время", "Heure", "Hora"], ["Katılım", "RSVP", "Zusage", "Участие", "RSVP", "Asistencia"], ["1 kişi", "1 guest", "1 Person", "1 гость", "1 personne", "1 persona"], ["2 kişi", "2 guests", "2 Personen", "2 гостя", "2 personnes", "2 personas"], ["3 kişi", "3 guests", "3 Personen", "3 гостя", "3 personnes", "3 personas"], ["4 kişi", "4 guests", "4 Personen", "4 гостя", "4 personnes", "4 personas"], ["5+ kişi", "5+ guests", "5+ Personen", "5+ гостей", "5+ personnes", "5+ personas"], ["Davetiyemiz", "Our invitation", "Unsere Einladung", "Наше приглашение", "Notre invitation", "Nuestra invitación"], ["Gelin", "Bride", "Braut", "Невеста", "Mariée", "Novia"], ["Damat", "Groom", "Bräutigam", "Жених", "Marié", "Novio"], ["MEKÂN", "VENUE", "ORT", "МЕСТО", "LIEU", "LUGAR"], ["SAAT", "TIME", "UHRZEIT", "ВРЕМЯ", "HEURE", "HORA"], ["Zümrüt", "Emerald", "Smaragd", "Изумруд", "Émeraude", "Esmeralda"], ["Bordo", "Burgundy", "Bordeaux", "Бордо", "Bordeaux", "Burdeos"], ["Kiremit", "Terracotta", "Terrakotta", "Терракота", "Terracotta", "Terracota"], ["Altın", "Gold", "Gold", "Золото", "Or", "Oro"], ["Pembe", "Pink", "Rosa", "Розовый", "Rose", "Rosa"]]
   const SOZ_EK = {"ve": ["and", "und", "и", "et", "y"], "aria": ["Attendance", "Teilnahme", "Участие", "Présence", "Asistencia"], "ad": ["Your name", "Ihr Name", "Ваше имя", "Votre nom", "Tu nombre"], "sayac": [["Days", "Hours", "Minutes", "Seconds"], ["Tage", "Stunden", "Minuten", "Sekunden"], ["Дни", "Часы", "Минуты", "Секунды"], ["Jours", "Heures", "Minutes", "Secondes"], ["Días", "Horas", "Minutos", "Segundos"]], "oner": ["Love this invitation? Create your own digital invitation with", "Gefällt Ihnen diese Einladung? Erstellen Sie Ihre eigene digitale Einladung mit", "Понравилось приглашение? Создайте своё цифровое приглашение с", "Vous aimez cette invitation ? Créez la vôtre avec", "¿Te gusta esta invitación? Crea la tuya con"], "yerel": ["en-GB", "de-DE", "ru-RU", "fr-FR", "es-ES"]};
   const SOZ_MAP = new Map(SOZ.concat(SOZ_ETIKET).map(r => [r[0], r.slice(1)]));
-  const PRO_TASARIM_ID = ["bordo", "galeri", "dantel", "avize", "kugu", "bahce"];
+  const PRO_TASARIM_ID = ["bordo", "galeri", "dantel", "avize", "kugu", "bahce", "yildiz"];
   // Davetiyenin dili: "" (Türkçe) ya da DILLER'den biri; yalnızca Premium tasarımlarda
   const dilOf = d => !!d && DILLER.includes(d.dil) && PRO_TASARIM_ID.includes(d.tasarim) ? d.dil : "";
   const enMi = d => !!dilOf(d);
@@ -829,13 +830,133 @@
     </div>`;
   }
 
+  // ---- Yıldızlı Ayna: yıldızlı lacivert kapak, sallanan çiçekler, sarkan ay, ayna içinde Save the Date, fenerler, yüzüğün deliğinden dönen program kâğıdı (görseller /tasarim/yildiz/) ----
+  const YG = "/tasarim/yildiz/";
+  function yildizHtml(d, ek, oz, tur) {
+    const t0 = hedef(d);
+    const gelinAd = d.gelin || (oz ? "İsim" : "Gelin"), damatAd = d.damat || (oz ? "" : "Damat");
+    const ilkAd = s => String(s || "").trim().split(/\s+/)[0] || "";
+    const bas = s => (ilkAd(s)[0] || "").toLocaleUpperCase("tr-TR");
+    const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
+    const saat = saatVar ? String(d.saat).trim().replace(".", ":") : "";
+    const davet = { "Düğün": "Bu güzel günümüzde sizleri de aramızda görmekten mutluluk duyarız.", "Nişan": "Nişan törenimizde sizleri de aramızda görmekten mutluluk duyarız.", "Kına": "Kına gecemizde sizleri de aramızda görmekten mutluluk duyarız.", "Söz": "Söz törenimizde sizleri de aramızda görmekten mutluluk duyarız." }[tur] || "Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.";
+    const adlar = oz ? esc(gelinAd) : `${esc(gelinAd)} &amp; ${esc(damatAd)}`;
+    // Program: yüzüğün arkasındaki kâğıda çember şeklinde yazılır, kâğıt döner; akış arka arkaya tekrarlanır ki yazılar sık gelsin
+    const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/); return m ? [m[2] || "", m[1].replace(".", ":")] : [l, ""]; });
+    let kagit = "";
+    if (satirlar.length) {
+      const n = satirlar.length, slots = n * Math.max(1, Math.round(8 / n)), R1 = 205, R2 = 166;
+      const cember = r => `M430,430 m0,-${r} a${r},${r} 0 1 1 0,${2 * r} a${r},${r} 0 1 1 0,-${2 * r}`;
+      let yazi = "";
+      for (let k = 0; k < slots; k++) { const [ad, st] = satirlar[k % n], off = ((k + .5) / slots * 100).toFixed(3) + "%";
+        yazi += `<text class="y-pn" font-size="36" text-anchor="middle"><textPath href="#yp1-${esc(d.slug || "o")}" startOffset="${off}">${esc(ad)}</textPath></text>`;
+        if (st) yazi += `<text class="y-pt" font-size="38" text-anchor="middle"><textPath href="#yp2-${esc(d.slug || "o")}" startOffset="${off}">${esc(st)}</textPath></text>`; }
+      kagit = `<svg class="y-paper" viewBox="0 0 860 860" style="--a0:${(-180 / slots).toFixed(3)}deg;--dur:${(slots * 3.2).toFixed(1)}s" data-slots="${slots}" data-r1="${R1}" data-r2="${R2}" aria-hidden="true">
+        <defs><path id="yp1-${esc(d.slug || "o")}" d="${cember(R1)}"/><path id="yp2-${esc(d.slug || "o")}" d="${cember(R2)}"/></defs>
+        <image href="${YG}floral-disc.webp" x="-40" y="-40" width="940" height="940"/>
+        <circle cx="430" cy="430" r="430" fill="rgba(8,26,44,.45)"/>
+        <circle cx="430" cy="430" r="${R1 + 28}" fill="none" stroke="rgba(232,194,122,.45)" stroke-width="2"/>
+        <circle cx="430" cy="430" r="${R2 - 32}" fill="none" stroke="rgba(232,194,122,.45)" stroke-width="2"/>${yazi}</svg>`;
+    }
+    // Kapaktaki parıltılar (sabit yerler: her açılışta aynı)
+    const tw = Array.from({ length: 14 }, (_, i) => `<i class="y-tw" style="left:${(i * 37 + 11) % 97}%;top:${(i * 53 + 7) % 95}%;animation-delay:-${(i * .7) % 3}s;animation-duration:${2 + (i % 4) * .8}s"></i>`).join("");
+    const lan = (n, st) => `<img class="y-lan" src="${YG}lantern${n}.webp" alt="" style="${st}" loading="lazy" decoding="async">`;
+    const ikon = { tarih: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', saat: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', yer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>' };
+    const yerVar = d.mekan || d.adres || d.konum;
+    const harita = haritaLinki(d);
+    const gom = d.mekan || d.adres ? "https://maps.google.com/maps?q=" + encodeURIComponent(((d.mekan || "") + " " + (d.adres || "")).trim()) + "&z=15&output=embed" : "";
+    const katilim = katilimBlok(d, "Rsvp").replace(/^<section><h3>Rsvp<\/h3>/, `<section class="y-rsvp"><div class="y-plaque"><img src="${YG}rsvp-plaque.webp" alt="" loading="lazy" decoding="async"><h3>Rsvp</h3></div>`);
+    const ekBol = s => s.replace(/<section class="(foto-pay|hediye|defter)">/g, '<section class="$1 y-ek">');
+    return `<div class="inv t-yildiz">
+      <section class="hero y-hero">
+        <img class="y-flap" src="${YG}star-flap.webp" alt="" decoding="async"><div class="y-clean" aria-hidden="true"></div>
+        <h1 class="y-names" data-yfit="box">${adlar}</h1>
+        <img class="y-flo y-f2" src="${YG}floral-arch.webp" alt="" decoding="async"><img class="y-flo y-f1" src="${YG}floral-1.webp" alt="" decoding="async"><img class="y-flo y-f3" src="${YG}floral-3.webp" alt="" decoding="async">
+        <img class="y-moon" src="${YG}moon.webp" alt="" decoding="async">
+        <div class="y-mirror"><img src="${YG}mirror.webp" alt="Save the Date" decoding="async">
+          <div class="y-mono" data-yfit>${oz ? `<b>${esc(bas(gelinAd))}</b>` : `<b>${esc(bas(gelinAd))}</b><b>${esc(bas(damatAd))}</b>`}</div>
+          ${t0 ? `<div class="y-mdate"><div data-yfit>${esc(uzunTarih(d))}</div>${gun(d) ? `<div data-yfit>${esc(gun(d))}</div>` : ""}</div>` : ""}</div>
+        <p class="y-invite" data-yfit="box" data-yclean>${esc(d.not || davet)}</p>
+        ${tw}
+      </section>
+      ${t0 || d.aile ? `<section class="y-count">
+        ${lan(7, "right:3cqw;top:66cqw;width:16cqw;--r:6deg")}${lan(1, "left:2cqw;top:74cqw;width:11cqw;--r:-8deg;animation-delay:-2s")}
+        ${d.aile ? `<p class="y-aile">${esc(d.aile)}</p>` : ""}
+        ${t0 ? `<h3>Büyük Güne Kalan Süre</h3><div class="cd" data-t="${t0.getTime()}"></div>
+        ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}` : ""}
+        <img class="y-sun" src="${YG}bg-sun-seal.webp" alt="" loading="lazy" decoding="async">
+      </section>` : ""}
+      ${t0 || saat || yerVar ? `<section class="y-det">
+        ${lan(5, "left:4cqw;top:6cqw;width:12cqw;--r:-5deg")}${lan(2, "right:3cqw;top:3cqw;width:16cqw;--r:7deg;animation-delay:-3s")}${lan(6, "left:3cqw;top:52cqw;width:13cqw;--r:4deg;animation-delay:-1s")}${lan(3, "right:6cqw;top:62cqw;width:8cqw;--r:-6deg;animation-delay:-4s")}${lan(8, "left:6cqw;top:96cqw;width:12cqw;--r:5deg;animation-delay:-5s")}${lan(4, "right:10cqw;top:104cqw;width:8cqw;--r:-4deg;animation-delay:-2.5s")}
+        <div class="y-oval"><img src="${YG}oval-frame.webp" alt="" loading="lazy" decoding="async"><div class="y-in"><h3>Detaylar</h3>
+          ${t0 ? `<div class="y-row">${ikon.tarih}<b data-yfit>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b></div>` : ""}
+          ${saat ? `<div class="y-row">${ikon.saat}<b data-yfit>${esc(saat)}</b></div>` : ""}
+          ${d.mekan || d.adres ? `<div class="y-row v">${ikon.yer}${d.mekan ? `<b data-yfit="wrap">${esc(d.mekan.toLocaleUpperCase(yerel()))}</b>` : ""}${d.adres ? `<small data-yfit="box">${esc(d.adres)}</small>` : ""}</div>` : ""}
+        </div></div>
+        ${yerVar ? `<a class="ibtn" href="${esc(harita)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Konumu haritada aç</a>` : ""}
+        ${gom ? `<div class="y-map"><iframe src="${esc(gom)}" loading="lazy" title="Konum haritası" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ""}
+        ${d.kiyafet ? `<p class="y-kiyafet">${esc(d.kiyafet)}</p>` : ""}
+      </section>` : ""}
+      ${kagit ? `<img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
+      <section class="y-prog"><div class="y-wheel"><img class="y-rd" src="${YG}ring-disc.webp" alt="" loading="lazy" decoding="async"><div class="y-win">${kagit}</div><h3>Program</h3></div></section>` : ""}
+      <img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
+      ${katilim}
+      ${ekBol(fotoBlok(d, "Fotoğraf") + hediyeBlok(d, tur) + defterBlok(d, ek, tur))}
+      <section class="y-end"><h3>Teşekkür Ederiz</h3><p data-yfit>${adlar}</p><div class="y-shine"></div></section>
+      <footer>${imzaLink(d)}</footer>
+    </div>`;
+  }
+  // Yıldızlı Ayna: yazılar alanına sığar, yüzükteki yazılar aralığına sığar, yıldızlı zeminde yazının arkasına yıldızsız doku gelir
+  function yildizSigdir(kok) {
+    kok.querySelectorAll(".t-yildiz").forEach(inv => {
+      if (!inv.clientWidth) return;
+      inv.querySelectorAll("[data-yfit]").forEach(el => {
+        el.style.fontSize = el.style.whiteSpace = el.style.width = "";
+        const mod = el.dataset.yfit;
+        if (mod === "wrap") {
+          el.style.whiteSpace = "nowrap"; el.style.width = "100%";
+          let sz = parseFloat(getComputedStyle(el).fontSize); const lim = sz * .85;
+          while (el.scrollWidth > el.clientWidth + 1 && sz > lim) { sz *= .96; el.style.fontSize = sz + "px"; }
+          if (el.scrollWidth <= el.clientWidth + 1) return;
+          el.style.whiteSpace = el.style.width = el.style.fontSize = "";
+        }
+        const kutu = mod === "box" || mod === "wrap";
+        let size = parseFloat(getComputedStyle(el).fontSize), n = 0; const min = size * .45;
+        const tasar = () => kutu ? el.scrollHeight > el.clientHeight + 1 : el.scrollWidth > el.clientWidth + 1;
+        while (tasar() && size > min && n++ < 40) { size *= .95; el.style.fontSize = size + "px"; }
+      });
+      const kg = inv.querySelector(".y-paper");
+      if (kg && kg.getBoundingClientRect().width) {
+        const slots = +kg.dataset.slots;
+        [["y-pn", +kg.dataset.r1, 36], ["y-pt", +kg.dataset.r2, 38]].forEach(([c, r, fs]) => {
+          const enCok = 2 * Math.PI * r / slots * .82;
+          kg.querySelectorAll("." + c).forEach(t => { t.setAttribute("font-size", fs); let L = 0; try { L = t.getComputedTextLength(); } catch (_) {} if (L > enCok) t.setAttribute("font-size", (fs * enCok / L).toFixed(1)); });
+        });
+      }
+      const hero = inv.querySelector(".y-hero"); if (!hero) return;
+      hero.querySelectorAll(".y-tbg").forEach(e => e.remove());
+      const H = hero.getBoundingClientRect(), cw = hero.clientWidth, sc = H.width / cw || 1, bgW = cw * 1.7, bgX = (cw - bgW) / 2, pad = cw * .05;
+      hero.querySelectorAll("[data-yclean]").forEach(el => {
+        if (!el.textContent.trim()) return;
+        const r = document.createRange(); r.selectNodeContents(el);
+        let L = 1e9, T = 1e9, R = -1e9, B = -1e9;
+        for (const q of r.getClientRects()) { if (!q.width) continue; L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); B = Math.max(B, q.bottom); }
+        if (R < L) return;
+        const x = (L - H.left) / sc - pad * 1.6, y = (T - H.top) / sc - pad, w = (R - L) / sc + pad * 3.2, h = (B - T) / sc + pad * 2;
+        const b = document.createElement("div"); b.className = "y-tbg"; b.setAttribute("aria-hidden", "true");
+        Object.assign(b.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px", backgroundSize: bgW + "px auto", backgroundPosition: (bgX - x) + "px " + (-y) + "px" });
+        el.before(b);
+      });
+    });
+  }
+
   function html(d, ek) {
     ek = ek || {};
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
     const tur = UST[d.tur] ? d.tur : "Düğün";
     const oz = ozelMi(tur);
     const dil = dilOf(d); DIL = dil;
-    const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : t.id === "avize" ? avizeHtml(d, ek, oz, tur) : t.id === "kugu" ? kuguHtml(d, ek, oz, tur) : t.id === "bahce" ? bahceHtml(d, ek, oz, tur) : "";
+    const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : t.id === "avize" ? avizeHtml(d, ek, oz, tur) : t.id === "kugu" ? kuguHtml(d, ek, oz, tur) : t.id === "bahce" ? bahceHtml(d, ek, oz, tur) : t.id === "yildiz" ? yildizHtml(d, ek, oz, tur) : "";
     DIL = "";
     if (pro) return dil ? cevir(pro, dil) : pro;
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
@@ -890,6 +1011,7 @@
   // ek: { mesajlar, mesajGonder: async ({isim,mesaj}) => kayıt }
   // Tek kelimelik uzun başlıklar (NİŞANLANIYORUZ gibi) dar ekranda taşmasın: sığana kadar küçült
   function sigdir(kok) {
+    try { yildizSigdir(kok); } catch (_) {}
     // Uzun isim ve yazılar bulundukları alana sığana kadar küçülür (premium tasarımların çerçeveleri ve açılış ekranları dahil)
     kok.querySelectorAll(".h-kapak .h-kad, .h-acilis .h-oad, .inv .hero .eyebrow, .inv .hero .names:not(.b-adlar), .zarf .kart small, .g-ad, .g-kapak .g-kad, .d-kapak .d-kad, .t-dantel .d-ad, .t-dantel .d-kabartma, .t-dantel .d-td-ic span, .t-dantel .d-td-ic small, .t-galeri .g-yazi b, .t-galeri .g-yazi span, .t-bordo .b-bas, .t-bordo .b-soy, .t-bordo .b-dt b, .t-avize .a-isim, .a-kapak .a-kad, .t-kugu .k-ad, .t-kugu .k-son .k-etiket b, .t-kugu .k-tarih-ic small, .k-kapak .k-kad").forEach(el => {
       el.style.fontSize = "";
