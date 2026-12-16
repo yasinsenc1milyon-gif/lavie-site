@@ -794,6 +794,18 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
 .hf-not{grid-column:1/-1;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:.74rem;letter-spacing:.08em;color:rgba(246,239,228,.7)}
 .hf-not i{width:4px;height:4px;border-radius:50%;background:#c9a14a;opacity:.8}
 @media (max-width:420px){.hf{gap:10px}.hf-k{padding:24px 8px 16px}.hf-fiyat{font-size:2.3rem}.hf-not{font-size:.68rem;gap:6px 9px}}
+
+/* koleksiyon başlıkları: sade metin + premium dokunuş */
+.ciplar li.panel-cip::before{content:"▦";font-size:.7rem}
+.premium .lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.32rem;line-height:1.45;color:#4a2f2b;max-width:34ch}
+.premium .standart-bas{border-bottom:0;padding-bottom:0}
+.premium .standart-bas .lead{margin-bottom:0}
+.lux-oz{grid-column:1;margin:10px 0 0;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;line-height:2;color:#6b4a3f;font-weight:500}
+.lux-oz i{font-style:normal;color:var(--gold);margin:0 6px;font-size:.62rem}
+.lux-oz span,.lux-oz b{white-space:nowrap}
+.lux-oz b{color:var(--oxblood);font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:1px}
+.premium .pro-galeri{margin-top:22px!important}
+.premium .pro-galeri .kart,.premium .pro-galeri>*{box-shadow:0 22px 40px -28px rgba(60,20,10,.55)}
 </style>
 </head>
 <body>
@@ -863,10 +875,9 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
     <div class="etiket bel"><b>Premium Koleksiyon</b><span>Yeni sezon</span></div>
     <div class="head standart-bas bel">
       <h2 class="t">Premium Tasarım</h2>
-      <p class="lead">Atölyemizde tamamen kendi ellerimizle çizdiğimiz yeni sezon koleksiyonu. Her model ince detaylarla, özenle hazırlandı; bilgilerinizi girin, size özel davetiyeniz dakikalar içinde hazır olsun.</p>
-      <div class="std-fiyat">2.000 TL<span>tek seferlik ödeme</span></div>
+      <p class="lead">Atölyemizde elle çizilen yeni sezon modelleri. Bilgilerinizi girin, davetiyeniz dakikalar içinde hazır.</p>
+      <p class="lux-oz"><span>Tasarıma özel açılış</span> <i>✦</i> <span>10 müzik</span> <i>✦</i> <span>Yabancı dil</span> <i>✦</i> <span>Misafir albümü</span> <i>✦</i> <span>Hatıra defteri</span> <i>✦</i> <span>Katılım takibi</span> <i>✦</i> <b>Kontrol paneli</b></p>
     </div>
-    <ul class="ciplar bel"><li>Tasarıma özel açılış</li><li>10 müzik seçeneği</li><li>Yabancı dil desteği</li><li>Misafir fotoğraf albümü</li></ul>
     <div class="galeri pro-galeri" id="proGaleri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
@@ -926,10 +937,9 @@ footer.site details[open] summary::after{transform:rotate(225deg)}
     <div class="etiket bel"><b>Basic Koleksiyon</b><span>Hazır tasarımlar</span></div>
     <div class="head standart-bas bel">
       <h2 class="t">Basic Tasarım</h2>
-      <p class="lead">Zarf açılışı, müzik, geri sayım, konum ve katılım formu her tasarımda hazır. Dokunun, canlı önizleyin, beğendiğinizle başlayın.</p>
-      <div class="std-fiyat">500 TL<span>tek seferlik ödeme</span></div>
+      <p class="lead">Zarf açılışı, müzik ve katılım formu hazır. Önizleyin, beğendiğinizle başlayın.</p>
     </div>
-    <ul class="ciplar bel"><li>Zarf açılışı ve müzik</li><li>Katılım formu</li><li>Size özel panel</li><li>Sınırsız misafir</li></ul>
+    <ul class="ciplar bel"><li>Zarf açılışı ve müzik</li><li>Katılım formu</li><li class="panel-cip">Kontrol paneli</li><li>Sınırsız misafir</li></ul>
     <div class="galeri" id="galeri"></div>
     <div class="kaydir">← Kaydırarak tüm tasarımları görün →</div>
   </div>
