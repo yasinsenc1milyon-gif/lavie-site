@@ -9,7 +9,7 @@
 <!--og--><meta property="og:title" content="Davetiyemiz · Lavie"><meta property="og:description" content="Davetiyemizi açmak için dokunun."><meta property="og:image" content="https://laviedavetiye.com/og/lavie.jpg"><meta name="twitter:card" content="summary_large_image"><!--/og-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Imperial+Script&family=Caveat:wght@400;500;600&family=Sacramento&family=Anton&family=Instrument+Serif:ital@0;1&family=Gloock&family=Allura&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Italiana&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Great+Vibes&family=Parisienne&family=Jost:wght@400;500&display=swap">
-<link rel="stylesheet" href="davetiye.css?v=20261217a">
+<link rel="stylesheet" href="davetiye.css?v=20261217b">
 <style>
 [hidden]{display:none!important}
 html,body{margin:0;background:#e9e6e3}
@@ -193,6 +193,11 @@ html,body{margin:0;background:#e9e6e3}
 .h-acilis .sahne img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
 .h-acilis .h-ip{font-family:"Great Vibes",cursive;font-size:clamp(1.9rem,9vw,2.4rem);text-shadow:0 2px 10px rgba(0,0,0,.4);transition:opacity .4s}
 .zarf.h-acilis.acik .h-ip{opacity:0}
+/* Ortanca Arma: krem zeminde isimler, sütunlu ortanca arması (baş harfler, kurdelede tarih); tıklanınca yavaşça kaybolur */
+.zarf.o-acilis{background:#fffcf3;transition:opacity 1.1s ease;touch-action:manipulation}
+.zarf.o-acilis::after{display:none}
+.zarf.o-acilis .ic{width:min(100%,560px);gap:0;padding:0 12px}
+.zarf.o-acilis.acik .o-ip{opacity:0}
 /* Kuğulu Zarf: çayır zemininde mühürlü bordo zarf; açılınca mühür kalkar, kuğu astarlı zarf açılır */
 .zarf.k-acilis{background:#3a4030 url(/tasarim/kugu/arka.jpg) center/cover;transition:opacity 1.8s ease}
 .zarf.k-acilis .ic{transition:transform 2s ease}
@@ -219,7 +224,7 @@ html,body{margin:0;background:#e9e6e3}
 <body>
 <main id="kok"><div class="durum">Davetiye yükleniyor...</div></main>
 <script src="ayarlar.js"></script>
-<script src="davetiye.js?v=20261217a"></script>
+<script src="davetiye.js?v=20261217b"></script>
 <script src="muzik.js"></script>
 <script>
 (async () => {
@@ -362,6 +367,10 @@ html,body{margin:0;background:#e9e6e3}
       <button class="ac" type="button" aria-label="Davetiyeyi aç"></button>
     </div>`;
   } else
+  if (d.tasarim === "ortanca") {
+    zarf.classList.add("o-acilis");
+    zarf.innerHTML = `<div class="ic">${window.Lavie.ortancaKapak(d, false)}<button class="ac" type="button" aria-label="Davetiyeyi aç"></button></div>`;
+  } else
   if (d.tasarim === "kugu") {
     const ad1 = s => String(s || "").trim().split(/\s+/)[0] || "";
     zarf.classList.add("k-acilis");
@@ -457,7 +466,7 @@ html,body{margin:0;background:#e9e6e3}
       setTimeout(kapat, 9000);
       return;
     }
-    if (d.tasarim === "bahce") {
+    if (d.tasarim === "bahce" || d.tasarim === "ortanca") {
       // Zarf yavaşça kaybolur, altından sütunlu davetiye görünür
       zarf.classList.add("acik", "bitti"); scrollTo(0, 0);
       setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 300 : 1100);
