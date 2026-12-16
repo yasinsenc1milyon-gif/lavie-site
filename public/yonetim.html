@@ -601,6 +601,7 @@ function kart(c){
       <button class="b ghost" data-a="duzenle">${ik("kalem")}${ac?"Kapat":"Düzenle"}</button>
       ${c.durum==="aktif"?`<button class="b ghost" data-a="kapali">Yayından kaldır</button>`:""}
       ${c.durum==="kapali"?`<button class="b" data-a="aktif">Tekrar yayınla</button>`:""}
+      ${c.durum==="kapali"?`<button class="b ghost" data-a="bekliyor">${ik("saat")}Ödeme bekleyen'e al</button>`:""}
       <button class="b ghost danger" data-a="sil" aria-label="Sil">${ik("cop")}</button>
     </div>
     ${ac?formHTML(c):""}
@@ -677,8 +678,8 @@ $("list").addEventListener("click", async e=>{
   b.disabled=true;
   try{
     if(a==="sil"){ await api("POST",{islem:"sil",slug}); LISTE=LISTE.filter(x=>x.slug!==slug); toast("Silindi"); }
-    else { const j=await api("POST",{islem:"durum",slug,durum:a}); Object.assign(c,j.cift); toast(a==="aktif"?"Yayında":"Yayından kaldırıldı");
-      if(a==="aktif") FILTRE="aktif"; }
+    else { const j=await api("POST",{islem:"durum",slug,durum:a}); Object.assign(c,j.cift); toast(a==="aktif"?"Yayında":a==="bekliyor"?"Ödeme bekleyen'e alındı":"Yayından kaldırıldı");
+      if(a==="aktif"||a==="bekliyor") FILTRE=a; }
     ciz();
   }catch(err){ b.disabled=false; toast(hataMetni(err.message)); }
 });
