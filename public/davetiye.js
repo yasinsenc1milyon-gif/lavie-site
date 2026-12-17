@@ -1365,7 +1365,7 @@
     const aileHtml = !aile ? "" : aileler.length >= 2 ? `<div class="gm-aile"><b>${esc(aileler[0])}</b><i>&amp;</i><b>${esc(aileler.slice(1).join(" "))}</b></div>` : `<p class="gm-aile1">${esc(aile)}</p>`;
     const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
     const program = satirlar.map((l, i) => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/), st = m ? m[1].replace(".", ":") : "", ad = m ? m[2] : l;
-      return `<li class="${i % 2 ? "sag" : "sol"}"><b>${esc(st)}</b><span class="gm-pi"><img src="${GM}${gmIkon(ad, i)}.webp" alt="" loading="lazy" decoding="async"></span><span class="gm-pt">${esc(ad)}</span></li>`; }).join("");
+      return `<li class="${i % 2 ? "sag" : "sol"}"><b>${esc(st)}</b><div class="gm-pi"><img src="${GM}${gmIkon(ad, i)}.webp" alt="" loading="lazy" decoding="async"></div><div class="gm-pt">${esc(ad)}</div></li>`; }).join("");
     const harita = yerVar ? `https://www.google.com/maps?q=${encodeURIComponent(((d.mekan || "") + " " + (d.adres || "")).trim())}&output=embed` : "";
     const detay = [kisa ? `<div><img src="${GM}ikon-takvim.webp" alt=""><span>${esc(kisa)}</span></div>` : "", saat ? `<div><img src="${GM}ikon-saat.webp" alt=""><span>${esc(saat)}</span></div>` : "", d.mekan ? `<div><img class="pin" src="${GM}ikon-konum.webp" alt=""><span>${esc(d.mekan)}</span></div>` : ""].join("");
     const ornek = d.slug === "ornek" || d._ornek;
