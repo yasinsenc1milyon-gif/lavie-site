@@ -286,6 +286,12 @@ main>.hero::after{content:"";position:absolute;left:-15%;bottom:-30%;width:60vw;
 .fotolar-sec label input{position:absolute;opacity:0;width:1px;height:1px}
 .fotolar-sec label.dolu{border-style:solid}
 .fotolar-sec button{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:#2a2421;color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
+.fotolar-sec em{position:absolute;left:3px;right:3px;bottom:4px;font-style:normal;font-size:.66rem;line-height:1.2;text-align:center;color:var(--muted);background:rgba(255,255,255,.85);border-radius:6px;padding:2px 0}
+.fgruplar{display:grid;gap:16px}
+.fgrup{display:grid;gap:6px}
+.fgrup>b{font-weight:500;font-size:.92rem}
+.fgrup>b i{font-style:normal;font-size:.7rem;margin-left:6px;padding:2px 8px;border-radius:10px;background:#f3e6d8;color:#7a4b2a;white-space:nowrap}
+.fgrup>small{color:var(--muted);font-size:.8rem;line-height:1.4}
 .tpl .yeni{position:absolute;top:6px;right:6px;background:#b08a4f;color:#fff;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;border-radius:999px}
 .tpl{position:relative}
 .stage-top{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:360px}
@@ -1297,7 +1303,7 @@ function ciz(basa){
   if (window._galTur !== S.tur && typeof galeriCiz === "function" && $("galeri").children.length) { window._galTur = S.tur; galeriCiz(); }
   $("fotoAlan").hidden = S.tasarim !== "foto";
   $("fotolarAlan").hidden = !(L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotolu;
-  if (!$("fotolarAlan").hidden && $("fotolarSec").children.length !== ((L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4)) fotolarCiz();
+  if (!$("fotolarAlan").hidden && $("fotolarSec").dataset.t !== S.tasarim) fotolarCiz();
   const sc = $("screen"), y = sc.scrollTop;
   L.ciz(sc, veri(true), async () => { await new Promise(r => setTimeout(r, 500)); }, {
     mesajlar: [{ isim: "Örnek misafir", mesaj: "Mutluluğunuz daim olsun, bir ömür boyu el ele!", zaman: new Date().toISOString() }]
@@ -1508,24 +1514,34 @@ $("fotoDosya").addEventListener("change", async e => {
   catch (_) { $("fotoYazi").textContent = "Bu dosya açılamadı, başka bir fotoğraf deneyin"; }
 });
 function fotolarCiz(){
-  const N = (L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4;
+  const td = L.TASARIMLAR.find(x => x.id === S.tasarim) || {}, N = td.fotoSayi || 4, GR = td.fotoGrup, ET = td.fotoEtiket || [];
+  if (!GR) FOTOLAR = FOTOLAR.filter(Boolean);
   if (FOTOLAR.length > N) FOTOLAR.length = N;
-  $("fotolarSec").style.gridTemplateColumns = `repeat(${Math.max(N, 3)},1fr)`;
-  $("fotolarSec").innerHTML = Array.from({ length: N }, (_, i) => i).map(i => FOTOLAR[i]
-    ? `<label class="dolu" style="background-image:url('${FOTOLAR[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır">✕</button></label>`
-    : `<label aria-label="Fotoğraf ekle"><input type="file" accept="image/*" multiple data-ekle>+</label>`).join("");
+  $("fotolarSec").dataset.t = S.tasarim;
+  const kutu = i => FOTOLAR[i]
+    ? `<label class="dolu" style="background-image:url('${FOTOLAR[i]}')"><button type="button" data-sil="${i}" aria-label="Fotoğrafı kaldır">✕</button>${ET[i] ? `<em>${L.esc(ET[i])}</em>` : ""}</label>`
+    : `<label aria-label="${L.esc(ET[i] || "Fotoğraf")} ekle" data-i="${i}"><input type="file" accept="image/*" multiple data-ekle>+${ET[i] ? `<em>${L.esc(ET[i])}</em>` : ""}</label>`;
+  const el = $("fotolarSec");
+  if (GR) { el.className = "fgruplar"; el.style.gridTemplateColumns = "";
+    el.innerHTML = GR.map(([a, b, ad, ac, rozet]) => `<div class="fgrup"><b>${L.esc(ad)}${rozet ? ` <i>${L.esc(rozet)}</i>` : ""}</b><small>${L.esc(ac)}</small><div class="fotolar-sec" style="grid-template-columns:repeat(4,1fr)">${Array.from({ length: b - a }, (_, k) => kutu(a + k)).join("")}</div></div>`).join("");
+    return; }
+  el.className = "fotolar-sec";
+  el.style.gridTemplateColumns = `repeat(${Math.max(N, 3)},1fr)`;
+  el.innerHTML = Array.from({ length: N }, (_, i) => kutu(i)).join("");
 }
 $("fotolarSec").addEventListener("change", async e => {
-  // Birden çok fotoğraf tek seferde seçilebilir; boş kutular sırayla dolar
-  const N = (L.TASARIMLAR.find(x => x.id === S.tasarim) || {}).fotoSayi || 4;
-  const dosyalar = [...(e.target.files || [])].slice(0, Math.max(0, N - FOTOLAR.length)); if (!dosyalar.length) return;
-  $("fotolarSec").querySelectorAll("label:not(.dolu)").forEach((l, i) => { if (i < dosyalar.length) l.textContent = "…"; });
-  let hata = 0;
-  for (const dosya of dosyalar) { try { FOTOLAR.push(await L.fotoHazirla(dosya, 900, 230000)); } catch (_) { hata++; } }
+  // Birden çok fotoğraf tek seferde seçilebilir; boş kutular sırayla dolar (gruplu tasarımlarda tıklanan kutudan başlayarak)
+  const td = L.TASARIMLAR.find(x => x.id === S.tasarim) || {}, N = td.fotoSayi || 4;
+  const dosyalar = [...(e.target.files || [])].slice(0, td.fotoGrup ? N : Math.max(0, N - FOTOLAR.length)); if (!dosyalar.length) return;
+  const lb = e.target.closest("label"); if (lb) lb.childNodes.forEach(n => { if (n.nodeType === 3) n.textContent = "…"; });
+  let hata = 0; const yeni = [];
+  for (const dosya of dosyalar) { try { yeni.push(await L.fotoHazirla(dosya, 900, 230000)); } catch (_) { hata++; } }
   if (hata) alert(hata + " fotoğraf açılamadı, başka bir fotoğraf deneyin.");
+  if (td.fotoGrup) FOTOLAR = L.fotoYerlestir(td, FOTOLAR, Number((lb && lb.dataset.i) || 0), yeni); else FOTOLAR.push(...yeni);
   fotolarCiz(); ciz();
 });
-$("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return; e.preventDefault(); FOTOLAR.splice(Number(b.dataset.sil), 1); fotolarCiz(); ciz(); });
+$("fotolarSec").addEventListener("click", e => { const b = e.target.closest("[data-sil]"); if (!b) return; e.preventDefault(); const td = L.TASARIMLAR.find(x => x.id === S.tasarim) || {};
+  if (td.fotoGrup) FOTOLAR = L.fotoBosalt(FOTOLAR, Number(b.dataset.sil)); else FOTOLAR.splice(Number(b.dataset.sil), 1); fotolarCiz(); ciz(); });
 fotolarCiz();
 // Tam ekran önizleme: davetiye, misafirin göreceği gibi açılış ekranıyla (zarf / mektup / çerçeve) başlar
 function tamOnizle(ac) {

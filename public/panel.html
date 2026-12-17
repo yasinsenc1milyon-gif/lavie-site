@@ -127,6 +127,12 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .fotolar > *{position:relative;aspect-ratio:3/4;border:1px dashed #d8cfc6;border-radius:10px;display:grid;place-items:center;cursor:pointer;background:var(--acik) center/cover no-repeat;color:var(--ik);font-size:1.3rem}
 .fotolar > span{border-style:solid}
 .fotolar button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:.8rem}
+.fotolar em{position:absolute;left:3px;right:3px;bottom:4px;font-style:normal;font-size:.68rem;line-height:1.2;text-align:center;color:var(--ik);background:rgba(255,255,255,.85);border-radius:6px;padding:2px 0}
+.fgruplar{display:grid;gap:18px}
+.fgrup{display:grid;gap:6px}
+.fgrup>b{font-weight:500;font-size:.95rem}
+.fgrup>b i{font-style:normal;font-size:.72rem;font-weight:500;margin-left:6px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--vurgu) 12%,#fff);color:var(--vurgu);white-space:nowrap}
+.fgrup>small{color:var(--ik);font-size:.82rem;line-height:1.4}
 .gizli-dosya{position:absolute;opacity:0;width:1px;height:1px}
 details.yardim-not{font-size:.86rem;color:var(--ik)}
 details.yardim-not summary{cursor:pointer;color:var(--vurgu)}
@@ -243,7 +249,7 @@ function bolumler(){
     { id: "mekan", ad: "Mekân ve konum", ozet: c.mekan || "", eksik: !(c.mekan && c.adres && c.konum), eksikAd: !c.mekan ? "mekân" : !c.adres ? "adres" : "konum linki" },
     { id: "program", ad: "Program", ozet: prog ? prog + " madde" : "", eksik: !prog, eksikAd: "program" }
   ];
-  if (c.tasarim === "foto" || td.fotolu) { const n = c.tasarim === "foto" ? (c.foto ? 1 : 0) : (Array.isArray(c.fotolar) ? c.fotolar.length : 0);
+  if (c.tasarim === "foto" || td.fotolu) { const n = c.tasarim === "foto" ? (c.foto ? 1 : 0) : (Array.isArray(c.fotolar) ? c.fotolar.filter(Boolean).length : 0);
     b.splice(1, 0, { id: "foto", ad: "Fotoğraflar", ozet: n ? n + " fotoğraf" : "", eksik: !n, eksikAd: "fotoğraflar" }); }
   b.push({ id: "katilim", ad: "Katılım formu", ozet: c.katilimNotu || "Not eklenmedi" });
   b.push({ id: "hediye", ad: "Hediye / IBAN", ozet: c.iban ? "Eklendi" : "Eklenmedi" });
@@ -488,17 +494,24 @@ function bolumCiz(p){
   };
   const fs = $("fotolarSec");
   if (fs) {
-    const N = TD.fotoSayi || 4;
+    const N = TD.fotoSayi || 4, GR = TD.fotoGrup, ET = TD.fotoEtiket || [];
+    const kutu = (F, i) => F[i] ? `<span style="background-image:url('${F[i]}')"><button type="button" data-fsil="${i}" aria-label="${ET[i] || (i + 1) + ". fotoğraf"} fotoğrafını kaldır">✕</button>${ET[i] ? `<em>${L.esc(ET[i])}</em>` : ""}</span>`
+      : `<label aria-label="${L.esc(ET[i] || "Fotoğraf")} ekle" data-i="${i}"><input type="file" accept="image/*" multiple class="gizli-dosya">+${ET[i] ? `<em>${L.esc(ET[i])}</em>` : ""}</label>`;
     const fCiz = () => { const F = Array.isArray(T.fotolar) ? T.fotolar : [];
-      fs.innerHTML = Array.from({ length: N }, (_, i) => F[i] ? `<span style="background-image:url('${F[i]}')"><button type="button" data-fsil="${i}" aria-label="${i + 1}. fotoğrafı kaldır">✕</button></span>`
-        : `<label aria-label="Fotoğraf ekle"><input type="file" accept="image/*" multiple class="gizli-dosya">+</label>`).join(""); };
+      fs.className = GR ? "fgruplar" : "fotolar";
+      fs.innerHTML = GR ? GR.map(([a, b, ad, ac, rozet]) => `<div class="fgrup"><b>${L.esc(ad)}${rozet ? ` <i>${L.esc(rozet)}</i>` : ""}</b><small>${L.esc(ac)}</small><div class="fotolar">${Array.from({ length: b - a }, (_, k) => kutu(F, a + k)).join("")}</div></div>`).join("")
+        : Array.from({ length: N }, (_, i) => kutu(F, i)).join(""); };
     fCiz();
     fs.onchange = async e => { const F = Array.isArray(T.fotolar) ? T.fotolar.slice() : [];
-      const dosyalar = [...(e.target.files || [])].slice(0, Math.max(0, N - F.length)); if (!dosyalar.length) return;
-      toast("Fotoğraflar hazırlanıyor…"); let ok = 0;
-      for (const d of dosyalar) { try { F.push(await L.fotoHazirla(d, 900, 230000)); ok++; } catch {} }
-      T.fotolar = F; fCiz(); guncelle(); toast(ok ? `${ok} fotoğraf eklendi. Kaydetmeyi unutmayın.` : "Fotoğraflar açılamadı. JPG ya da PNG deneyin."); };
-    fs.onclick = e => { const b = e.target.closest("[data-fsil]"); if (!b) return; e.preventDefault(); const F = (T.fotolar || []).slice(); F.splice(Number(b.dataset.fsil), 1); T.fotolar = F; fCiz(); guncelle(); };
+      const bosSay = Array.from({ length: N }, (_, i) => F[i]).filter(x => !x).length;
+      const dosyalar = [...(e.target.files || [])].slice(0, GR ? N : Math.max(0, N - F.length)); if (!dosyalar.length || (!GR && !bosSay)) return;
+      toast("Fotoğraflar hazırlanıyor…"); const yeni = [];
+      for (const d of dosyalar) { try { yeni.push(await L.fotoHazirla(d, 900, 230000)); } catch {} }
+      if (GR) { const i = Number((e.target.closest("[data-i]") || {}).dataset?.i || 0); T.fotolar = L.fotoYerlestir(TD, F, i, yeni); }
+      else T.fotolar = F.concat(yeni);
+      fCiz(); guncelle(); toast(yeni.length ? `${yeni.length} fotoğraf eklendi. Kaydetmeyi unutmayın.` : "Fotoğraflar açılamadı. JPG ya da PNG deneyin."); };
+    fs.onclick = e => { const b = e.target.closest("[data-fsil]"); if (!b) return; e.preventDefault(); const i = Number(b.dataset.fsil), F = (T.fotolar || []).slice();
+      if (GR) T.fotolar = L.fotoBosalt(F, i); else { F.splice(i, 1); T.fotolar = F; } fCiz(); guncelle(); };
   }
   durum();
   f.addEventListener("submit", async e => {

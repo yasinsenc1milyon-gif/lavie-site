@@ -1518,3 +1518,121 @@
 @keyframes oBel{from{opacity:0;transform:translateY(2cqw)}}
 @media (prefers-reduced-motion:reduce){.t-ortanca .o-yildiz svg,.t-ortanca .o-teklif{animation:none!important}}
 .t-ortanca .o-eklendi{display:inline-block;margin-bottom:2cqw;padding:1cqw 3.4cqw;border-radius:99px;background:#7d9160;color:#fffcf3;font-style:normal;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:3.4cqw;letter-spacing:.04em}
+
+/* ===== Altın Kabin (Premium): bordo kumaş zemin, altın kabinden çıkan fotoğraf şeridi, tepside eğik şerit + dantel kalp + plak, gözetleme deliği, kalpli madalyon (görseller /tasarim/kabin/) ===== */
+.t-kabin{--bg:#6e1c24;--bg2:rgba(255,255,255,.1);--fg:#fbf3e8;--soft:#ead8c8;--acc:#fbf3e8;--line2:rgba(255,255,255,.22);--fn:"Pinyon Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Jost",sans-serif;background:#6e1c24 url(/tasarim/kabin/doku.webp) 0 0/256px;color:var(--fg)}
+.t-kabin.koleksiyon section::before{display:none}
+.t-kabin img{display:block;max-width:100%;height:auto}
+.t-kabin section:not(.hero){padding:12cqw 7cqw}
+.t-kabin h3{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:17cqw;line-height:1.15;color:var(--fg);margin:0 0 5cqw}
+.t-kabin p{color:var(--fg)}
+.t-kabin .kb-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.t-kabin .hero.kb-giris{min-height:0;display:block;padding:8cqw 1cqw 4cqw}
+.kb-komp{position:relative;width:98cqw;aspect-ratio:660/800;margin:0 auto}
+.kb-komp>*{position:absolute}
+.kb-komp .kb-tepsi{left:17.1%;top:2.7%;width:77.3%;filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.45))}
+.kb-komp .kb-ser{left:20.5%;top:2.1%;width:22.7%;height:91.9%;transform:rotate(-21deg);background:#fff;padding:2.6% 2.6% 0;display:flex;flex-direction:column;gap:2.4%;box-shadow:0 2cqw 4cqw rgba(0,0,0,.35)}
+.kb-komp .kb-ser::after{content:"";height:2%}
+.kb-ser i,.kb-serit i{display:block;flex:1;min-height:0;background:#d9d2c9 center/cover no-repeat;filter:grayscale(1)}
+.kb-komp .kb-kalp{left:27.3%;top:14%;width:67.4%;transform:rotate(5deg);filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.3))}
+.kb-kalp>div{position:absolute;inset:6% 12% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--fg);white-space:nowrap}
+.kb-kalp b{font-weight:500;font-size:10.5cqw;line-height:1.05}
+.kb-kalp span{font-size:9cqw;line-height:1.2}
+.kb-komp .kb-plak{left:58.6%;top:61%;width:40%;aspect-ratio:690/621;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kb-disk{position:absolute;left:0;top:.3%;width:87.2%;aspect-ratio:1;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.45))}
+.kb-disk img{width:100%}
+.kb-disk i{position:absolute;left:28.7%;top:28.7%;width:42.6%;height:42.6%;border-radius:50%;background:#e9e2d8 center/cover no-repeat;filter:grayscale(1)}
+.kb-plak .kb-kol{position:absolute;left:63.2%;top:19%;width:34.8%;transform-origin:82% 6%;transform:rotate(-14deg);transition:transform 1s ease}
+.kb-plak.caliyor .kb-kol{transform:none}
+.kb-plak .kb-oy{position:absolute;left:37.6%;top:42.9%;width:12%;aspect-ratio:1;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.kb-plak .kb-oy::before{content:"";margin-left:14%;border-left:2.2cqw solid #fff;border-top:1.5cqw solid transparent;border-bottom:1.5cqw solid transparent}
+.kb-plak.caliyor .kb-oy::before{margin:0;width:2.2cqw;height:2.8cqw;border:0;border-left:.7cqw solid #fff;border-right:.7cqw solid #fff}
+@media (prefers-reduced-motion:no-preference){
+  .kb-plak.caliyor .kb-disk{animation:kbDon 3.4s linear infinite}
+  .t-kabin .kb-ser{animation:kbSer 1.3s .2s both cubic-bezier(.2,.8,.2,1)}
+  .t-kabin .kb-kalp{animation:kbKalp 1.1s .7s both cubic-bezier(.2,.8,.2,1)}
+  .t-kabin .kb-plak{animation:kbPlak 1.3s 1.1s both cubic-bezier(.2,.8,.2,1)}
+  .kb-son .kb-mad{animation:kbSal 6s ease-in-out infinite}
+  .kb-kapi .kb-delik::after{animation:kbNabiz 2.4s ease-out infinite}}
+@keyframes kbDon{to{transform:rotate(360deg)}}
+@keyframes kbSer{from{opacity:0;transform:translateX(-60%) rotate(-40deg)}}
+@keyframes kbKalp{from{opacity:0;transform:scale(.6) rotate(-10deg)}}
+@keyframes kbPlak{from{opacity:0;transform:translateX(60%) rotate(180deg)}}
+@keyframes kbSal{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes kbNabiz{0%{transform:translate(-50%,-50%) scale(.7);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.t-kabin .kb-sayac h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:7.6cqw;letter-spacing:.02em;text-transform:uppercase;margin-bottom:5cqw}
+.t-kabin .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:90cqw;margin:0 auto}
+.t-kabin .cd div{flex:1;border:0;background:none;padding:0;position:relative}
+.t-kabin .cd div+div::before{content:":";position:absolute;left:0;top:0;transform:translateX(-50%);width:auto;height:auto;background:none;font:300 11cqw/1 "Jost",sans-serif;color:var(--fg);opacity:1}
+.t-kabin .cd b{font-family:"Jost",sans-serif;font-weight:400;font-size:10.5cqw;line-height:1;color:var(--fg)}
+.t-kabin .cd small{display:block;margin-top:2.6cqw;font-family:"Jost",sans-serif;font-size:3.4cqw;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.t-kabin .takvim{margin-top:7cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw}
+.t-kabin .takvim span{flex-basis:100%;font-size:3.6cqw;color:var(--soft)}
+.t-kabin .ibtn{display:inline-flex;align-items:center;justify-content:center;min-height:10.5cqw;padding:0 5cqw;border:1px solid var(--fg);color:var(--fg);background:none;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:4.4cqw;letter-spacing:.06em;text-transform:uppercase}
+.t-kabin .ibtn.solid{background:#fff;border-color:#fff;color:#6e1c24;border-radius:1.6cqw;font-family:"Jost",sans-serif;font-size:4.2cqw;letter-spacing:.04em}
+.t-kabin .kb-kapi{padding-top:4cqw}
+.kb-delik{position:relative;display:block;width:76cqw;margin:0 auto;text-decoration:none;filter:drop-shadow(0 3cqw 4cqw rgba(0,0,0,.4))}
+.kb-delik span{position:absolute;left:0;right:0;text-align:center;font-family:"Jost",sans-serif;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#2a2420;white-space:nowrap}
+.kb-delik .u{top:37%;font-size:4.4cqw}
+.kb-delik .a{top:67.5%;font-size:3.5cqw}
+.kb-delik::after{content:"";position:absolute;left:50%;top:53.6%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,230,170,.75)}
+.t-kabin .kb-detay h3{font-size:20cqw}
+.kb-ikiz{display:block;width:52cqw;margin:0 auto 5cqw;color:var(--fg)}
+.kb-ikiz .kb-hrf{font-family:"Pinyon Script",cursive;font-size:30px;fill:currentColor}
+.kb-ikiz .dl{fill:#6e1c24}
+.t-kabin .kb-davet{max-width:78cqw;margin:0 auto;font-family:"Jost",sans-serif;font-size:4.6cqw;line-height:1.75}
+.t-kabin .kb-aile{margin:5cqw auto 0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:5cqw;color:var(--soft)}
+.kb-bilgi{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:3cqw;margin:12cqw auto 8cqw}
+.kb-bilgi svg{display:block;width:13cqw;height:13cqw;margin:0 auto 3cqw;fill:none;stroke:var(--fg);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.kb-bilgi span{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:4.4cqw;letter-spacing:.08em;line-height:1.3;overflow-wrap:anywhere}
+.t-kabin .kb-adres{font-size:4cqw;color:var(--soft);margin:-3cqw 0 6cqw}
+.kb-harita{width:80cqw;aspect-ratio:4/3;margin:0 auto;background:#e7efe9;overflow:hidden}
+.kb-harita iframe{display:block;width:100%;height:100%;border:0}
+.kb-hlink{display:inline-block;margin-top:6cqw;padding:2cqw 1cqw;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:4cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-decoration:none}
+.kb-prog ol{list-style:none;margin:0 auto;padding:0;max-width:80cqw;display:grid;gap:3.6cqw}
+.kb-prog li{display:grid;grid-template-columns:22cqw minmax(0,1fr);gap:3cqw;align-items:baseline;text-align:left;font-family:"Jost",sans-serif;font-size:4.4cqw}
+.kb-prog time{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:6cqw;text-align:right}
+.t-kabin .kb-rsvp h3{font-size:18cqw}
+.t-kabin .knot{font-style:normal;font-family:"Jost",sans-serif;font-size:4.8cqw;line-height:1.6;color:var(--fg);max-width:70cqw;margin:0 auto 8cqw}
+.t-kabin form{gap:4.5cqw}
+.t-kabin input,.t-kabin select,.t-kabin textarea{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:2.4cqw;padding:3.4cqw;font-family:"Jost",sans-serif;font-size:4.2cqw;color:var(--fg)}
+.t-kabin input::placeholder,.t-kabin textarea::placeholder{color:rgba(251,243,232,.6)}
+.t-kabin select option{color:#222}
+.t-kabin form .ibtn.solid{justify-self:start}
+.t-kabin .rsvp-ok,.t-kabin .iban-no{color:var(--fg)}
+.t-kabin .hediye h3,.t-kabin .defter h3,.t-kabin .foto-pay h3{font-size:14cqw}
+.t-kabin .mk{background:rgba(255,255,255,.08)}
+.kb-son{padding-top:16cqw!important}
+.kb-mad{position:relative;width:86cqw;aspect-ratio:1056/644;margin:0 auto 14cqw;transform-origin:62% 4%;filter:drop-shadow(0 3cqw 4cqw rgba(0,0,0,.45))}
+.kb-mad img{position:absolute;inset:0;width:100%;height:100%}
+.kb-mad i{position:absolute;background:#d9d2c9 center/cover no-repeat;filter:grayscale(1)}
+.kb-mad .kb-ms{left:7.58%;top:43.01%;width:27.84%;height:45.34%;-webkit-mask:url(/tasarim/kabin/mask-sol.png) center/100% 100% no-repeat;mask:url(/tasarim/kabin/mask-sol.png) center/100% 100% no-repeat}
+.kb-mad .kb-mg{left:40.34%;top:25.31%;width:29.55%;height:48.45%;-webkit-mask:url(/tasarim/kabin/mask-sag.png) center/100% 100% no-repeat;mask:url(/tasarim/kabin/mask-sag.png) center/100% 100% no-repeat}
+.t-kabin .kb-son h3{font-size:16cqw;margin:0}
+.t-kabin footer{color:var(--fg)}
+.t-kabin footer .lv-imza span{color:var(--soft);-webkit-text-fill-color:var(--soft)}
+/* Altın Kabin açılış ekranı ve vitrin kartı: kabinden çıkan fotoğraf şeridi */
+.kb-kapak{display:flex;flex-direction:column;align-items:center;text-align:center;color:#fbf3e8}
+.kb-kapak .kb-ust{font:500 clamp(1.4rem,6vw,2.1rem)/1.1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.kb-kapak .kb-kad{max-width:100%;font-family:"Pinyon Script",cursive;font-size:clamp(3rem,13vw,4.6rem);line-height:1.25;white-space:nowrap;color:#fbf3e8}
+.kb-kapak .kb-kabin{position:relative;height:min(52dvh,520px);aspect-ratio:700/1446;margin:4px 0 0}
+.kb-kapak .kb-kabin>img{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.kb-pen{position:absolute;left:35.4%;width:30.4%;top:9.35%;height:86%;overflow:hidden}
+.kb-serit{background:#fff;padding:6% 7% 3%;display:flex;flex-direction:column;gap:5%}
+.kb-serit i{flex:none;aspect-ratio:164/142}
+.kb-serit b{display:block;white-space:nowrap;font:500 clamp(9px,1.5dvh,15px) "Cormorant Garamond",serif;color:#111;padding:2% 0 3%}
+.kb-kapak:not(.kb-kart) .kb-serit{transform:translateY(-101%)}
+@media (prefers-reduced-motion:no-preference){.kb-kapak:not(.kb-kart) .kb-serit{animation:kbBas 8s .6s cubic-bezier(.45,.05,.4,1) forwards}.kb-kapak .kb-ip{animation:oNabiz 2.4s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.kb-kapak:not(.kb-kart) .kb-serit{transform:none}}
+@keyframes kbBas{0%{transform:translateY(-101%)}10%{transform:translateY(-90%)}16%{transform:translateY(-90%)}32%{transform:translateY(-68%)}38%{transform:translateY(-68%)}56%{transform:translateY(-42%)}62%{transform:translateY(-42%)}82%{transform:translateY(-14%)}100%{transform:translateY(0)}}
+.kb-kapak .kb-sd{margin-top:clamp(22px,4.5dvh,44px);font-family:"Pinyon Script",cursive;font-size:clamp(2.8rem,11vw,4.2rem);line-height:1}
+.kb-kapak .kb-dt{font:500 clamp(2rem,8vw,2.9rem)/1 "Cormorant Garamond",serif;margin-top:2px}
+.kb-kapak .kb-ip{margin-top:14px;padding:9px 14px;border:1px solid #fbf3e8;font:500 clamp(1rem,4.2vw,1.25rem) "Cormorant Garamond",serif;transition:opacity .4s}
+.kb-kapak.kb-kart{position:absolute;inset:0;justify-content:flex-start;gap:0;padding:12cqw 3cqw 0;background:#6e1c24 url(/tasarim/kabin/doku.webp) 0 0/180px}
+.kb-kapak.kb-kart .kb-ust{font-size:5.4cqw}
+.kb-kapak.kb-kart .kb-kad{font-size:12cqw}
+.kb-kapak.kb-kart .kb-kabin{height:auto;width:34cqw}
+.kb-kapak.kb-kart .kb-serit b{font-size:2.4cqw}
+.kb-kapak.kb-kart .kb-sd{margin-top:3cqw;font-size:10cqw}
+.kb-kapak.kb-kart .kb-dt{font-size:7cqw}
+.kb-kapak.kb-kart .kb-ip{display:none}
