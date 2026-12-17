@@ -2049,7 +2049,7 @@
 .gm-kad{position:relative;z-index:1;width:88%;height:17cqw;margin:0 0 -5cqw 6%;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 12cqw/1.2 "Pinyon Script",cursive;color:#8d1c24;white-space:nowrap}
 .gm-zarf{position:relative;width:100%}
 .gm-zarf img{display:block;width:100%;height:auto}
-.gm-muhur{position:absolute;left:49.9%;top:68.1%;width:10.6%;aspect-ratio:1;translate:-50% -55%;display:grid;place-items:center;font:400 4.2cqw/1 "Pinyon Script",cursive;color:#5a0d12;text-shadow:0 1px 0 rgba(255,160,150,.35);white-space:nowrap}
+.gm-muhur{position:absolute;left:51.3%;top:64.1%;width:12.5%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;font:400 4.2cqw/1 "Pinyon Script",cursive;color:#5a0d12;text-shadow:0 1px 0 rgba(255,160,150,.35);white-space:nowrap}
 .gm-kip{margin-top:4cqw;font:500 4.4cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.08em;text-transform:uppercase;color:#8d1c24}
 .gm-kart .gm-kic{width:96cqw}
 .gm-kart .gm-kip{font-size:4cqw}
