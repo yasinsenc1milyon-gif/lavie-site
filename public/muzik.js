@@ -14,6 +14,7 @@
     { id: "yildizli", ad: "Yıldızlı Gece Valsi", dosya: "muzik/yildizli-gece.mp3", pro: true },
     { id: "kanon", ad: "Müzik Kutusu Kanon", dosya: "muzik/muzik-kutusu-kanon.mp3", pro: true },
     { id: "kanun", ad: "Kına Kanunu", dosya: "muzik/kina-kanun.mp3", pro: true },
+    { id: "kabuk", ad: "Deniz Kabuğu", dosya: "muzik/deniz-kabugu.mp3", pro: true },
     { id: "yildonumu", ad: "Yıldönümü", dosya: "https://cdn.pixabay.com/audio/2024/11/11/audio_1cd05ca83b.mp3", pro: true }
   ];
   const ESKI = { kutu: "piyano" }; // eski kayıtlar için
