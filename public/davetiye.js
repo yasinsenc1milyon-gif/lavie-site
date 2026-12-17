@@ -891,7 +891,7 @@
       </section>` : ""}
       ${t0 || saat || yerVar ? `<section class="y-det">
         ${yildizcik(6, 94)}
-        <img class="y-tree y-tl" src="${YG}tree-l.webp" alt="" loading="lazy" decoding="async"><img class="y-tree y-tr" src="${YG}tree-r.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl1" src="${YG}flower-b.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl2" src="${YG}flower-a.webp" alt="" loading="lazy" decoding="async">
+        <img class="y-tree y-tl" src="${YG}tree-l.webp?v=2" alt="" loading="lazy" decoding="async"><img class="y-tree y-tr" src="${YG}tree-r.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl1" src="${YG}flower-b.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl2" src="${YG}flower-a.webp" alt="" loading="lazy" decoding="async">
         <div class="y-stage">
         <div class="y-oval"><img src="${YG}oval-frame.webp" alt="" loading="lazy" decoding="async"><div class="y-in"><h3>Detaylar</h3>
           ${t0 ? `<div class="y-row">${ikon.tarih}<b data-yfit>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b></div>` : ""}
