@@ -1881,8 +1881,8 @@
 .kz-celenk{position:relative;width:46cqw;margin:0 auto;container-type:inline-size}
 .kz-celenk>img{width:100%}
 .kz-mono{position:absolute;inset:0;display:grid;place-items:center}
-.kz-mono b{position:absolute;font:400 19cqw/1 "Pinyon Script",cursive;color:#4a3f38;text-shadow:0 1px 0 rgba(255,255,255,.8)}
-.kz-mono .m1{left:40%;top:43%;translate:-50% -50%}.kz-mono .m2{left:57%;top:56%;translate:-50% -50%}.kz-mono .m1.tek{left:50%;top:50%;font-size:22cqw}
+.kz-mono b{position:absolute;font:400 24cqw/1 "Pinyon Script",cursive;color:#4a3f38;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.kz-mono .m1{left:42%;top:43%;translate:-50% -50%}.kz-mono .m2{left:58%;top:59%;translate:-50% -50%}.kz-mono .m1.tek{left:50%;top:51%;font-size:34cqw}
 .kz-isim{margin:9cqw 0 0;width:100%;height:20cqw;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 14.5cqw/1.2 "Pinyon Script",cursive;color:#3b322c;white-space:nowrap;
   text-shadow:1px 1px 0 rgba(255,255,255,.85),-1px -1px 1px rgba(60,40,30,.25),0 3px 6px rgba(60,40,30,.25)}
 .kz-isim span{padding:0 2cqw}
