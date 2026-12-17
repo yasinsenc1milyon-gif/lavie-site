@@ -883,7 +883,6 @@
         ${tw}
       </section>
       ${t0 || d.aile ? `<section class="y-count">
-        ${yildizcik(4, 96)}
         ${d.aile ? `<p class="y-aile">${esc(d.aile)}</p>` : ""}
         ${t0 ? `<h3>Büyük Güne Kalan Süre</h3><div class="cd" data-t="${t0.getTime()}"></div>
         ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}` : ""}
