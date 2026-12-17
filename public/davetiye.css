@@ -1338,8 +1338,20 @@
 .inv.t-yildiz select option{color:#1d3550}
 .inv.t-yildiz .rsvp-ok,.inv.t-yildiz .knot,.inv.t-yildiz p{color:var(--y-gold);font-family:var(--y-r)}
 /* Detaylar */
-.inv.t-yildiz .y-det{background:url(/tasarim/yildiz/watercolor-night.webp) center/cover;padding:10cqw 0 12cqw}
+.inv.t-yildiz .y-det{background:url(/tasarim/yildiz/stars-bg-clean.webp) center/170cqw auto repeat-y,#0e4a68;padding:30cqw 0 40cqw}
+.t-yildiz .y-pnl{position:absolute;left:0;width:100%;z-index:5;pointer-events:none}
+.t-yildiz .y-pt{top:-.5cqw}.t-yildiz .y-pb{bottom:-.5cqw}
+.t-yildiz .y-spk{position:absolute;z-index:1;pointer-events:none;animation:yTwk 3s ease-in-out infinite,yKay 7s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,220,150,.45))}
+.t-yildiz .y-stage{position:relative;width:100%}
+.t-yildiz .y-tree{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 100%;animation:yAgac var(--s,7s) ease-in-out infinite}
+.t-yildiz .y-tl{left:-14cqw;top:-2cqw;width:44cqw;--s:7.5s}
+.t-yildiz .y-tr{right:-12cqw;top:8cqw;width:41cqw;--s:6.6s;--sw:-1}
+.t-yildiz .y-fl{position:absolute;z-index:4;pointer-events:none;animation:yCicek var(--s,6s) ease-in-out infinite}
+.t-yildiz .y-fa{left:-6cqw;top:-25cqw;width:34cqw;--s:6.2s}
+.t-yildiz .y-fb{right:-7cqw;bottom:-12cqw;width:34cqw;--s:7.2s;--sw:-1}
 .t-yildiz .y-oval{position:relative;width:84cqw;margin:0 auto;z-index:3}
+.t-yildiz .y-stage .y-oval{width:70cqw}
+.t-yildiz .y-stage .y-in h3{font-size:8.6cqw;margin-bottom:2.4cqw}.t-yildiz .y-stage .y-row{margin:1.2cqw 0}.t-yildiz .y-stage .y-row svg{width:5.4cqw;height:5.4cqw}.t-yildiz .y-stage .y-row b{font-size:3.7cqw}.t-yildiz .y-stage .y-row small{font-size:2.9cqw}
 .t-yildiz .y-oval>img{width:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .t-yildiz .y-in{position:absolute;inset:16% 18% 15%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--y-ink)}
 .t-yildiz .y-in h3{font-family:var(--y-s);font-weight:400;font-size:10cqw;line-height:1.2;letter-spacing:0;margin:0 0 3cqw;color:var(--y-ink)}
@@ -1350,10 +1362,10 @@
 .t-yildiz .y-row small{font-family:var(--y-r);font-style:italic;font-size:3.4cqw;margin-top:.6cqw}
 .t-yildiz .y-row.v b{white-space:normal;width:84%;max-height:2.45em;overflow:hidden}
 .t-yildiz .y-row.v small{white-space:normal;width:70%;max-height:2.5em;overflow:hidden;line-height:1.2}
-.t-yildiz .y-det .ibtn{margin-top:7cqw;position:relative;z-index:3}
-.t-yildiz .y-map{position:relative;z-index:3;width:84cqw;height:52cqw;margin:7cqw auto 0;border-radius:14px;overflow:hidden;border:2px solid rgba(232,194,122,.6);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.t-yildiz .y-det .ibtn{margin-top:7cqw;position:relative;z-index:6}
+.t-yildiz .y-map{position:relative;z-index:6;width:84cqw;height:52cqw;margin:7cqw auto 0;border-radius:14px;overflow:hidden;border:2px solid rgba(232,194,122,.6);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .t-yildiz .y-map iframe{width:100%;height:100%;border:0;filter:saturate(.75) contrast(1.05)}
-.t-yildiz .y-kiyafet{position:relative;z-index:3;margin:6cqw 10cqw 0;font-style:italic;font-size:4.2cqw}
+.t-yildiz .y-kiyafet{position:relative;z-index:6;margin:6cqw 10cqw 0;font-style:italic;font-size:4.2cqw}
 .t-yildiz .y-band{display:block;width:100%;position:relative;z-index:6;margin:-1.5cqw 0}
 /* Program: yüzüğün deliğinden görünen dönen kâğıt */
 .inv.t-yildiz .y-prog{background:url(/tasarim/yildiz/stars-tile.webp) center/100cqw auto repeat;padding:12cqw 0 14cqw}
@@ -1392,6 +1404,10 @@
 @keyframes ySway{0%,100%{opacity:1;transform:rotate(0) translateY(0)}30%{opacity:1;transform:rotate(calc(1.6deg * var(--sw,1))) translateY(.5cqw)}70%{opacity:1;transform:rotate(calc(-1.2deg * var(--sw,1))) translateY(-.4cqw)}}
 @keyframes yFloat{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-4cqw) rotate(calc(var(--r,0deg) * -1))}}
 @keyframes yTw{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes yAgac{0%,100%{transform:rotate(0)}35%{transform:rotate(calc(1.3deg * var(--sw,1)))}70%{transform:rotate(calc(-.9deg * var(--sw,1)))}}
+@keyframes yCicek{0%,100%{transform:rotate(0) translate(0,0)}30%{transform:rotate(calc(2deg * var(--sw,1))) translate(.6cqw,.4cqw)}70%{transform:rotate(calc(-1.5deg * var(--sw,1))) translate(-.5cqw,-.4cqw)}}
+@keyframes yTwk{0%,100%{opacity:.55;scale:.85}50%{opacity:1;scale:1.1}}
+@keyframes yKay{0%,100%{translate:0 0}50%{translate:.8cqw -1.2cqw}}
 @keyframes yTurn{from{transform:rotate(var(--a0))}to{transform:rotate(calc(var(--a0) - 360deg))}}
 @media (prefers-reduced-motion:reduce){.t-yildiz *{animation:none!important}.t-yildiz .y-flo{opacity:1;transform:none}}
 /* ===== Ortanca Arma (Premium): krem zemin, adaçayı yeşili isimler, kahverengi el yazısı, hardal başlıklar; ortanca çiçekli arma, kalpli takvim, dans eden çiftler, kâğıt program (görseller /tasarim/ortanca/) ===== */

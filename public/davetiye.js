@@ -862,7 +862,9 @@
     }
     // Kapaktaki parıltılar (sabit yerler: her açılışta aynı)
     const tw = Array.from({ length: 14 }, (_, i) => `<i class="y-tw" style="left:${(i * 37 + 11) % 97}%;top:${(i * 53 + 7) % 95}%;animation-delay:-${(i * .7) % 3}s;animation-duration:${2 + (i % 4) * .8}s"></i>`).join("");
-    const lan = (n, st) => `<img class="y-lan" src="${YG}lantern${n}.webp" alt="" style="${st}" loading="lazy" decoding="async">`;
+    // Küçük altın yıldızlar (yan kenarlarda, hafif parıldayıp kayar)
+    const YS = [[82.4, 10.0, 3.51], [18.6, 15.0, 3.51], [71.4, 16.5, 1.43], [90.8, 16.9, 1.87], [7.6, 21.4, 1.43], [26.9, 21.9, 1.87], [92.3, 23.7, 2.31], [66.3, 26.8, 2.42], [28.4, 28.5, 2.42], [68.6, 31.0, 1.43], [78.8, 31.5, 1.87], [80.5, 31.5, 2.96], [2.3, 31.8, 2.53], [4.8, 35.8, 1.43], [15.0, 36.5, 1.87], [16.7, 36.5, 2.96], [92.8, 41.8, 1.32], [70.1, 42.6, 2.42], [90.8, 44.9, 2.2], [29.0, 46.2, 1.32], [6.2, 47.5, 2.42], [27.0, 49.9, 2.2], [82.3, 50.5, 2.09], [18.4, 55.5, 2.2], [77.5, 61.6, 2.42], [92.1, 63.5, 3.51], [13.6, 66.5, 2.42], [28.3, 68.5, 3.51], [95.9, 71.4, 1.43], [67.8, 71.5, 1.98], [80.9, 74.3, 2.2], [32.1, 76.2, 1.43], [4.0, 76.4, 1.98], [83.0, 77.9, 1.43], [17.1, 79.2, 2.2], [19.2, 82.8, 1.43]];
+    const yildizcik = (alt, ust) => YS.map(([x, y, w], i) => `<img class="y-spk" src="${YG}sparkle.webp" alt="" style="left:${x}%;top:${(alt + y * (ust - alt) / 100).toFixed(1)}%;width:${w}cqw;animation-delay:-${(i * .37 % 4).toFixed(2)}s,-${(i * .53 % 6).toFixed(2)}s;animation-duration:${(2.6 + i % 5 * .5).toFixed(1)}s,${(6 + i % 4).toFixed(1)}s" loading="lazy" decoding="async">`).join("");
     const ikon = { tarih: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>', saat: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>', yer: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>' };
     const yerVar = d.mekan || d.adres || d.konum;
     const harita = haritaLinki(d);
@@ -882,19 +884,21 @@
         ${tw}
       </section>
       ${t0 || d.aile ? `<section class="y-count">
-        ${lan(7, "right:3cqw;top:66cqw;width:16cqw;--r:6deg")}${lan(1, "left:2cqw;top:74cqw;width:11cqw;--r:-8deg;animation-delay:-2s")}
+        ${yildizcik(4, 96)}
         ${d.aile ? `<p class="y-aile">${esc(d.aile)}</p>` : ""}
         ${t0 ? `<h3>Büyük Güne Kalan Süre</h3><div class="cd" data-t="${t0.getTime()}"></div>
         ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}` : ""}
         <img class="y-sun" src="${YG}bg-sun-seal.webp" alt="" loading="lazy" decoding="async">
       </section>` : ""}
       ${t0 || saat || yerVar ? `<section class="y-det">
-        ${lan(5, "left:4cqw;top:6cqw;width:12cqw;--r:-5deg")}${lan(2, "right:3cqw;top:3cqw;width:16cqw;--r:7deg;animation-delay:-3s")}${lan(6, "left:3cqw;top:52cqw;width:13cqw;--r:4deg;animation-delay:-1s")}${lan(3, "right:6cqw;top:62cqw;width:8cqw;--r:-6deg;animation-delay:-4s")}${lan(8, "left:6cqw;top:96cqw;width:12cqw;--r:5deg;animation-delay:-5s")}${lan(4, "right:10cqw;top:104cqw;width:8cqw;--r:-4deg;animation-delay:-2.5s")}
+        <img class="y-pnl y-pt" src="${YG}panel-top.webp" alt="" loading="lazy" decoding="async"><img class="y-pnl y-pb" src="${YG}panel-bot.webp" alt="" loading="lazy" decoding="async">
+        ${yildizcik(14, 86)}
+        <div class="y-stage"><img class="y-tree y-tl" src="${YG}tree-l.webp" alt="" loading="lazy" decoding="async"><img class="y-tree y-tr" src="${YG}tree-r.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fa" src="${YG}flower-a.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fb" src="${YG}flower-b.webp" alt="" loading="lazy" decoding="async">
         <div class="y-oval"><img src="${YG}oval-frame.webp" alt="" loading="lazy" decoding="async"><div class="y-in"><h3>Detaylar</h3>
           ${t0 ? `<div class="y-row">${ikon.tarih}<b data-yfit>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b></div>` : ""}
           ${saat ? `<div class="y-row">${ikon.saat}<b data-yfit>${esc(saat)}</b></div>` : ""}
           ${d.mekan || d.adres ? `<div class="y-row v">${ikon.yer}${d.mekan ? `<b data-yfit="wrap">${esc(d.mekan.toLocaleUpperCase(yerel()))}</b>` : ""}${d.adres ? `<small data-yfit="box">${esc(d.adres)}</small>` : ""}</div>` : ""}
-        </div></div>
+        </div></div></div>
         ${yerVar ? `<a class="ibtn" href="${esc(harita)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg>Konumu haritada aç</a>` : ""}
         ${gom ? `<div class="y-map"><iframe src="${esc(gom)}" loading="lazy" title="Konum haritası" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ""}
         ${d.kiyafet ? `<p class="y-kiyafet">${esc(d.kiyafet)}</p>` : ""}
