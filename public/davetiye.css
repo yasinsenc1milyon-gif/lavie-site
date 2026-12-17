@@ -1663,3 +1663,114 @@
 .kb-kapak.kb-kart .kb-sd{margin-top:3cqw;font-size:10cqw}
 .kb-kapak.kb-kart .kb-dt{font-size:7cqw}
 .kb-kapak.kb-kart .kb-ip{display:none}
+/* ===== Mavi Mühür (Premium): keten zeminde mühürlü mavi zarf; açık zarf, polaroid (çiftin fotoğrafı), dantel oval, çerçeveler ve beyaz çiçeklerle kolaj (görseller /tasarim/mavimuhur/) ===== */
+.t-mavimuhur{--bg:#fff;--bg2:#f3f6fa;--fg:#253a55;--soft:#5d7290;--acc:#3d5f85;--line2:#c9d6e6;--mm-sky:#9dbcdc;--mm-olive:#9aa26c;--fn:"Great Vibes",cursive;--fd:"Cormorant Garamond",serif;--ft:"Jost",sans-serif;background:#fff;color:var(--fg);overflow-x:clip}
+.t-mavimuhur.koleksiyon section::before{display:none}
+.t-mavimuhur img{display:block;max-width:100%;height:auto}
+.t-mavimuhur section{padding:10cqw 7cqw;overflow:visible}
+.t-mavimuhur section+section{border-top:0}
+.t-mavimuhur h3{font-family:"Great Vibes",cursive;font-weight:400;letter-spacing:0;text-transform:none;font-size:11cqw;line-height:1.2;color:var(--fg);margin:0 0 5cqw}
+.t-mavimuhur p{color:var(--fg)}
+.t-mavimuhur .mm-gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+.t-mavimuhur .hero.mm-giris{min-height:0;display:block;padding:6cqw 0 4cqw;overflow:hidden}
+.mm-sahne{position:relative;width:110%;margin-left:-5%;aspect-ratio:950/1945;container-type:inline-size}
+.mm-el{position:absolute}
+.mm-el>img{width:100%}
+.mm-env{left:13.7%;top:0;width:63.2%;z-index:2}
+.mm-m1,.mm-m2>span{position:absolute;display:grid;place-items:center;translate:-50% -50%;aspect-ratio:1;container-type:inline-size}
+.mm-m1{left:56%;top:7.6%;width:12.2%}
+.mm-m2{position:absolute;left:57%;top:70%;width:15%;translate:-50% -50%}
+.mm-m2>span{left:50%;top:46.5%;width:62%}
+.mm-m1 b,.mm-m2 b,.mm-mh b{font-family:"Pinyon Script",cursive;font-weight:400;font-size:38cqw;line-height:1;white-space:nowrap;color:#7489bd;text-shadow:0 1px 0 rgba(255,255,255,.8);translate:2% 4%}
+.mm-m1 b{color:#5d79a6;opacity:.9}
+.mm-pol{left:3%;top:58.9cqw;width:35%;z-index:3}
+.mm-pol>i{position:absolute;left:13.6%;top:12.05%;width:68%;height:61.75%;rotate:-16.5deg;background:#ebe7e1 center/cover no-repeat}
+.mm-pol>img{position:relative}
+.mm-line{left:30%;top:60cqw;width:19.5%;z-index:2}
+.mm-lace{left:-.5%;top:93.2cqw;width:51%;z-index:4}
+.mm-flw{left:38.4%;top:120.1cqw;width:61.6%;z-index:1}
+.mm-fv{left:47.9%;top:58.9cqw;width:48.1%;z-index:5}
+.mm-fs{left:10.5%;top:145.2cqw;width:47.9%;z-index:5}
+.mm-tx{position:absolute;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.mm-lace .mm-tx{left:27%;right:13%;top:15%;height:34%;color:#fff;font:500 2.7cqw/1.4 "Jost",sans-serif}
+.mm-fv .mm-tx{left:19%;right:23.5%;top:17%;bottom:15%;gap:.6cqw;color:var(--fg)}
+.mm-fv .t1{font:500 3.1cqw/1.25 "Jost",sans-serif}
+.mm-fv .nm{margin:0;font:400 8.4cqw/1.15 "Great Vibes",cursive;white-space:nowrap;color:var(--fg)}
+.mm-fv .amp{font-size:5.8cqw;line-height:1}
+.mm-fv .dt{margin-top:1cqw;font:500 3cqw/1.2 "Jost",sans-serif;letter-spacing:.02em;white-space:nowrap}
+.mm-fs .mm-tx{left:14%;right:17.5%;top:15%;bottom:14%;color:var(--fg)}
+.mm-fs .fn{font:400 5.6cqw/1.2 "Great Vibes",cursive}
+.mm-fs .ai{margin:1.4cqw 0;font:500 2.6cqw/1.3 "Jost",sans-serif;letter-spacing:.05em}
+.mm-sayac{padding-top:14cqw!important}
+.mm-sayac h3{font-size:10cqw}
+.t-mavimuhur .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:84cqw;margin:0 auto}
+.t-mavimuhur .cd div{border:0;background:none;padding:0;position:relative}
+.t-mavimuhur .cd div+div::before{content:":";position:absolute;left:0;top:0;transform:translateX(-50%);width:auto;height:auto;background:none;font:400 10cqw/1 "Cormorant Garamond",serif;color:var(--fg);opacity:1}
+.t-mavimuhur .cd b{font:400 11cqw/1 "Cormorant Garamond",serif;color:var(--fg)}
+.t-mavimuhur .cd small{display:block;margin-top:1.6cqw;font:500 2.8cqw "Jost",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.t-mavimuhur .takvim{margin-top:7cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw}
+.t-mavimuhur .takvim span{flex-basis:100%;font-size:3.6cqw;color:var(--soft)}
+.t-mavimuhur .ibtn{display:inline-flex;align-items:center;justify-content:center;min-height:10.5cqw;padding:0 4.6cqw;border:1px solid var(--acc);border-radius:1.6cqw;background:none;color:var(--acc);font:500 3.8cqw "Jost",sans-serif;letter-spacing:.04em}
+.t-mavimuhur .ibtn.solid{background:var(--fg);border-color:var(--fg);color:#fff}
+.mm-pal{display:flex;justify-content:center;gap:1.2cqw;margin:2cqw 0 6cqw}
+.mm-pal i{width:10cqw;aspect-ratio:48/60;border-radius:99px 99px 0 0;background:#253a55}
+.mm-pal i:nth-child(2){background:#3d5f85}.mm-pal i:nth-child(3){background:#9dbcdc}.mm-pal i:nth-child(4){background:#dbe4f0}.mm-pal i:nth-child(5){background:#c3c894}.mm-pal i:nth-child(6){background:#9aa26c}
+.mm-konum h3{font-family:"Parisienne",cursive;font-size:14cqw;color:var(--mm-olive)}
+.mm-kemer{position:relative;width:76cqw;margin:0 auto}
+.mm-kic{position:absolute;left:15%;right:17%;top:28%;bottom:7%;display:flex;flex-direction:column;align-items:center}
+.mm-harita{width:100%;aspect-ratio:4/3;overflow:hidden;background:#e9edf1}
+.mm-harita iframe{width:100%;height:100%;border:0;display:block}
+.mm-bilgi{position:relative;flex:1;min-height:0;width:100%;padding-top:2cqw;font:500 5cqw/1.25 "Jost",sans-serif;color:var(--acc);gap:.4cqw}
+.mm-bilgi .v{margin-top:1.6cqw}
+.mm-adres{margin:4cqw auto 0;max-width:76cqw;font-size:3.8cqw;color:var(--soft)}
+.mm-hlink{display:inline-block;margin-top:3cqw;padding:2cqw;font:400 3.8cqw "Jost",sans-serif;color:var(--fg)}
+.mm-buket{width:34cqw;margin:5cqw auto 0}
+.mm-prog{padding-inline:0!important}
+.mm-tlh{position:relative;width:88cqw;height:40cqw;margin:0 auto}
+.mm-tlh span{position:absolute;font-family:"Parisienne",cursive;line-height:1;rotate:-12deg}
+.mm-tlh .w1{left:4%;top:2%;font-size:17cqw;color:#5f7590}
+.mm-tlh .w2{right:2%;bottom:4%;font-size:16cqw;color:#c5cad3;z-index:2}
+.mm-rows{position:relative;width:84cqw;margin:0 auto;padding:1cqw 0 3cqw}
+.mm-rows::before{content:"";position:absolute;left:calc(26% + 1px);top:0;bottom:0;width:1px;background:var(--fg)}
+.mm-rows .mm-kala{position:absolute;left:calc(26% + 1px);bottom:calc(100% - 1cqw);height:30cqw;width:auto;translate:-36% 0;z-index:1}
+.t-mavimuhur .mm-rows ol{max-width:none;display:grid;gap:3cqw;text-align:left}
+.t-mavimuhur .mm-rows li{display:grid;grid-template-columns:26% 26% minmax(0,1fr);align-items:center;padding:0}
+.t-mavimuhur .mm-rows li::before,.t-mavimuhur .mm-rows li::after{display:none}
+.t-mavimuhur .mm-rows li b{text-align:right;padding-right:5cqw;font:500 3.8cqw/1.2 "Jost",sans-serif;letter-spacing:.05em;color:var(--fg)}
+.t-mavimuhur .mm-rows li b:empty{display:block}
+.t-mavimuhur .mm-rows li img{height:11cqw;width:auto;margin:auto}
+.t-mavimuhur .mm-rows li span{margin:0;text-align:left;font:500 3.4cqw/1.3 "Jost",sans-serif;letter-spacing:.07em;color:var(--fg)}
+.mm-ivy{width:100%;margin:0 auto}
+.mm-rsvp{padding:12cqw 6cqw!important}
+.mm-rk{position:relative;padding:14cqw 0}
+.mm-rk>img{position:absolute;width:58%;pointer-events:none}
+.mm-rk .c1{left:-10%;top:0}.mm-rk .c2{right:-10%;bottom:0;rotate:180deg}.mm-rk .c3{right:-12%;top:14%;width:40%;rotate:90deg}.mm-rk .c4{left:-12%;bottom:14%;width:40%;rotate:-90deg}
+.mm-rkart{position:relative;z-index:1;background:#fff;border:1px solid #8c8b7a;padding:7cqw 5.5cqw 8cqw}
+.mm-rkart .k{font:400 10cqw/1 "Pinyon Script",cursive;color:var(--fg)}
+.mm-rkart h3{margin:-1cqw 0 5cqw;font:500 15cqw/1 "Cormorant Garamond",serif;letter-spacing:.12em;text-transform:uppercase}
+.mm-rkart .knot{font:500 4.4cqw/1.45 "Cormorant Garamond",serif;letter-spacing:.06em;margin:0 0 5cqw}
+.t-mavimuhur form{gap:3.6cqw}
+.t-mavimuhur input,.t-mavimuhur select,.t-mavimuhur textarea{background:#fff;border:1px solid #c9ced6;border-radius:1.6cqw;padding:3cqw;font:16px "Jost",sans-serif;color:var(--fg)}
+.t-mavimuhur form .ibtn.solid{justify-self:start}
+.t-mavimuhur .rsvp-ok,.t-mavimuhur .iban-no{color:var(--fg)}
+.t-mavimuhur .hediye h3,.t-mavimuhur .defter h3{font-size:12cqw}
+.mm-son{padding:8cqw 4cqw 12cqw!important}
+.mm-oval{position:relative;width:88cqw;margin:0 auto;container-type:inline-size}
+.mm-oval .mm-tx{left:18%;right:7%;top:14%;bottom:16%;gap:1cqw}
+.mm-oval h3{margin:0;font-size:12cqw;line-height:1.1}
+.mm-oval p{margin:0;font:400 7.6cqw/1.1 "Great Vibes",cursive}
+.t-mavimuhur footer{color:var(--soft)}
+/* Mavi Mühür açılış ekranı ve vitrin kartı */
+.mm-kapak{display:flex;flex-direction:column;align-items:center;text-align:center;color:#3d5f85}
+.mm-kapak .mm-kad{max-width:100%;font-family:"Great Vibes",cursive;font-size:clamp(2.8rem,12vw,4.2rem);line-height:1.3;white-space:nowrap;color:#3d5f85}
+.mm-kapak .mm-zarf{position:relative;width:min(100%,520px);margin:6px 0 0;cursor:pointer}
+.mm-kapak .mm-zarf>img{width:100%}
+.mm-mh{position:absolute;left:51.05%;top:65.6%;width:9.4%;aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;container-type:inline-size}
+.mm-kapak .mm-ip{margin-top:14px;max-width:22em;font:600 clamp(1rem,4.2vw,1.2rem)/1.4 "Cormorant Garamond",serif;color:#253a55;transition:opacity .4s}
+@media (prefers-reduced-motion:no-preference){.mm-kapak:not(.mm-kart) .mm-mh{animation:mmNabiz 2.4s ease-in-out infinite}.mm-kapak:not(.mm-kart) .mm-zarf{animation:mmGel 1.4s .2s both ease}}
+@keyframes mmNabiz{50%{transform:scale(1.07)}}
+@keyframes mmGel{from{opacity:0;transform:translateY(14px)}}
+.mm-kapak.mm-kart{position:absolute;inset:0;justify-content:center;gap:0;padding:0 2cqw 8cqw;background:#efeeeb;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 3px)}
+.mm-kapak.mm-kart .mm-kad{font-size:12cqw}
+.mm-kapak.mm-kart .mm-zarf{width:100%}
+.mm-kapak.mm-kart .mm-ip{font-size:4.2cqw;margin-top:3cqw}
