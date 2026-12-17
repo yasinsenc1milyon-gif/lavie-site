@@ -24,6 +24,7 @@ SAYFALAR = [
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","İsimlerinizi ve tarihinizi yazın, size özel düğün davetiyesi sözü hazırlansın."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Bilgileri hazırlamaktan WhatsApp'ta paylaşıma ve LCV takibine kadar adım adım anlatım."),
              ("davetiye-ne-zaman-gonderilir","Davetiye ne zaman gönderilir?","Düğün davetiyesini kaç hafta önce göndermeniz gerektiğini ve hatırlatma zamanlamasını öğrenin."),
+             ("davetiye-zarfina-isim-nasil-yazilir","Davetiye zarfına isim nasıl yazılır?","“Sayın” mı, “ve Ailesi” mi? Evli çift, çocuklu aile ve unvanlı misafirler için kopyalanabilir zarf örnekleri."),
              ("lcv-nedir","LCV nedir?","Davetiyedeki LCV ifadesinin anlamı ve katılım yanıtlarını toplamanın kolay yolu."),
              ("davetli-listesi","Davetli listesi aracı","Misafirlerinizi gruplara ayırın, kişi sayısını hesaplayın, listeyi Excel'e aktarın."),
              ("masa-plani","Düğün masa planı","Katılımı kesinleşen misafirleri tarafa ve gruba göre masalara yerleştirin, planı Excel'e aktarın."),
@@ -348,12 +349,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="cekilis", ad="Yılbaşı çekilişi", tip="Kampanya", tarih="9 Aralık 2026", sezon="Yılbaşı",
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
+ dict(slug="davetiye-zarfina-isim-nasil-yazilir", ad="Davetiye zarfına isim nasıl yazılır?", tip="Rehber", tarih="17 Aralık 2026",
+      ozet="“Sayın” mı, “ve Ailesi” mi? Tek kişi, evli çift, çocuklu aile ve unvanlı misafirler için kopyalanabilir zarf örnekleri ve imla ipuçları."),
  dict(slug="kina-gecesi-hazirlik-listesi", ad="Kına gecesi hazırlık listesi", tip="Rehber", tarih="15 Aralık 2026",
       ozet="Haftalara göre kontrol listesi: davetiye, bindallı, kına tepsisi, ikram ve kına gecesi akışı; hiçbir ayrıntıyı atlamayın."),
  dict(slug="soz-ile-nisan-arasindaki-fark", ad="Söz ile nişan arasındaki fark", tip="Rehber", tarih="13 Aralık 2026",
       ozet="Kız isteme, söz ve nişan nedir, hangi sırayla yapılır, birleştirilebilir mi? Karşılaştırma tablosu, masraflar ve davetiye ipuçları."),
- dict(slug="dini-davetiye-sozleri", ad="Dini davetiye sözleri", tip="Rehber", tarih="11 Aralık 2026",
-      ozet="Ayet ve hadis mealli, dualı 26 düğün, nişan, söz ve kına davetiyesi sözü; kaynaklarıyla birlikte kopyalayıp kullanın."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}

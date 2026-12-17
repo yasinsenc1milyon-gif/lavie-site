@@ -521,7 +521,7 @@ YAZILAR = [
        ("Sünnet, doğum günü ya da mevlit davetiyesine de IBAN eklenir mi?", "Evet. Özel gün davetiyelerimizde de aynı hediye bölümü vardır; mevlit davetiyelerinde bu bölüm “Hayır ve bağış” başlığıyla görünür.")]),
  dict(slug="whatsapp-davetiye-gonderme", kisa="WhatsApp'tan davetiye gönderme", tur="Düğün",
   guncel=("2026-12-02", "2 Aralık 2026"),
-  ilgili=[("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu"),("dugun-geri-sayim","Düğün geri sayım")],
+  ilgili=[("davetiye-zarfina-isim-nasil-yazilir","Davetiye zarfına isim nasıl yazılır?"),("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu"),("dugun-geri-sayim","Düğün geri sayım")],
   cta=("WhatsApp'ta tek linkle gönderilen davetiyenizi hazırlayın", "LaVie davetiyesi WhatsApp'ta tek bir link olarak gider; misafiriniz dokununca zarf açılır, müzik çalar, konuma tek dokunuşla ulaşır ve katılımını formdan bildirir. Bilgi değişirse panelden düzeltirsiniz, link aynı kalır. 500 TL, tek seferlik."),
   title="WhatsApp'tan Davetiye Gönderme: Örnek Mesajlar ve Kurallar | LaVie",
   desc="WhatsApp'tan davetiye nasıl gönderilir? Büyüklere, arkadaşlara ve iş çevresine hazır davet mesajları, grup mu bire bir mi, hatırlatma ve teşekkür örnekleri.",
