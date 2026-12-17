@@ -280,6 +280,7 @@
     { id: "sofra", ad: "Akşam Sofrası", yeni: true, cizim: true, mini: ["#f2ece2", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco isik">${ISIKLAR("is", "#1d1b1a")}</div><div class="deco masa">${SOFRA("sf", "#1d1b1a")}</div>` },
     { id: "araba", ad: "Gelin Arabası", yeni: true, cizim: true, mini: ["#f1efec", "#1d1b1a", "Imperial Script"], hero: () => `<div class="deco araba">${ARABA("ar", "#1d1b1a")}</div>` },
     { id: "kurdele", ad: "Kırmızı Kurdele", yeni: true, cizim: true, mini: ["#f6efe6", "#b3262d", "Imperial Script"], hero: () => `<div class="deco kcerceve">${elle("kc", `<g fill="none" stroke="#b3262d" stroke-width="1.8" vector-effect="non-scaling-stroke"><path d="M22 12 C60 6 80 18 100 12 C120 6 140 18 178 12 C186 60 180 110 186 175 C180 240 188 290 180 338 C140 344 120 334 100 340 C80 346 60 334 20 338 C14 290 22 240 16 175 C22 110 14 60 22 12Z"/></g>`, "0 0 200 350").replace("<svg ", '<svg preserveAspectRatio="none" ')}</div>${["su", "sgu", "sa", "sga"].map(c => `<div class="deco kf ${c}">${KFIYONK("kf" + c, "#b3262d")}</div>`).join("")}` },
+    { id: "kinaperde", ad: "Kadife Perde", yeni: true, premium: true, pro: true, tur: "Kına", muzik: "kanun", fotolu: true, fotoSayi: 2, fotoGrup: [[0, 1, "Kemer çerçeve", "Ortanca süslü kemerli çerçevede görünür. Dikey fotoğraf en güzel durur. Eklemezseniz temaya uygun bir kına görseli (fener, mumlar ya da kına tepsisi) yer alır.", "Fotoğraf eklenebilir"], [1, 2, "Oval çerçeve", "Monogram kartının yanındaki dantelli oval çerçevede görünür (ör. kına tepsisi). Eklemezseniz temaya uygun bir kına görseli yer alır.", "Fotoğraf eklenebilir"]], fotoEtiket: ["Kemer", "Oval"], mini: ["#4a0509", "#f3ece6", "Pinyon Script"], hero: () => "" },
     { id: "mavimuhur", ad: "Mavi Mühür", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, fotoGrup: [[0, 1, "Polaroid fotoğrafı", "Açık zarfın altındaki polaroid çerçevede, hafif eğik olarak görünür. Kare fotoğraf en güzel durur. Eklemezseniz tasarımdaki suluboya yüzük illüstrasyonu kalır.", "Fotoğraf eklenebilir"]], fotoEtiket: ["Polaroid"], mini: ["#ffffff", "#3d5f85", "Great Vibes"], hero: () => "" },
     { id: "kabin", ad: "Altın Kabin", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 6, fotoGrup: [[0, 4, "Fotoğraf şeridi", "Açılıştaki altın kabinden çıkan şeritte ve tepsideki şeritte görünür. İlk fotoğraf plağın ortasında da yer alır.", "Fotoğraf eklenebilir"], [4, 6, "Kalpli madalyon", "Sayfanın sonundaki madalyonun kalplerinde görünür. Sağ kalbin fotoğrafı anahtarın kalbinden de görünür.", "Ayrı seçilebilir görsel alanı"]], fotoEtiket: ["Şerit 1", "Şerit 2", "Şerit 3", "Şerit 4", "Sol kalp", "Sağ kalp"], mini: ["#6e1c24", "#fbf3e8", "Pinyon Script"], hero: () => "" },
     { id: "ortanca", ad: "Ortanca Arma", yeni: true, premium: true, pro: true, fotolu: true, fotoSayi: 1, mini: ["#fffcf3", "#7d9160", "Pinyon Script"], hero: () => "" },
@@ -415,7 +416,7 @@
   const SOZ_ETIKET = [["Geri Sayım", "Countdown", "Countdown", "Обратный отсчёт", "Compte à rebours", "Cuenta atrás"], ["Program Akışı", "Schedule", "Ablauf", "Программа", "Programme", "Programa"], ["Katılım Formu", "RSVP", "Zu- oder Absage", "Подтверждение участия", "RSVP", "Confirmación de asistencia"], ["Detaylar", "Details", "Details", "Подробности", "Détails", "Detalles"], ["Program", "Schedule", "Ablauf", "Программа", "Programme", "Programa"], ["Hediye", "Gift", "Geschenk", "Подарок", "Cadeau", "Regalo"], ["Fotoğraf", "Photos", "Fotos", "Фото", "Photos", "Fotos"], ["Saat", "Time", "Uhrzeit", "Время", "Heure", "Hora"], ["Katılım", "RSVP", "Zusage", "Участие", "RSVP", "Asistencia"], ["1 kişi", "1 guest", "1 Person", "1 гость", "1 personne", "1 persona"], ["2 kişi", "2 guests", "2 Personen", "2 гостя", "2 personnes", "2 personas"], ["3 kişi", "3 guests", "3 Personen", "3 гостя", "3 personnes", "3 personas"], ["4 kişi", "4 guests", "4 Personen", "4 гостя", "4 personnes", "4 personas"], ["5+ kişi", "5+ guests", "5+ Personen", "5+ гостей", "5+ personnes", "5+ personas"], ["Davetiyemiz", "Our invitation", "Unsere Einladung", "Наше приглашение", "Notre invitation", "Nuestra invitación"], ["Gelin", "Bride", "Braut", "Невеста", "Mariée", "Novia"], ["Damat", "Groom", "Bräutigam", "Жених", "Marié", "Novio"], ["MEKÂN", "VENUE", "ORT", "МЕСТО", "LIEU", "LUGAR"], ["SAAT", "TIME", "UHRZEIT", "ВРЕМЯ", "HEURE", "HORA"], ["Zümrüt", "Emerald", "Smaragd", "Изумруд", "Émeraude", "Esmeralda"], ["Bordo", "Burgundy", "Bordeaux", "Бордо", "Bordeaux", "Burdeos"], ["Kiremit", "Terracotta", "Terrakotta", "Терракота", "Terracotta", "Terracota"], ["Altın", "Gold", "Gold", "Золото", "Or", "Oro"], ["Pembe", "Pink", "Rosa", "Розовый", "Rose", "Rosa"]]
   const SOZ_EK = {"ve": ["and", "und", "и", "et", "y"], "aria": ["Attendance", "Teilnahme", "Участие", "Présence", "Asistencia"], "ad": ["Your name", "Ihr Name", "Ваше имя", "Votre nom", "Tu nombre"], "sayac": [["Days", "Hours", "Minutes", "Seconds"], ["Tage", "Stunden", "Minuten", "Sekunden"], ["Дни", "Часы", "Минуты", "Секунды"], ["Jours", "Heures", "Minutes", "Secondes"], ["Días", "Horas", "Minutos", "Segundos"]], "oner": ["Love this invitation? Create your own digital invitation with", "Gefällt Ihnen diese Einladung? Erstellen Sie Ihre eigene digitale Einladung mit", "Понравилось приглашение? Создайте своё цифровое приглашение с", "Vous aimez cette invitation ? Créez la vôtre avec", "¿Te gusta esta invitación? Crea la tuya con"], "yerel": ["en-GB", "de-DE", "ru-RU", "fr-FR", "es-ES"]};
   const SOZ_MAP = new Map(SOZ.concat(SOZ_ETIKET).map(r => [r[0], r.slice(1)]));
-  const PRO_TASARIM_ID = ["bordo", "galeri", "dantel", "avize", "kugu", "bahce", "yildiz", "ortanca", "kabin", "mavimuhur"];
+  const PRO_TASARIM_ID = ["bordo", "galeri", "dantel", "avize", "kugu", "bahce", "yildiz", "ortanca", "kabin", "mavimuhur", "kinaperde"];
   // Davetiyenin dili: "" (Türkçe) ya da DILLER'den biri; yalnızca Premium tasarımlarda
   const dilOf = d => !!d && DILLER.includes(d.dil) && PRO_TASARIM_ID.includes(d.tasarim) ? d.dil : "";
   const enMi = d => !!dilOf(d);
@@ -1189,13 +1190,81 @@
     </div>`;
   }
 
+  // ---- Kadife Perde (Kına, Premium): kadife perdeli açılış; açık bordo zarftan çıkan mühürlü kağıt, inciler, plaka kart, kemer ve oval çerçeveler, püsküllü monogram (görseller /tasarim/kinaperde/) ----
+  // İki fotoğraf alanı: kemer çerçeve (0) ve oval çerçeve (1). Fotoğraf yoksa kadife zeminde mühür görünür
+  const KP = "/tasarim/kinaperde/";
+  const kpIlk = s => String(s || "").trim().split(/\s+/)[0] || "";
+  // Türkçe ilgi eki: Aslı’nın, Ayşe’nin, Selim’in, Gül’ün, Duru’nun
+  function kpIn(s) {
+    s = String(s || "").trim(); if (!s) return "";
+    const k = s.toLocaleLowerCase("tr-TR"), sesli = k.match(/[aıoueiöü]/g), son = sesli ? sesli[sesli.length - 1] : "e";
+    const u = { a: "ı", ı: "ı", o: "u", u: "u", e: "i", i: "i", ö: "ü", ü: "ü" }[son];
+    return `${s}’${/[aıoueiöü]$/.test(k) ? "n" : ""}${u}n`;
+  }
+  const KP_TUR = { "Kına": ["Kına Gecesi’ne", "Kına Gecesi", "Kına mekanını"], "Düğün": ["Düğününe", "Düğün Töreni", "Düğün mekanını"], "Nişan": ["Nişanına", "Nişan Töreni", "Nişan mekanını"], "Söz": ["Söz Törenine", "Söz Töreni", "Tören mekanını"] };
+  const kpTur = tur => KP_TUR[tur] || ["Davetine", "Davet", "Mekânı"];
+  // Kına gecesi gelinindir: yalnızca gelinin adı; diğer törenlerde iki isim
+  const kpKimE = (d, oz, tur) => { const g = kpIlk(d.gelin) || (oz ? "İsim" : "Gelin"), dm = kpIlk(d.damat); return tur === "Kına" || oz || !dm ? esc(kpIn(g)) : `${esc(g)} &amp; ${esc(kpIn(dm))}`; };
+  function kpKapak(d, kart) {
+    const oz = ozelMi(d.tur || "Düğün"), tur = d.tur || "Düğün", t = kpTur(tur);
+    return `<div class="kp-kapak${kart ? " kp-kart" : ""}">
+      <div class="sahne kp-perde"><i class="kp-y sol"><b></b></i><i class="kp-y sag"><b></b></i><img class="kp-avize" src="${KP}avize.webp" alt=""></div>
+      <div class="kp-yazi"><div class="kp-kad mm-fit"><span>${kpKimE(d, oz, tur)}</span><span>${esc(t[0])}</span></div>
+      <div class="kp-dav">DAVETLİSİNİZ</div><div class="kp-ip">Davetiyeyi açmak için tıklayınız.</div></div></div>`;
+  }
+  function kpHtml(d, ek, oz, tur) {
+    const t0 = hedef(d), t = kpTur(tur);
+    const F = Array.isArray(d.fotolar) ? d.fotolar : [];
+    // Fotoğraf yoksa temaya uygun görsellerden biri (aynı davetiyede her açılışta aynı görsel; iki çerçeve farklı görsel)
+    const KP_ORNEK = ["fener", "mumlar", "tepsi"], h0 = [...String(d.slug || d.gelin || "")].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    const ornekAd = i => KP_ORNEK[(h0 + i * (1 + (h0 % 2))) % 3];
+    const foto = i => ` style="background-image:url('${gecerliFoto(F[i]) ? esc(F[i]).replace(/'/g, "%27") : `${KP}ornek-${ornekAd(i)}.webp`}')"`;
+    const gelinAd = d.gelin || (oz ? "İsim" : "Gelin"), damatAd = d.damat || "";
+    const saatVar = /^\d{1,2}[:.]\d{2}$/.test(String(d.saat || "").trim());
+    const saat = saatVar ? String(d.saat).trim().replace(".", ":") : "";
+    const tarih = t0 ? uzunTarih(d).toLocaleUpperCase(yerel()) : "";
+    const yerVar = d.mekan || d.adres || d.konum;
+    const mono = oz || !kpIlk(damatAd) ? ilk(gelinAd) : `${ilk(gelinAd)}${ilk(damatAd)}`;
+    const satirlar = String(d.program || "").split(/\n|\s\|\s/).map(l => l.trim()).filter(Boolean);
+    const program = satirlar.map(l => { const m = l.match(/^(\d{1,2}[:.]\d{2})\s*(.*)$/); return `<li><b>${esc(m ? m[1].replace(".", ":") : "")}</b><span>${esc(m ? m[2] : l)}</span></li>`; }).join("");
+    const P = (x, y, w, ic, cls) => `<div class="kp-el${cls ? " " + cls : ""}" style="left:${(x / 7).toFixed(3)}%;top:${(y / 7).toFixed(3)}cqw;width:${(w / 7).toFixed(3)}%">${ic}</div>`;
+    const im = (ad, cls) => `<img${cls ? ` class="${cls}"` : ""} src="${KP}${ad}.webp" alt="" decoding="async">`;
+    return `<div class="inv t-kinaperde koleksiyon">
+      <section class="hero kp-giris"><div class="kp-sahne">
+        <i class="kp-gol" style="left:47%;top:20cqw;width:66%;height:74cqw"></i><i class="kp-gol" style="left:-24%;top:86cqw;width:74%;height:63cqw"></i>
+        <i class="kp-gol" style="left:37%;top:133cqw;width:63%;height:74cqw"></i><i class="kp-gol" style="left:-9%;top:206cqw;width:80%;height:80cqw"></i>
+        ${P(-170, -6, 420, im("inci-sol", "kp-inci"), "kp-dus")}${P(450, -6, 420, im("inci-sag", "kp-inci s2"), "kp-dus")}
+        ${P(95, 255, 505, `${im("zarf-acik")}<div class="kp-klip"><div class="kp-kagit">${im("kagit-muhur")}<div class="kp-ky mm-fit"><p class="s">${kpKimE(d, oz, tur)}</p><p class="s">${esc(t[1])}</p><p class="std">Save The Date</p></div></div></div>${im("zarf-on", "kp-on")}${im("buket-kisa", "kp-buket")}`, "kp-zarf")}
+        ${P(5, 465, 165, im("buket-uzun"), "kp-solb")}
+        ${P(270, 757, 392, `${im("plaka-kart")}<div class="kp-py mm-fit">${d.mekan ? `<p class="mk">${esc(d.mekan)}</p>` : ""}${tarih || saat ? `<p class="tr">${tarih ? `<span>${esc(tarih)}</span>` : ""}${saat ? `<span>${esc(saat)}</span>` : ""}</p>` : ""}${d.adres ? `<p class="ad">${esc(d.adres)}</p>` : ""}</div>`, "kp-plaka")}
+        ${P(598, 722, 138, im("inci-cicegi"))}
+        ${P(-25, 975, 320, `<div class="kp-ft kemer"${foto(0)}></div>${im("kemer-cerceve-ortanca", "kp-ust")}`)}
+        ${yerVar ? `<a class="kp-harita" href="${esc(haritaLinki(d))}" target="_blank" rel="noopener">${esc(t[2])} haritada görmek için tıklayınız</a>` : ""}
+        ${P(375, 1262, 190, im("inci-sag", "kp-inci"))}
+        ${P(202, 1448, 371, `${im("yuvarlak-kart-puskul")}<div class="kp-mono"><b>${esc(mono)}</b></div>`)}
+        ${P(20, 1647, 295, `<div class="kp-ft oval"${foto(1)}></div>${im("oval-cerceve", "kp-ust")}`)}
+      </div></section>
+      ${d.not ? `<section class="kp-not"><p>${esc(d.not)}</p>${d.aile ? `<p class="kp-aile">${esc(d.aile)}</p>` : ""}</section>` : d.aile ? `<section class="kp-not"><p class="kp-aile">${esc(d.aile)}</p></section>` : ""}
+      ${t0 ? `<section class="kp-sayac"><h3>Geri Sayım</h3><div class="cd" data-t="${t0.getTime()}"></div>
+        ${t0.getTime() > Date.now() ? `<div class="takvim"><span>Takvime ekleyin</span><a class="ibtn" href="${esc(googleTakvim(d))}" target="_blank" rel="noopener">Google</a><button type="button" class="ibtn" data-ics>Apple / Diğer</button></div>` : ""}</section>` : ""}
+      ${program ? `<section class="kp-prog"><h3>Program Akışı</h3><ol>${program}</ol></section>` : ""}
+      ${d.kiyafet ? `<section class="kp-not"><p>${esc(d.kiyafet)}</p></section>` : ""}
+      ${katilimBlok(d, "Katılım Formu")}
+      ${hediyeBlok(d, tur)}
+      ${defterBlok(d, ek, tur)}
+      ${fotoBlok(d)}
+      <section class="kp-son"><h3>Teşekkür Ederiz</h3><p class="kp-cift">${oz || !damatAd ? esc(gelinAd) : `${esc(kpIlk(gelinAd))} &amp; ${esc(kpIlk(damatAd))}`}</p><img src="${KP}muhur.webp" alt="" loading="lazy"></section>
+      <footer>${imzaLink(d)}</footer>
+    </div>`;
+  }
+
   function html(d, ek) {
     ek = ek || {};
     const t = TASARIMLAR.find(x => x.id === d.tasarim) || TASARIMLAR[0];
     const tur = UST[d.tur] ? d.tur : "Düğün";
     const oz = ozelMi(tur);
     const dil = dilOf(d); DIL = dil;
-    const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : t.id === "avize" ? avizeHtml(d, ek, oz, tur) : t.id === "kugu" ? kuguHtml(d, ek, oz, tur) : t.id === "bahce" ? bahceHtml(d, ek, oz, tur) : t.id === "yildiz" ? yildizHtml(d, ek, oz, tur) : t.id === "ortanca" ? ortancaHtml(d, ek, oz, tur) : t.id === "kabin" ? kabinHtml(d, ek, oz, tur) : t.id === "mavimuhur" ? mmHtml(d, ek, oz, tur) : "";
+    const pro = t.id === "bordo" ? bordoHtml(d, ek, oz, tur) : t.id === "galeri" ? galeriHtml(d, ek, oz, tur) : t.id === "dantel" ? dantelHtml(d, ek, oz, tur) : t.id === "avize" ? avizeHtml(d, ek, oz, tur) : t.id === "kugu" ? kuguHtml(d, ek, oz, tur) : t.id === "bahce" ? bahceHtml(d, ek, oz, tur) : t.id === "yildiz" ? yildizHtml(d, ek, oz, tur) : t.id === "ortanca" ? ortancaHtml(d, ek, oz, tur) : t.id === "kabin" ? kabinHtml(d, ek, oz, tur) : t.id === "mavimuhur" ? mmHtml(d, ek, oz, tur) : t.id === "kinaperde" ? kpHtml(d, ek, oz, tur) : "";
     DIL = "";
     if (pro) return dil ? cevir(pro, dil) : pro;
     // Cinzel gibi büyük harf yazılarda Türkçe "i" noktasız görünmesin: isim tr-TR büyük harfe çevrilir
@@ -1367,6 +1436,7 @@
     if ((d.tasarim || "") === "ortanca") return ortancaKapak(d, true);
     if ((d.tasarim || "") === "kabin") return kabinKapak(d, true);
     if ((d.tasarim || "") === "mavimuhur") return mmKapak(d, true);
+    if ((d.tasarim || "") === "kinaperde") return kpKapak(d, true);
     if ((d.tasarim || "") === "bordo") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
       return `<div class="a-kapak b-akapak"><div class="a-kad">${oz ? esc(ilk(d.gelin)) : `${esc(ilk(d.gelin))} &amp; ${esc(ilk(d.damat))}`}</div><small>Açmak için dokunun</small></div>`; }
     if ((d.tasarim || "") === "bahce") { const ilk = s => String(s || "").trim().split(/\s+/)[0] || ""; const oz = ozelMi(d.tur || "Düğün");
@@ -1391,5 +1461,5 @@
     while (A.length && !A[A.length - 1]) A.pop(); return A;
   }
   function fotoBosalt(F, i) { const A = F.slice(); A[i] = ""; while (A.length && !A[A.length - 1]) A.pop(); return A; }
-  window.Lavie = { fotoYerlestir, fotoBosalt, AV_RENKLER, AV_VARSAYILAN, kapakHtml, ortancaKapak, kabinKapak, mmKapak, sigdir, cevir, enMi, dilOf, DILLER, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
+  window.Lavie = { fotoYerlestir, fotoBosalt, AV_RENKLER, AV_VARSAYILAN, kapakHtml, ortancaKapak, kabinKapak, mmKapak, kpKapak, sigdir, cevir, enMi, dilOf, DILLER, ORNEK_PROGRAM, TASARIMLAR, SECILEBILIR, DUGUN_SECILEBILIR, PRO_SECILEBILIR, OZEL_SECILEBILIR, TURLER, DUGUN_TURLER, OZEL_TURLER, TUM_TURLER, ozelMi, adlar, ORNEK_OZEL, UST, YAZILAR, KATILIM_NOTLARI, esc, ciz, uzunTarih, fotoHazirla, ibanGecerli, ibanTemiz, ibanYaz };
 })();

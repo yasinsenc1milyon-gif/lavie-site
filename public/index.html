@@ -1210,12 +1210,12 @@ function proGaleriCiz(){
   const tur = L.DUGUN_TURLER.includes(S.tur) ? S.tur : "Nişan";
   const yakinda = Array.from({ length: Math.max(0, 5 - liste.length) }, () => `<div class="tk yakinda" aria-hidden="true"><div class="kap"><div class="ykn"><span>✦</span><b>Çok yakında</b><small>Yeni Premium tasarım</small></div></div><div class="ad"><b>Çok yakında</b></div></div>`).join("");
   el.innerHTML = liste.map(t => `<div class="tk">
-    <a class="kap" href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(tur)}" target="_blank" rel="noopener" aria-label="${L.esc(t.ad)} canlı önizle"><div class="ekran" data-t="${t.id}"></div><span class="kap-ip">Önizlemek için dokunun</span></a>
+    <a class="kap" href="/d?c=ornek&amp;t=${t.id}&amp;tur=${encodeURIComponent(t.tur || tur)}" target="_blank" rel="noopener" aria-label="${L.esc(t.ad)} canlı önizle"><div class="ekran" data-t="${t.id}"></div><span class="kap-ip">Önizlemek için dokunun</span></a>
     <div class="ad"><b>${L.esc(t.ad)}</b><span>${A.PRO_PAKET.fiyat.toLocaleString("tr-TR")} TL</span></div>
     <div class="eylem"><button type="button" data-sec="${t.id}">Seç&nbsp;→</button></div>
   </div>`).join("") + yakinda;
-  el.querySelectorAll(".ekran").forEach(e => { const kp = L.kapakHtml && L.kapakHtml({ ...ORNEK, tasarim: e.dataset.t, tur, _kart: true }); if (kp) { e.innerHTML = kp; if (L.sigdir) { requestAnimationFrame(() => L.sigdir(e)); document.fonts && document.fonts.ready.then(() => L.sigdir(e)); } return; } try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
-  el.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; S.paket = "pro"; ciz(true); $("olustur").scrollIntoView(); });
+  el.querySelectorAll(".ekran").forEach(e => { const kp = L.kapakHtml && L.kapakHtml({ ...ORNEK, tasarim: e.dataset.t, tur: (L.TASARIMLAR.find(x => x.id === e.dataset.t) || {}).tur || tur, _kart: true }); if (kp) { e.innerHTML = kp; if (L.sigdir) { requestAnimationFrame(() => L.sigdir(e)); document.fonts && document.fonts.ready.then(() => L.sigdir(e)); } return; } try { L.ciz(e, { ...ORNEK, tasarim: e.dataset.t, tur, program: L.ORNEK_PROGRAM[tur] || ORNEK.program, _ornek: true }, async () => {}, { mesajlar: [] }); } catch (_) {} });
+  el.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => { S.tasarim = b.dataset.sec; S.paket = "pro"; const tt = L.TASARIMLAR.find(x => x.id === S.tasarim) || {}; if (tt.muzik) S.muzik = tt.muzik; ciz(true); $("olustur").scrollIntoView(); });
 }
 
 let FOTO = "", FOTOLAR = [];

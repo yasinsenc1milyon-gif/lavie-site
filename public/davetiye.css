@@ -1774,3 +1774,98 @@
 .mm-kapak.mm-kart .mm-kad{font-size:12cqw}
 .mm-kapak.mm-kart .mm-zarf{width:100%}
 .mm-kapak.mm-kart .mm-ip{font-size:4.2cqw;margin-top:3cqw}
+/* ===== Kadife Perde (Premium, kına): kadife perdeli açılış; bordo zeminde inciler, açık zarftan çıkan mühürlü kağıt, plaka kart, kemer ve oval çerçeveler, püsküllü monogram (görseller /tasarim/kinaperde/) ===== */
+.t-kinaperde{--bg:#4a0509;--bg2:rgba(255,235,230,.07);--fg:#f6ece6;--soft:#e2c4c1;--acc:#f3e3dc;--line2:rgba(255,225,220,.22);--kp-m:#8a0f18;--fn:"Pinyon Script",cursive;--fd:"Marcellus",serif;--ft:"Jost",sans-serif;background:#4a0509;color:var(--fg);overflow-x:clip}
+.t-kinaperde.koleksiyon section::before{display:none}
+.t-kinaperde img{display:block;max-width:none;height:auto}
+.t-kinaperde section{padding:10cqw 8cqw;overflow:visible;background:none}
+.t-kinaperde section+section{border-top:0}
+.t-kinaperde h3{font:400 12cqw/1.2 "Pinyon Script",cursive;letter-spacing:0;text-transform:none;color:#fff;margin:0 0 6cqw}
+.t-kinaperde p{color:var(--fg)}
+.t-kinaperde .hero.kp-giris{min-height:0;display:block;padding:0;overflow:hidden}
+.kp-sahne{position:relative;width:100%;aspect-ratio:700/2090;container-type:inline-size}
+.kp-el{position:absolute}
+.kp-el>img{width:100%}
+.kp-gol{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(246,200,200,.3),rgba(236,170,175,.18) 55%,rgba(236,170,175,0));pointer-events:none}
+.kp-inci{transform-origin:50% 0}
+.kp-zarf{aspect-ratio:909/1105;z-index:2}
+.kp-zarf>img{position:absolute;left:0;width:100%}
+.kp-zarf>img:first-child{top:0}
+.kp-klip{position:absolute;left:0;right:0;top:-22%;bottom:1.5%;overflow:hidden}
+.kp-kagit{position:absolute;left:15%;width:70%;top:32.4%}
+.kp-kagit>img{width:100%}
+.kp-ky{position:absolute;left:8%;right:8%;top:19%;height:42%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;text-align:center;overflow:hidden}
+.kp-ky p{margin:0;color:var(--kp-m)}
+.kp-ky .s{font:400 5.4cqw/1.15 "Pinyon Script",cursive;white-space:nowrap}
+.kp-ky .std{margin-top:1.1cqw;font:400 2.4cqw/1 "Marcellus",serif;letter-spacing:.08em;text-transform:uppercase}
+.kp-zarf .kp-on{bottom:0}
+.kp-zarf .kp-buket{left:34%!important;top:59%;width:32%!important}
+.kp-solb{z-index:3}
+.kp-plaka{z-index:2}
+.kp-py{position:absolute;left:12%;right:12%;top:15%;bottom:13%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;text-align:center;overflow:hidden}
+.kp-py p{margin:0;color:var(--kp-m)}
+.kp-py .mk{font:400 5.7cqw/1.1 "Pinyon Script",cursive}
+.kp-py .tr{font:400 3.3cqw/1.3 "Marcellus",serif;display:flex;flex-direction:column}
+.kp-py .ad{font:400 2.4cqw/1.5 "Marcellus",serif}
+.kp-ft{position:absolute;overflow:hidden;background:radial-gradient(circle at 40% 35%,#8d1a24,#3d0207 75%) center/cover no-repeat;display:grid;place-items:center}
+.kp-ft.kemer{left:29.6%;width:57.5%;top:24.9%;height:64.6%;border-radius:40% 40% 0 0/22% 22% 0 0}
+.kp-ft.oval{left:25%;width:50%;top:22.8%;height:54.2%;border-radius:50%}
+.kp-el .kp-ust{position:relative}
+.kp-harita{position:absolute;left:38.6%;width:57.1%;top:177.1cqw;z-index:3;text-align:center;font:400 2.55cqw/1.25 "Marcellus",serif;color:#fff;text-decoration:none}
+.kp-harita:hover,.kp-harita:focus-visible{text-decoration:underline}
+.kp-mono{position:absolute;left:1.2%;width:86%;top:1.8%;height:51.6%;display:grid;place-items:center;padding-top:1.4cqw;container-type:inline-size}
+.kp-mono b{font:400 42cqw/1 "Pinyon Script",cursive;white-space:nowrap;color:#4b0208;text-shadow:1px 1px 0 rgba(255,255,255,.6),-1px -1px 0 rgba(0,0,0,.25),0 4px 10px rgba(60,0,5,.35)}
+.kp-not{text-align:center}
+.kp-not p{margin:0 auto;max-width:30em;font:400 4.4cqw/1.6 "Cormorant Garamond",serif;font-style:italic}
+.kp-not .kp-aile{margin-top:4cqw;font:400 3.6cqw/1.4 "Marcellus",serif;font-style:normal;letter-spacing:.06em;color:var(--soft)}
+.t-kinaperde .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4cqw;max-width:84cqw;margin:0 auto}
+.t-kinaperde .cd div{border:1px solid rgba(255,225,220,.28);background:rgba(255,235,230,.06);padding:3.4cqw 0;border-radius:2cqw}
+.t-kinaperde .cd b{font:400 9cqw/1.1 "Marcellus",serif;color:#fff}
+.t-kinaperde .cd small{font:400 2.6cqw "Jost",sans-serif;letter-spacing:.12em;color:var(--soft)}
+.t-kinaperde .takvim{margin-top:6cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw}
+.t-kinaperde .takvim span{flex-basis:100%;font-size:3.6cqw;color:var(--soft)}
+.t-kinaperde .ibtn{border-radius:99px;border-color:rgba(255,235,230,.6);color:#fff;font-family:"Jost",sans-serif}
+.t-kinaperde .ibtn.solid{background:#f3e3dc;border-color:#f3e3dc;color:#4a0509}
+.kp-prog ol{list-style:none;margin:0 auto;padding:0;max-width:72cqw;display:grid;gap:3.4cqw}
+.kp-prog li{display:grid;grid-template-columns:22cqw minmax(0,1fr);gap:4cqw;align-items:baseline;text-align:left;padding-bottom:3cqw;border-bottom:1px solid rgba(255,225,220,.18)}
+.kp-prog li::before,.kp-prog li::after{display:none}
+.kp-prog li b{font:400 4.6cqw "Marcellus",serif;color:#fff;text-align:right}
+.kp-prog li span{font:400 4.2cqw/1.35 "Cormorant Garamond",serif;color:var(--fg)}
+.t-kinaperde input,.t-kinaperde select,.t-kinaperde textarea{background:rgba(255,240,236,.95);border:0;border-radius:2cqw;padding:3cqw;font:16px "Jost",sans-serif;color:#3a0306}
+.t-kinaperde .rsvp-ok,.t-kinaperde .iban-no,.t-kinaperde .hnot{color:var(--fg)}
+.t-kinaperde .knot{color:var(--soft)}
+.t-kinaperde .kp-son{text-align:center;padding:14cqw 6cqw 10cqw!important;background:radial-gradient(55% 50% at 50% 55%,rgba(246,200,200,.3),rgba(236,170,175,.12) 60%,rgba(236,170,175,0))}
+.kp-son h3{font-size:12.5cqw;margin-bottom:3cqw}
+.t-kinaperde .kp-son .kp-cift{margin:0;font:500 9.5cqw/1.2 "Playfair Display",serif;color:#3a0306;text-shadow:0 1px 0 rgba(255,210,210,.25),0 6px 16px rgba(0,0,0,.35)}
+.kp-son img{width:9cqw;margin:6cqw auto 0}
+.t-kinaperde footer{color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+  .kp-inci{animation:kpSalin 6s ease-in-out infinite alternate}.kp-inci.s2{animation-delay:-3s}
+  .kp-bekle .kp-kagit{transform:translateY(62%)}
+  .kp-bekle .kp-dus{transform:translateY(-110%)}
+  .kp-bekle .kp-zarf .kp-buket,.kp-bekle .kp-solb{opacity:0;transform:translateY(-4%) scale(.7)}
+  .kp-ac .kp-kagit{transition:transform 2.6s cubic-bezier(.3,.9,.25,1) .9s}
+  .kp-ac .kp-dus{transition:transform 2.2s cubic-bezier(.2,.8,.2,1)}
+  .kp-ac .kp-zarf .kp-buket,.kp-ac .kp-solb{transition:opacity 1.6s ease 2.4s,transform 1.6s ease 2.4s}
+}
+@keyframes kpSalin{from{rotate:-1.2deg}to{rotate:1.2deg}}
+/* Kadife Perde açılış ekranı (perde) ve vitrin kartı */
+.kp-kapak{position:absolute;inset:0;overflow:hidden;background:#4a0509;color:#fff;container-type:size}
+.kp-perde{position:absolute;inset:0;cursor:pointer}
+.kp-y{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;transition:transform 2.4s cubic-bezier(.7,0,.25,1)}
+.kp-y.sol{left:0}.kp-y.sag{right:0}
+.kp-y b{position:absolute;top:0;bottom:0;width:200%;background:url(/tasarim/kinaperde/perde-tam.webp) center top/100% 100% no-repeat}
+.kp-y.sol b{left:0}.kp-y.sag b{left:-100%}
+@container (max-aspect-ratio:1/1){.kp-y b{background-size:165% 100%}}
+.kp-avize{position:absolute;left:50%;top:9%;width:clamp(80px,17cqw,190px);translate:-50% 0;transform-origin:50% -40px;transition:opacity 1.2s}
+.kp-yazi{position:absolute;left:50%;top:56%;width:min(92%,640px);translate:-50% -50%;display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;transition:opacity 1s}
+.kp-kad{display:flex;flex-direction:column;align-items:center;width:100%;font:400 clamp(2.4rem,9cqw,4.2rem)/1.25 "Pinyon Script",cursive;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35);white-space:nowrap;padding:0 .3em}
+.kp-dav{margin-top:5cqh;font:400 clamp(.95rem,3.6cqw,1.25rem)/1 "Jost",sans-serif;letter-spacing:.06em}
+.kp-ip{margin-top:9cqh;font:400 clamp(.9rem,3.2cqw,1rem)/1.3 "Cormorant Garamond",serif;font-size:1.05rem}
+@media (prefers-reduced-motion:no-preference){.kp-kapak:not(.kp-kart) .kp-avize{animation:kpAvize 5s ease-in-out infinite alternate}.kp-kapak:not(.kp-kart) .kp-ip{animation:kpNabiz 2.2s ease-in-out infinite}}
+@keyframes kpAvize{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes kpNabiz{50%{opacity:.45}}
+.kp-kapak.kp-kart .kp-y b{background-size:165% 100%}
+.kp-kapak.kp-kart .kp-kad{font-size:10cqw}
+.kp-kapak.kp-kart .kp-dav{font-size:3.6cqw}
+.kp-kapak.kp-kart .kp-ip{display:none}
