@@ -213,6 +213,11 @@ html,body{margin:0;background:#e9e6e3}
 .zarf.mm-acilis .ic{width:min(100%,560px);gap:0;padding:0 14px}
 .zarf.mm-acilis.acik .mm-zarf{transform:scale(1.12) translateY(-3%);opacity:0;transition:transform 1s ease,opacity 1s ease}
 .zarf.mm-acilis.acik .mm-ip{opacity:0}
+/* Gül Mühür: güllü mühürlü zarf ekranı kaplar; dokununca zarf yakınlaşıp kaybolur */
+.zarf.gm-acilis{background:#d3c7bb;transition:opacity 1.1s ease;touch-action:manipulation}
+.zarf.gm-acilis::after{display:none}
+.zarf.gm-acilis .gm-kic{transition:transform 1.1s ease,opacity 1.1s ease}
+.zarf.gm-acilis.acik .gm-kic{transform:translateY(-4%) scale(1.12);opacity:0}
 /* Deniz Kabuğu: kabuk mühürlü krem zarf ekranı kaplar; mühre dokununca zarf yakınlaşıp kaybolur */
 .zarf.kz-acilis{background:#e9e5df;transition:opacity 1.1s ease;touch-action:manipulation}
 .zarf.kz-acilis::after{display:none}
@@ -404,6 +409,10 @@ html,body{margin:0;background:#e9e6e3}
     zarf.innerHTML = `${window.Lavie.kpKapak(d, false)}<button class="ac" type="button" aria-label="Davetiyeyi aç" style="position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer"></button>`;
     document.body.classList.add("kp-bekle");
   } else
+  if (d.tasarim === "gulmuhur") {
+    zarf.classList.add("gm-acilis");
+    zarf.innerHTML = `${window.Lavie.gmKapak(d, false)}<i class="sahne" hidden></i><button class="ac" type="button" aria-label="Davetiyeyi aç" style="position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer"></button>`;
+  } else
   if (d.tasarim === "kabuk") {
     zarf.classList.add("kz-acilis");
     zarf.innerHTML = `${window.Lavie.kzKapak(d, false)}<i class="sahne" hidden></i><button class="ac" type="button" aria-label="Davetiyeyi aç" style="position:absolute;inset:0;opacity:0;border:0;background:none;cursor:pointer"></button>`;
@@ -519,7 +528,7 @@ html,body{margin:0;background:#e9e6e3}
       setTimeout(() => zarf.remove(), az ? 300 : 2600);
       return;
     }
-    if (d.tasarim === "bahce" || d.tasarim === "ortanca" || d.tasarim === "kabin" || d.tasarim === "mavimuhur" || d.tasarim === "kabuk") {
+    if (d.tasarim === "bahce" || d.tasarim === "ortanca" || d.tasarim === "kabin" || d.tasarim === "mavimuhur" || d.tasarim === "kabuk" || d.tasarim === "gulmuhur") {
       // Zarf yavaşça kaybolur, altından sütunlu davetiye görünür
       zarf.classList.add("acik", "bitti"); scrollTo(0, 0);
       setTimeout(() => { zarf.remove(); document.body.style.overflow = ""; }, az ? 300 : 1100);

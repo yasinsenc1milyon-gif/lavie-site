@@ -1963,3 +1963,95 @@
 @media (prefers-reduced-motion:no-preference){.kz-kapak:not(.kz-kart) .kz-muhur{animation:kzNabiz 2.6s ease-in-out infinite}.kz-kapak:not(.kz-kart) .kz-zad{animation:kzGel 1.6s .2s both ease}}
 @keyframes kzNabiz{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 1.2cqw rgba(255,255,255,.35),0 0 3cqw 1cqw rgba(255,255,255,.25)}}
 @keyframes kzGel{from{opacity:0;filter:blur(4px)}}
+/* ===== Gül Mühür (Premium): bordo güllü kırmızı mühürlü zarf; açık zarfta mektup, yırtık kâğıtlarda geri sayım ve detaylar, güllü kemerde harita, perdeli program, Dress Code (görseller /tasarim/gulmuhur/) ===== */
+.t-gulmuhur{font-variant-numeric:lining-nums;--bg:#e6ddd3;--bg2:#efe9e1;--fg:#4a3a33;--soft:#6b5a50;--acc:#7d1c24;--line2:rgba(125,28,36,.2);--fn:"Pinyon Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Cormorant Garamond",serif;background:linear-gradient(170deg,#c9bbae 0%,#e3dad0 22%,#efebe5 50%,#e4d8c8 78%,#d6c6ae 100%);color:var(--fg);overflow-x:clip}
+.t-gulmuhur.koleksiyon section::before{display:none}
+.t-gulmuhur img{display:block;max-width:100%;height:auto}
+.t-gulmuhur section{padding:12cqw 7cqw;overflow:visible;text-align:center;background:none}
+.t-gulmuhur section+section{border-top:0}
+.t-gulmuhur h3{font:400 12cqw/1.15 "Pinyon Script",cursive;letter-spacing:0;text-transform:none;color:#7d1c24;margin:0 0 6cqw}
+.t-gulmuhur p{color:var(--fg)}
+.t-gulmuhur .hero.gm-giris{min-height:0;display:flex;flex-direction:column;align-items:center;padding:14cqw 7cqw 8cqw;background:none}
+.gm-acik{position:relative;width:78cqw;margin:0 auto;container-type:inline-size;filter:drop-shadow(0 3cqw 4cqw rgba(80,50,40,.18))}
+.gm-acik>img{width:100%}
+.gm-mektup{position:absolute;left:18%;right:18%;top:8%;height:47%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5%;text-align:center;overflow:hidden}
+.gm-mektup .ust{font:600 3.2cqw/1 "Cormorant Garamond",serif;letter-spacing:.32em;text-transform:uppercase;color:#7d1c24;padding:0 0 1.6cqw .32em;border-bottom:1px solid rgba(125,28,36,.35);margin-bottom:4cqw;white-space:nowrap}
+.gm-mektup .ad{font:400 11cqw/1.05 "Pinyon Script",cursive;color:#7d1c24;white-space:nowrap}
+.gm-mektup .ve{font:400 7cqw/1 "Pinyon Script",cursive;color:#7d1c24;margin:.5cqw 0}
+.gm-mektup .tr{margin-top:auto;margin-bottom:3%;font:500 4cqw/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:#4a3a33;white-space:nowrap}
+.t-gulmuhur .gm-davet{margin:10cqw auto 0;max-width:76cqw;font:500 4.9cqw/1.55 "Cormorant Garamond",serif;color:#4a3a33}
+.gm-aile{margin:7cqw auto 0;width:84cqw;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:3cqw;align-items:center}
+.gm-aile b{font:600 4.4cqw/1.3 "Cormorant Garamond",serif;color:#7d1c24;overflow-wrap:break-word}
+.gm-aile i{font:400 10cqw/1 "Pinyon Script",cursive;color:#7d1c24;font-style:normal}
+.t-gulmuhur .gm-aile1{margin:7cqw auto 0;max-width:76cqw;font:600 4.4cqw/1.4 "Cormorant Garamond",serif;color:#7d1c24}
+.gm-sayac{padding-top:4cqw!important}
+.gm-yatay{position:relative;width:88cqw;margin:0 auto;container-type:inline-size}
+.gm-yatay>img{width:100%}
+.gm-yic{position:absolute;left:10%;right:10%;top:13%;bottom:14%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gm-yic h3{font-size:8.4cqw;margin:0 0 2cqw;white-space:nowrap}
+.t-gulmuhur .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;width:100%;max-width:none;margin:0}
+.t-gulmuhur .cd div{border:0;background:none;padding:0}
+.t-gulmuhur .cd b{font:500 9.6cqw/1.05 "Cormorant Garamond",serif;color:#4a3a33}
+.t-gulmuhur .cd small{display:block;margin-top:1cqw;font:600 2.7cqw "Cormorant Garamond",serif;letter-spacing:.16em;text-transform:uppercase;color:#7d1c24}
+.t-gulmuhur .takvim{margin-top:6cqw;display:flex;flex-wrap:wrap;justify-content:center;gap:2cqw}
+.t-gulmuhur .takvim span{flex-basis:100%;font:500 4cqw "Cormorant Garamond",serif;color:var(--soft)}
+.t-gulmuhur .ibtn{display:inline-flex;align-items:center;justify-content:center;min-height:10cqw;padding:0 4.6cqw;border:1px solid #7d1c24;border-radius:99px;background:none;color:#7d1c24;font:600 3.8cqw "Cormorant Garamond",serif;letter-spacing:.06em}
+.t-gulmuhur .ibtn.solid{background:#7d1c24;border-color:#7d1c24;color:#fbf4ea}
+.gm-detay{display:flex;flex-direction:column;align-items:center;padding-top:14cqw!important}
+.gm-kagit{position:relative;width:58cqw;margin:0 auto;container-type:inline-size}
+.gm-kagit>img{width:100%}
+.gm-dic{position:absolute;left:14%;right:12%;top:12%;bottom:14%;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;text-align:center}
+.gm-dic>div{display:flex;flex-direction:column;align-items:center;gap:3cqw;max-width:100%}
+.gm-dic img{width:17cqw}.gm-dic img.pin{width:13cqw}
+.gm-dic span{font:700 7.6cqw/1.15 "Cormorant Garamond",serif;color:#7d1c24;text-wrap:balance;overflow-wrap:break-word}
+.gm-kemer{position:relative;width:86cqw;margin:14cqw auto 0;container-type:inline-size}
+.gm-kemer>img{width:100%}
+.gm-harita{position:absolute;left:31%;width:41%;top:46%;height:26.7%;overflow:hidden;border-radius:1px;box-shadow:0 1.4cqw 4cqw rgba(60,30,20,.25);background:#efeae2}
+.gm-harita iframe{display:block;width:100%;height:100%;border:0}
+.t-gulmuhur .gm-adres{margin:5cqw auto 0;max-width:76cqw;font:500 4.3cqw/1.45 "Cormorant Garamond",serif;color:var(--soft)}
+.t-gulmuhur .gm-hlink{display:inline-block;margin:4cqw auto 0;max-width:80cqw;padding:1cqw;font:600 4.5cqw/1.35 "Cormorant Garamond",serif;color:#7d1c24;text-decoration:underline;text-underline-offset:.2em}
+.gm-prog{position:relative;overflow:hidden!important;padding:40cqw 6cqw 12cqw!important}
+.gm-perde{position:absolute;top:0;width:34cqw!important;pointer-events:none}
+.gm-perde.sol{left:-2cqw}.gm-perde.sag{right:-2cqw;transform:scaleX(-1)}
+.gm-prog h3{font-size:14cqw;margin-bottom:8cqw;position:relative}
+.t-gulmuhur .gm-prog ol{list-style:none;margin:0 auto;padding:0;max-width:none;width:84cqw;position:relative;display:grid;gap:4cqw}
+.t-gulmuhur .gm-prog ol::before{content:"";position:absolute;left:50%;top:4cqw;bottom:4cqw;border-left:1px dashed rgba(125,28,36,.4)}
+.t-gulmuhur .gm-prog li{display:grid;grid-template-columns:minmax(0,1fr) 19cqw minmax(0,1fr);align-items:center;gap:3.5cqw;padding:0;border:0;background:none;position:relative}
+.t-gulmuhur .gm-prog li::before,.t-gulmuhur .gm-prog li::after{display:none}
+.t-gulmuhur .gm-prog li b{font:500 6.4cqw/1 "Cormorant Garamond",serif;letter-spacing:0;color:#7d1c24;text-align:right}
+.gm-pi{width:19cqw;height:19cqw;border-radius:50%;background:#f3efe4;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(90,60,40,.15);border:1px solid rgba(125,28,36,.18)}
+.gm-pi img{width:13cqw;max-height:12cqw;object-fit:contain}
+.gm-pt{font:500 4.4cqw/1.25 "Cormorant Garamond",serif;color:#4a3a33;text-align:left;overflow-wrap:break-word}
+.gm-prog li.sag b{order:3;text-align:left}.gm-prog li.sag .gm-pi{order:2}.gm-prog li.sag .gm-pt{order:1;text-align:right}
+.gm-dress{display:grid;grid-template-columns:minmax(0,1fr) 34cqw minmax(0,1fr);align-items:center;gap:3cqw;margin-top:10cqw}
+.gm-dress>img{width:26cqw;justify-self:end}.gm-dress>img:last-child{width:27cqw;justify-self:start}
+.gm-dk small{display:block;font:600 3.1cqw/1 "Cormorant Garamond",serif;letter-spacing:.26em;text-transform:uppercase;color:#4a3a33}
+.gm-dk .mm-fit{height:13cqw;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gm-dk span{font:400 10cqw/1.1 "Pinyon Script",cursive;color:#7d1c24}
+.gm-kat{padding-top:14cqw!important}
+.gm-kat h3{font-size:11cqw;margin-bottom:4cqw;white-space:nowrap}
+.t-gulmuhur .gm-kat .knot{max-width:70cqw;margin:0 auto 7cqw;font:500 4.4cqw/1.45 "Cormorant Garamond",serif}
+.gm-form{width:84cqw;margin:0 auto;padding:6cqw 5cqw;background:rgba(243,239,228,.78);border-radius:1.4cqw;text-align:left;box-shadow:0 2cqw 6cqw rgba(90,60,40,.12)}
+.t-gulmuhur form{gap:4cqw}
+.t-gulmuhur input,.t-gulmuhur select,.t-gulmuhur textarea{background:#fffdf8;border:1px solid rgba(125,28,36,.25);border-radius:1.2cqw;padding:3cqw;font:16px "Cormorant Garamond",serif;color:#4a3a33}
+.t-gulmuhur form .ibtn.solid{justify-self:center}
+.t-gulmuhur .rsvp-ok,.t-gulmuhur .iban-no{color:var(--fg)}
+.t-gulmuhur .foto-pay h3,.t-gulmuhur .hediye h3,.t-gulmuhur .defter h3{font-size:12cqw}
+.t-gulmuhur .iban-kutu,.t-gulmuhur .mesaj{background:rgba(243,239,228,.75);border-color:rgba(125,28,36,.2)}
+.gm-son{padding:10cqw 7cqw 16cqw!important}
+.gm-son img{width:46cqw!important;margin:0 auto 3cqw}
+.gm-son h3{margin:0;font-size:12cqw}
+.t-gulmuhur .gm-son p{margin:2cqw 0 0;font:600 3.6cqw/1.3 "Cormorant Garamond",serif;letter-spacing:.2em;text-transform:uppercase;color:#7d1c24}
+.t-gulmuhur footer{color:var(--soft)}
+/* Gül Mühür açılış ekranı ve vitrin kartı: bej zeminde isimler, güllü mühürlü zarf, "Açmak için tıklayınız" */
+.gm-kapak{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,#ad9a8c 0%,#d3c7bb 40%,#e9e5de 65%,#c8b69c 100%);display:grid;place-items:center;container-type:inline-size}
+.gm-kic{width:min(92cqw,560px,72vh);display:flex;flex-direction:column;align-items:center;container-type:inline-size}
+.gm-kad{position:relative;z-index:1;width:88%;height:17cqw;margin:0 0 -5cqw 6%;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 12cqw/1.2 "Pinyon Script",cursive;color:#8d1c24;white-space:nowrap}
+.gm-zarf{position:relative;width:100%}
+.gm-zarf img{display:block;width:100%;height:auto}
+.gm-muhur{position:absolute;left:49.9%;top:68.1%;width:10.6%;aspect-ratio:1;translate:-50% -55%;display:grid;place-items:center;font:400 4.2cqw/1 "Pinyon Script",cursive;color:#5a0d12;text-shadow:0 1px 0 rgba(255,160,150,.35);white-space:nowrap}
+.gm-kip{margin-top:4cqw;font:500 4.4cqw/1.2 "Cormorant Garamond",serif;letter-spacing:.08em;text-transform:uppercase;color:#8d1c24}
+.gm-kart .gm-kic{width:96cqw}
+.gm-kart .gm-kip{font-size:4cqw}
+@media (prefers-reduced-motion:no-preference){.gm-kapak:not(.gm-kart) .gm-kip{animation:gmNabiz 2.4s ease-in-out infinite}.gm-kapak:not(.gm-kart) .gm-kad{animation:kzGel 1.6s .2s both ease}}
+@keyframes gmNabiz{50%{opacity:.45}}
