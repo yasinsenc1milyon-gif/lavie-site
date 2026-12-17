@@ -892,7 +892,7 @@
       </section>` : ""}
       ${t0 || saat || yerVar ? `<section class="y-det">
         ${yildizcik(6, 94)}
-        <div class="y-stage"><img class="y-tree y-tl" src="${YG}tree-l.webp" alt="" loading="lazy" decoding="async"><img class="y-tree y-tr" src="${YG}tree-r.webp" alt="" loading="lazy" decoding="async">
+        <div class="y-stage"><img class="y-tree y-tl" src="${YG}tree-l.webp" alt="" loading="lazy" decoding="async"><img class="y-tree y-tr" src="${YG}tree-r.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl1" src="${YG}flower-b.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fl2" src="${YG}flower-a.webp" alt="" loading="lazy" decoding="async">
         <div class="y-oval"><img src="${YG}oval-frame.webp" alt="" loading="lazy" decoding="async"><div class="y-in"><h3>Detaylar</h3>
           ${t0 ? `<div class="y-row">${ikon.tarih}<b data-yfit>${esc(uzunTarih(d).toLocaleUpperCase(yerel()))}</b></div>` : ""}
           ${saat ? `<div class="y-row">${ikon.saat}<b data-yfit>${esc(saat)}</b></div>` : ""}
@@ -902,9 +902,7 @@
         ${gom ? `<div class="y-map"><iframe src="${esc(gom)}" loading="lazy" title="Konum haritası" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ""}
         ${d.kiyafet ? `<p class="y-kiyafet">${esc(d.kiyafet)}</p>` : ""}
       </section>` : ""}
-      ${kagit ? `<img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
-      <section class="y-prog"><img class="y-pnl y-pt" src="${YG}panel-top.webp" alt="" loading="lazy" decoding="async"><img class="y-pnl y-pb" src="${YG}panel-bot.webp" alt="" loading="lazy" decoding="async"><div class="y-wheel"><img class="y-hil y-ha" src="${YG}hilal-a.webp" alt="" loading="lazy" decoding="async"><img class="y-hil y-hb" src="${YG}hilal-b.webp" alt="" loading="lazy" decoding="async"><img class="y-rd" src="${YG}ring-disc.webp" alt="" loading="lazy" decoding="async"><div class="y-win">${kagit}</div><h3>Program</h3></div></section>` : ""}
-      <img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
+      ${kagit ? `<section class="y-prog"><img class="y-pnl y-pt" src="${YG}panel-top.webp" alt="" loading="lazy" decoding="async"><img class="y-pnl y-pb" src="${YG}panel-bot.webp" alt="" loading="lazy" decoding="async"><div class="y-wheel"><img class="y-hil y-ha" src="${YG}hilal-a.webp" alt="" loading="lazy" decoding="async"><img class="y-hil y-hb" src="${YG}hilal-b.webp" alt="" loading="lazy" decoding="async"><img class="y-rd" src="${YG}ring-disc.webp" alt="" loading="lazy" decoding="async"><div class="y-win">${kagit}</div><h3>Program</h3></div></section>` : ""}
       ${katilim}
       ${ekBol(fotoBlok(d, "Fotoğraf") + hediyeBlok(d, tur) + defterBlok(d, ek, tur))}
       <section class="y-end"><h3>Teşekkür Ederiz</h3><p data-yfit>${adlar}</p><div class="y-shine"></div></section>

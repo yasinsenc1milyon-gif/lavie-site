@@ -1347,6 +1347,9 @@
 .t-yildiz .y-tl{left:-14cqw;top:-4cqw;width:44cqw;--s:7.5s}
 .t-yildiz .y-tr{right:-12cqw;top:8cqw;width:41cqw;--s:6.6s;--sw:-1}
 .t-yildiz .y-fl{position:absolute;z-index:4;pointer-events:none;animation:yCicek var(--s,6s) ease-in-out infinite}
+.t-yildiz .y-stage .y-fl{z-index:2}
+.t-yildiz .y-fl1{left:-11cqw;top:40cqw;width:31cqw;--s:6.4s}
+.t-yildiz .y-fl2{right:-9cqw;top:3cqw;width:27cqw;--s:7.1s;--sw:-1}
 .t-yildiz .y-fa{left:-7cqw;top:24cqw;width:36cqw;--s:6.2s}
 .t-yildiz .y-fb{right:-7cqw;bottom:26cqw;width:38cqw;--s:7.2s;--sw:-1}
 .t-yildiz .y-oval{position:relative;width:84cqw;margin:0 auto;z-index:3}
