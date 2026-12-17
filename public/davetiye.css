@@ -1870,7 +1870,7 @@
 .kp-kapak.kp-kart .kp-dav{font-size:3.6cqw}
 .kp-kapak.kp-kart .kp-ip{display:none}
 /* ===== Deniz Kabuğu (Premium): kabartma deniz kabuğu mühürlü krem zarf; bej kağıtta kabuk çelenkli monogram, ataşlı çift çerçeve, ikonlu program, incili oval detaylar (görseller /tasarim/kabuk/) ===== */
-.t-kabuk{--bg:#f1eee9;--bg2:#e9e1d8;--fg:#2f2925;--soft:#6d625a;--acc:#4a403a;--line2:rgba(60,45,35,.18);--fn:"Pinyon Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Jost",sans-serif;background:#f1eee9 url(/tasarim/kabuk/kagit.webp) 0 0/320px;color:var(--fg);overflow-x:clip}
+.t-kabuk{font-variant-numeric:lining-nums;--bg:#f1eee9;--bg2:#e9e1d8;--fg:#2f2925;--soft:#6d625a;--acc:#4a403a;--line2:rgba(60,45,35,.18);--fn:"Pinyon Script",cursive;--fd:"Cormorant Garamond",serif;--ft:"Jost",sans-serif;background:#f1eee9 url(/tasarim/kabuk/kagit.webp) 0 0/320px;color:var(--fg);overflow-x:clip}
 .t-kabuk.koleksiyon section::before{display:none}
 .t-kabuk img{display:block;max-width:100%;height:auto}
 .t-kabuk section{padding:12cqw 7cqw;overflow:visible;text-align:center}
@@ -1881,7 +1881,7 @@
 .kz-celenk{position:relative;width:46cqw;margin:0 auto;container-type:inline-size}
 .kz-celenk>img{width:100%}
 .kz-mono{position:absolute;inset:0;display:grid;place-items:center}
-.kz-mono b{position:absolute;font:400 15cqw/1 "Pinyon Script",cursive;color:#4a3f38;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.kz-mono b{position:absolute;font:400 19cqw/1 "Pinyon Script",cursive;color:#4a3f38;text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .kz-mono .m1{left:40%;top:43%;translate:-50% -50%}.kz-mono .m2{left:57%;top:56%;translate:-50% -50%}.kz-mono .m1.tek{left:50%;top:50%;font-size:22cqw}
 .kz-isim{margin:9cqw 0 0;width:100%;height:20cqw;display:flex;align-items:center;justify-content:center;overflow:hidden;font:400 14.5cqw/1.2 "Pinyon Script",cursive;color:#3b322c;white-space:nowrap;
   text-shadow:1px 1px 0 rgba(255,255,255,.85),-1px -1px 1px rgba(60,40,30,.25),0 3px 6px rgba(60,40,30,.25)}
@@ -1890,7 +1890,7 @@
 .t-kabuk .kz-davet{margin:12cqw auto 0;max-width:68cqw;font:500 4.3cqw/1.5 "Cormorant Garamond",serif;color:#3b322c}
 .t-kabuk .kz-aile{margin:4cqw auto 0;max-width:72cqw;font:italic 400 4.2cqw/1.4 "Cormorant Garamond",serif;color:var(--soft)}
 .kz-sayac{padding-top:16cqw!important}
-.kz-sayac h3{font-size:10.5cqw;margin-bottom:3cqw}
+.kz-sayac h3{font-size:9.6cqw;margin-bottom:3cqw;white-space:nowrap}
 .t-kabuk .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:80cqw;margin:0 auto}
 .t-kabuk .cd div{border:0;background:none;padding:0;position:relative}
 .t-kabuk .cd div+div::before{content:":";position:absolute;left:0;top:-.4cqw;transform:translateX(-50%);width:auto;height:auto;background:none;font:300 9.5cqw/1 "Jost",sans-serif;color:var(--fg);opacity:1}
@@ -1955,11 +1955,11 @@
 .kz-kart .kz-zsahne{width:300%}
 .kz-zimg{position:absolute;inset:0;width:100%;height:100%}
 .kz-zad{position:absolute;left:50%;top:35%;translate:-50% -50%;width:min(44cqw,92vw);height:min(9cqw,24vw);display:flex;align-items:center;justify-content:center;overflow:hidden;
-  font:400 min(4.6cqw,13vw)/1.2 "Pinyon Script",cursive;white-space:nowrap;color:#e2dbd3;
-  text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(90,70,60,.32),1px 0 0 rgba(90,70,60,.12),-1px 0 0 rgba(255,255,255,.6)}
+  font:400 min(4.6cqw,13vw)/1.2 "Pinyon Script",cursive;white-space:nowrap;color:#d9d1c8;
+  text-shadow:0 1px 0 rgba(255,255,255,.95),0 -1px 0 rgba(90,70,60,.42),1px 0 0 rgba(90,70,60,.18),-1px 0 0 rgba(255,255,255,.6)}
 .kz-kart .kz-zad{width:31cqw;height:7cqw;font-size:4.2cqw}
 .kz-muhur{position:absolute;left:50.4%;top:71.4%;width:15.5%;aspect-ratio:1.15;translate:-50% -50%;border-radius:50%;pointer-events:none}
-.kz-zip{position:absolute;left:50%;top:87%;translate:-50% 0;width:min(40cqw,86vw);text-align:center;font:500 min(1.3cqw,4.2vw)/1.4 "Cormorant Garamond",serif;letter-spacing:.04em;color:#7a6c62;transition:opacity .4s}
+.kz-zip{font-variant-numeric:lining-nums;position:absolute;left:50%;top:87%;translate:-50% 0;width:min(40cqw,86vw);text-align:center;font:500 min(1.3cqw,4.2vw)/1.4 "Cormorant Garamond",serif;letter-spacing:.04em;color:#7a6c62;transition:opacity .4s}
 @media (prefers-reduced-motion:no-preference){.kz-kapak:not(.kz-kart) .kz-muhur{animation:kzNabiz 2.6s ease-in-out infinite}.kz-kapak:not(.kz-kart) .kz-zad{animation:kzGel 1.6s .2s both ease}}
 @keyframes kzNabiz{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 1.2cqw rgba(255,255,255,.35),0 0 3cqw 1cqw rgba(255,255,255,.25)}}
 @keyframes kzGel{from{opacity:0;filter:blur(4px)}}
