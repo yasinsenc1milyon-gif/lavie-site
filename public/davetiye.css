@@ -1338,17 +1338,17 @@
 .inv.t-yildiz select option{color:#1d3550}
 .inv.t-yildiz .rsvp-ok,.inv.t-yildiz .knot,.inv.t-yildiz p{color:var(--y-gold);font-family:var(--y-r)}
 /* Detaylar */
-.inv.t-yildiz .y-det{background:url(/tasarim/yildiz/stars-bg-clean.webp) center/170cqw auto repeat-y,#0e4a68;padding:30cqw 0 40cqw}
+.inv.t-yildiz .y-det{background:url(/tasarim/yildiz/bg-dark.webp) center/cover,#12304a;padding:22cqw 0 14cqw}
 .t-yildiz .y-pnl{position:absolute;left:0;width:100%;z-index:5;pointer-events:none}
 .t-yildiz .y-pt{top:-.5cqw}.t-yildiz .y-pb{bottom:-.5cqw}
 .t-yildiz .y-spk{position:absolute;z-index:1;pointer-events:none;animation:yTwk 3s ease-in-out infinite,yKay 7s ease-in-out infinite;filter:drop-shadow(0 0 3px rgba(255,220,150,.45))}
 .t-yildiz .y-stage{position:relative;width:100%}
 .t-yildiz .y-tree{position:absolute;z-index:2;pointer-events:none;transform-origin:50% 100%;animation:yAgac var(--s,7s) ease-in-out infinite}
-.t-yildiz .y-tl{left:-14cqw;top:-2cqw;width:44cqw;--s:7.5s}
+.t-yildiz .y-tl{left:-14cqw;top:-4cqw;width:44cqw;--s:7.5s}
 .t-yildiz .y-tr{right:-12cqw;top:8cqw;width:41cqw;--s:6.6s;--sw:-1}
 .t-yildiz .y-fl{position:absolute;z-index:4;pointer-events:none;animation:yCicek var(--s,6s) ease-in-out infinite}
-.t-yildiz .y-fa{left:-6cqw;top:-25cqw;width:34cqw;--s:6.2s}
-.t-yildiz .y-fb{right:-7cqw;bottom:-12cqw;width:34cqw;--s:7.2s;--sw:-1}
+.t-yildiz .y-fa{left:-7cqw;top:24cqw;width:36cqw;--s:6.2s}
+.t-yildiz .y-fb{right:-7cqw;bottom:26cqw;width:38cqw;--s:7.2s;--sw:-1}
 .t-yildiz .y-oval{position:relative;width:84cqw;margin:0 auto;z-index:3}
 .t-yildiz .y-stage .y-oval{width:70cqw}
 .t-yildiz .y-stage .y-in h3{font-size:8.6cqw;margin-bottom:2.4cqw}.t-yildiz .y-stage .y-row{margin:1.2cqw 0}.t-yildiz .y-stage .y-row svg{width:5.4cqw;height:5.4cqw}.t-yildiz .y-stage .y-row b{font-size:3.7cqw}.t-yildiz .y-stage .y-row small{font-size:2.9cqw}
@@ -1368,7 +1368,8 @@
 .t-yildiz .y-kiyafet{position:relative;z-index:6;margin:6cqw 10cqw 0;font-style:italic;font-size:4.2cqw}
 .t-yildiz .y-band{display:block;width:100%;position:relative;z-index:6;margin:-1.5cqw 0}
 /* Program: yüzüğün deliğinden görünen dönen kâğıt */
-.inv.t-yildiz .y-prog{background:url(/tasarim/yildiz/stars-tile.webp) center/100cqw auto repeat;padding:12cqw 0 14cqw}
+.inv.t-yildiz .y-prog{background:url(/tasarim/yildiz/stars-tile.webp) center/100cqw auto repeat;padding:32cqw 0 36cqw}
+.t-yildiz .y-prog .y-wheel{z-index:3}
 .t-yildiz .y-wheel{position:relative;width:86cqw;height:86cqw;margin:0 auto}
 .t-yildiz .y-rd{position:absolute;inset:0;width:100%;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
 .t-yildiz .y-win{position:absolute;left:39.1%;top:14.4%;width:21.8%;aspect-ratio:1;border-radius:50%;overflow:hidden;z-index:1;box-shadow:inset 0 0 3cqw rgba(0,0,0,.6)}
