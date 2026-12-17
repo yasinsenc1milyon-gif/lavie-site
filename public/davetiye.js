@@ -903,7 +903,7 @@
         ${d.kiyafet ? `<p class="y-kiyafet">${esc(d.kiyafet)}</p>` : ""}
       </section>` : ""}
       ${kagit ? `<img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
-      <section class="y-prog"><img class="y-pnl y-pt" src="${YG}panel-top.webp" alt="" loading="lazy" decoding="async"><img class="y-pnl y-pb" src="${YG}panel-bot.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fa" src="${YG}flower-a.webp" alt="" loading="lazy" decoding="async"><img class="y-fl y-fb" src="${YG}flower-b.webp" alt="" loading="lazy" decoding="async"><div class="y-wheel"><img class="y-rd" src="${YG}ring-disc.webp" alt="" loading="lazy" decoding="async"><div class="y-win">${kagit}</div><h3>Program</h3></div></section>` : ""}
+      <section class="y-prog"><img class="y-pnl y-pt" src="${YG}panel-top.webp" alt="" loading="lazy" decoding="async"><img class="y-pnl y-pb" src="${YG}panel-bot.webp" alt="" loading="lazy" decoding="async"><div class="y-wheel"><img class="y-hil y-ha" src="${YG}hilal-a.webp" alt="" loading="lazy" decoding="async"><img class="y-hil y-hb" src="${YG}hilal-b.webp" alt="" loading="lazy" decoding="async"><img class="y-rd" src="${YG}ring-disc.webp" alt="" loading="lazy" decoding="async"><div class="y-win">${kagit}</div><h3>Program</h3></div></section>` : ""}
       <img class="y-band" src="${YG}border-band.webp" alt="" loading="lazy" decoding="async">
       ${katilim}
       ${ekBol(fotoBlok(d, "Fotoğraf") + hediyeBlok(d, tur) + defterBlok(d, ek, tur))}
