@@ -1122,7 +1122,7 @@ TS_GOVDE = """
 <li><b>Gelemeyenleri unutmayın.</b> Arayıp tebrik eden ya da hediye gönderen yakınlarınıza da kısa bir teşekkür gönderin.</li>
 <li><b>Fotoğrafları paylaşın.</b> Misafirleriniz o günün karelerini görmeyi sever; albüm linkini mesaja ekleyebilirsiniz.</li>
 </ol>
-<p>Kime mesaj göndereceğinizi <a href="/davetli-listesi">davetli listesi</a> aracınızdan takip edebilirsiniz; dijital davetiye kullandıysanız katılım bildiren misafirlerin listesi panelinizde zaten hazırdır. Sırada başka bir davet varsa <a href="/tarihi-kaydet-mesaji">tarihi kaydedin mesajı</a>, <a href="/davetiye-sozu-olusturucu">davetiye sözü oluşturucu</a> ve <a href="/whatsapp-davetiye-gonderme">WhatsApp'tan davetiye gönderme</a> sayfalarımız işinize yarar.</p>
+<p>Kime mesaj göndereceğinizi <a href="/davetli-listesi">davetli listesi</a> aracınızdan takip edebilirsiniz; dijital davetiye kullandıysanız katılım bildiren misafirlerin listesi panelinizde zaten hazırdır. Misafir, aile büyükleri ve gelemeyenler için daha fazla hazır örneği <a href="/davetiye-tesekkur-mesajlari">davetiye ve düğün teşekkür mesajları</a> rehberimizde bulabilirsiniz. Sırada başka bir davet varsa <a href="/tarihi-kaydet-mesaji">tarihi kaydedin mesajı</a>, <a href="/davetiye-sozu-olusturucu">davetiye sözü oluşturucu</a> ve <a href="/whatsapp-davetiye-gonderme">WhatsApp'tan davetiye gönderme</a> sayfalarımız işinize yarar.</p>
 <h2>Sıkça sorulanlar</h2>
 """ + sss_html(TS_SSS) + "</section>"
 TS_JS = r"""

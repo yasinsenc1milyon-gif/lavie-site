@@ -489,7 +489,7 @@ YAZILAR = [
        ("Premium Plan'da neler var?", "Basic Plan'daki her şeye ek olarak fotoğraflı tasarım ve çerçeveli galeri, tasarıma özel açılış ekranı, 10 müzik seçeneği, İngilizce, Almanca, Rusça, Fransızca ve İspanyolca dil desteği, misafirlerin fotoğraf yüklediği Google Drive albümü ve öncelikli WhatsApp desteği. Ücret 2.000 TL'dir ve tek seferliktir.")]),
  dict(slug="dugunde-taki-yerine-iban", kisa="Düğünde takı yerine IBAN", tur="Düğün",
   guncel=("2026-12-04", "4 Aralık 2026"),
-  ilgili=[("taki-listesi","Düğün takı listesi"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
+  ilgili=[("davetiye-tesekkur-mesajlari","Düğün teşekkür mesajları"),("taki-listesi","Düğün takı listesi"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
   cta=("IBAN'ı davetiyenize zarifçe ekleyin", "LaVie davetiyelerinde panelinizden isteğe bağlı bir hediye bölümü açabilirsiniz: hesap sahibinin adı, IBAN ve “IBAN'ı kopyala” düğmesi. İstemezseniz bölüm hiç görünmez. Davetiye 500 TL, tek seferlik."),
   title="Düğünde Takı Yerine IBAN: Ayıp mı, Davetiyeye Nasıl Yazılır? | LaVie",
   desc="Düğün davetiyesine IBAN yazmak ayıp mı? Takı yerine IBAN paylaşırken dikkat edilecekler, kibar örnek cümleler ve dijital davetiyeye IBAN ekleme.",
