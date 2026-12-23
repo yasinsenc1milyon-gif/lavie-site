@@ -77,6 +77,7 @@ SAYFALAR = [
   cta_dugme="Nişan davetiyemi oluştur",
   rehber_baslik="Nişan hazırlığınız için ücretsiz rehber ve araçlar",
   rehberler=[("nisan-davetiyesi-sozleri","Nişan davetiyesi sözleri","Resmi, samimi, kısa ve aile ağzından kopyalayıp kullanabileceğiniz nişan davet metinleri."),
+             ("nisan-davetiyesi-ornekleri","Nişan davetiyesi örnekleri","Evde, salonda ve yemekli nişanlar için baştan sona tam metin davetiye örnekleri ve canlı açabileceğiniz tasarımlar."),
              ("nisan-hazirliklari","Nişan hazırlıkları","Tarih ve mekândan nişan tepsisine, yüzük takma anından son hafta kontrol listesine adım adım nişan planı."),
              ("soz-ile-nisan-arasindaki-fark","Söz ile nişan arasındaki fark","Kız isteme, söz ve nişanın sırası, kimlerin katıldığı, yüzük ve takı gelenekleri; karşılaştırma tablosuyla."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","Nişan türünü seçip isimlerinizi yazın, size özel davet cümleleri hazırlansın."),
@@ -351,12 +352,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="cekilis", ad="Yılbaşı çekilişi", tip="Kampanya", tarih="9 Aralık 2026", sezon="Yılbaşı",
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
+ dict(slug="nisan-davetiyesi-ornekleri", ad="Nişan davetiyesi örnekleri", tip="Rehber", tarih="23 Aralık 2026",
+      ozet="Yılbaşında nişanlanan çiftler için: evde, salonda ve yemekli nişanlara tam metin davetiye örnekleri ve canlı açabileceğiniz tasarımlar."),
  dict(slug="davetiye-tesekkur-mesajlari", ad="Davetiye ve düğün teşekkür mesajları", tip="Rehber", tarih="21 Aralık 2026",
       ozet="Düğün sonrası misafirlere, aile büyüklerine, takı ve hediye gönderenlere, gelemeyenlere WhatsApp'a hazır teşekkür mesajı örnekleri."),
  dict(slug="dugun-davetiyesi-ne-yazilir", ad="Düğün davetiyesine ne yazılır?", tip="Rehber", tarih="19 Aralık 2026",
       ozet="İsimler, aile adları, tarih, saat, mekân, program akışı ve LCV: davetiyede olması gereken bilgiler, örnek metin ve kontrol listesi."),
- dict(slug="davetiye-zarfina-isim-nasil-yazilir", ad="Davetiye zarfına isim nasıl yazılır?", tip="Rehber", tarih="17 Aralık 2026",
-      ozet="“Sayın” mı, “ve Ailesi” mi? Tek kişi, evli çift, çocuklu aile ve unvanlı misafirler için kopyalanabilir zarf örnekleri ve imla ipuçları."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
