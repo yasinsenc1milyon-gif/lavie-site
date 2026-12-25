@@ -142,7 +142,7 @@ YAZILAR = [
   desc="Kına gecesi davetiyesi için 30 söz: duygusal, geleneksel, kısa, eğlenceli ve gelinin ağzından. Kopyalayın, dijital kına davetiyenize tek tıkla ekleyin.",
   guncel=("2026-10-20", "20 Ekim 2026"),
   cta=("Seçtiğiniz sözle kına davetiyenizi hazırlayın", "Sözü kopyalayın, LaVie'de “Davet notu” alanına yapıştırın; bindallı renklerine uygun, zarfı açılan, müzikli ve katılım formlu dijital kına davetiyenizde anında görün. 500 TL, tek seferlik."),
-  ilgili=[("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("davetli-listesi","Davetli listesi aracı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("dugun-geri-sayim","Düğün geri sayım")],
+  ilgili=[("kina-davetiyesi-ornekleri","Kına davetiyesi örnekleri"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("davetli-listesi","Davetli listesi aracı"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("dugun-geri-sayim","Düğün geri sayım")],
   h1=("Kına Davetiyesi", "Sözleri"),
   giris="Kına gecesi, gelinin baba evinden uğurlandığı hem hüzünlü hem neşeli bir gecedir. Davetiyedeki söz de bu duyguyu taşımalı. Aşağıdaki örnekleri olduğu gibi kullanabilir ya da kendinize göre değiştirebilirsiniz.",
   bolumler=[
@@ -676,7 +676,7 @@ YAZILAR = [
        ("Davetiye hazırlık listesinde hangi aşamaya denk gelir?", "Davetiye tasarımı ve metni genellikle düğünden birkaç ay önce, tarih ve mekân kesinleştikten sonra hazırlanır; gönderim ise davetli listesi netleşince yapılır. Dijital davetiyede bu iki adım arasındaki baskı ve dağıtım süresi olmadığı için hazırlığı tarih kesinleştiği anda tamamlayabilir, bilgiler değişirse sonradan güncelleyebilirsiniz.")]),
  dict(slug="kina-gecesi-nasil-yapilir", kisa="Kına gecesi nasıl yapılır?", tur="Kına",
   guncel=("2026-12-05", "5 Aralık 2026"),
-  ilgili=[("kina-gecesi-hazirlik-listesi","Kına gecesi hazırlık listesi"),("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("taki-listesi","Düğün takı listesi"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
+  ilgili=[("kina-davetiyesi-ornekleri","Kına davetiyesi örnekleri"),("kina-gecesi-hazirlik-listesi","Kına gecesi hazırlık listesi"),("davetli-listesi","Davetli listesi aracı"),("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu"),("dugun-butcesi-hesaplama","Düğün bütçesi hesaplama"),("taki-listesi","Düğün takı listesi"),("tarihi-kaydet-mesaji","Tarihi kaydedin mesajı"),("tesekkur-mesaji-olusturucu","Teşekkür mesajı oluşturucu")],
   cta=("Kına gecenizin davetiyesi hazırlık listesinin en kolay maddesi olsun", "LaVie'de bindallı renklerine yakışan kına temalı tasarımı seçin, davet notunu, saati ve konumu ekleyin; “gece kadınlara özeldir” ya da kıyafet notu gibi ayrıntıları da yazın. Zarfı açılan, müzikli ve katılım formlu dijital kına davetiyeniz dakikalar içinde hazır, kesin misafir sayısı da tek ekranda. 500 TL, tek seferlik."),
   title="Kına Gecesi Nasıl Yapılır? Adım Adım Program ve Hazırlık | LaVie",
   desc="Kına gecesi nasıl yapılır? Tarih ve mekân, kına tepsisi, bindallı, adım adım program, bütçe, davetiye ve son gün kontrol listesiyle eksiksiz kına rehberi.",
