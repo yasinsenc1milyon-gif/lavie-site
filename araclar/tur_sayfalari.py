@@ -22,6 +22,7 @@ SAYFALAR = [
              ("kisa-davetiye-sozleri","Kısa davetiye sözleri","Düğün, nişan, kına ve söz için tek satırlık, sade 40 örnek; kopyalayıp davetiyenize ekleyin."),
              ("komik-davetiye-sozleri","Komik davetiye sözleri","Esprili ama saygılı 33 örnek ve eğlenceli LCV notları; samimi bir düğün davetiyesi için."),
              ("dini-davetiye-sozleri","Dini davetiye sözleri","Ayet ve hadis mealli, dualı 26 örnek; sure ve ayet numaralarıyla, kopyalayıp davetiyenize ekleyin."),
+             ("ingilizce-davetiye-sozleri","İngilizce davetiye sözleri","Yabancı misafirler için Türkçe anlamlarıyla resmî, samimi ve kısa İngilizce davet metinleri, iki dilli davetiye ve RSVP notları."),
              ("nikah-davetiyesi-sozleri","Nikah davetiyesi sözleri","Yalnızca nikah, nikah + kokteyl ya da nikah + yemek için klasik, modern ve romantik davet metinleri."),
              ("davetiye-sozu-olusturucu","Davetiye sözü oluşturucu","İsimlerinizi ve tarihinizi yazın, size özel düğün davetiyesi sözü hazırlansın."),
              ("dijital-davetiye-nasil-yapilir","Dijital davetiye nasıl yapılır?","Bilgileri hazırlamaktan WhatsApp'ta paylaşıma ve LCV takibine kadar adım adım anlatım."),
@@ -353,12 +354,12 @@ footer{background:var(--deep);color:var(--deep-mut);padding-block:40px 110px;fon
 YENILER = [
  dict(slug="cekilis", ad="Yılbaşı çekilişi", tip="Kampanya", tarih="9 Aralık 2026", sezon="Yılbaşı",
       ozet="2027'de düğünü, nişanı ya da sözü olanlar katılabilir: 1 kişiye Premium dijital davetiye hediye, 4 kişiye %20 indirim. Son katılım 31 Aralık."),
+ dict(slug="ingilizce-davetiye-sozleri", ad="İngilizce davetiye sözleri", tip="Rehber", tarih="27 Aralık 2026",
+      ozet="Yurt dışından gelecek misafirleri olan çiftler için: Türkçe anlamlarıyla resmî, samimi ve kısa İngilizce davetiye metinleri ve RSVP notları."),
  dict(slug="kina-davetiyesi-ornekleri", ad="Kına davetiyesi örnekleri", tip="Rehber", tarih="25 Aralık 2026",
       ozet="2027 düğün sezonuna hazırlananlar için: evde, salonda, kadınlara özel ve ortak kınaya tam metin davetiye örnekleri ve canlı tasarımlar."),
  dict(slug="nisan-davetiyesi-ornekleri", ad="Nişan davetiyesi örnekleri", tip="Rehber", tarih="23 Aralık 2026",
       ozet="Yılbaşında nişanlanan çiftler için: evde, salonda ve yemekli nişanlara tam metin davetiye örnekleri ve canlı açabileceğiniz tasarımlar."),
- dict(slug="davetiye-tesekkur-mesajlari", ad="Davetiye ve düğün teşekkür mesajları", tip="Rehber", tarih="21 Aralık 2026",
-      ozet="Düğün sonrası misafirlere, aile büyüklerine, takı ve hediye gönderenlere, gelemeyenlere WhatsApp'a hazır teşekkür mesajı örnekleri."),
 ]
 YENI_CSS = """
 .yeni{margin-top:26px}.yeni h2{font-size:1.5rem;margin:0 0 4px}
